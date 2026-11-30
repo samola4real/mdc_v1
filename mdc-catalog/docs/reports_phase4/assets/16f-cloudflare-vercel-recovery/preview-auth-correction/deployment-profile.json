@@ -1,0 +1,106 @@
+{
+  "recoveryBranch": "phase4/task16f-cloudflare-vercel-recovery",
+  "promptCommit": "27ca425bdd82705a81d6fa3e66252e59d0a2630b",
+  "cliVersion": "48.9.2",
+  "cliProjectInspectionPassed": true,
+  "preview": {
+    "id": "dpl_ByxVHkPH5Ayd2nXkpcBzNrSkBmPG",
+    "target": null,
+    "readyState": "READY",
+    "projectId": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+    "url": "maasai-mdc-v1-2m49ki7mu-mdc19.vercel.app",
+    "regions": [
+      "iad1"
+    ],
+    "source": "cli"
+  },
+  "aliases": [],
+  "sourceCommit": "ff025fd7b0b9d411cabd7a08f78362767562f6ee",
+  "sourceArchive": {
+    "archiveSHA256": "8c39e0c9cbf3eda14fc047e32101174944de3fade685864a31b851e256a76308",
+    "uploadedFileCount": 204,
+    "verified": true
+  },
+  "remoteSourceProof": {
+    "candidateSourceCount": 204,
+    "acceptedSourceCount": 204,
+    "uploadedDigestsMatch": true,
+    "acceptedDeployment": "dpl_AnNpcrAY9RdN2hmDjfWAq11ricNy"
+  },
+  "accessPreflight": {
+    "sameProject": true,
+    "authorization": "Vercel Trusted Sources OIDC header only",
+    "usesMdcBearer": false,
+    "usesActor": false,
+    "usesVercelBypass": false,
+    "anonymous": {
+      "http": 401,
+      "error": "401",
+      "strongETag": false
+    },
+    "health": {
+      "http": 200,
+      "contract": "1.0",
+      "strongETag": false
+    },
+    "provider": {
+      "http": 200,
+      "contract": "1.0",
+      "provider": "tasowheel",
+      "strongETag": true
+    }
+  },
+  "stage": {
+    "serviceTokenOverride": false,
+    "url": "https://maasai-mdc-v1-2m49ki7mu-mdc19.vercel.app",
+    "overrideKeys": [
+      "SERVICE_DISCOVERY_FUSEKI_QUERY_ENDPOINT",
+      "SERVICE_DISCOVERY_FUSEKI_GRAPH_STORE_ENDPOINT",
+      "MDC_CATALOG_SYNC_ENABLED",
+      "MDC_CATALOG_AUTO_SYNC_ENABLED",
+      "MDC_PROVIDER_PUBLICATION_ENABLED",
+      "MDC_PROVIDER_VALIDATION_ENABLED",
+      "MDC_DEMO_API_ENABLED",
+      "MDC_PROVIDER_LIFECYCLE_ACTOR_REQUIRED",
+      "MDC_PROVIDER_CONCURRENCY_REQUIRED",
+      "MDC_AUTHORITATIVE_PREVIEW_PROOF"
+    ],
+    "lifecycleBearerAuth": "inherited False",
+    "stage": "preview"
+  },
+  "flagValues": {
+    "lifecycleBearerAuth": false,
+    "lifecycleActorRequired": true,
+    "concurrencyRequired": true,
+    "sync": true,
+    "autoSync": true,
+    "publication": false,
+    "validation": false,
+    "demo": false,
+    "privateRevisionProof": true
+  },
+  "restrictedEndpointPaths": {
+    "query": "/mdc_validation/sparql",
+    "graphStore": "/mdc_validation/data?default",
+    "originSha256": "5a8579116d3f268c077df8555c2d0ae11efb82cfad05f079b0d70de893e977bd"
+  },
+  "production": {
+    "deployed": false,
+    "staged": false,
+    "aliases": [
+      {
+        "alias": "maasai-mdc-v1.vercel.app",
+        "id": "dpl_AdG2ZD9Lhic25LQ4E6rf7YJLgsPF",
+        "state": "READY",
+        "target": "production"
+      },
+      {
+        "alias": "maasai-mdc-v1-mdc19.vercel.app",
+        "id": "dpl_AdG2ZD9Lhic25LQ4E6rf7YJLgsPF",
+        "state": "READY",
+        "target": "production"
+      }
+    ]
+  },
+  "allGates": true
+}
