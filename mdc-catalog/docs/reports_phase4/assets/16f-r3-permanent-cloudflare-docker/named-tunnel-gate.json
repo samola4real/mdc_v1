@@ -1,32 +1,52 @@
 {
-  "status": "awaiting authorized Cloudflare zone and named connector token",
-  "authorizedCloudflareAccountAccessAvailable": false,
-  "managedHostnameVerified": false,
-  "cloudflareConfigurationPresence": {
-    "namedTokenFileExists": false,
-    "existingCredentialConfigFileExtensions": [],
-    "runtimeFilterSha256": "cf51b0550cbf648fbd1824c8a3ffec3b32889a6f517cadc167a3c3306e5db5f7",
-    "wranglerInstalled": false,
-    "environmentKeyPresence": {
+  "status": "candidate discovery blocked by Cloudflare browser-signature denial",
+  "connectorRunning": true,
+  "managedHostnameVerified": true,
+  "zoneManagementAccess": {
+    "originCertificate": false,
+    "wrangler": false,
+    "zoneManagementCredentials": {
       "CF_API_TOKEN": false,
-      "TUNNEL_TOKEN": false,
       "CLOUDFLARE_API_TOKEN": false,
-      "CF_ACCOUNT_ID": false,
-      "CLOUDFLARE_ZONE_ID": false,
-      "CLOUDFLARE_ACCOUNT_ID": false,
       "CLOUDFLARE_API_KEY": false
-    },
-    "originCertificateExists": false
+    }
   },
-  "securedLocalTokenPath": "C:\\Users\\Elahi\\AppData\\Local\\MaaSAI\\mdc-stage2-fuseki\\named-tunnel\\tunnel-token.txt",
-  "ownerAndSystemOnly": true,
-  "officialConnectorImage": {
-    "supportsReady": true,
-    "supportsTokenFile": true,
-    "version": "cloudflared version 2026.8.3 (built 2026-08-31-10:17 UTC)",
-    "image": "cloudflare/cloudflared@sha256:51c9cefcb4569df44e1ad403ab1d3d8065aa8e84339bcfc6aee75502e1140339"
+  "reference": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010/",
+  "task15PythonProbe": {
+    "method": "accepted Task 15 urllib POST, direct HTTPS",
+    "http": 403,
+    "server": "cloudflare",
+    "ray": "a6295b58ca04dfd7-HEL",
+    "mitigation": null,
+    "contentType": "application/problem+json; charset=utf-8",
+    "pageTitles": [],
+    "cloudflareCodes": [
+      "1010"
+    ],
+    "browserSignatureDenial": true,
+    "botSignal": false
   },
-  "dockerConnectorRunning": false,
-  "r3ProductionCandidateCreated": false,
+  "candidateFailure": {
+    "requestId": "r2-719fe84c-fdd9-42df-ac46-5fd01d9fffe1",
+    "vercelRequestId": "arn1::iad1::9mfvg-1796036349455-87baff004157",
+    "http": 503,
+    "errorCode": "service_discovery_search_unavailable",
+    "namedConnectorTrafficDelta": 0
+  },
+  "candidateRuntimeLogs": {
+    "matches": [
+      "### 2026-11-30T10:59:09.706Z POST /api/service-discovery/search [info/function]",
+      "    127.0.0.1 - - [30/Nov/2026 10:59:09] \"POST /api/service-discovery/search HTTP/1.1\" 503 -",
+      "### 2026-11-30T10:59:09.706Z POST /api/service-discovery/search [error/function]",
+      "    Service Unavailable: /api/service-discovery/search"
+    ],
+    "queryFailed": false
+  },
+  "operatorAction": {
+    "type": "Cloudflare Configuration Rule",
+    "zone": "maasai-mdc.com",
+    "setting": "Browser Integrity Check Off",
+    "expression": "(http.host eq \"fuseki.maasai-mdc.com\" and (\n  (http.request.method eq \"POST\" and\n   http.request.uri.path eq \"/mdc_validation/sparql\") or\n  (http.request.method in {\"GET\" \"HEAD\" \"PUT\"} and\n   http.request.uri.path eq \"/mdc_validation/data\" and\n   http.request.uri.query eq \"default\")\n))"
+  },
   "workingR2QuickTunnelPreserved": true
 }

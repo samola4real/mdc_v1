@@ -1,0 +1,403 @@
+{
+  "deployment": {
+    "id": "dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it",
+    "projectId": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+    "readyState": "READY",
+    "target": "production",
+    "url": "maasai-mdc-v1-3983zl26a-mdc19.vercel.app",
+    "regions": [
+      "iad1"
+    ],
+    "framework": "python",
+    "source": "cli"
+  },
+  "archive": {
+    "archiveSHA256": "354f6af20dcbdd89a26a2e582e9e75343f6154aac26ddd58e76d3bd78572f210",
+    "uploadedFileCount": 201,
+    "verified": true
+  },
+  "source": {
+    "expectedCount": 201,
+    "uploadedCount": 201,
+    "filesDifferent": [],
+    "extra": [],
+    "pass": true
+  },
+  "build": {
+    "python312": true,
+    "completed": true,
+    "isError": false
+  },
+  "profile": {
+    "namedHost": "fuseki.maasai-mdc.com",
+    "overrideKeys": [
+      "DJANGO_SETTINGS_MODULE",
+      "DATABASE_URL",
+      "MDC_PROVIDER_PUBLICATION_ENABLED",
+      "MDC_PROVIDER_VALIDATION_ENABLED",
+      "MDC_PROVIDER_LIFECYCLE_AUTH_REQUIRED",
+      "MDC_PROVIDER_LIFECYCLE_ACTOR_REQUIRED",
+      "MDC_PROVIDER_CONCURRENCY_REQUIRED",
+      "MDC_DEMO_API_ENABLED",
+      "MDC_CATALOG_SYNC_ENABLED",
+      "MDC_CATALOG_AUTO_SYNC_ENABLED",
+      "FUSEKI_TIMEOUT_SECONDS",
+      "FUSEKI_SYNC_TIMEOUT_SECONDS",
+      "SERVICE_DISCOVERY_FUSEKI_QUERY_ENDPOINT",
+      "SERVICE_DISCOVERY_FUSEKI_GRAPH_STORE_ENDPOINT",
+      "SERVICE_DISCOVERY_FUSEKI_USERNAME",
+      "SERVICE_DISCOVERY_FUSEKI_PASSWORD"
+    ],
+    "localArtifact": "verified Task 15 ZIP contents",
+    "skipDomain": true,
+    "inheritKeys": [
+      "DJANGO_SECRET_KEY",
+      "DJANGO_ALLOWED_HOSTS"
+    ],
+    "target": "production",
+    "url": "https://maasai-mdc-v1-3983zl26a-mdc19.vercel.app"
+  },
+  "changedEndpointValues": {
+    "query": "https://fuseki.maasai-mdc.com/mdc_validation/sparql",
+    "graphStore": "https://fuseki.maasai-mdc.com/mdc_validation/data?default"
+  },
+  "candidateAliases": [],
+  "stableAliases": [
+    {
+      "alias": "maasai-mdc-v1.vercel.app",
+      "id": "dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "alias": "maasai-mdc-v1-mdc19.vercel.app",
+      "id": "dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k",
+      "state": "READY",
+      "target": "production"
+    }
+  ],
+  "sample": {
+    "origin": "https://maasai-mdc-v1-3983zl26a-mdc19.vercel.app",
+    "startedAt": "2026-11-30T10:59:05.238Z",
+    "completedAt": "2026-11-30T10:59:09.685Z",
+    "target": "unaliased-production",
+    "stagingProtectionOnly": true,
+    "pass": false,
+    "cases": [
+      {
+        "label": "anonymous_candidate_health",
+        "method": "GET",
+        "route": "/api/health",
+        "expected": {
+          "http": [
+            302,
+            401,
+            403
+          ]
+        },
+        "actual": {
+          "http": 401,
+          "errorCode": "401"
+        },
+        "ms": 345,
+        "vercelRequestId": "arn1::8kf2b-1796036345505-de27e2092734",
+        "pass": true
+      },
+      {
+        "label": "health",
+        "method": "GET",
+        "route": "/api/health",
+        "expected": {
+          "http": 200,
+          "contract": "1.0"
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0"
+        },
+        "ms": 419,
+        "vercelRequestId": "arn1::iad1::7gs8f-1796036345750-55e4427db394",
+        "pass": true
+      },
+      {
+        "label": "catalogue_filters",
+        "method": "GET",
+        "route": "/api/catalog/filters",
+        "expected": {
+          "http": 200,
+          "certifications": [
+            "APQP",
+            "ISO14001_2015",
+            "ISO9001_2015",
+            "ISO_TS_16949_partial",
+            "aerospace_traceability",
+            "full_traceability"
+          ]
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "certifications": [
+            "APQP",
+            "ISO14001_2015",
+            "ISO9001_2015",
+            "ISO_TS_16949_partial",
+            "aerospace_traceability",
+            "full_traceability"
+          ]
+        },
+        "ms": 544,
+        "vercelRequestId": "arn1::iad1::k4qpb-1796036346113-f423a92a3c66",
+        "pass": true
+      },
+      {
+        "label": "provider_mdc_stage1b_accept_20261126_a",
+        "method": "GET",
+        "route": "/api/providers/mdc_stage1b_accept_20261126_a",
+        "expected": {
+          "http": 200,
+          "id": "mdc_stage1b_accept_20261126_a",
+          "strongEtag": true
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "id": "mdc_stage1b_accept_20261126_a",
+          "strongEtag": true,
+          "bodySha256": "b4c0f8d0d3d95c963fac2a97b0a98aeffc84490a1b4bec85e69ac8d89e9b0579"
+        },
+        "ms": 367,
+        "vercelRequestId": "arn1::iad1::7gs8f-1796036346656-a8f03655504f",
+        "pass": true
+      },
+      {
+        "label": "provider_precipart",
+        "method": "GET",
+        "route": "/api/providers/precipart",
+        "expected": {
+          "http": 200,
+          "id": "precipart",
+          "strongEtag": true
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "id": "precipart",
+          "strongEtag": true,
+          "bodySha256": "204e81b99df89c8724c7019b8d0a7b6ca3c3a5b23b979e5b5e1df733f79cd832"
+        },
+        "ms": 306,
+        "vercelRequestId": "arn1::iad1::k4qpb-1796036347024-8a56afba2661",
+        "pass": true
+      },
+      {
+        "label": "provider_tasowheel",
+        "method": "GET",
+        "route": "/api/providers/tasowheel",
+        "expected": {
+          "http": 200,
+          "id": "tasowheel",
+          "strongEtag": true
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "id": "tasowheel",
+          "strongEtag": true,
+          "bodySha256": "062a8b51fd385e42d1d3efe74df3cd4eb3a485729271ae09988da791361d3930"
+        },
+        "ms": 292,
+        "vercelRequestId": "arn1::iad1::nq77s-1796036347331-e6372d158f7c",
+        "pass": true
+      },
+      {
+        "label": "offering_mdc_stage1b_accept_20261126_a_metal",
+        "method": "GET",
+        "route": "/api/offerings/mdc_stage1b_accept_20261126_a_metal",
+        "expected": {
+          "http": 200,
+          "id": "mdc_stage1b_accept_20261126_a_metal",
+          "owner": "mdc_stage1b_accept_20261126_a",
+          "strongEtag": true
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "id": "mdc_stage1b_accept_20261126_a_metal",
+          "owner": "mdc_stage1b_accept_20261126_a",
+          "strongEtag": true,
+          "bodySha256": "b0e10668004ea8dfea989db362d532fe6fba65bd80dd44e6bbbc736ffe92311e"
+        },
+        "ms": 283,
+        "vercelRequestId": "arn1::iad1::txxwc-1796036347624-4b632a7b0888",
+        "pass": true
+      },
+      {
+        "label": "offering_mdc_stage1b_accept_20261126_a_shaft",
+        "method": "GET",
+        "route": "/api/offerings/mdc_stage1b_accept_20261126_a_shaft",
+        "expected": {
+          "http": 200,
+          "id": "mdc_stage1b_accept_20261126_a_shaft",
+          "owner": "mdc_stage1b_accept_20261126_a",
+          "strongEtag": true
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "id": "mdc_stage1b_accept_20261126_a_shaft",
+          "owner": "mdc_stage1b_accept_20261126_a",
+          "strongEtag": true,
+          "bodySha256": "93946df6936e8098c36e394a05032d42a1691e27785cbd10c0280062a18f4b8a"
+        },
+        "ms": 455,
+        "vercelRequestId": "arn1::iad1::lqx6n-1796036347910-87ba0d7c1542",
+        "pass": true
+      },
+      {
+        "label": "offering_precipart_precision_gears",
+        "method": "GET",
+        "route": "/api/offerings/precipart_precision_gears",
+        "expected": {
+          "http": 200,
+          "id": "precipart_precision_gears",
+          "owner": "precipart",
+          "strongEtag": true
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "id": "precipart_precision_gears",
+          "owner": "precipart",
+          "strongEtag": true,
+          "bodySha256": "88bb3196d68f4e31ab658777e47876e77e026a218ba352cd5eb24854c4a75fcc"
+        },
+        "ms": 314,
+        "vercelRequestId": "arn1::iad1::46j4w-1796036348366-d165162a043a",
+        "pass": true
+      },
+      {
+        "label": "offering_tasowheel_precision_gears",
+        "method": "GET",
+        "route": "/api/offerings/tasowheel_precision_gears",
+        "expected": {
+          "http": 200,
+          "id": "tasowheel_precision_gears",
+          "owner": "tasowheel",
+          "strongEtag": true
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "id": "tasowheel_precision_gears",
+          "owner": "tasowheel",
+          "strongEtag": true,
+          "bodySha256": "4e513737ed2e6bc8b16d670399f27e9ebc8c0e957e1ee1cdd8cbadc515c36360"
+        },
+        "ms": 314,
+        "vercelRequestId": "arn1::iad1::zg96d-1796036348680-bfa5c2cb0bba",
+        "pass": true
+      },
+      {
+        "label": "offering_tasowheel_precision_shafts",
+        "method": "GET",
+        "route": "/api/offerings/tasowheel_precision_shafts",
+        "expected": {
+          "http": 200,
+          "id": "tasowheel_precision_shafts",
+          "owner": "tasowheel",
+          "strongEtag": true
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "id": "tasowheel_precision_shafts",
+          "owner": "tasowheel",
+          "strongEtag": true,
+          "bodySha256": "c04cae65a08e44cf2a3021ae8c4fd23525eefc5fd4016f7cbf3c77715935a954"
+        },
+        "ms": 292,
+        "vercelRequestId": "arn1::iad1::txxwc-1796036348995-8485847e8d1d",
+        "pass": true
+      },
+      {
+        "label": "deprecated_demo_health",
+        "method": "GET",
+        "route": "/api/demo/health",
+        "expected": {
+          "http": 404
+        },
+        "actual": {
+          "http": 404
+        },
+        "ms": 164,
+        "vercelRequestId": "arn1::iad1::zqw5k-1796036349287-9971e646b567",
+        "pass": true
+      },
+      {
+        "label": "spur_module_1",
+        "method": "POST",
+        "route": "/api/service-discovery/search",
+        "expected": {
+          "http": 200,
+          "offeringIds": [
+            "precipart_precision_gears",
+            "tasowheel_precision_gears"
+          ]
+        },
+        "actual": {
+          "http": 503,
+          "contract": "1.0",
+          "errorCode": "service_discovery_search_unavailable",
+          "offeringIds": [],
+          "results": [],
+          "fallbackWarning": false
+        },
+        "ms": 335,
+        "vercelRequestId": "arn1::iad1::9mfvg-1796036349455-87baff004157",
+        "request": {
+          "contract_version": "1.0",
+          "request_id": "r2-719fe84c-fdd9-42df-ac46-5fd01d9fffe1",
+          "consumer_id": "mdc-r2-recovery-verification",
+          "service_category": "precision_gears",
+          "part_family": "gear",
+          "part_type": "spur_gear",
+          "requirements": {
+            "part_family_specifications": {
+              "module": {
+                "exact": 1
+              }
+            }
+          }
+        },
+        "pass": false
+      }
+    ],
+    "failedGate": "spur_module_1"
+  },
+  "namedConnectorCounterSamples": [
+    {
+      "sample": "before",
+      "data": {
+        "at": "2026-11-30T10:59:03.574Z",
+        "totalRequests": 15,
+        "edgeConnections": 4,
+        "http": 200
+      },
+      "kind": "namedConnectorMetrics"
+    },
+    {
+      "sample": "after",
+      "data": {
+        "at": "2026-11-30T10:59:11.010Z",
+        "totalRequests": 15,
+        "edgeConnections": 4,
+        "http": 200
+      },
+      "kind": "namedConnectorMetrics"
+    }
+  ],
+  "connectorTrafficDelta": 0,
+  "productionAliasChanged": false,
+  "readyForReview": false
+}

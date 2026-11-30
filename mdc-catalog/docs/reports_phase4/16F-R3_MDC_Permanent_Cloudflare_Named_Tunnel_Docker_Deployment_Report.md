@@ -1,6 +1,6 @@
-# Task 16F-R3 · R2 Production promotion and permanent tunnel preparation
+# Task 16F-R3 · R2 Production promotion and permanent tunnel verification
 
-**PARTIALLY COMPLETE · 30 November 2026.** R2 is live on both stable Production aliases. Health, catalogue filters and authoritative Module 4 discovery passed after promotion. The private Docker route filter is healthy and recovered after an isolated restart. A verified Cloudflare-managed hostname and its named-tunnel token are required to start the Docker connector and stage the R3 Production candidate.
+**CANDIDATE BLOCKED · 30 November 2026.** R2 remains live on both stable Production aliases. The permanent Cloudflare connector and Docker route filter are healthy, and both recovered independently at the same hostname. The unaliased R3 candidate passed its basic API and exact-read checks. Its authoritative discovery gate is blocked by Cloudflare Error 1010 for the unchanged Task 15 Python client.
 
 [Public Production health](https://maasai-mdc-v1.vercel.app/api/health) · [R3 prompt](../prompts_phase4/16F-R3_MDC_Permanent_Cloudflare_Named_Tunnel_Docker_Deployment_Prompt.md) · [Accepted R2 report](16F-R2_MDC_Production_Fuseki_Endpoint_Rebinding_and_Service_Discovery_Recovery_Report.md)
 
@@ -38,8 +38,8 @@ flowchart LR
     V[Live R2 Production] --> Q[Windows Quick Tunnel]
     Q --> W[Windows route filter]
     W --> F[Existing validation Fuseki and volume]
-    H[Managed hostname pending] -.-> C[Docker cloudflared pending]
-    C -.-> D[Private Docker route filter]
+    H[Permanent Fuseki hostname] --> C[Docker cloudflared]
+    C --> D[Private Docker route filter]
     D --> F
 ```
 
@@ -50,7 +50,7 @@ The Docker copy of the approved Task 12 filter changes only its network bindings
 | Dedicated bridge | `mdc-stage2-validation-tunnel`, with the validation Fuseki and Docker route filter attached. |
 | Validation Fuseki | Original container `0c0377423cb1`, original image, original start time and volume `mdc_stage2_fuseki_validation_data`. Existing host binding `127.0.0.1:3031:3030` preserved. The new bridge was added alongside its original network. |
 | Docker filter | `mdc-fuseki-validation-route-filter`, healthy, `unless-stopped`, read-only filesystem and zero published host ports. Runs as a non-root Node user. |
-| Docker connector | Compose definition validated. It pins the cached official `cloudflare/cloudflared` 2026.8.3 image, uses `--token-file`, waits for the healthy filter and checks edge readiness via loopback. Restart policy `unless-stopped`, zero published ports. Awaiting a named-tunnel token. |
+| Docker connector | Running and healthy. Compose pins official `cloudflare/cloudflared` 2026.8.3, uses `--token-file` and checks edge readiness via loopback. Restart policy `unless-stopped`, zero published ports. |
 | Existing R2 fallback | Windows filter PID `20468` and working Quick Tunnel PID `36628` remained active. Anonymous Module 4 passed after the Docker work. |
 
 The running filter's source SHA-256 matched the prepared file, `5b6e5dee48a7c5d41abe95641e526f6299dff931ab888ab2f06099036920d570`. The container remained the same instance through one isolated restart and returned to healthy. SPARQL after restart again returned 837 triples and the expected revision. Neither the Docker Desktop engine nor the original Fuseki container was restarted. [Docker state and restart evidence](./assets/16f-r3-permanent-cloudflare-docker/docker-verification.json)
@@ -80,26 +80,71 @@ The Neon watermark and the validation RDF revision agreed at `7c79b16dba232163ba
 | Validation RDF | 837 triples, `a39c86566c1eedc4791406bca36f8958fb1b4a844ced0a406a8cf66f8ec15682` | Same |
 | Industrial RDF | 731 triples, `513a1f00d138dec9edaa7de0d740397fdce0d8f1c1b939d2752007601c65e2d5` | Same |
 
-## 4. Cloudflare prerequisite and resumption
+## 4. Permanent hostname and connector
 
-The session had no Cloudflare account credential, authorized zone inventory or named-tunnel token. The Quick Tunnel identity does not establish ownership of a Cloudflare-managed DNS zone. The staged Docker connector is ready for that account handoff. The stable hostname, named DNS record and named edge connections are pending. [Cloudflare account and token preflight](./assets/16f-r3-permanent-cloudflare-docker/named-tunnel-gate.json)
+The operator configured the proxied Cloudflare route on the existing managed domain. During this resumption, the saved file used a doubled extension and included surrounding text. I extracted only the token whose decoded tunnel ID matched the approved named tunnel. The canonical file was created inside the existing owner-and-SYSTEM-only ACL, and the operator's original file was retained. No credential values appear in Docker command lines, Git or this report.
 
-**Operator action.** In the authorized Cloudflare Dashboard, create a remotely managed tunnel named `mdc-fuseki-validation` under **Networking → Tunnels**. In the tunnel's **Routes** tab, add a **Published application** route on an existing managed zone, with a hostname such as `mdc-fuseki-validation.<managed-zone>` and service URL `http://route-filter:3032`. Save only the connector token as a single line in `C:\Users\Elahi\AppData\Local\MaaSAI\mdc-stage2-fuseki\named-tunnel\tunnel-token.txt`, then share the hostname. The local folder was created with inheritance disabled and access restricted to the Windows owner and SYSTEM. [Cloudflare tunnel setup](https://developers.cloudflare.com/tunnel/get-started/) · [Published route setup](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/) · [Token retrieval](https://developers.cloudflare.com/tunnel/reference/tunnel-tokens/)
+| Check | Actual result |
+| --- | --- |
+| Named tunnel | `maasai-mdc-fuseki`, ID `01ecb9fa-8f5d-4ef1-953d-73f691af476c` |
+| Public hostname and DNS | `fuseki.maasai-mdc.com`, two IPv4 answers from the public DNS check |
+| Connector configuration | `http://route-filter:3032` for the named hostname, observed in the connector's configuration update |
+| Docker readiness | Connector and filter healthy, four initially registered edge connections, zero published ports, both `unless-stopped` |
+| SPARQL consistency | Direct Fuseki, Docker filter and HTTPS returned 837 triples and revision `7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4`, independently derived from the current Neon watermark |
+| HTTPS Graph Store | Anonymous HEAD 401 with Basic challenge, existing validation credential HEAD 200 |
+| Restricted routes | Root, validation UI, admin, dataset administration, update, named-graph and both industrial routes returned 404. GET and wrongly encoded POST on the SPARQL path returned 404. |
+| Named graphs | Zero |
+| Isolated restart of connector | Same container ID became healthy. Filter start time stayed unchanged. Same hostname returned 200 and the same graph and revision. |
+| Isolated restart of filter | Same container ID became healthy. Connector start time stayed unchanged. Same hostname returned 200 and the same graph and revision. |
 
-The connector Compose overlay mounts that file under `/run/secrets`. Graph Store credentials stay with the existing validation Fuseki and the already secured runtime configuration. The working Windows Quick Tunnel remains the R2 rollback path for the eventual named-tunnel candidate.
+The Windows filter and R2 Quick Tunnel PIDs remained running through both restarts. The original Fuseki container, port binding and persistent volume stayed in place. The isolated restart test covered public SPARQL recovery. R3 candidate discovery remains pending after the Cloudflare edge correction. Full Docker Desktop restart verification remains pending. The existing Fuseki restart policy is `no`, as recorded in the initial preparation. [Named tunnel and restart evidence](./assets/16f-r3-permanent-cloudflare-docker/named-tunnel-verification.json) · [Docker Desktop startup settings](https://docs.docker.com/desktop/settings-and-maintenance/settings/)
 
-From the Docker assets directory, the connector start command after the prerequisite is available is:
+## 5. R3 Production candidate and acceptance
 
-```powershell
-docker compose -f compose.yaml -f compose.named-tunnel.yaml up -d --wait cloudflared
+The protected candidate `dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it` is Ready in `iad1`. It was staged with `--prod --skip-domain` and has zero aliases. Its Python 3.12 build contains all 201 files from the accepted Task 15 artifact, source `c6980293c5de9fd1e9d7449d664be8fa847d3a2e`, ZIP SHA-256 `354f6af20dcbdd89a26a2e582e9e75343f6154aac26ddd58e76d3bd78572f210`. Every uploaded source path and digest matched.
+
+The deployment preserved the R2 runtime profile, database, Graph Store credential, Vercel protection, lifecycle flags, sync flags and timeouts. It changed only the configured query and default Graph Store endpoint values to `https://fuseki.maasai-mdc.com/mdc_validation/sparql` and `https://fuseki.maasai-mdc.com/mdc_validation/data?default`.
+
+[Protected R3 candidate](https://maasai-mdc-v1-3983zl26a-mdc19.vercel.app/api/health) · [Candidate identity and request evidence](./assets/16f-r3-permanent-cloudflare-docker/r3-candidate-acceptance.json)
+
+| Check | Expected | Actual | Time, ms | Vercel request ID |
+| --- | --- | --- | ---: | --- |
+| Anonymous candidate health | Vercel protection | 401, Vercel protection | 345 | `arn1::8kf2b-1796036345505-de27e2092734` |
+| Health | 200 | 200, contract 1.0 | 419 | `arn1::iad1::7gs8f-1796036345750-55e4427db394` |
+| Catalogue filters | 200 | 200, six expected choices | 544 | `arn1::iad1::k4qpb-1796036346113-f423a92a3c66` |
+| Demo Metal Works provider | 200, `mdc_stage1b_accept_20261126_a`, strong ETag | 200, `mdc_stage1b_accept_20261126_a`, strong ETag | 367 | `arn1::iad1::7gs8f-1796036346656-a8f03655504f` |
+| Precipart provider | 200, `precipart`, strong ETag | 200, `precipart`, strong ETag | 306 | `arn1::iad1::k4qpb-1796036347024-8a56afba2661` |
+| Tasowheel provider | 200, `tasowheel`, strong ETag | 200, `tasowheel`, strong ETag | 292 | `arn1::iad1::nq77s-1796036347331-e6372d158f7c` |
+| Demo metal offering | 200, `mdc_stage1b_accept_20261126_a_metal`, strong ETag | 200, `mdc_stage1b_accept_20261126_a_metal`, strong ETag | 283 | `arn1::iad1::txxwc-1796036347624-4b632a7b0888` |
+| Demo shaft offering | 200, `mdc_stage1b_accept_20261126_a_shaft`, strong ETag | 200, `mdc_stage1b_accept_20261126_a_shaft`, strong ETag | 455 | `arn1::iad1::lqx6n-1796036347910-87ba0d7c1542` |
+| Precipart gear offering | 200, `precipart_precision_gears`, strong ETag | 200, `precipart_precision_gears`, strong ETag | 314 | `arn1::iad1::46j4w-1796036348366-d165162a043a` |
+| Tasowheel gear offering | 200, `tasowheel_precision_gears`, strong ETag | 200, `tasowheel_precision_gears`, strong ETag | 314 | `arn1::iad1::zg96d-1796036348680-bfa5c2cb0bba` |
+| Tasowheel shaft offering | 200, `tasowheel_precision_shafts`, strong ETag | 200, `tasowheel_precision_shafts`, strong ETag | 292 | `arn1::iad1::txxwc-1796036348995-8485847e8d1d` |
+| Deprecated demo health | 404 | 404 | 164 | `arn1::iad1::zqw5k-1796036349287-9971e646b567` |
+| Spur gear, exact module 1 | 200, Precipart and Tasowheel | 503 `service_discovery_search_unavailable` | 335 | `arn1::iad1::9mfvg-1796036349455-87baff004157` |
+
+The acceptance runner stopped at the first discovery failure. Module 4, Module 12, Roller, Plain shaft, generic Steel and the invalid-request control are pending on R3. The accepted public R2 deployment was not used as a substitute for any R3 check.
+
+## 6. Cloudflare runtime blocker
+
+The candidate access log records HTTP 503 for the Module 1 request. The named connector's routed request count stayed at 15 across that attempt, with 4 active edge connections. The unchanged Task 15 client uses Python `urllib` for form-encoded SPARQL. A direct probe with that transport received Cloudflare HTTP 403, **Error 1010**, and Ray ID `a6295b58ca04dfd7-HEL`. The Cloudflare response identified a browser-signature denial. The separate HTTPS probe using a client accepted by the edge reached the same valid catalogue. This isolates the observed block to the Cloudflare edge for the Python transport. Vercel's log contains the resulting generic 503. [Sanitized blocking evidence](./assets/16f-r3-permanent-cloudflare-docker/named-tunnel-gate.json) · [Cloudflare Error 1010](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010/) · [Browser Integrity Check documentation](https://developers.cloudflare.com/waf/tools/browser-integrity-check/)
+
+**Operator action.** In the Cloudflare zone `maasai-mdc.com`, add a Configuration Rule that sets **Browser Integrity Check** to **Off** only for the expression below. Preserve zone-wide protection and existing Graph Store Basic authentication. Zone-management access was unavailable to this session. The named connector token grants tunnel connectivity. [Cloudflare Configuration Rules](https://developers.cloudflare.com/rules/configuration-rules/)
+
+```text
+(http.host eq "fuseki.maasai-mdc.com" and (
+  (http.request.method eq "POST" and
+   http.request.uri.path eq "/mdc_validation/sparql") or
+  (http.request.method in {"GET" "HEAD" "PUT"} and
+   http.request.uri.path eq "/mdc_validation/data" and
+   http.request.uri.query eq "default")
+))
 ```
 
-Enable **Start Docker Desktop when you sign in to your computer** under **Settings → General** for the intended workstation recovery behavior. The existing Fuseki container's restart policy is `no` and was preserved. Start that container with `docker start mdc-fuseki-validation` after an engine restart if needed. The new filter and connector definitions use `unless-stopped`. Full Docker Desktop restart verification remains pending. [Docker Desktop settings](https://docs.docker.com/desktop/settings-and-maintenance/settings/)
+After the rule is active, confirm the unchanged Python request reaches Fuseki and complete the candidate acceptance matrix and discovery verification. The current candidate already has the permanent binding and exact source package. R2 remains the live Production target. R3 has not reached **READY FOR ALIAS-PROMOTION REVIEW**.
 
-## 5. Production handoff and open verification
+## 7. Resumed integrity and alias verification
 
-R2 is operational on both stable aliases and remains the Production target. It uses the accepted Task 15 source `c6980293c5de9fd1e9d7449d664be8fa847d3a2e` and ZIP SHA-256 `354f6af20dcbdd89a26a2e582e9e75343f6154aac26ddd58e76d3bd78572f210`.
+The new before-and-after Neon reads matched, including three active providers, five active offerings, 94 outbox events, zero unsettled events and all provider, offering, certification and outbox fingerprints. The preflight and post-restart validation graph contained 837 triples with the same SHA-256. The separate industrial graph retained 731 triples and its accepted SHA-256. [Resumed integrity evidence](./assets/16f-r3-permanent-cloudflare-docker/named-resume-integrity.json)
 
-Named tunnel DNS resolution, edge registration, public route security, authenticated HEAD through the managed hostname, and separate named connector and filter restart checks are pending. The replacement R3 Production deployment has no ID because staging requires the verified named hostname. Once that path passes, stage the exact same Task 15 package with only the two Fuseki endpoint values rebound and automatic alias assignment disabled. R3 remains subject to its full candidate acceptance and independent approval.
-
-No Preview was accessed. No project-wide Vercel profile, application code, frontend, `main`, database row or RDF graph was changed. The only Vercel mutation was the approved R2 promotion. The new Docker assets and sanitized evidence are scoped to this task branch.
+Both `maasai-mdc-v1.vercel.app` and `maasai-mdc-v1-mdc19.vercel.app` still resolve to Ready deployment `dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k`. This resumption made no alias, project-wide setting, Preview, application, frontend, database, RDF or `main` changes. It started and tested the existing named connector alongside the working R2 path.
