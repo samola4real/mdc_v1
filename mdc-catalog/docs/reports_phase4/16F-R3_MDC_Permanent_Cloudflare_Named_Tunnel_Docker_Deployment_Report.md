@@ -170,3 +170,16 @@ Permanent HTTPS SPARQL returned 200 with 837 triples and revision `7c79b16dba232
 Removed `pedantic_banzai` and `unruffled_kapitsa`, both exited Cloudflare CLI probes with no mounts. The active connector shares their image. Image cleanup was deferred to preserve active dependencies and potentially useful verification images. All volumes were preserved. [Recovery timeline, checks and cleanup inventory](./assets/16f-r3-permanent-cloudflare-docker/container-recovery.json)
 
 **READY FOR ALIAS-PROMOTION REVIEW.** Both stable aliases still point to R2. R3 remains unaliased. This recovery did not restart Docker Desktop or rebuild or redeploy either backend.
+
+## 10. Final promotion preflight
+
+**PREFLIGHT PASSED · CUTOVER PENDING WRITE PAUSE.** The approved production candidate `dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it` was Ready and unaliased. The existing acceptance matched the Task 15 artifact and permanent Fuseki endpoint pair. At the focused preflight, both `maasai-mdc-v1.vercel.app` and `maasai-mdc-v1-mdc19.vercel.app` still resolved to Ready R2 deployment `dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k`.
+
+All three validation containers were running with `unless-stopped`. The connector and route filter were healthy. The original validation volume and industrial container were present, and both Windows R2 fallback processes were running. Permanent HTTPS SPARQL returned 200 with 837 triples and the expected catalogue revision. The read-only Neon watermark and validation and industrial fingerprints matched the accepted baseline. Graph Store HEAD returned 401 Basic anonymously and 200 with the retained credential.
+
+| Preflight request | Expected | Actual | Time, ms | Vercel request ID |
+| --- | --- | --- | ---: | --- |
+| Live R2 primary exact Module 4 | Tasowheel only | 200, `tasowheel_precision_gears` | 3584 | `arn1::iad1::8fh28-1796039974669-cda808e94e12` |
+| Protected R3 candidate exact Module 4 | Tasowheel only | 200, `tasowheel_precision_gears` | 3573 | `arn1::iad1::99b67-1796039974660-639c93fb2f66` |
+
+The remaining cutover gate is the operator's catalogue write pause. The session performed only read-only checks and requested the pause before any alias mutation. Promotion and post-promotion checks are pending. Full Docker Desktop restart recovery remains unverified. The trigger for the earlier stop and the reason the connector stayed stopped remain unknown. Image cleanup remains deferred. [Sanitized focused preflight](./assets/16f-r3-permanent-cloudflare-docker/final-promotion-preflight.json)
