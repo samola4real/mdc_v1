@@ -97,7 +97,7 @@ The operator configured the proxied Cloudflare route on the existing managed dom
 | Isolated restart of connector | Same container ID became healthy. Filter start time stayed unchanged. Same hostname returned 200 and the same graph and revision. |
 | Isolated restart of filter | Same container ID became healthy. Connector start time stayed unchanged. Same hostname returned 200 and the same graph and revision. |
 
-The Windows filter and R2 Quick Tunnel PIDs remained running through both restarts. The original Fuseki container, port binding and persistent volume stayed in place. The isolated restart tests established public SPARQL recovery after each container restart. Final candidate discovery later passed through the same running containers after the Cloudflare edge rule was applied. The previously verified restarts were reused. Full Docker Desktop restart verification remains pending. The existing Fuseki restart policy is `no`, as recorded in the initial preparation. [Named tunnel and restart evidence](./assets/16f-r3-permanent-cloudflare-docker/named-tunnel-verification.json) · [Docker Desktop startup settings](https://docs.docker.com/desktop/settings-and-maintenance/settings/)
+The Windows filter and R2 Quick Tunnel PIDs remained running through both restarts. The original Fuseki container, port binding and persistent volume stayed in place. The isolated restart tests established public SPARQL recovery after each container restart. Final candidate discovery later passed through the same running containers after the Cloudflare edge rule was applied. The previously verified restarts were reused. Full Docker Desktop restart verification remains pending. Fuseki used restart policy `no` during initial preparation. The follow-up recovery below changes it to `unless-stopped`. [Named tunnel and restart evidence](./assets/16f-r3-permanent-cloudflare-docker/named-tunnel-verification.json) · [Docker Desktop startup settings](https://docs.docker.com/desktop/settings-and-maintenance/settings/)
 
 ## 5. R3 Production candidate and initial acceptance
 
@@ -158,3 +158,15 @@ The final read-only comparison matched the earlier R3 snapshot of three active p
 Both `maasai-mdc-v1.vercel.app` and `maasai-mdc-v1-mdc19.vercel.app` remain on `dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k`. The Quick Tunnel path remains available for R2. The resumed work preserved Preview, project-wide Vercel settings, application and frontend source, `main`, database rows and RDF.
 
 **READY FOR ALIAS-PROMOTION REVIEW.** The R3 candidate remains unaliased pending independent review and separate promotion approval.
+
+## 9. Follow-up Docker recovery
+
+Docker recorded a coordinated stop at 13:25 EET, followed by Docker workload starts at 13:27. The validation Fuseki received SIGTERM and exited 143 with no OOM indication. The named connector received SIGTERM and exited cleanly. The event sequence is consistent with a Docker engine shutdown and startup. It does not identify what initiated the shutdown or why the connector, already on `unless-stopped`, stayed exited. Fuseki's previous restart policy was `no`, so Docker did not bring it back automatically. The route filter had restarted and was unhealthy while Fuseki was down.
+
+The existing Fuseki container was updated in place to `unless-stopped`, then Fuseki and the named connector were started. The filter recovered without a restart. All three validation containers are running with `unless-stopped`. The connector and filter are healthy, and Fuseki serves the original persistent volume on `127.0.0.1:3031`. The existing Windows R2 processes remained running.
+
+Permanent HTTPS SPARQL returned 200 with 837 triples and revision `7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4`. Read-only Neon counts, watermark and fingerprints matched the accepted baseline. Graph Store HEAD returned 401 Basic anonymously and 200 with the retained credential. Both the live R2 alias and the protected R3 candidate returned HTTP 200 and only `tasowheel_precision_gears` for exact Module 4.
+
+Removed `pedantic_banzai` and `unruffled_kapitsa`, both exited Cloudflare CLI probes with no mounts. The active connector shares their image. Image cleanup was deferred to preserve active dependencies and potentially useful verification images. All volumes were preserved. [Recovery timeline, checks and cleanup inventory](./assets/16f-r3-permanent-cloudflare-docker/container-recovery.json)
+
+**READY FOR ALIAS-PROMOTION REVIEW.** Both stable aliases still point to R2. R3 remains unaliased. This recovery did not restart Docker Desktop or rebuild or redeploy either backend.
