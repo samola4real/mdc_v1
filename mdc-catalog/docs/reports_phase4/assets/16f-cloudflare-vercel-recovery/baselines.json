@@ -1,0 +1,62 @@
+{
+  "github": {
+    "main": "931a9c7d619edbfabee3ebfc5157af203fdb945e",
+    "startingBranchCommit": "42598e3",
+    "startingStageA": "5416b9f2f843f34a5753f81896ad29a5a9a72d42"
+  },
+  "project": {
+    "name": "maasai-mdc-v1",
+    "team": "mdc19",
+    "id": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j"
+  },
+  "checkedPackages": {
+    "preview": {
+      "archiveSha256": "8c39e0c9cbf3eda14fc047e32101174944de3fade685864a31b851e256a76308",
+      "fileCount": 204,
+      "byteExact": true,
+      "linkProject": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+      "linkTeam": "team_I4nYKNWyc91uzbkoYpRIWk08"
+    },
+    "production": {
+      "archiveSha256": "354f6af20dcbdd89a26a2e582e9e75343f6154aac26ddd58e76d3bd78572f210",
+      "fileCount": 201,
+      "byteExact": true,
+      "linkProject": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+      "linkTeam": "team_I4nYKNWyc91uzbkoYpRIWk08"
+    }
+  },
+  "gitArchiveComparison": {
+    "preview": {
+      "exactFiles": 25,
+      "windowsLineEndingFiles": 179,
+      "otherDifferences": 0
+    },
+    "production": {
+      "exactFiles": 25,
+      "windowsLineEndingFiles": 176,
+      "otherDifferences": 0
+    }
+  },
+  "preview": {
+    "acceptedCommit": "ff025fd7b0b9d411cabd7a08f78362767562f6ee",
+    "existingDeployment": "dpl_AnNpcrAY9RdN2hmDjfWAq11ricNy",
+    "existingState": "READY",
+    "newDeployment": null,
+    "protected": true
+  },
+  "production": {
+    "acceptedCommit": "c6980293c5de9fd1e9d7449d664be8fa847d3a2e",
+    "existingDeployment": "dpl_AdG2ZD9Lhic25LQ4E6rf7YJLgsPF",
+    "existingState": "READY",
+    "aliases": [
+      "maasai-mdc-v1-mdc19.vercel.app",
+      "maasai-mdc-v1.vercel.app"
+    ],
+    "newDeployment": null
+  },
+  "cli": {
+    "version": "48.9.2",
+    "whoami": "no_credentials_found",
+    "deploymentAction": "blocked before staging Preview"
+  }
+}
