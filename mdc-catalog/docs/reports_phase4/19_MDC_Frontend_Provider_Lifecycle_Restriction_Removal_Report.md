@@ -1,6 +1,6 @@
 # Task 19 — Frontend provider lifecycle restriction removal
 
-**30 November 2026 · Isolated release verification passed.**
+**30 November 2026 · TASK 19 COMPLETE — MAIN AND LOCAL FRONTEND CONSOLIDATED — BACKEND UNCHANGED.**
 
 ## Precision Works findings
 
@@ -24,3 +24,20 @@ The local demonstration grants role-wide management to signed-in Provider and Ad
 [Isolated browser evidence](assets/task19-provider-lifecycle/isolated-ui.json) · [Provider Actions](assets/task19-provider-lifecycle/provider-actions.png) · [Admin Actions](assets/task19-provider-lifecycle/admin-actions.png)
 
 The GitHub and Vercel safety gate was verified before consolidation. The Production project had no Git link, deploy hook or connected CI trigger. GitHub reported no repository webhooks, Actions workflows or blocking rules on main. Both stable aliases resolved to Stage B deployment `dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh`.
+
+## Permanent cutover and consolidation
+
+GitHub main and the permanent checkout fast-forwarded to the verified implementation commit `65a74b9ea228d836332ee9568b37eacb30166c9d`. The permanent checkout built successfully using its existing dependencies and configuration. The final report is a documentation-only fast-forward from that implementation.
+
+The previous port 3000 listener belonged to the isolated Task 16F frontend. The cutover replaced only that listener with the updated frontend from the permanent checkout, bound to `127.0.0.1:3000`. Port 3003 remained available throughout and was retained as fallback. The temporary port 3001 harness was stopped after acceptance.
+
+The signed-in port 3000 check verified Provider management for Precision Works, Tasowheel and Precipart, both Precision Works offering editors, a nonmutating registration validation, strict and lenient Consumer discovery, and Admin availability and delete controls. Both deletion confirmations were cancelled and zero catalogue write requests were sent. Anonymous and invalid-token relay requests returned 401. Foreign-origin and invalid-ID requests returned 403 and 404. [Permanent browser evidence](assets/task19-provider-lifecycle/permanent-ui.json)
+
+The permanent checkout retained all five local changes, including the logo and incident report, plus the environment file, dependency directory and both stashes. Byte comparisons matched the pre-task snapshot. Both Production aliases continued serving `dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh` with the original build timestamps. R3 stayed Ready, and Vercel listed zero new deployments. Stage B health, eight certification filters and read-only discovery passed after consolidation. [Cutover and preservation evidence](assets/task19-provider-lifecycle/cutover.json)
+
+Open [http://localhost:3000/demo](http://localhost:3000/demo). To restart the permanent frontend when port 3000 is free, use:
+
+```powershell
+Set-Location "$env:USERPROFILE\Desktop\mdc_v1\mdc-catalog\demo-frontend"
+npm.cmd run dev -- --hostname 127.0.0.1 --port 3000
+```

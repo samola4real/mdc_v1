@@ -1,0 +1,323 @@
+{
+  "status": "TASK 19 COMPLETE — MAIN AND LOCAL FRONTEND CONSOLIDATED — BACKEND UNCHANGED",
+  "implementation": "65a74b9ea228d836332ee9568b37eacb30166c9d",
+  "promptCommit": "703aa906e6be29d39b7b53478b1edd8fbcb43046",
+  "mainAndLocalAtCutover": "65a74b9ea228d836332ee9568b37eacb30166c9d",
+  "build": {
+    "isolated": "passed",
+    "permanent": "passed",
+    "focusedTests": 68,
+    "fullFrontendTests": 100,
+    "targetedLint": "passed"
+  },
+  "permanentFrontend": {
+    "at": "2026-11-30T14:07:13.865Z",
+    "completedAt": "2026-11-30T14:07:40.547Z",
+    "origin": "http://localhost:3000",
+    "pass": true,
+    "writeRequests": 0,
+    "temporaryPortStopped": true,
+    "processes": {
+      "head": "65a74b9ea228d836332ee9568b37eacb30166c9d",
+      "checkout": "C:\\Users\\Elahi\\Desktop\\mdc_v1\\mdc-catalog\\demo-frontend",
+      "starter": 9240,
+      "fallback": 26520,
+      "host": "127.0.0.1",
+      "replacedProcess": 6308,
+      "newListener": 27244,
+      "controller": 28696
+    },
+    "preservation": {
+      "head": "65a74b9ea228d836332ee9568b37eacb30166c9d",
+      "branch": "main",
+      "mainMatches": true,
+      "statusMatches": true,
+      "existingFilesIdentical": true,
+      "patchAndIndexIdentical": true,
+      "bothStashesIdentical": true,
+      "dependenciesSameDirectory": true,
+      "existingPaths": [
+        " M .gitignore",
+        " M mdc-catalog/demo-frontend/src/pages/demo/index.js",
+        " M mdc-catalog/demo-frontend/src/pages/home/Contact.js",
+        "?? mdc-catalog/demo-frontend/public/layout/images/TAU Logo.JPG",
+        "?? mdc-catalog/docs/reports_phase4/2026-11-30_MDC_Service_Discovery_Incident_Report.md"
+      ],
+      "stashCount": 2
+    }
+  },
+  "production": {
+    "aliasesBefore": [
+      {
+        "id": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh",
+        "state": "READY",
+        "createdAt": 1796041202250,
+        "ready": 1796041217901
+      },
+      {
+        "id": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh",
+        "state": "READY",
+        "createdAt": 1796041202250,
+        "ready": 1796041217901
+      }
+    ],
+    "aliasesAfter": [
+      {
+        "id": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh",
+        "state": "READY",
+        "ready": 1796041217901,
+        "createdAt": 1796041202250
+      },
+      {
+        "id": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh",
+        "state": "READY",
+        "ready": 1796041217901,
+        "createdAt": 1796041202250
+      }
+    ],
+    "r3Fallback": {
+      "id": "dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it",
+      "state": "READY",
+      "ready": 1796036273871,
+      "createdAt": 1796036254468
+    },
+    "newDeploymentsObserved": 0,
+    "pre": {
+      "at": "2026-11-30T13:53:44.752Z",
+      "finishedAt": "2026-11-30T13:53:49.597Z",
+      "checks": [
+        {
+          "label": "Production health",
+          "http": 200,
+          "contract": "1.0",
+          "vercelRequestId": "arn1::iad1::2jzj8-1796046825069-f101c9cb6c9a",
+          "pass": true
+        },
+        {
+          "label": "Current certification filters",
+          "http": 200,
+          "certifications": [
+            "APQP",
+            "AS9100_D",
+            "ISO13485_2016",
+            "ISO14001_2015",
+            "ISO9001_2015",
+            "ISO_TS_16949_partial",
+            "aerospace_traceability",
+            "full_traceability"
+          ],
+          "vercelRequestId": "arn1::iad1::gcpjl-1796046825079-ff21562a2e9d",
+          "pass": true
+        },
+        {
+          "label": "Secondary alias protection",
+          "http": 401,
+          "pass": true
+        },
+        {
+          "label": "Task 17 localhost",
+          "http": 200,
+          "pass": true
+        },
+        {
+          "label": "Task 17 localhost relay rejects anonymous health",
+          "http": 401,
+          "code": "keycloak_token_required",
+          "pass": true
+        },
+        {
+          "label": "Default strict gear module 4",
+          "http": 200,
+          "contract": "1.0",
+          "mode": "default strict",
+          "offerings": [
+            "precision_works_gears",
+            "tasowheel_precision_gears"
+          ],
+          "fallback": false,
+          "requestId": "task18-26a0439e-0c49-44e3-acb1-52c764e8536e",
+          "vercelRequestId": "arn1::iad1::pfgn5-1796046825073-c2bfb1c5a54e",
+          "pass": true
+        },
+        {
+          "label": "Lenient Steel and Titanium",
+          "http": 200,
+          "contract": "1.0",
+          "mode": "lenient",
+          "offerings": [
+            "precipart_precision_gears",
+            "precision_works_gears",
+            "tasowheel_precision_gears"
+          ],
+          "fallback": false,
+          "requestId": "task18-c3178aad-8134-4441-92ae-7d4c1a6f8e5b",
+          "vercelRequestId": "arn1::iad1::6hr6c-1796046825077-a684aab250c4",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    "post": {
+      "at": "2026-11-30T14:05:47.050Z",
+      "finishedAt": "2026-11-30T14:05:49.145Z",
+      "checks": [
+        {
+          "label": "Production health",
+          "http": 200,
+          "contract": "1.0",
+          "vercelRequestId": "arn1::iad1::7jmgj-1796047547300-e832dc2b7449",
+          "pass": true
+        },
+        {
+          "label": "Current certification filters",
+          "http": 200,
+          "certifications": [
+            "APQP",
+            "AS9100_D",
+            "ISO13485_2016",
+            "ISO14001_2015",
+            "ISO9001_2015",
+            "ISO_TS_16949_partial",
+            "aerospace_traceability",
+            "full_traceability"
+          ],
+          "vercelRequestId": "arn1::iad1::lhb6q-1796047547302-b1dfbbfe28bd",
+          "pass": true
+        },
+        {
+          "label": "Secondary alias protection",
+          "http": 401,
+          "pass": true
+        },
+        {
+          "label": "Task 17 localhost",
+          "http": 200,
+          "pass": true
+        },
+        {
+          "label": "Task 17 localhost relay rejects anonymous health",
+          "http": 401,
+          "code": "keycloak_token_required",
+          "pass": true
+        },
+        {
+          "label": "Default strict gear module 4",
+          "http": 200,
+          "contract": "1.0",
+          "mode": "default strict",
+          "offerings": [
+            "precision_works_gears",
+            "tasowheel_precision_gears"
+          ],
+          "fallback": false,
+          "requestId": "task18-2ea67b08-5c2a-4205-84b4-17f4dbe84dda",
+          "vercelRequestId": "arn1::iad1::2jzj8-1796047547293-8c7723ec2504",
+          "pass": true
+        },
+        {
+          "label": "Lenient Steel and Titanium",
+          "http": 200,
+          "contract": "1.0",
+          "mode": "lenient",
+          "offerings": [
+            "precipart_precision_gears",
+            "precision_works_gears",
+            "tasowheel_precision_gears"
+          ],
+          "fallback": false,
+          "requestId": "task18-a508440d-ce9b-4019-b211-84f47c0d53ec",
+          "vercelRequestId": "arn1::iad1::gcpjl-1796047547305-06b9601f1a93",
+          "pass": true
+        }
+      ],
+      "pass": true
+    }
+  },
+  "gitSafety": {
+    "github": [
+      {
+        "key": "repo",
+        "http": 200,
+        "value": {
+          "admin": true,
+          "ownerType": "User"
+        },
+        "partial": false
+      },
+      {
+        "key": "hooks",
+        "http": 200,
+        "value": 0,
+        "partial": false
+      },
+      {
+        "key": "actions",
+        "http": 200,
+        "value": 0,
+        "partial": false
+      },
+      {
+        "key": "rules",
+        "http": 200,
+        "value": 0,
+        "partial": false
+      },
+      {
+        "key": "main",
+        "http": 200,
+        "value": {
+          "sha": "65a74b9ea228d836332ee9568b37eacb30166c9d",
+          "protected": false
+        },
+        "partial": false
+      },
+      {
+        "key": "checks",
+        "http": 200,
+        "value": 0,
+        "partial": false
+      },
+      {
+        "key": "status",
+        "http": 200,
+        "value": 0,
+        "partial": false
+      }
+    ],
+    "vercelProject": {
+      "name": "project",
+      "http": 200,
+      "id": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+      "project": "maasai-mdc-v1",
+      "account": "team_I4nYKNWyc91uzbkoYpRIWk08",
+      "linkField": false,
+      "linkedRepository": null,
+      "linkType": null,
+      "separateGitConfig": false,
+      "productionBranch": null,
+      "deployHookCount": 0,
+      "gitDeploymentEnabled": null,
+      "autoDomainAssignment": true,
+      "settingsFields": [
+        "buildCommand",
+        "commandForIgnoringBuildStep",
+        "deploymentExpiration",
+        "devCommand",
+        "gitForkProtection",
+        "gitLFS",
+        "installCommand",
+        "productionDeploymentsFastLane",
+        "gitComments",
+        "gitProviderOptions",
+        "hasDeployments",
+        "latestDeployments"
+      ],
+      "commandConfigured": false,
+      "projectAutomationKeyCount": 0
+    },
+    "linkedProjects": 0,
+    "originConnections": 0,
+    "webhooks": 0,
+    "integrations": 0
+  }
+}

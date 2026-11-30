@@ -1,0 +1,338 @@
+{
+  "at": "2026-11-30T14:07:13.865Z",
+  "origin": "http://localhost:3000",
+  "signedIn": true,
+  "flows": {
+    "providerManagement": [
+      {
+        "provider": "precision_works",
+        "listHttp": 200,
+        "providerHttp": 200,
+        "providerStrongEtag": true,
+        "offeringIds": [
+          "precision_works_gears",
+          "precision_works_shafts"
+        ],
+        "detail": [
+          {
+            "id": "precision_works_gears",
+            "stableHttp": 200,
+            "strongEtag": true,
+            "editable": true
+          },
+          {
+            "id": "precision_works_shafts",
+            "stableHttp": 200,
+            "strongEtag": true,
+            "editable": true
+          }
+        ],
+        "offeringActions": 2,
+        "providerSaveDraftEnabled": true,
+        "addOfferingEnabled": true
+      },
+      {
+        "provider": "tasowheel",
+        "listHttp": 200,
+        "providerHttp": 200,
+        "providerStrongEtag": true,
+        "offeringIds": [
+          "tasowheel_precision_gears",
+          "tasowheel_precision_shafts"
+        ],
+        "detail": [
+          {
+            "id": "tasowheel_precision_gears",
+            "stableHttp": 200,
+            "strongEtag": true,
+            "editable": true
+          }
+        ],
+        "offeringActions": 2,
+        "providerSaveDraftEnabled": true,
+        "addOfferingEnabled": true
+      },
+      {
+        "provider": "precipart",
+        "listHttp": 200,
+        "providerHttp": 200,
+        "providerStrongEtag": true,
+        "offeringIds": [
+          "precipart_precision_gears"
+        ],
+        "detail": [
+          {
+            "id": "precipart_precision_gears",
+            "stableHttp": 200,
+            "strongEtag": true,
+            "editable": true
+          }
+        ],
+        "offeringActions": 1,
+        "providerSaveDraftEnabled": true,
+        "addOfferingEnabled": true
+      }
+    ],
+    "registrationValidation": {
+      "id": "task19_catalogue_validation_1796047648170",
+      "http": 200,
+      "registered": false
+    },
+    "consumer": {
+      "strict": {
+        "http": 200,
+        "mode": "strict",
+        "offeringIds": [
+          "precision_works_gears",
+          "tasowheel_precision_gears"
+        ],
+        "fallback": false
+      },
+      "lenient": {
+        "http": 200,
+        "mode": "lenient",
+        "offeringIds": [
+          "precipart_precision_gears",
+          "precision_works_gears",
+          "tasowheel_precision_gears"
+        ],
+        "fallback": false
+      },
+      "adminPageDenied": true
+    },
+    "admin": [
+      {
+        "provider": "precision_works",
+        "http": 200,
+        "strongEtag": true,
+        "deleteEnabled": true
+      },
+      {
+        "provider": "tasowheel",
+        "http": 200,
+        "strongEtag": true,
+        "deleteEnabled": true
+      },
+      {
+        "provider": "precipart",
+        "http": 200,
+        "strongEtag": true,
+        "deleteEnabled": true
+      }
+    ],
+    "relayDenials": [
+      {
+        "path": "/api/mdc/health",
+        "http": 401,
+        "code": "keycloak_token_required"
+      },
+      {
+        "path": "/api/mdc/health",
+        "http": 401,
+        "code": "invalid_keycloak_token"
+      },
+      {
+        "path": "/api/mdc/health",
+        "http": 403,
+        "code": "local_mdc_only"
+      },
+      {
+        "path": "/api/mdc/providers/wrong--id",
+        "http": 404,
+        "code": "mdc_route_not_found"
+      }
+    ]
+  },
+  "errors": [],
+  "captures": [
+    {
+      "file": "provider-actions-3000.png",
+      "width": 1096,
+      "height": 218
+    },
+    {
+      "file": "admin-actions-3000.png",
+      "width": 1104,
+      "height": 107
+    }
+  ],
+  "confirmations": [
+    {
+      "type": "confirm",
+      "text": "Permanently delete offering Precision plain and stepped shafts (precision_works_shafts) from provider precision_works?",
+      "cancelled": true
+    },
+    {
+      "type": "confirm",
+      "text": "Permanently delete provider Precision Works (precision_works) and all of its offerings?",
+      "cancelled": true
+    }
+  ],
+  "network": [
+    {
+      "method": "GET",
+      "path": "/api/mdc/catalog/filters",
+      "http": 200,
+      "strongEtag": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/catalog/filters",
+      "http": 200,
+      "strongEtag": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/providers/precision_works",
+      "http": 200,
+      "strongEtag": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/providers/precision_works/offerings",
+      "http": 200,
+      "strongEtag": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/offerings/precision_works_gears",
+      "http": 200,
+      "strongEtag": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/offerings/precision_works_shafts",
+      "http": 200,
+      "strongEtag": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/offerings/precision_works_shafts",
+      "http": 200,
+      "strongEtag": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/providers/tasowheel",
+      "http": 200,
+      "strongEtag": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/providers/tasowheel/offerings",
+      "http": 200,
+      "strongEtag": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/offerings/tasowheel_precision_gears",
+      "http": 200,
+      "strongEtag": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/providers/precipart",
+      "http": 200,
+      "strongEtag": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/providers/precipart/offerings",
+      "http": 200,
+      "strongEtag": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/offerings/precipart_precision_gears",
+      "http": 200,
+      "strongEtag": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/catalog/filters",
+      "http": 200,
+      "strongEtag": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/catalog/filters",
+      "http": 200,
+      "strongEtag": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/mdc/provider-publication/validation",
+      "http": 200,
+      "strongEtag": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/catalog/filters",
+      "http": 200,
+      "strongEtag": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/catalog/filters",
+      "http": 200,
+      "strongEtag": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/mdc/service-discovery/search",
+      "http": 200,
+      "strongEtag": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/mdc/service-discovery/search",
+      "http": 200,
+      "strongEtag": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/health",
+      "http": 200,
+      "strongEtag": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/catalog/filters",
+      "http": 200,
+      "strongEtag": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/health",
+      "http": 200,
+      "strongEtag": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/catalog/filters",
+      "http": 200,
+      "strongEtag": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/providers/precision_works",
+      "http": 200,
+      "strongEtag": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/providers/tasowheel",
+      "http": 200,
+      "strongEtag": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/providers/precipart",
+      "http": 200,
+      "strongEtag": true
+    }
+  ],
+  "writeRequests": 0,
+  "pass": true,
+  "completedAt": "2026-11-30T14:07:40.547Z"
+}
