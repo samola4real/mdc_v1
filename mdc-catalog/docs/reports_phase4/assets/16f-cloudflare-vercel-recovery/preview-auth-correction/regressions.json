@@ -1,0 +1,44 @@
+{
+  "testModule": "tests.test_service_discovery_runtime_search",
+  "runner": "existing local virtual environment with unconfigured live endpoints and in-memory default",
+  "testCount": 7,
+  "passed": 7,
+  "failed": 0,
+  "databaseSetupSkipped": true,
+  "tests": [
+    {
+      "name": "test_auto_mode_never_falls_back_when_authoritative_fuseki_fails",
+      "result": "passed"
+    },
+    {
+      "name": "test_auto_mode_rejects_catalogue_change_during_search",
+      "result": "passed"
+    },
+    {
+      "name": "test_auto_mode_rejects_stale_revision_without_any_search_fallback",
+      "result": "passed"
+    },
+    {
+      "name": "test_falls_back_to_local_rdf_when_fuseki_fails",
+      "result": "passed"
+    },
+    {
+      "name": "test_falls_back_to_yaml_when_fuseki_and_rdf_fail",
+      "result": "passed"
+    },
+    {
+      "name": "test_raises_when_all_backends_fail",
+      "result": "passed"
+    },
+    {
+      "name": "test_uses_fuseki_when_available",
+      "result": "passed"
+    }
+  ],
+  "live": {
+    "checkCount": 22,
+    "passed": 22,
+    "exactDetails": 8,
+    "discovery": 10
+  }
+}

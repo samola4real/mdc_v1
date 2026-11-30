@@ -1,0 +1,243 @@
+{
+  "tunnel": {
+    "name": "maasai-mdc-fuseki",
+    "id": "01ecb9fa-8f5d-4ef1-953d-73f691af476c",
+    "hostname": "fuseki.maasai-mdc.com",
+    "origin": "http://route-filter:3032",
+    "tokenNormalization": {
+      "extractedFromWrappedText": true,
+      "ownerAndSystemOnly": true,
+      "originalPreserved": true,
+      "tokenPathVerified": true,
+      "expectedTunnelId": true,
+      "preparedCanonicalFile": true
+    }
+  },
+  "connector": {
+    "namedTunnelId": "01ecb9fa-8f5d-4ef1-953d-73f691af476c",
+    "network": "bridge|mdc-fuseki-validation mdc-fuseki-validation-route-filter mdc-fuseki-validation-cloudflared ",
+    "registeredEdgeConnections": 4,
+    "hostnameAndOriginConfigurationSeen": true,
+    "startupIdMatches": true,
+    "ready": true,
+    "validationContainer": "0c0377423cb1978de9b8650b8275534bbd70830a39f886dfcab982261f400816|sha256:b1d0c96f19adddef417520184471ac816cf36c6e72936a88ea02b29f4305929a|2026-11-30T07:52:30.431070201Z|mdc_stage2_fuseki_validation_data|{\"3030/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"3031\"}]}"
+  },
+  "privateFilter": {
+    "timestampUtc": "2026-11-30T10:55:50.432Z",
+    "mode": "restart",
+    "origin": "http://route-filter:3032",
+    "sparql": {
+      "http": 200,
+      "rows": [
+        {
+          "triples": 837,
+          "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4"
+        }
+      ]
+    },
+    "pass": true
+  },
+  "publicHttps": {
+    "timestampUtc": "2026-11-30T10:56:29.115Z",
+    "mode": "full",
+    "origin": "https://fuseki.maasai-mdc.com",
+    "sparql": {
+      "http": 200,
+      "rows": [
+        {
+          "triples": 837,
+          "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4"
+        }
+      ]
+    },
+    "publicDns": {
+      "http": 200,
+      "rcode": 0,
+      "answers": 2
+    },
+    "expectedRevision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+    "graphStore": {
+      "anonymous": {
+        "http": 401,
+        "challenge": "basic"
+      },
+      "authenticated": {
+        "http": 200
+      }
+    },
+    "namedGraphs": {
+      "http": 200,
+      "count": 0
+    },
+    "denied": [
+      {
+        "method": "GET",
+        "path": "/",
+        "http": 404
+      },
+      {
+        "method": "GET",
+        "path": "/mdc_validation",
+        "http": 404
+      },
+      {
+        "method": "GET",
+        "path": "/$/server",
+        "http": 404
+      },
+      {
+        "method": "GET",
+        "path": "/$/datasets",
+        "http": 404
+      },
+      {
+        "method": "GET",
+        "path": "/mdc/sparql",
+        "http": 404
+      },
+      {
+        "method": "GET",
+        "path": "/mdc-service-discovery/sparql",
+        "http": 404
+      },
+      {
+        "method": "GET",
+        "path": "/mdc_validation/update",
+        "http": 404
+      },
+      {
+        "method": "GET",
+        "path": "/mdc_validation/data?graph=urn:mdc-r3-check",
+        "http": 404
+      },
+      {
+        "method": "GET",
+        "path": "/mdc_validation/sparql",
+        "http": 404
+      },
+      {
+        "method": "POST",
+        "path": "/mdc_validation/sparql",
+        "contentType": "application/json",
+        "http": 404
+      }
+    ],
+    "pass": true
+  },
+  "restarts": {
+    "connector": [
+      {
+        "namedEdgeReady": true,
+        "windowsFilterPid": 20468,
+        "kind": "restartMetadata",
+        "fusekiUnchanged": true,
+        "pass": true,
+        "after": {
+          "connector": {
+            "portsPublished": false,
+            "startedAt": "2026-11-30T11:03:13.697086552Z",
+            "health": "healthy",
+            "id": "9d1a2b99bb55904b17e5599811c7487bb87760d012665b57930a5e655c4860e5",
+            "restart": "unless-stopped"
+          },
+          "filter": {
+            "portsPublished": false,
+            "startedAt": "2026-11-30T09:56:18.385325284Z",
+            "health": "healthy",
+            "id": "41b384b296342f948511a881fbeb13d2f2a6fc3821a260fa22ca50f3b3b08176",
+            "restart": "unless-stopped"
+          }
+        },
+        "service": "connector",
+        "before": {
+          "connector": {
+            "portsPublished": false,
+            "startedAt": "2026-11-30T10:54:35.484262192Z",
+            "health": "healthy",
+            "id": "9d1a2b99bb55904b17e5599811c7487bb87760d012665b57930a5e655c4860e5",
+            "restart": "unless-stopped"
+          },
+          "filter": {
+            "portsPublished": false,
+            "startedAt": "2026-11-30T09:56:18.385325284Z",
+            "health": "healthy",
+            "id": "41b384b296342f948511a881fbeb13d2f2a6fc3821a260fa22ca50f3b3b08176",
+            "restart": "unless-stopped"
+          }
+        },
+        "quickPid": 36628
+      },
+      {
+        "kind": "namedPublicAfterRestart",
+        "at": "2026-11-30T11:03:23.157Z",
+        "origin": "https://fuseki.maasai-mdc.com",
+        "http": 200,
+        "rows": [
+          {
+            "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+            "triples": 837
+          }
+        ],
+        "pass": true
+      }
+    ],
+    "filter": [
+      {
+        "namedEdgeReady": true,
+        "windowsFilterPid": 20468,
+        "kind": "restartMetadata",
+        "fusekiUnchanged": true,
+        "pass": true,
+        "after": {
+          "connector": {
+            "portsPublished": false,
+            "startedAt": "2026-11-30T11:03:13.697086552Z",
+            "health": "healthy",
+            "id": "9d1a2b99bb55904b17e5599811c7487bb87760d012665b57930a5e655c4860e5",
+            "restart": "unless-stopped"
+          },
+          "filter": {
+            "portsPublished": false,
+            "startedAt": "2026-11-30T11:04:00.336804196Z",
+            "health": "healthy",
+            "id": "41b384b296342f948511a881fbeb13d2f2a6fc3821a260fa22ca50f3b3b08176",
+            "restart": "unless-stopped"
+          }
+        },
+        "service": "filter",
+        "before": {
+          "connector": {
+            "portsPublished": false,
+            "startedAt": "2026-11-30T11:03:13.697086552Z",
+            "health": "healthy",
+            "id": "9d1a2b99bb55904b17e5599811c7487bb87760d012665b57930a5e655c4860e5",
+            "restart": "unless-stopped"
+          },
+          "filter": {
+            "portsPublished": false,
+            "startedAt": "2026-11-30T09:56:18.385325284Z",
+            "health": "healthy",
+            "id": "41b384b296342f948511a881fbeb13d2f2a6fc3821a260fa22ca50f3b3b08176",
+            "restart": "unless-stopped"
+          }
+        },
+        "quickPid": 36628
+      },
+      {
+        "kind": "namedPublicAfterRestart",
+        "at": "2026-11-30T11:04:09.649Z",
+        "origin": "https://fuseki.maasai-mdc.com",
+        "http": 200,
+        "rows": [
+          {
+            "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+            "triples": 837
+          }
+        ],
+        "pass": true
+      }
+    ]
+  },
+  "dockerDesktopRestartPerformed": false,
+  "windowsR2ProcessesPreserved": true
+}

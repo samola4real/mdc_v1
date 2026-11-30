@@ -1,0 +1,87 @@
+{
+  "status": "resolved by scoped Cloudflare rule; Python transport and candidate discovery verified",
+  "connectorRunning": true,
+  "managedHostnameVerified": true,
+  "zoneManagementAccess": {
+    "originCertificate": false,
+    "wrangler": false,
+    "zoneManagementCredentials": {
+      "CF_API_TOKEN": false,
+      "CLOUDFLARE_API_TOKEN": false,
+      "CLOUDFLARE_API_KEY": false
+    }
+  },
+  "reference": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010/",
+  "task15PythonProbe": {
+    "method": "accepted Task 15 urllib POST, direct HTTPS",
+    "http": 403,
+    "server": "cloudflare",
+    "ray": "a6295b58ca04dfd7-HEL",
+    "mitigation": null,
+    "contentType": "application/problem+json; charset=utf-8",
+    "pageTitles": [],
+    "cloudflareCodes": [
+      "1010"
+    ],
+    "browserSignatureDenial": true,
+    "botSignal": false
+  },
+  "candidateFailure": {
+    "requestId": "r2-719fe84c-fdd9-42df-ac46-5fd01d9fffe1",
+    "vercelRequestId": "arn1::iad1::9mfvg-1796036349455-87baff004157",
+    "http": 503,
+    "errorCode": "service_discovery_search_unavailable",
+    "namedConnectorTrafficDelta": 0
+  },
+  "candidateRuntimeLogs": {
+    "matches": [
+      "### 2026-11-30T10:59:09.706Z POST /api/service-discovery/search [info/function]",
+      "    127.0.0.1 - - [30/Nov/2026 10:59:09] \"POST /api/service-discovery/search HTTP/1.1\" 503 -",
+      "### 2026-11-30T10:59:09.706Z POST /api/service-discovery/search [error/function]",
+      "    Service Unavailable: /api/service-discovery/search"
+    ],
+    "queryFailed": false
+  },
+  "workingR2QuickTunnelPreserved": true,
+  "priorOperatorAction": {
+    "type": "Cloudflare Configuration Rule",
+    "zone": "maasai-mdc.com",
+    "setting": "Browser Integrity Check Off",
+    "expression": "(http.host eq \"fuseki.maasai-mdc.com\" and (\n  (http.request.method eq \"POST\" and\n   http.request.uri.path eq \"/mdc_validation/sparql\") or\n  (http.request.method in {\"GET\" \"HEAD\" \"PUT\"} and\n   http.request.uri.path eq \"/mdc_validation/data\" and\n   http.request.uri.query eq \"default\")\n))"
+  },
+  "activeRule": {
+    "id": "04e6e59814f44978986054c0fd54bfa6",
+    "rulesetId": "6f5c30cd43a544d2adf84b7b1910bbaa",
+    "enabled": true,
+    "zone": "maasai-mdc.com",
+    "setting": "Browser Integrity Check Off for match only",
+    "zoneWideBrowserIntegrityCheck": "ON",
+    "scope": "(http.host eq \"fuseki.maasai-mdc.com\" and (\n  (http.request.method eq \"POST\" and\n   http.request.uri.path eq \"/mdc_validation/sparql\") or\n  (http.request.method in {\"GET\" \"HEAD\" \"PUT\"} and\n   http.request.uri.path eq \"/mdc_validation/data\" and\n   http.request.uri.query eq \"default\")\n))",
+    "configurationVerification": "operator and Cloudflare plugin"
+  },
+  "pythonAfter": {
+    "client": "Task 15 urllib defaults",
+    "http": 200,
+    "cfRay": "a62967951fc9e849-HEL",
+    "rows": [
+      {
+        "triples": 837,
+        "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4"
+      }
+    ],
+    "pass": true
+  },
+  "pythonGraphStoreAfter": {
+    "client": "Task 15 urllib defaults",
+    "anonymous": {
+      "http": 401,
+      "challenge": "basic",
+      "ray": "a6296c3bcc0dbe71-HEL"
+    },
+    "authenticated": {
+      "http": 200,
+      "ray": "a6296c3c5c37f45d-HEL"
+    },
+    "pass": true
+  }
+}

@@ -1,0 +1,24 @@
+services:
+  cloudflared:
+    container_name: mdc-fuseki-validation-cloudflared
+    image: cloudflare/cloudflared@sha256:51c9cefcb4569df44e1ad403ab1d3d8065aa8e84339bcfc6aee75502e1140339
+    command: ["tunnel", "--no-autoupdate", "--metrics", "127.0.0.1:2000", "run", "--token-file", "/run/secrets/cloudflare_tunnel_token"]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    networks: [validation]
+    depends_on:
+      route-filter:
+        condition: service_healthy
+    secrets: [cloudflare_tunnel_token]
+    healthcheck:
+      test: ["CMD", "cloudflared", "tunnel", "--metrics", "127.0.0.1:2000", "ready"]
+      interval: 30s
+      timeout: 6s
+      retries: 3
+      start_period: 20s
+secrets:
+  cloudflare_tunnel_token:
+    file: "${LOCALAPPDATA}/MaaSAI/mdc-stage2-fuseki/named-tunnel/tunnel-token.txt"

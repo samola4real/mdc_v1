@@ -1,0 +1,244 @@
+{
+  "phase": "preflight",
+  "smoke": {
+    "mode": "before",
+    "at": "2026-11-30T11:59:34.329Z",
+    "completedAt": "2026-11-30T11:59:37.926Z",
+    "checks": [
+      {
+        "alias": "https://maasai-mdc-v1.vercel.app",
+        "label": "module4",
+        "route": "/api/service-discovery/search",
+        "authorized": false,
+        "request": {
+          "contract_version": "1.0",
+          "request_id": "r3-cutover-d34b5d8c-673b-4a75-8012-0f683e100570",
+          "consumer_id": "mdc-r3-promotion-verification",
+          "service_category": "precision_gears",
+          "part_family": "gear",
+          "part_type": "spur_gear",
+          "requirements": {
+            "part_family_specifications": {
+              "module": {
+                "exact": 4
+              }
+            }
+          }
+        },
+        "http": 200,
+        "ms": 3584,
+        "vercelRequestId": "arn1::iad1::8fh28-1796039974669-cda808e94e12",
+        "contract": "1.0",
+        "offerings": [
+          "tasowheel_precision_gears"
+        ],
+        "fallback": false,
+        "pass": true
+      },
+      {
+        "alias": "https://maasai-mdc-v1-3983zl26a-mdc19.vercel.app",
+        "label": "module4",
+        "route": "/api/service-discovery/search",
+        "authorized": true,
+        "request": {
+          "contract_version": "1.0",
+          "request_id": "r3-cutover-3800eca4-0115-4a4f-ace8-378bb4160924",
+          "consumer_id": "mdc-r3-promotion-verification",
+          "service_category": "precision_gears",
+          "part_family": "gear",
+          "part_type": "spur_gear",
+          "requirements": {
+            "part_family_specifications": {
+              "module": {
+                "exact": 4
+              }
+            }
+          }
+        },
+        "http": 200,
+        "ms": 3573,
+        "vercelRequestId": "arn1::iad1::99b67-1796039974660-639c93fb2f66",
+        "contract": "1.0",
+        "offerings": [
+          "tasowheel_precision_gears"
+        ],
+        "fallback": false,
+        "pass": true
+      }
+    ],
+    "pass": true
+  },
+  "permanentHttps": {
+    "sparql": 200,
+    "rows": [
+      {
+        "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+        "triples": 837
+      }
+    ],
+    "ray": "a629afd0b93e443b-HEL",
+    "graphStore": {
+      "anonymous": 401,
+      "challenge": "basic",
+      "authenticated": 200
+    },
+    "passGate": true
+  },
+  "graphs": {
+    "at": "2026-11-30T11:59:31.564Z",
+    "validation": {
+      "http": 200,
+      "triples": 837,
+      "sortedBindingSha256": "a39c86566c1eedc4791406bca36f8958fb1b4a844ced0a406a8cf66f8ec15682",
+      "revisions": [
+        "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4"
+      ]
+    },
+    "industrial": {
+      "http": 200,
+      "triples": 731,
+      "sortedBindingSha256": "513a1f00d138dec9edaa7de0d740397fdce0d8f1c1b939d2752007601c65e2d5",
+      "revisions": []
+    }
+  },
+  "neon": {
+    "name": "mdc_validation",
+    "read_only": "on",
+    "providers": "3",
+    "offerings": "5",
+    "unsettled_events": "0",
+    "events": "94",
+    "watermark_utc": "2026-11-27T08:33:27.824480",
+    "provider_fingerprint": "27b07262ea1a823d43da74e4deba8bb1",
+    "offering_fingerprint": "fbe3a039edadd812de8c5e68316302e9",
+    "certification_fingerprint": "80358acf0bd562bfe1e3356b9cea38b7",
+    "outbox_fingerprint": "7b8e872ab493658edb7dd25ea169ca13"
+  },
+  "containerMetadata": [
+    {
+      "id": "0c0377423cb1978de9b8650b8275534bbd70830a39f886dfcab982261f400816",
+      "running": true,
+      "restart": "unless-stopped",
+      "startedAt": "2026-11-30T11:34:31.922527209Z",
+      "health": null,
+      "ports": {
+        "3030/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "3031"
+          }
+        ]
+      },
+      "name": "mdc-fuseki-validation",
+      "volumes": [
+        "mdc_stage2_fuseki_validation_data"
+      ]
+    },
+    {
+      "id": "9d1a2b99bb55904b17e5599811c7487bb87760d012665b57930a5e655c4860e5",
+      "running": true,
+      "restart": "unless-stopped",
+      "startedAt": "2026-11-30T11:34:32.921994943Z",
+      "health": "healthy",
+      "ports": {},
+      "name": "mdc-fuseki-validation-cloudflared",
+      "volumes": []
+    },
+    {
+      "id": "41b384b296342f948511a881fbeb13d2f2a6fc3821a260fa22ca50f3b3b08176",
+      "running": true,
+      "restart": "unless-stopped",
+      "startedAt": "2026-11-30T11:27:02.183668436Z",
+      "health": "healthy",
+      "ports": {},
+      "name": "mdc-fuseki-validation-route-filter",
+      "volumes": []
+    },
+    {
+      "id": "5628d636d7e37754e6e7bb2967ad8417a5f3db4a29802c7dca5d5f85de078652",
+      "running": true,
+      "restart": "no",
+      "startedAt": "2026-11-30T11:27:00.804498401Z",
+      "health": null,
+      "ports": {
+        "3030/tcp": [
+          {
+            "HostIp": "",
+            "HostPort": "3030"
+          }
+        ]
+      },
+      "name": "mdc-fuseki",
+      "volumes": [
+        "22e7cf0eca0b31e96a9dcf9fd9d591d4c87dcfd97bea029365525ef7fc3d5dd0"
+      ]
+    },
+    {
+      "windowsQuickTunnel": 36628,
+      "windowsRouteFilter": 20468
+    }
+  ],
+  "deployments": {
+    "candidate": {
+      "id": "dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it",
+      "ready": "READY",
+      "target": "production",
+      "url": "maasai-mdc-v1-3983zl26a-mdc19.vercel.app",
+      "projectId": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+      "regions": [
+        "iad1"
+      ]
+    },
+    "fallback": {
+      "id": "dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k",
+      "ready": "READY",
+      "target": "production",
+      "url": "maasai-mdc-v1-89834mjzl-mdc19.vercel.app",
+      "projectId": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+      "regions": [
+        "iad1"
+      ]
+    },
+    "primary": {
+      "id": "dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k",
+      "ready": "READY",
+      "target": "production",
+      "url": "maasai-mdc-v1-89834mjzl-mdc19.vercel.app",
+      "projectId": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+      "regions": [
+        "iad1"
+      ]
+    },
+    "secondary": {
+      "id": "dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k",
+      "ready": "READY",
+      "target": "production",
+      "url": "maasai-mdc-v1-89834mjzl-mdc19.vercel.app",
+      "projectId": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+      "regions": [
+        "iad1"
+      ]
+    }
+  },
+  "candidateAliases": [],
+  "fallbackAliases": [
+    "maasai-mdc-v1-mdc19.vercel.app",
+    "maasai-mdc-v1.vercel.app"
+  ],
+  "productionDomainScope": [
+    "maasai-mdc-v1-mdc19.vercel.app",
+    "maasai-mdc-v1.vercel.app"
+  ],
+  "pass": true,
+  "sourceReport": "bcadbdd6609e731888ce243ad777119cfe6f7883",
+  "promptCommit": "cfda3fb4fd77f7e7e1638e794d716081fefe3bc4",
+  "writePause": {
+    "required": true,
+    "operatorConfirmationReceived": false
+  },
+  "promotionAttempted": false,
+  "stableAliasTargets": {
+    "maasai-mdc-v1.vercel.app": "dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k",
+    "maasai-mdc-v1-mdc19.vercel.app": "dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k"
+  }
+}

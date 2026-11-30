@@ -1,0 +1,103 @@
+{
+  "deploymentId": "dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it",
+  "fromUtc": "2026-11-30T11:11:47.229Z",
+  "requests": [
+    {
+      "timestampUtc": "2026-11-30T11:11:59.318Z",
+      "method": "POST",
+      "path": "/api/service-discovery/search",
+      "status": 400
+    },
+    {
+      "timestampUtc": "2026-11-30T11:11:59.143Z",
+      "method": "POST",
+      "path": "/api/service-discovery/search",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T11:11:58.037Z",
+      "method": "POST",
+      "path": "/api/service-discovery/search",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T11:11:56.578Z",
+      "method": "POST",
+      "path": "/api/service-discovery/search",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T11:11:54.910Z",
+      "method": "POST",
+      "path": "/api/service-discovery/search",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T11:11:53.190Z",
+      "method": "POST",
+      "path": "/api/service-discovery/search",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T11:11:51.626Z",
+      "method": "POST",
+      "path": "/api/service-discovery/search",
+      "status": 200
+    }
+  ],
+  "expectedValidation": [
+    {
+      "timestampUtc": "2026-11-30T11:11:59.318Z",
+      "path": "/api/service-discovery/search",
+      "status": 400
+    }
+  ],
+  "connectionAuthTimeoutOrServerErrors": [],
+  "queryFailed": false,
+  "namedConnectorCounterSamples": [
+    {
+      "sample": "before",
+      "data": {
+        "at": "2026-11-30T11:11:46.738Z",
+        "totalRequests": 4,
+        "edgeConnections": 4,
+        "http": 200
+      },
+      "kind": "namedConnectorMetrics"
+    },
+    {
+      "sample": "after",
+      "data": {
+        "at": "2026-11-30T11:12:01.567Z",
+        "totalRequests": 28,
+        "edgeConnections": 4,
+        "http": 200
+      },
+      "kind": "namedConnectorMetrics"
+    }
+  ],
+  "namedConnectorTrafficDelta": 24,
+  "authoritativeRevision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+  "knownRuntimeSource": "c6980293c5de9fd1e9d7449d664be8fa847d3a2e",
+  "sourceBehaviour": "authoritative revision checks before and after; no fallback in automatic mode",
+  "proof": {
+    "caseCount": 7,
+    "validSearches": 6,
+    "invalidControls": 1,
+    "connectorDelta": 24,
+    "readyEdgesBefore": 4,
+    "readyEdgesAfter": 4,
+    "dbUnchanged": true,
+    "validationUnchanged": true,
+    "industrialUnchanged": true,
+    "revisionAgreement": true,
+    "namedPathStillRunningAfterPriorRestarts": true,
+    "stableAliasesStillR2": true,
+    "candidateAliasCount": 0,
+    "pythonGraphStore": true,
+    "runtimeSearch200": 6,
+    "runtimeValidation400": 1,
+    "runtimeErrors": 0,
+    "pass": true
+  }
+}

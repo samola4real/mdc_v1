@@ -1,0 +1,67 @@
+{
+  "neon": {
+    "before": {
+      "name": "mdc_validation",
+      "read_only": "on",
+      "providers": "3",
+      "offerings": "5",
+      "unsettled_events": "0",
+      "events": "94",
+      "watermark_utc": "2026-11-27T08:33:27.824480",
+      "provider_fingerprint": "27b07262ea1a823d43da74e4deba8bb1",
+      "offering_fingerprint": "fbe3a039edadd812de8c5e68316302e9",
+      "certification_fingerprint": "80358acf0bd562bfe1e3356b9cea38b7",
+      "outbox_fingerprint": "7b8e872ab493658edb7dd25ea169ca13"
+    },
+    "after": {
+      "name": "mdc_validation",
+      "read_only": "on",
+      "providers": "3",
+      "offerings": "5",
+      "unsettled_events": "0",
+      "events": "94",
+      "watermark_utc": "2026-11-27T08:33:27.824480",
+      "provider_fingerprint": "27b07262ea1a823d43da74e4deba8bb1",
+      "offering_fingerprint": "fbe3a039edadd812de8c5e68316302e9",
+      "certification_fingerprint": "80358acf0bd562bfe1e3356b9cea38b7",
+      "outbox_fingerprint": "7b8e872ab493658edb7dd25ea169ca13"
+    }
+  },
+  "rdf": {
+    "before": {
+      "at": "2026-11-30T09:50:21.783Z",
+      "validation": {
+        "http": 200,
+        "triples": 837,
+        "sortedBindingSha256": "a39c86566c1eedc4791406bca36f8958fb1b4a844ced0a406a8cf66f8ec15682",
+        "revisions": [
+          "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4"
+        ]
+      },
+      "industrial": {
+        "http": 200,
+        "triples": 731,
+        "sortedBindingSha256": "513a1f00d138dec9edaa7de0d740397fdce0d8f1c1b939d2752007601c65e2d5",
+        "revisions": []
+      }
+    },
+    "after": {
+      "at": "2026-11-30T09:58:12.742Z",
+      "validation": {
+        "http": 200,
+        "triples": 837,
+        "sortedBindingSha256": "a39c86566c1eedc4791406bca36f8958fb1b4a844ced0a406a8cf66f8ec15682",
+        "revisions": [
+          "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4"
+        ]
+      },
+      "industrial": {
+        "http": 200,
+        "triples": 731,
+        "sortedBindingSha256": "513a1f00d138dec9edaa7de0d740397fdce0d8f1c1b939d2752007601c65e2d5",
+        "revisions": []
+      }
+    }
+  },
+  "noMutation": true
+}

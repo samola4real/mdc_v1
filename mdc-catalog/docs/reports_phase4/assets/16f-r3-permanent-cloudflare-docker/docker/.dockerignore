@@ -1,0 +1,4 @@
+*
+!Dockerfile
+!validation-routes.cjs
+!healthcheck.cjs

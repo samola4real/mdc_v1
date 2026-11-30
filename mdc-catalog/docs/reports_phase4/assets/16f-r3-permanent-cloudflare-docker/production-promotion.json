@@ -1,0 +1,281 @@
+{
+  "project": "mdc19/maasai-mdc-v1",
+  "r2SourceCommit": "c6980293c5de9fd1e9d7449d664be8fa847d3a2e",
+  "r2EvidenceMatches": "ad5cfdad483e05749e03f0cebaafcf9a6092e502",
+  "aliases": [
+    "maasai-mdc-v1-mdc19.vercel.app",
+    "maasai-mdc-v1.vercel.app"
+  ],
+  "previous": [
+    {
+      "id": "dpl_AdG2ZD9Lhic25LQ4E6rf7YJLgsPF",
+      "state": "READY",
+      "target": "production",
+      "url": "maasai-mdc-v1-gbl21zn2x-mdc19.vercel.app",
+      "projectId": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+      "regions": [
+        "iad1"
+      ]
+    },
+    {
+      "id": "dpl_AdG2ZD9Lhic25LQ4E6rf7YJLgsPF",
+      "state": "READY",
+      "target": "production",
+      "url": "maasai-mdc-v1-gbl21zn2x-mdc19.vercel.app",
+      "projectId": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+      "regions": [
+        "iad1"
+      ]
+    }
+  ],
+  "after": [
+    {
+      "alias": "maasai-mdc-v1.vercel.app",
+      "id": "dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k",
+      "state": "READY",
+      "target": "production",
+      "url": "maasai-mdc-v1-89834mjzl-mdc19.vercel.app",
+      "projectId": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j"
+    },
+    {
+      "alias": "maasai-mdc-v1-mdc19.vercel.app",
+      "id": "dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k",
+      "state": "READY",
+      "target": "production",
+      "url": "maasai-mdc-v1-89834mjzl-mdc19.vercel.app",
+      "projectId": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j"
+    }
+  ],
+  "previousReady": {
+    "id": "dpl_AdG2ZD9Lhic25LQ4E6rf7YJLgsPF",
+    "state": "READY",
+    "target": "production",
+    "url": "maasai-mdc-v1-gbl21zn2x-mdc19.vercel.app",
+    "projectId": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j"
+  },
+  "existingR2DeploymentPromoted": "dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k",
+  "noRebuild": true,
+  "candidatePreflight": {
+    "at": "2026-11-30T09:45:24.640Z",
+    "mode": "candidate",
+    "tunnel": {
+      "http": 200,
+      "ms": 388,
+      "rows": [
+        {
+          "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+          "triples": 837
+        }
+      ],
+      "pass": true
+    },
+    "hosts": [
+      {
+        "origin": "https://maasai-mdc-v1-89834mjzl-mdc19.vercel.app",
+        "pass": true,
+        "results": [
+          {
+            "label": "health",
+            "method": "GET",
+            "route": "/api/health",
+            "http": 200,
+            "ms": 1946,
+            "vercelRequestId": "arn1::iad1::kldtg-1796031920076-4c879174ceb8",
+            "contract": "1.0",
+            "pass": true
+          },
+          {
+            "label": "filters",
+            "method": "GET",
+            "route": "/api/catalog/filters",
+            "http": 200,
+            "ms": 220,
+            "vercelRequestId": "arn1::iad1::ks9c6-1796031921934-571a050a3049",
+            "contract": "1.0",
+            "certifications": [
+              "APQP",
+              "ISO14001_2015",
+              "ISO9001_2015",
+              "ISO_TS_16949_partial",
+              "aerospace_traceability",
+              "full_traceability"
+            ],
+            "pass": true
+          },
+          {
+            "label": "module4",
+            "method": "POST",
+            "route": "/api/service-discovery/search",
+            "requestId": "r3-6ec6d36d-48ac-4917-9d22-030ab763d9bd",
+            "http": 200,
+            "ms": 2652,
+            "vercelRequestId": "arn1::iad1::lfcr6-1796031922112-b321cdeb6f5c",
+            "contract": "1.0",
+            "offerings": [
+              "tasowheel_precision_gears"
+            ],
+            "pass": true
+          }
+        ]
+      }
+    ],
+    "authorization": "Vercel staging authorization only",
+    "pass": true
+  },
+  "stableAnonymous": {
+    "at": "2026-11-30T09:47:53.942Z",
+    "mode": "stable",
+    "hosts": [
+      {
+        "origin": "https://maasai-mdc-v1.vercel.app",
+        "pass": true,
+        "results": [
+          {
+            "label": "health",
+            "method": "GET",
+            "route": "/api/health",
+            "http": 200,
+            "ms": 342,
+            "vercelRequestId": "arn1::iad1::r84vd-1796032071996-5e1f212152a1",
+            "contract": "1.0",
+            "pass": true
+          },
+          {
+            "label": "filters",
+            "method": "GET",
+            "route": "/api/catalog/filters",
+            "http": 200,
+            "ms": 264,
+            "vercelRequestId": "arn1::iad1::42sf4-1796032072232-ca55d791612a",
+            "contract": "1.0",
+            "certifications": [
+              "APQP",
+              "ISO14001_2015",
+              "ISO9001_2015",
+              "ISO_TS_16949_partial",
+              "aerospace_traceability",
+              "full_traceability"
+            ],
+            "pass": true
+          },
+          {
+            "label": "module4",
+            "method": "POST",
+            "route": "/api/service-discovery/search",
+            "requestId": "r3-3ec672ec-efbb-4474-b00d-4113f391b11b",
+            "http": 200,
+            "ms": 1630,
+            "vercelRequestId": "arn1::iad1::ggfsj-1796032072433-ab3ba03080a7",
+            "contract": "1.0",
+            "offerings": [
+              "tasowheel_precision_gears"
+            ],
+            "pass": true
+          }
+        ]
+      },
+      {
+        "origin": "https://maasai-mdc-v1-mdc19.vercel.app",
+        "pass": false,
+        "results": [
+          {
+            "label": "health",
+            "method": "GET",
+            "route": "/api/health",
+            "http": 401,
+            "ms": 166,
+            "vercelRequestId": "arn1::42sf4-1796032072002-4a55ccc64f48",
+            "pass": false,
+            "errorCode": "401"
+          }
+        ]
+      }
+    ],
+    "authorization": "anonymous without bearer, actor, bypass or cookies",
+    "pass": false
+  },
+  "secondaryAuthorized": {
+    "at": "2026-11-30T09:48:41.772Z",
+    "mode": "secondary",
+    "hosts": [
+      {
+        "origin": "https://maasai-mdc-v1-mdc19.vercel.app",
+        "pass": true,
+        "results": [
+          {
+            "label": "health",
+            "method": "GET",
+            "route": "/api/health",
+            "http": 200,
+            "ms": 319,
+            "vercelRequestId": "arn1::iad1::ltgp2-1796032119990-2db8415222d1",
+            "contract": "1.0",
+            "pass": true
+          },
+          {
+            "label": "filters",
+            "method": "GET",
+            "route": "/api/catalog/filters",
+            "http": 200,
+            "ms": 239,
+            "vercelRequestId": "arn1::iad1::vc542-1796032120240-224e8065dff3",
+            "contract": "1.0",
+            "certifications": [
+              "APQP",
+              "ISO14001_2015",
+              "ISO9001_2015",
+              "ISO_TS_16949_partial",
+              "aerospace_traceability",
+              "full_traceability"
+            ],
+            "pass": true
+          },
+          {
+            "label": "module4",
+            "method": "POST",
+            "route": "/api/service-discovery/search",
+            "requestId": "r3-664e83bd-28c5-4a77-a44e-3c716d7f0439",
+            "http": 200,
+            "ms": 1474,
+            "vercelRequestId": "arn1::iad1::dz8c6-1796032120421-4cbdea2a2629",
+            "contract": "1.0",
+            "offerings": [
+              "tasowheel_precision_gears"
+            ],
+            "pass": true
+          }
+        ]
+      }
+    ],
+    "authorization": "Vercel staging authorization only",
+    "pass": true
+  },
+  "primaryAfterDocker": {
+    "at": "2026-11-30T09:58:27.820Z",
+    "mode": "stable",
+    "hosts": [
+      {
+        "origin": "https://maasai-mdc-v1.vercel.app",
+        "pass": true,
+        "results": [
+          {
+            "label": "module4",
+            "method": "POST",
+            "route": "/api/service-discovery/search",
+            "requestId": "r3-834e0528-70a2-4819-98f0-c39b770f51b1",
+            "http": 200,
+            "ms": 3487,
+            "vercelRequestId": "arn1::iad1::kldtg-1796032704585-fa41f0e7b20d",
+            "contract": "1.0",
+            "offerings": [
+              "tasowheel_precision_gears"
+            ],
+            "pass": true
+          }
+        ]
+      }
+    ],
+    "authorization": "anonymous without bearer, actor, bypass or cookies",
+    "pass": true
+  }
+}

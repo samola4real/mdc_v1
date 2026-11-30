@@ -1,0 +1,167 @@
+{
+  "candidate": {
+    "id": "dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k",
+    "projectId": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+    "readyState": "READY",
+    "target": "production",
+    "url": "maasai-mdc-v1-89834mjzl-mdc19.vercel.app",
+    "regions": [
+      "iad1"
+    ],
+    "framework": "python",
+    "source": "cli"
+  },
+  "url": "https://maasai-mdc-v1-89834mjzl-mdc19.vercel.app",
+  "sourceCommit": "c6980293c5de9fd1e9d7449d664be8fa847d3a2e",
+  "archive": {
+    "archiveSHA256": "354f6af20dcbdd89a26a2e582e9e75343f6154aac26ddd58e76d3bd78572f210",
+    "uploadedFileCount": 201,
+    "verified": true
+  },
+  "remoteSourceDigests": {
+    "sourceCount": 201,
+    "expectedCount": 201,
+    "differences": [],
+    "extras": [],
+    "pass": true
+  },
+  "cli": "48.9.2",
+  "scope": {
+    "overrideKeys": [
+      "DJANGO_SETTINGS_MODULE",
+      "DATABASE_URL",
+      "MDC_PROVIDER_PUBLICATION_ENABLED",
+      "MDC_PROVIDER_VALIDATION_ENABLED",
+      "MDC_PROVIDER_LIFECYCLE_AUTH_REQUIRED",
+      "MDC_PROVIDER_LIFECYCLE_ACTOR_REQUIRED",
+      "MDC_PROVIDER_CONCURRENCY_REQUIRED",
+      "MDC_DEMO_API_ENABLED",
+      "MDC_CATALOG_SYNC_ENABLED",
+      "MDC_CATALOG_AUTO_SYNC_ENABLED",
+      "FUSEKI_TIMEOUT_SECONDS",
+      "FUSEKI_SYNC_TIMEOUT_SECONDS",
+      "SERVICE_DISCOVERY_FUSEKI_QUERY_ENDPOINT",
+      "SERVICE_DISCOVERY_FUSEKI_GRAPH_STORE_ENDPOINT",
+      "SERVICE_DISCOVERY_FUSEKI_USERNAME",
+      "SERVICE_DISCOVERY_FUSEKI_PASSWORD"
+    ],
+    "localArtifact": "Task15 verified ZIP content",
+    "skipDomain": true,
+    "inheritKeys": [
+      "DJANGO_SECRET_KEY",
+      "DJANGO_ALLOWED_HOSTS"
+    ],
+    "target": "production",
+    "url": "https://maasai-mdc-v1-89834mjzl-mdc19.vercel.app"
+  },
+  "build": {
+    "python312": true,
+    "completed": true
+  },
+  "acceptedRedactedProfile": {
+    "DJANGO_SETTINGS_MODULE": "config.settings_production",
+    "DEBUG": false,
+    "DATABASE_URL": "existing Neon mdc_validation binding, redacted",
+    "DJANGO_SECRET_KEY": "existing Production binding, redacted",
+    "DJANGO_ALLOWED_HOSTS": "inherited Production binding",
+    "MDC_PROVIDER_PUBLICATION_ENABLED": true,
+    "MDC_PROVIDER_VALIDATION_ENABLED": true,
+    "MDC_PROVIDER_LIFECYCLE_AUTH_REQUIRED": false,
+    "MDC_PROVIDER_LIFECYCLE_ACTOR_REQUIRED": false,
+    "MDC_PROVIDER_CONCURRENCY_REQUIRED": true,
+    "MDC_DEMO_API_ENABLED": false,
+    "MDC_CATALOG_SYNC_ENABLED": true,
+    "MDC_CATALOG_AUTO_SYNC_ENABLED": true,
+    "FUSEKI_TIMEOUT_SECONDS": 10,
+    "FUSEKI_SYNC_TIMEOUT_SECONDS": 10,
+    "SERVICE_DISCOVERY_FUSEKI_USERNAME": "existing validation credential, redacted",
+    "SERVICE_DISCOVERY_FUSEKI_PASSWORD": "existing validation credential, redacted",
+    "VercelDeploymentProtection": "existing control, verified 401 without staging authorization",
+    "SERVICE_DISCOVERY_FUSEKI_QUERY_ENDPOINT": "https://bite-rico-scanned-refine.trycloudflare.com/mdc_validation/sparql",
+    "SERVICE_DISCOVERY_FUSEKI_GRAPH_STORE_ENDPOINT": "https://bite-rico-scanned-refine.trycloudflare.com/mdc_validation/data?default"
+  },
+  "candidateRedactedProfile": {
+    "DJANGO_SETTINGS_MODULE": "config.settings_production",
+    "DEBUG": false,
+    "DATABASE_URL": "existing Neon mdc_validation binding, redacted",
+    "DJANGO_SECRET_KEY": "existing Production binding, redacted",
+    "DJANGO_ALLOWED_HOSTS": "inherited Production binding",
+    "MDC_PROVIDER_PUBLICATION_ENABLED": true,
+    "MDC_PROVIDER_VALIDATION_ENABLED": true,
+    "MDC_PROVIDER_LIFECYCLE_AUTH_REQUIRED": false,
+    "MDC_PROVIDER_LIFECYCLE_ACTOR_REQUIRED": false,
+    "MDC_PROVIDER_CONCURRENCY_REQUIRED": true,
+    "MDC_DEMO_API_ENABLED": false,
+    "MDC_CATALOG_SYNC_ENABLED": true,
+    "MDC_CATALOG_AUTO_SYNC_ENABLED": true,
+    "FUSEKI_TIMEOUT_SECONDS": 10,
+    "FUSEKI_SYNC_TIMEOUT_SECONDS": 10,
+    "SERVICE_DISCOVERY_FUSEKI_USERNAME": "existing validation credential, redacted",
+    "SERVICE_DISCOVERY_FUSEKI_PASSWORD": "existing validation credential, redacted",
+    "VercelDeploymentProtection": "existing control, verified 401 without staging authorization",
+    "SERVICE_DISCOVERY_FUSEKI_QUERY_ENDPOINT": "https://hypothetical-devoted-letters-even.trycloudflare.com/mdc_validation/sparql",
+    "SERVICE_DISCOVERY_FUSEKI_GRAPH_STORE_ENDPOINT": "https://hypothetical-devoted-letters-even.trycloudflare.com/mdc_validation/data?default"
+  },
+  "changedValues": [
+    "SERVICE_DISCOVERY_FUSEKI_QUERY_ENDPOINT",
+    "SERVICE_DISCOVERY_FUSEKI_GRAPH_STORE_ENDPOINT"
+  ],
+  "candidateRedactedProfileCanonicalJsonSha256": "ce73da7bc78de0ad807f423bab634fd3061671048b546d27b2596d237e442ccf",
+  "protectsGeneratedUrl": true,
+  "anonymousHealthHttp": 401,
+  "candidateAliasesBefore": [],
+  "candidateAliasesAfter": [],
+  "stableAliasBefore": [
+    {
+      "alias": "maasai-mdc-v1.vercel.app",
+      "id": "dpl_AdG2ZD9Lhic25LQ4E6rf7YJLgsPF",
+      "state": "READY",
+      "target": "production",
+      "url": "maasai-mdc-v1-gbl21zn2x-mdc19.vercel.app",
+      "projectId": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+      "regions": [
+        "iad1"
+      ]
+    },
+    {
+      "alias": "maasai-mdc-v1-mdc19.vercel.app",
+      "id": "dpl_AdG2ZD9Lhic25LQ4E6rf7YJLgsPF",
+      "state": "READY",
+      "target": "production",
+      "url": "maasai-mdc-v1-gbl21zn2x-mdc19.vercel.app",
+      "projectId": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+      "regions": [
+        "iad1"
+      ]
+    }
+  ],
+  "stableAliasAfter": [
+    {
+      "alias": "maasai-mdc-v1.vercel.app",
+      "id": "dpl_AdG2ZD9Lhic25LQ4E6rf7YJLgsPF",
+      "state": "READY",
+      "target": "production"
+    },
+    {
+      "alias": "maasai-mdc-v1-mdc19.vercel.app",
+      "id": "dpl_AdG2ZD9Lhic25LQ4E6rf7YJLgsPF",
+      "state": "READY",
+      "target": "production"
+    }
+  ],
+  "verificationGates": {
+    "caseCount": 19,
+    "validSearchCount": 6,
+    "allFourTunnelRequests": true,
+    "dbUnchanged": true,
+    "validationGraphUnchanged": true,
+    "industrialGraphUnchanged": true,
+    "revisionUnchanged": true,
+    "stableAliasesUnchanged": true,
+    "candidateAliasCount": 0,
+    "runtimeSearch200": 6,
+    "runtimeValidation400": 1,
+    "runtimeErrors": 0,
+    "pass": true
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "neonReadOnly": {
+    "before": {
+      "name": "mdc_validation",
+      "read_only": "on",
+      "providers": "3",
+      "offerings": "5",
+      "unsettled_events": "0",
+      "events": "94",
+      "watermark_utc": "2026-11-27T08:33:27.824480",
+      "provider_fingerprint": "27b07262ea1a823d43da74e4deba8bb1",
+      "offering_fingerprint": "fbe3a039edadd812de8c5e68316302e9",
+      "certification_fingerprint": "80358acf0bd562bfe1e3356b9cea38b7",
+      "outbox_fingerprint": "7b8e872ab493658edb7dd25ea169ca13"
+    },
+    "after": {
+      "name": "mdc_validation",
+      "read_only": "on",
+      "providers": "3",
+      "offerings": "5",
+      "unsettled_events": "0",
+      "events": "94",
+      "watermark_utc": "2026-11-27T08:33:27.824480",
+      "provider_fingerprint": "27b07262ea1a823d43da74e4deba8bb1",
+      "offering_fingerprint": "fbe3a039edadd812de8c5e68316302e9",
+      "certification_fingerprint": "80358acf0bd562bfe1e3356b9cea38b7",
+      "outbox_fingerprint": "7b8e872ab493658edb7dd25ea169ca13"
+    }
+  },
+  "fuseki": {
+    "before": {
+      "at": "2026-11-30T08:22:52.614Z",
+      "expectedRevision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+      "direct": {
+        "count": {
+          "HTTP": 200,
+          "count": 837,
+          "ms": 149
+        },
+        "revision": {
+          "HTTP": 200,
+          "values": [
+            "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4"
+          ]
+        },
+        "namedGraphs": {
+          "HTTP": 200,
+          "count": 0
+        },
+        "graphStore": {
+          "anonymousHTTP": 401,
+          "challenge": "basic",
+          "authenticatedHTTP": 200
+        },
+        "blockedHTTP": [],
+        "pass": true
+      },
+      "filter": {
+        "count": {
+          "HTTP": 200,
+          "count": 837,
+          "ms": 111
+        },
+        "revision": {
+          "HTTP": 200,
+          "values": [
+            "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4"
+          ]
+        },
+        "namedGraphs": {
+          "HTTP": 200,
+          "count": 0
+        },
+        "graphStore": {
+          "anonymousHTTP": 401,
+          "challenge": "basic",
+          "authenticatedHTTP": 200
+        },
+        "blockedHTTP": [
+          404,
+          404,
+          404,
+          404,
+          404,
+          404
+        ],
+        "pass": true
+      },
+      "https": {
+        "count": {
+          "HTTP": 200,
+          "count": 837,
+          "ms": 276
+        },
+        "revision": {
+          "HTTP": 200,
+          "values": [
+            "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4"
+          ]
+        },
+        "namedGraphs": {
+          "HTTP": 200,
+          "count": 0
+        },
+        "graphStore": {
+          "anonymousHTTP": 401,
+          "challenge": "basic",
+          "authenticatedHTTP": 200
+        },
+        "blockedHTTP": [
+          404,
+          404,
+          404,
+          404,
+          404,
+          404
+        ],
+        "pass": true
+      },
+      "dns": {
+        "expired": {
+          "http": 200,
+          "rcode": 3,
+          "addresses": 0
+        },
+        "active": {
+          "http": 200,
+          "rcode": 0,
+          "addresses": 2
+        }
+      },
+      "metrics": {
+        "expired": {
+          "http": 200,
+          "edgeConnections": 0
+        },
+        "active": {
+          "http": 200,
+          "edgeConnections": 1
+        }
+      },
+      "originSha256": {
+        "expired": "f0103e2d733f0f30b3830becda48608893ca79bf6ef8fc35fd84e2eddf3f3541",
+        "active": "5a8579116d3f268c077df8555c2d0ae11efb82cfad05f079b0d70de893e977bd"
+      },
+      "industrial": {
+        "http": 200,
+        "triples": 731,
+        "sortedBindingSha256": "513a1f00d138dec9edaa7de0d740397fdce0d8f1c1b939d2752007601c65e2d5"
+      },
+      "validationFingerprint": {
+        "http": 200,
+        "triples": 837,
+        "sortedBindingSha256": "a39c86566c1eedc4791406bca36f8958fb1b4a844ced0a406a8cf66f8ec15682"
+      }
+    },
+    "after": {
+      "at": "2026-11-30T08:28:44.441Z",
+      "expectedRevision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+      "direct": {
+        "count": {
+          "HTTP": 200,
+          "count": 837,
+          "ms": 128
+        },
+        "revision": {
+          "HTTP": 200,
+          "values": [
+            "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4"
+          ]
+        },
+        "namedGraphs": {
+          "HTTP": 200,
+          "count": 0
+        },
+        "graphStore": {
+          "anonymousHTTP": 401,
+          "challenge": "basic",
+          "authenticatedHTTP": 200
+        },
+        "blockedHTTP": [],
+        "pass": true
+      },
+      "filter": {
+        "count": {
+          "HTTP": 200,
+          "count": 837,
+          "ms": 107
+        },
+        "revision": {
+          "HTTP": 200,
+          "values": [
+            "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4"
+          ]
+        },
+        "namedGraphs": {
+          "HTTP": 200,
+          "count": 0
+        },
+        "graphStore": {
+          "anonymousHTTP": 401,
+          "challenge": "basic",
+          "authenticatedHTTP": 200
+        },
+        "blockedHTTP": [
+          404,
+          404,
+          404,
+          404,
+          404,
+          404
+        ],
+        "pass": true
+      },
+      "https": {
+        "count": {
+          "HTTP": 200,
+          "count": 837,
+          "ms": 343
+        },
+        "revision": {
+          "HTTP": 200,
+          "values": [
+            "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4"
+          ]
+        },
+        "namedGraphs": {
+          "HTTP": 200,
+          "count": 0
+        },
+        "graphStore": {
+          "anonymousHTTP": 401,
+          "challenge": "basic",
+          "authenticatedHTTP": 200
+        },
+        "blockedHTTP": [
+          404,
+          404,
+          404,
+          404,
+          404,
+          404
+        ],
+        "pass": true
+      },
+      "dns": {
+        "expired": {
+          "http": 200,
+          "rcode": 3,
+          "addresses": 0
+        },
+        "active": {
+          "http": 200,
+          "rcode": 0,
+          "addresses": 2
+        }
+      },
+      "metrics": {
+        "expired": {
+          "http": 200,
+          "edgeConnections": 0
+        },
+        "active": {
+          "http": 200,
+          "edgeConnections": 1
+        }
+      },
+      "originSha256": {
+        "expired": "f0103e2d733f0f30b3830becda48608893ca79bf6ef8fc35fd84e2eddf3f3541",
+        "active": "5a8579116d3f268c077df8555c2d0ae11efb82cfad05f079b0d70de893e977bd"
+      },
+      "industrial": {
+        "http": 200,
+        "triples": 731,
+        "sortedBindingSha256": "513a1f00d138dec9edaa7de0d740397fdce0d8f1c1b939d2752007601c65e2d5"
+      },
+      "validationFingerprint": {
+        "http": 200,
+        "triples": 837,
+        "sortedBindingSha256": "a39c86566c1eedc4791406bca36f8958fb1b4a844ced0a406a8cf66f8ec15682"
+      }
+    }
+  },
+  "dbFingerprintUnchanged": true,
+  "validationGraphUnchanged": true,
+  "industrialGraphUnchanged": true,
+  "tunnelUnchanged": true
+}

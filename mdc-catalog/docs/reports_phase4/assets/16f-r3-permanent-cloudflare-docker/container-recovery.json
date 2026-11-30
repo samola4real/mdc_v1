@@ -1,0 +1,257 @@
+{
+  "events": [
+    {
+      "exit": null,
+      "timeUtc": "2026-11-30T11:25:24.0000000+00:00",
+      "name": "mdc-fuseki-validation",
+      "action": "kill",
+      "signal": "15"
+    },
+    {
+      "exit": null,
+      "timeUtc": "2026-11-30T11:25:24.0000000+00:00",
+      "name": "mdc-fuseki",
+      "action": "kill",
+      "signal": "15"
+    },
+    {
+      "exit": null,
+      "timeUtc": "2026-11-30T11:25:25.0000000+00:00",
+      "name": "mdc-fuseki",
+      "action": "stop",
+      "signal": null
+    },
+    {
+      "exit": "143",
+      "timeUtc": "2026-11-30T11:25:25.0000000+00:00",
+      "name": "mdc-fuseki",
+      "action": "die",
+      "signal": null
+    },
+    {
+      "exit": "143",
+      "timeUtc": "2026-11-30T11:25:25.0000000+00:00",
+      "name": "mdc-fuseki-validation",
+      "action": "die",
+      "signal": null
+    },
+    {
+      "exit": null,
+      "timeUtc": "2026-11-30T11:25:25.0000000+00:00",
+      "name": "mdc-fuseki-validation",
+      "action": "stop",
+      "signal": null
+    },
+    {
+      "exit": null,
+      "timeUtc": "2026-11-30T11:25:26.0000000+00:00",
+      "name": "mdc-fuseki-validation-cloudflared",
+      "action": "kill",
+      "signal": "15"
+    },
+    {
+      "exit": null,
+      "timeUtc": "2026-11-30T11:25:26.0000000+00:00",
+      "name": "mdc-fuseki-validation-cloudflared",
+      "action": "stop",
+      "signal": null
+    },
+    {
+      "exit": "0",
+      "timeUtc": "2026-11-30T11:25:26.0000000+00:00",
+      "name": "mdc-fuseki-validation-cloudflared",
+      "action": "die",
+      "signal": null
+    },
+    {
+      "exit": null,
+      "timeUtc": "2026-11-30T11:25:26.0000000+00:00",
+      "name": "mdc-fuseki-validation-route-filter",
+      "action": "kill",
+      "signal": "15"
+    },
+    {
+      "exit": null,
+      "timeUtc": "2026-11-30T11:25:27.0000000+00:00",
+      "name": "mdc-fuseki-validation-route-filter",
+      "action": "kill",
+      "signal": "9"
+    },
+    {
+      "exit": null,
+      "timeUtc": "2026-11-30T11:25:28.0000000+00:00",
+      "name": "mdc-fuseki-validation-route-filter",
+      "action": "stop",
+      "signal": null
+    },
+    {
+      "exit": "137",
+      "timeUtc": "2026-11-30T11:25:28.0000000+00:00",
+      "name": "mdc-fuseki-validation-route-filter",
+      "action": "die",
+      "signal": null
+    },
+    {
+      "exit": null,
+      "timeUtc": "2026-11-30T11:27:01.0000000+00:00",
+      "name": "mdc-fuseki",
+      "action": "start",
+      "signal": null
+    },
+    {
+      "exit": null,
+      "timeUtc": "2026-11-30T11:27:02.0000000+00:00",
+      "name": "mdc-fuseki-validation-route-filter",
+      "action": "start",
+      "signal": null
+    },
+    {
+      "exit": null,
+      "timeUtc": "2026-11-30T11:34:32.0000000+00:00",
+      "name": "mdc-fuseki-validation",
+      "action": "start",
+      "signal": null
+    },
+    {
+      "exit": null,
+      "timeUtc": "2026-11-30T11:34:33.0000000+00:00",
+      "name": "mdc-fuseki-validation-cloudflared",
+      "action": "start",
+      "signal": null
+    }
+  ],
+  "services": [
+    {
+      "id": "0c0377423cb1978de9b8650b8275534bbd70830a39f886dfcab982261f400816",
+      "name": "mdc-fuseki-validation",
+      "restart": "unless-stopped",
+      "health": null,
+      "running": true,
+      "volumes": [
+        "mdc_stage2_fuseki_validation_data"
+      ],
+      "ports": {
+        "3030/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "3031"
+          }
+        ]
+      }
+    },
+    {
+      "id": "9d1a2b99bb55904b17e5599811c7487bb87760d012665b57930a5e655c4860e5",
+      "name": "mdc-fuseki-validation-cloudflared",
+      "restart": "unless-stopped",
+      "health": "healthy",
+      "running": true,
+      "volumes": [],
+      "ports": {}
+    },
+    {
+      "id": "41b384b296342f948511a881fbeb13d2f2a6fc3821a260fa22ca50f3b3b08176",
+      "name": "mdc-fuseki-validation-route-filter",
+      "restart": "unless-stopped",
+      "health": "healthy",
+      "running": true,
+      "volumes": [],
+      "ports": {}
+    }
+  ],
+  "permanentHttps": {
+    "sparql": 200,
+    "rows": [
+      {
+        "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+        "triples": 837
+      }
+    ],
+    "graphStore": {
+      "anonymous": 401,
+      "challenge": "basic",
+      "authenticated": 200
+    },
+    "passed": true
+  },
+  "neon": {
+    "name": "mdc_validation",
+    "read_only": "on",
+    "providers": "3",
+    "offerings": "5",
+    "unsettled_events": "0",
+    "events": "94",
+    "watermark_utc": "2026-11-27T08:33:27.824480",
+    "provider_fingerprint": "27b07262ea1a823d43da74e4deba8bb1",
+    "offering_fingerprint": "fbe3a039edadd812de8c5e68316302e9",
+    "certification_fingerprint": "80358acf0bd562bfe1e3356b9cea38b7",
+    "outbox_fingerprint": "7b8e872ab493658edb7dd25ea169ca13"
+  },
+  "neonBaselineUnchanged": true,
+  "discovery": {
+    "at": "2026-11-30T11:35:43.898Z",
+    "mode": "stable",
+    "hosts": [
+      {
+        "origin": "https://maasai-mdc-v1.vercel.app",
+        "pass": true,
+        "results": [
+          {
+            "label": "module4",
+            "method": "POST",
+            "route": "/api/service-discovery/search",
+            "requestId": "r3-5bdda9f8-c2cb-45f9-93d6-59676964bd44",
+            "http": 200,
+            "ms": 2098,
+            "vercelRequestId": "arn1::iad1::6kj66-1796038540424-6a67ea5458f6",
+            "contract": "1.0",
+            "offerings": [
+              "tasowheel_precision_gears"
+            ],
+            "pass": true
+          }
+        ]
+      },
+      {
+        "origin": "https://maasai-mdc-v1-3983zl26a-mdc19.vercel.app",
+        "pass": true,
+        "results": [
+          {
+            "label": "module4",
+            "method": "POST",
+            "route": "/api/service-discovery/search",
+            "requestId": "r3-77caac46-2f8a-4943-a916-9e65b50ef55f",
+            "http": 200,
+            "ms": 3730,
+            "vercelRequestId": "arn1::iad1::pkxsx-1796038540433-9924a1106fea",
+            "contract": "1.0",
+            "offerings": [
+              "tasowheel_precision_gears"
+            ],
+            "pass": true
+          }
+        ]
+      }
+    ],
+    "authorization": "R2 anonymous; R3 Vercel staging access only",
+    "pass": true
+  },
+  "aliases": {
+    "r2": [
+      "maasai-mdc-v1-mdc19.vercel.app",
+      "maasai-mdc-v1.vercel.app"
+    ],
+    "r3": []
+  },
+  "cleanup": {
+    "removedContainers": [
+      "pedantic_banzai",
+      "unruffled_kapitsa"
+    ],
+    "removedImages": [],
+    "retainedVerificationImages": [
+      "maasai-mdc-backend:verify-django-5.2.13",
+      "maasai-mdc-backend:verify-7f72beb5"
+    ],
+    "volumeRemoved": false
+  }
+}
