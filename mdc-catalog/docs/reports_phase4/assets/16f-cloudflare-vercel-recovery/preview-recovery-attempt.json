@@ -1,0 +1,798 @@
+{
+  "deployment": {
+    "id": "dpl_4SggQHVtmxyw4FfHis8bb2hE7bBu",
+    "state": "READY",
+    "target": null,
+    "url": "maasai-mdc-v1-7w6nh7bfj-mdc19.vercel.app",
+    "project": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+    "regions": [
+      "iad1"
+    ],
+    "source": "cli"
+  },
+  "profileEvidence": {
+    "projectLifecycleBearerAuth": "False",
+    "candidateLifecycleBearerAuth": "True",
+    "wrongOverride": "MDC_PROVIDER_LIFECYCLE_AUTH_REQUIRED",
+    "graphStoreTokenOverride": false,
+    "endpointOverrides": [
+      "SERVICE_DISCOVERY_FUSEKI_QUERY_ENDPOINT",
+      "SERVICE_DISCOVERY_FUSEKI_GRAPH_STORE_ENDPOINT"
+    ],
+    "appliedDeploymentScopedKeys": [
+      "SERVICE_DISCOVERY_FUSEKI_QUERY_ENDPOINT",
+      "SERVICE_DISCOVERY_FUSEKI_GRAPH_STORE_ENDPOINT",
+      "MDC_CATALOG_SYNC_ENABLED",
+      "MDC_CATALOG_AUTO_SYNC_ENABLED",
+      "MDC_DEMO_API_ENABLED",
+      "MDC_PROVIDER_CONCURRENCY_REQUIRED",
+      "MDC_PROVIDER_PUBLICATION_ENABLED",
+      "MDC_PROVIDER_VALIDATION_ENABLED",
+      "MDC_PROVIDER_LIFECYCLE_AUTH_REQUIRED",
+      "MDC_PROVIDER_LIFECYCLE_ACTOR_REQUIRED",
+      "MDC_AUTHORITATIVE_PREVIEW_PROOF"
+    ]
+  },
+  "archive": {
+    "archiveSHA256": "8c39e0c9cbf3eda14fc047e32101174944de3fade685864a31b851e256a76308",
+    "uploadedFileCount": 204,
+    "verified": true
+  },
+  "sourceFilesCompared": {
+    "liveCount": 204,
+    "priorCount": 204,
+    "pass": true,
+    "different": []
+  },
+  "newDeploymentAliases": [],
+  "checks": {
+    "at": "2026-11-30T08:12:24.593Z",
+    "target": "preview",
+    "origin": "https://maasai-mdc-v1-7w6nh7bfj-mdc19.vercel.app",
+    "access": "existing Vercel protection authorization only",
+    "baseline": false,
+    "pass": false,
+    "checks": [
+      {
+        "label": "anonymous_health",
+        "method": "GET",
+        "path": "/api/health",
+        "expected": {
+          "http": [
+            302,
+            401,
+            403
+          ]
+        },
+        "actual": {
+          "http": 401,
+          "errorCode": "401"
+        },
+        "pass": true,
+        "ms": 346,
+        "vercelRequestId": "arn1::7hnm9-1796026344923-d9a131e97bd0"
+      },
+      {
+        "label": "health",
+        "method": "GET",
+        "path": "/api/health",
+        "expected": {
+          "http": 200,
+          "contract": "1.0"
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0"
+        },
+        "pass": true,
+        "ms": 2760,
+        "vercelRequestId": "arn1::iad1::2bc2p-1796026345161-544d13cf2175"
+      },
+      {
+        "label": "filters",
+        "method": "GET",
+        "path": "/api/catalog/filters",
+        "expected": {
+          "http": 200,
+          "certifications": [
+            "APQP",
+            "AS9100_D",
+            "ISO13485_2016",
+            "ISO14001_2015",
+            "ISO9001_2015",
+            "ISO_TS_16949_partial",
+            "aerospace_traceability",
+            "full_traceability"
+          ]
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "certifications": [
+            "APQP",
+            "AS9100_D",
+            "ISO13485_2016",
+            "ISO14001_2015",
+            "ISO9001_2015",
+            "ISO_TS_16949_partial",
+            "aerospace_traceability",
+            "full_traceability"
+          ]
+        },
+        "pass": true,
+        "ms": 751,
+        "vercelRequestId": "arn1::iad1::wzgp6-1796026347882-13b16d3fac85"
+      },
+      {
+        "label": "exact_provider_tasowheel",
+        "method": "GET",
+        "path": "/api/providers/tasowheel",
+        "expected": {
+          "http": 200,
+          "id": "tasowheel"
+        },
+        "actual": {
+          "http": 503,
+          "contract": "1.0",
+          "errorCode": "trusted_lifecycle_auth_unavailable",
+          "strongEtag": false
+        },
+        "pass": false,
+        "ms": 182,
+        "vercelRequestId": "arn1::iad1::klj8m-1796026348625-aaaaba98bbef"
+      },
+      {
+        "label": "exact_provider_mdc_stage1b_accept_20261126_a",
+        "method": "GET",
+        "path": "/api/providers/mdc_stage1b_accept_20261126_a",
+        "expected": {
+          "http": 200,
+          "id": "mdc_stage1b_accept_20261126_a"
+        },
+        "actual": {
+          "http": 503,
+          "contract": "1.0",
+          "errorCode": "trusted_lifecycle_auth_unavailable",
+          "strongEtag": false
+        },
+        "pass": false,
+        "ms": 467,
+        "vercelRequestId": "arn1::iad1::njs7t-1796026348809-ff776488127a"
+      },
+      {
+        "label": "exact_provider_precipart",
+        "method": "GET",
+        "path": "/api/providers/precipart",
+        "expected": {
+          "http": 200,
+          "id": "precipart"
+        },
+        "actual": {
+          "http": 503,
+          "contract": "1.0",
+          "errorCode": "trusted_lifecycle_auth_unavailable",
+          "strongEtag": false
+        },
+        "pass": false,
+        "ms": 199,
+        "vercelRequestId": "arn1::iad1::wrtdh-1796026349274-0219c06482cb"
+      },
+      {
+        "label": "exact_offering_tasowheel_precision_gears",
+        "method": "GET",
+        "path": "/api/offerings/tasowheel_precision_gears",
+        "expected": {
+          "http": 200,
+          "id": "tasowheel_precision_gears",
+          "owner": "tasowheel"
+        },
+        "actual": {
+          "http": 503,
+          "contract": "1.0",
+          "errorCode": "trusted_lifecycle_auth_unavailable",
+          "strongEtag": false
+        },
+        "pass": false,
+        "ms": 391,
+        "vercelRequestId": "arn1::iad1::xp8ft-1796026349474-bfc26ac7aa94"
+      },
+      {
+        "label": "exact_offering_tasowheel_precision_shafts",
+        "method": "GET",
+        "path": "/api/offerings/tasowheel_precision_shafts",
+        "expected": {
+          "http": 200,
+          "id": "tasowheel_precision_shafts",
+          "owner": "tasowheel"
+        },
+        "actual": {
+          "http": 503,
+          "contract": "1.0",
+          "errorCode": "trusted_lifecycle_auth_unavailable",
+          "strongEtag": false
+        },
+        "pass": false,
+        "ms": 202,
+        "vercelRequestId": "arn1::iad1::4pfvn-1796026349865-a55e97297834"
+      },
+      {
+        "label": "exact_offering_precipart_precision_gears",
+        "method": "GET",
+        "path": "/api/offerings/precipart_precision_gears",
+        "expected": {
+          "http": 200,
+          "id": "precipart_precision_gears",
+          "owner": "precipart"
+        },
+        "actual": {
+          "http": 503,
+          "contract": "1.0",
+          "errorCode": "trusted_lifecycle_auth_unavailable",
+          "strongEtag": false
+        },
+        "pass": false,
+        "ms": 185,
+        "vercelRequestId": "arn1::iad1::ks9c6-1796026350068-256ad5f9d857"
+      },
+      {
+        "label": "exact_offering_mdc_stage1b_accept_20261126_a_metal",
+        "method": "GET",
+        "path": "/api/offerings/mdc_stage1b_accept_20261126_a_metal",
+        "expected": {
+          "http": 200,
+          "id": "mdc_stage1b_accept_20261126_a_metal",
+          "owner": "mdc_stage1b_accept_20261126_a"
+        },
+        "actual": {
+          "http": 503,
+          "contract": "1.0",
+          "errorCode": "trusted_lifecycle_auth_unavailable",
+          "strongEtag": false
+        },
+        "pass": false,
+        "ms": 223,
+        "vercelRequestId": "arn1::iad1::dz8c6-1796026350253-1179074f3e4e"
+      },
+      {
+        "label": "exact_offering_mdc_stage1b_accept_20261126_a_shaft",
+        "method": "GET",
+        "path": "/api/offerings/mdc_stage1b_accept_20261126_a_shaft",
+        "expected": {
+          "http": 200,
+          "id": "mdc_stage1b_accept_20261126_a_shaft",
+          "owner": "mdc_stage1b_accept_20261126_a"
+        },
+        "actual": {
+          "http": 503,
+          "contract": "1.0",
+          "errorCode": "trusted_lifecycle_auth_unavailable",
+          "strongEtag": false
+        },
+        "pass": false,
+        "ms": 185,
+        "vercelRequestId": "arn1::iad1::tbrg9-1796026350475-450a295bcf61"
+      },
+      {
+        "label": "deprecated_demo_health",
+        "method": "GET",
+        "path": "/api/demo/health",
+        "expected": {
+          "http": 404
+        },
+        "actual": {
+          "http": 404
+        },
+        "pass": true,
+        "ms": 225,
+        "vercelRequestId": "arn1::iad1::swxws-1796026350660-6c113358b0ce"
+      },
+      {
+        "label": "strict_spur_module_1",
+        "method": "POST",
+        "path": "/api/service-discovery/search",
+        "request": {
+          "contract_version": "1.0",
+          "request_id": "r1-e1c55258-ffbd-4d11-9eea-3a582147dfb5",
+          "consumer_id": "mdc-r1-recovery-verification",
+          "service_category": "precision_gears",
+          "part_family": "gear",
+          "part_type": "spur_gear",
+          "requirements": {
+            "part_family_specifications": {
+              "module": {
+                "exact": 1
+              }
+            }
+          },
+          "match_policy": {
+            "discovery_mode": "strict"
+          }
+        },
+        "expected": {
+          "http": 200,
+          "offerings": [
+            "tasowheel_precision_gears",
+            "precipart_precision_gears"
+          ]
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "count": 2,
+          "offerings": [
+            "precipart_precision_gears",
+            "tasowheel_precision_gears"
+          ],
+          "results": [
+            {
+              "offeringId": "precipart_precision_gears",
+              "providerId": "precipart",
+              "status": "full_match",
+              "score": 1,
+              "unresolved": []
+            },
+            {
+              "offeringId": "tasowheel_precision_gears",
+              "providerId": "tasowheel",
+              "status": "full_match",
+              "score": 1,
+              "unresolved": []
+            }
+          ],
+          "hasFallbackWarning": false
+        },
+        "pass": true,
+        "ms": 1893,
+        "vercelRequestId": "arn1::iad1::kldtg-1796026350899-f20cfb8ef43d"
+      },
+      {
+        "label": "strict_spur_module_4",
+        "method": "POST",
+        "path": "/api/service-discovery/search",
+        "request": {
+          "contract_version": "1.0",
+          "request_id": "r1-295c49f2-6d7b-4fa8-8472-424dab93156d",
+          "consumer_id": "mdc-r1-recovery-verification",
+          "service_category": "precision_gears",
+          "part_family": "gear",
+          "part_type": "spur_gear",
+          "requirements": {
+            "part_family_specifications": {
+              "module": {
+                "exact": 4
+              }
+            }
+          },
+          "match_policy": {
+            "discovery_mode": "strict"
+          }
+        },
+        "expected": {
+          "http": 200,
+          "offerings": [
+            "tasowheel_precision_gears"
+          ]
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "count": 1,
+          "offerings": [
+            "tasowheel_precision_gears"
+          ],
+          "results": [
+            {
+              "offeringId": "tasowheel_precision_gears",
+              "providerId": "tasowheel",
+              "status": "full_match",
+              "score": 1,
+              "unresolved": []
+            }
+          ],
+          "hasFallbackWarning": false
+        },
+        "pass": true,
+        "ms": 1190,
+        "vercelRequestId": "arn1::iad1::shrpf-1796026352778-2557cac913a6"
+      },
+      {
+        "label": "strict_spur_module_12",
+        "method": "POST",
+        "path": "/api/service-discovery/search",
+        "request": {
+          "contract_version": "1.0",
+          "request_id": "r1-6a0d2d06-57dc-488b-87e3-7110c74fd00c",
+          "consumer_id": "mdc-r1-recovery-verification",
+          "service_category": "precision_gears",
+          "part_family": "gear",
+          "part_type": "spur_gear",
+          "requirements": {
+            "part_family_specifications": {
+              "module": {
+                "exact": 12
+              }
+            }
+          },
+          "match_policy": {
+            "discovery_mode": "strict"
+          }
+        },
+        "expected": {
+          "http": 200,
+          "offerings": []
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "count": 0,
+          "offerings": [],
+          "results": [],
+          "hasFallbackWarning": false
+        },
+        "pass": true,
+        "ms": 1075,
+        "vercelRequestId": "arn1::iad1::njs7t-1796026353976-39f407250572"
+      },
+      {
+        "label": "strict_roller",
+        "method": "POST",
+        "path": "/api/service-discovery/search",
+        "request": {
+          "contract_version": "1.0",
+          "request_id": "r1-2068fefe-d70b-4b53-927d-a60679f532cc",
+          "consumer_id": "mdc-r1-recovery-verification",
+          "service_category": "precision_metal_parts",
+          "part_family": "metal_part",
+          "part_type": "roller",
+          "requirements": {},
+          "match_policy": {
+            "discovery_mode": "strict"
+          }
+        },
+        "expected": {
+          "http": 200,
+          "offerings": [
+            "mdc_stage1b_accept_20261126_a_metal"
+          ]
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "count": 1,
+          "offerings": [
+            "mdc_stage1b_accept_20261126_a_metal"
+          ],
+          "results": [
+            {
+              "offeringId": "mdc_stage1b_accept_20261126_a_metal",
+              "providerId": "mdc_stage1b_accept_20261126_a",
+              "status": "full_match",
+              "score": 1,
+              "unresolved": []
+            }
+          ],
+          "hasFallbackWarning": false
+        },
+        "pass": true,
+        "ms": 1067,
+        "vercelRequestId": "arn1::iad1::5fdtv-1796026355044-7e8e5d602754"
+      },
+      {
+        "label": "lenient_spur_module_1",
+        "method": "POST",
+        "path": "/api/service-discovery/search",
+        "request": {
+          "contract_version": "1.0",
+          "request_id": "r1-0ab038e6-9f85-47ae-9432-28b65b34b4f4",
+          "consumer_id": "mdc-r1-recovery-verification",
+          "service_category": "precision_gears",
+          "part_family": "gear",
+          "part_type": "spur_gear",
+          "requirements": {
+            "part_family_specifications": {
+              "module": {
+                "exact": 1
+              }
+            }
+          },
+          "match_policy": {
+            "discovery_mode": "lenient"
+          }
+        },
+        "expected": {
+          "http": 200,
+          "offerings": [
+            "tasowheel_precision_gears",
+            "precipart_precision_gears"
+          ]
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "count": 2,
+          "offerings": [
+            "precipart_precision_gears",
+            "tasowheel_precision_gears"
+          ],
+          "results": [
+            {
+              "offeringId": "precipart_precision_gears",
+              "providerId": "precipart",
+              "status": "full_match",
+              "score": 1,
+              "unresolved": []
+            },
+            {
+              "offeringId": "tasowheel_precision_gears",
+              "providerId": "tasowheel",
+              "status": "full_match",
+              "score": 1,
+              "unresolved": []
+            }
+          ],
+          "hasFallbackWarning": false
+        },
+        "pass": true,
+        "ms": 1528,
+        "vercelRequestId": "arn1::iad1::sblsr-1796026356110-03632c703e58"
+      },
+      {
+        "label": "lenient_spur_module_4",
+        "method": "POST",
+        "path": "/api/service-discovery/search",
+        "request": {
+          "contract_version": "1.0",
+          "request_id": "r1-78f242bc-713f-44a8-b3bb-fbcd8bfa287d",
+          "consumer_id": "mdc-r1-recovery-verification",
+          "service_category": "precision_gears",
+          "part_family": "gear",
+          "part_type": "spur_gear",
+          "requirements": {
+            "part_family_specifications": {
+              "module": {
+                "exact": 4
+              }
+            }
+          },
+          "match_policy": {
+            "discovery_mode": "lenient"
+          }
+        },
+        "expected": {
+          "http": 200,
+          "offerings": [
+            "tasowheel_precision_gears"
+          ]
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "count": 1,
+          "offerings": [
+            "tasowheel_precision_gears"
+          ],
+          "results": [
+            {
+              "offeringId": "tasowheel_precision_gears",
+              "providerId": "tasowheel",
+              "status": "full_match",
+              "score": 1,
+              "unresolved": []
+            }
+          ],
+          "hasFallbackWarning": false
+        },
+        "pass": true,
+        "ms": 1241,
+        "vercelRequestId": "arn1::iad1::7pzk4-1796026357641-e7801cff21a4"
+      },
+      {
+        "label": "lenient_spur_module_12",
+        "method": "POST",
+        "path": "/api/service-discovery/search",
+        "request": {
+          "contract_version": "1.0",
+          "request_id": "r1-0bdd5210-d6fb-4e17-a7d8-f8f3164eee73",
+          "consumer_id": "mdc-r1-recovery-verification",
+          "service_category": "precision_gears",
+          "part_family": "gear",
+          "part_type": "spur_gear",
+          "requirements": {
+            "part_family_specifications": {
+              "module": {
+                "exact": 12
+              }
+            }
+          },
+          "match_policy": {
+            "discovery_mode": "lenient"
+          }
+        },
+        "expected": {
+          "http": 200,
+          "offerings": []
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "count": 0,
+          "offerings": [],
+          "results": [],
+          "hasFallbackWarning": false
+        },
+        "pass": true,
+        "ms": 1067,
+        "vercelRequestId": "arn1::iad1::kldtg-1796026358881-3eacc311a0b1"
+      },
+      {
+        "label": "lenient_roller",
+        "method": "POST",
+        "path": "/api/service-discovery/search",
+        "request": {
+          "contract_version": "1.0",
+          "request_id": "r1-12499751-0b6e-4a96-a170-ee8edaf33011",
+          "consumer_id": "mdc-r1-recovery-verification",
+          "service_category": "precision_metal_parts",
+          "part_family": "metal_part",
+          "part_type": "roller",
+          "requirements": {},
+          "match_policy": {
+            "discovery_mode": "lenient"
+          }
+        },
+        "expected": {
+          "http": 200,
+          "offerings": [
+            "mdc_stage1b_accept_20261126_a_metal"
+          ]
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "count": 1,
+          "offerings": [
+            "mdc_stage1b_accept_20261126_a_metal"
+          ],
+          "results": [
+            {
+              "offeringId": "mdc_stage1b_accept_20261126_a_metal",
+              "providerId": "mdc_stage1b_accept_20261126_a",
+              "status": "full_match",
+              "score": 1,
+              "unresolved": []
+            }
+          ],
+          "hasFallbackWarning": false
+        },
+        "pass": true,
+        "ms": 1243,
+        "vercelRequestId": "arn1::iad1::fw689-1796026359946-7baf8733006c"
+      },
+      {
+        "label": "strict_unconfirmed_generic_steel",
+        "method": "POST",
+        "path": "/api/service-discovery/search",
+        "request": {
+          "contract_version": "1.0",
+          "request_id": "r1-e2807415-5eb3-4e66-b70d-0eedce91ed08",
+          "consumer_id": "mdc-r1-recovery-verification",
+          "service_category": "precision_gears",
+          "part_family": "gear",
+          "part_type": "spur_gear",
+          "requirements": {
+            "generic_requirements": {
+              "materials": [
+                "steel"
+              ]
+            }
+          },
+          "match_policy": {
+            "discovery_mode": "strict"
+          }
+        },
+        "expected": {
+          "http": 200,
+          "offerings": []
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "count": 0,
+          "offerings": [],
+          "results": [],
+          "hasFallbackWarning": false
+        },
+        "pass": true,
+        "ms": 1006,
+        "vercelRequestId": "arn1::iad1::642zh-1796026361193-d74bbc65447f"
+      },
+      {
+        "label": "lenient_material_alternatives",
+        "method": "POST",
+        "path": "/api/service-discovery/search",
+        "request": {
+          "contract_version": "1.0",
+          "request_id": "r1-a02dbea3-466e-4dbd-a52a-98ac993be5e6",
+          "consumer_id": "mdc-r1-recovery-verification",
+          "service_category": "precision_gears",
+          "part_family": "gear",
+          "part_type": "spur_gear",
+          "requirements": {
+            "generic_requirements": {
+              "materials": [
+                "steel",
+                "titanium"
+              ]
+            }
+          },
+          "match_policy": {
+            "discovery_mode": "lenient"
+          }
+        },
+        "expected": {
+          "http": 200,
+          "offerings": [
+            "tasowheel_precision_gears",
+            "precipart_precision_gears"
+          ]
+        },
+        "actual": {
+          "http": 200,
+          "contract": "1.0",
+          "count": 2,
+          "offerings": [
+            "precipart_precision_gears",
+            "tasowheel_precision_gears"
+          ],
+          "results": [
+            {
+              "offeringId": "precipart_precision_gears",
+              "providerId": "precipart",
+              "status": "partial_match",
+              "score": 0,
+              "unresolved": [
+                {
+                  "field": "materials",
+                  "requested": [
+                    "steel"
+                  ]
+                },
+                {
+                  "field": "materials",
+                  "requested": [
+                    "titanium"
+                  ]
+                }
+              ]
+            },
+            {
+              "offeringId": "tasowheel_precision_gears",
+              "providerId": "tasowheel",
+              "status": "full_match",
+              "score": 1,
+              "unresolved": [
+                {
+                  "field": "materials",
+                  "requested": [
+                    "titanium"
+                  ]
+                }
+              ]
+            }
+          ],
+          "hasFallbackWarning": false
+        },
+        "pass": true,
+        "ms": 1150,
+        "vercelRequestId": "arn1::iad1::fw689-1796026362195-a8fd25e23336"
+      }
+    ]
+  },
+  "productionArchive": {
+    "archiveSHA256": "354f6af20dcbdd89a26a2e582e9e75343f6154aac26ddd58e76d3bd78572f210",
+    "uploadedFileCount": 201,
+    "verified": true
+  },
+  "productionStaging": false,
+  "stableAliasMoved": false
+}

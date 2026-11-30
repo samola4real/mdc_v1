@@ -1,6 +1,6 @@
 # Task 16F-R1 · Cloudflare and Vercel recovery
 
-**PARTIALLY RECOVERED · 30 November 2026.** The validation Fuseki container, restricted route filter and replacement Cloudflare Quick Tunnel are working. The two existing Vercel deployments still return HTTP 503 for discovery. Preview staging requires a signed-in Vercel CLI session for `mdc19`.
+**PARTIALLY RECOVERED · 30 November 2026.** The replacement tunnel and authoritative discovery work on the new protected Preview. That Preview failed the exact provider and offering read gate. Production staging stopped before deployment. The stable Task 15 alias remains on its original deployment and still returns HTTP 503 for discovery.
 
 ## Incident and local recovery
 
@@ -34,7 +34,7 @@ The release records identify the expired Quick Tunnel as the origin of both depl
 | `SERVICE_DISCOVERY_FUSEKI_QUERY_ENDPOINT` | `/mdc_validation/sparql` |
 | `SERVICE_DISCOVERY_FUSEKI_GRAPH_STORE_ENDPOINT` | `/mdc_validation/data?default` |
 
-## API and runtime evidence
+## Original deployment checks
 
 The read-only tests ran at 09:59 EET. Preview calls used existing Vercel protection access. Stable calls used a clean client without authentication, actor, bypass or cookie headers. Production kept six certifications and Preview kept eight. Exact reads checked all three active providers, all five offerings and strong ETags. The prior deployments failed closed on every valid discovery request while the tunnel binding remained stale. Sanitized Vercel runtime records cover the same calls. [Stable request matrix](assets/16f-cloudflare-vercel-recovery/stable-before.json) · [Preview request matrix](assets/16f-cloudflare-vercel-recovery/preview-before.json) · [Sanitized runtime evidence](assets/16f-cloudflare-vercel-recovery/runtime-before.json)
 
@@ -51,10 +51,30 @@ The read-only tests ran at 09:59 EET. Preview calls used existing Vercel protect
 | Lenient mode | Strict Task 15 rejects the option. Stage A Steel/Titanium retains both hard-eligible gears. | 400 as expected | 503 |
 | Deprecated demo health | HTTP 404 | 404 | 404 |
 
-The database/Fuseki revision was verified independently. A new Preview runtime proof, staged production proof and stable retest are pending. The existing synchronization, auth, publication and concurrency profiles remain deployed. No project-wide variables, deployment protection settings, application source, `main`, shared Postgres records, RDF data or frontend deployment changed. The Task 16F Stage B functionality and shared spline/certification changes remain outside this recovery.
+## Resumed Preview verification
 
-## Remaining gate and rollback
+`vercel whoami` succeeded, and CLI 48.9.2 resolved `mdc19/maasai-mdc-v1` to the expected project ID. At 10:09 EET, the existing replacement tunnel returned 200 with the same revision. The independent Neon row fingerprints and both RDF graph fingerprints matched the preflight, including the 731-triple industrial graph. Graph Store authentication and the restricted HTTPS routes passed again. [Resumed infrastructure evidence](assets/16f-cloudflare-vercel-recovery/infrastructure-resumed.json)
 
-The installed Vercel CLI 48.9.2 returned `No existing credentials found` on repeated `vercel whoami` checks. The Vercel connector can inspect deployments and logs, but its deployment creation tool exposes no runtime environment override field. The supported Task 15 CLI `deploy --env` route is required for scoped overrides. Run `vercel login` locally with an account that can deploy to `mdc19`. The existing Preview access credential is usable for HTTP verification.
+The replacement Preview `dpl_4SggQHVtmxyw4FfHis8bb2hE7bBu` reached Ready in `iad1` with zero aliases. All 204 uploaded source paths and content digests matched the accepted Stage A deployment. Anonymous health was rejected with 401. Health and filters worked with the existing Vercel protection authorization. The projected 837-triple graph and the PostgreSQL watermark still produced the same revision. [Protected Preview](https://maasai-mdc-v1-7w6nh7bfj-mdc19.vercel.app/api/health) · [Source and request evidence](assets/16f-cloudflare-vercel-recovery/preview-recovery-attempt.json)
 
-Resume by rechecking tunnel reachability, deploying the protected Stage A Preview and collecting its revision proof. Stage the exact Task 15 archive with `--prod --skip-domain` only after the Preview passes. Promote the tested production candidate only after the required read and runtime gates, then recheck both stable aliases and the anonymous API. The rollback point is still Ready. After a future promotion, `vercel rollback dpl_AdG2ZD9Lhic25LQ4E6rf7YJLgsPF --scope mdc19` restores that deployment's alias mapping. Its expired endpoint binding would still need recovery. [Vercel deploy](https://vercel.com/docs/cli/deploy) · [Vercel rollback](https://vercel.com/docs/cli/rollback)
+| Gate | Expected | Actual |
+| --- | --- | --- |
+| Health and filters | Contract 1.0 and eight certifications | HTTP 200 for both |
+| Three providers and five offerings | HTTP 200 with strong ETags | All eight returned 503 `trusted_lifecycle_auth_unavailable` |
+| Exact Spur module 1 in strict and lenient mode | Tasowheel and Precipart | HTTP 200 in both modes, both offerings returned |
+| Exact Spur module 4 in both modes | Tasowheel | HTTP 200 in both modes, Tasowheel only |
+| Exact Spur module 12 in both modes | Zero | HTTP 200 in both modes, zero |
+| Roller in both modes | `mdc_stage1b_accept_20261126_a_metal` | HTTP 200 in both modes, expected offering returned |
+| Strict generic Steel | Zero eligible | HTTP 200, zero |
+| Lenient Steel and Titanium | Both hard-eligible gears, with Titanium unconfirmed for Tasowheel | HTTP 200, both gears returned with expected evidence |
+| Deprecated demo health | 404 | 404 |
+
+Ten private runtime proof entries matched the independently observed revision `7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4`. The entries confirmed both sync flags true, publication, validation and demo false, and successful authoritative revision checks before and after search. None of the successful search responses reported fallback. The original detached endpoint binding still gives the observed fail-closed 503. [Sanitized resumed runtime evidence](assets/16f-cloudflare-vercel-recovery/preview-runtime-verified.json)
+
+## Failed gate and production hold
+
+I set `MDC_PROVIDER_LIFECYCLE_AUTH_REQUIRED=True` in the new Preview when replaying the prior profile. That extra deployment-scoped setting was incorrect. The project Preview value was `False`, and the prior protected deployment returned all eight detail reads with only Vercel protection authorization. The accepted source returns `trusted_lifecycle_auth_unavailable` when lifecycle authentication is required and its service-token binding is absent. This accounts for the replacement Preview's 503s. [Lifecycle security code](../../backend/apps/api/lifecycle_security.py)
+
+The rollout stopped at the Preview gate. No second replacement Preview or Production candidate was created, and both stable aliases still point to the Ready rollback deployment `dpl_AdG2ZD9Lhic25LQ4E6rf7YJLgsPF`. The Task 15 archive was verified locally and remains available. The replacement Preview has only its protected generated URL. Project-wide environment variables, deployment protection settings, the original deployment profiles, application source, catalogue records, RDF data, the frontend and `main` were preserved. The incorrect auth override exists only on the unpromoted Preview candidate.
+
+After the operator resumes the recovery, a fresh protected candidate should inherit the confirmed Stage A bearer-auth behavior and retain Vercel protection, the prior write-disabled profile, concurrency and both sync flags. Rerun exact reads and the discovery matrix before starting Production staging. Use the exact Task 15 archive with `--prod --skip-domain`, verify it before any alias move, and smoke test the stable URL anonymously after promotion. If a future promotion needs rollback, `vercel rollback dpl_AdG2ZD9Lhic25LQ4E6rf7YJLgsPF --scope mdc19` restores the previous deployment's aliases. That deployment still points to the expired tunnel. [Vercel deploy](https://vercel.com/docs/cli/deploy) · [Vercel rollback](https://vercel.com/docs/cli/rollback)

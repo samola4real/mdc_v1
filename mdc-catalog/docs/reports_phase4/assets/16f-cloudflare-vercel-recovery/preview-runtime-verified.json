@@ -1,0 +1,165 @@
+{
+  "deploymentId": "dpl_4SggQHVtmxyw4FfHis8bb2hE7bBu",
+  "proof": [
+    {
+      "timestampUtc": "2026-11-30T08:12:43.252Z",
+      "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+      "sync": true,
+      "auto": true,
+      "publication": false,
+      "validation": false,
+      "demo": false
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:42.115Z",
+      "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+      "sync": true,
+      "auto": true,
+      "publication": false,
+      "validation": false,
+      "demo": false
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:41.104Z",
+      "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+      "sync": true,
+      "auto": true,
+      "publication": false,
+      "validation": false,
+      "demo": false
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:39.857Z",
+      "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+      "sync": true,
+      "auto": true,
+      "publication": false,
+      "validation": false,
+      "demo": false
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:38.798Z",
+      "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+      "sync": true,
+      "auto": true,
+      "publication": false,
+      "validation": false,
+      "demo": false
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:37.558Z",
+      "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+      "sync": true,
+      "auto": true,
+      "publication": false,
+      "validation": false,
+      "demo": false
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:36.027Z",
+      "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+      "sync": true,
+      "auto": true,
+      "publication": false,
+      "validation": false,
+      "demo": false
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:34.964Z",
+      "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+      "sync": true,
+      "auto": true,
+      "publication": false,
+      "validation": false,
+      "demo": false
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:33.888Z",
+      "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+      "sync": true,
+      "auto": true,
+      "publication": false,
+      "validation": false,
+      "demo": false
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:32.687Z",
+      "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+      "sync": true,
+      "auto": true,
+      "publication": false,
+      "validation": false,
+      "demo": false
+    }
+  ],
+  "search": [
+    {
+      "timestampUtc": "2026-11-30T08:12:43.252Z",
+      "path": "/api/service-discovery/search",
+      "http": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:42.115Z",
+      "path": "/api/service-discovery/search",
+      "http": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:41.107Z",
+      "path": "/api/service-discovery/search",
+      "http": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:39.857Z",
+      "path": "/api/service-discovery/search",
+      "http": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:38.799Z",
+      "path": "/api/service-discovery/search",
+      "http": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:37.558Z",
+      "path": "/api/service-discovery/search",
+      "http": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:36.028Z",
+      "path": "/api/service-discovery/search",
+      "http": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:34.964Z",
+      "path": "/api/service-discovery/search",
+      "http": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:33.889Z",
+      "path": "/api/service-discovery/search",
+      "http": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:32.689Z",
+      "path": "/api/service-discovery/search",
+      "http": 200
+    }
+  ],
+  "detail": [
+    {
+      "timestampUtc": "2026-11-30T08:12:30.579Z",
+      "path": "/api/offerings/mdc_stage1b_accept_20261126_a_shaft",
+      "http": 503
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:30.349Z",
+      "path": "/api/offerings/mdc_stage1b_accept_20261126_a_metal",
+      "http": 503
+    },
+    {
+      "timestampUtc": "2026-11-30T08:12:30.171Z",
+      "path": "/api/offerings/precipart_precision_gears",
+      "http": 503
+    }
+  ],
+  "queryFailed": false
+}

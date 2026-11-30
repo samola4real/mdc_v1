@@ -41,8 +41,10 @@
     "acceptedCommit": "ff025fd7b0b9d411cabd7a08f78362767562f6ee",
     "existingDeployment": "dpl_AnNpcrAY9RdN2hmDjfWAq11ricNy",
     "existingState": "READY",
-    "newDeployment": null,
-    "protected": true
+    "newDeployment": "dpl_4SggQHVtmxyw4FfHis8bb2hE7bBu",
+    "protected": true,
+    "newUrl": "maasai-mdc-v1-7w6nh7bfj-mdc19.vercel.app",
+    "newGate": "failed exact reads, authoritative searches passed"
   },
   "production": {
     "acceptedCommit": "c6980293c5de9fd1e9d7449d664be8fa847d3a2e",
@@ -56,7 +58,8 @@
   },
   "cli": {
     "version": "48.9.2",
-    "whoami": "no_credentials_found",
-    "deploymentAction": "blocked before staging Preview"
+    "checkpoint": "login originally unavailable",
+    "resumed": "whoami succeeded; mdc19 project inspect matched",
+    "deploymentAction": "protected Preview ready; Production staging held at failed Preview gate"
   }
 }
