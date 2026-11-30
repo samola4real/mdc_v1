@@ -30,7 +30,7 @@ export const normalizeMdcError = (error) => {
 const request = async (method, path, data, options = {}) => {
     const url = buildMdcUrl(path);
     if (!url.startsWith('/api/mdc/')) {
-        throw { status: null, message: 'Use the local Stage 1 MDC transport.' };
+        throw { status: null, message: 'MDC requests must use the same-origin API.' };
     }
     let token;
     try {

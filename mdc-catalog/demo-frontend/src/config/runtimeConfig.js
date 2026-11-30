@@ -1,4 +1,4 @@
-// The local Stage 1 MDC calls use a same-origin server route.
+// MDC calls use a same-origin server route.
 const defaultConfig = {
     keycloak: {
         enabled: true,

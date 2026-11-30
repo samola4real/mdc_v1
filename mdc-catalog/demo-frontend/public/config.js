@@ -1,5 +1,5 @@
 // Public browser runtime configuration only. Never place lifecycle tokens or
-// other secrets here. Stage 1 MDC uses the local same-origin API.
+// other secrets here. MDC uses the same-origin API.
 window.MAASAI_CONFIG = {
     keycloak: {
         enabled: true,
