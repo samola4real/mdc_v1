@@ -1,0 +1,255 @@
+{
+  "status": "LOCAL DEMO READY / HOSTED BLOCKED (local fallback)",
+  "implementation": "f177882ad0d12abbc11bbde8ed6e40a26d6f426a",
+  "testResults": {
+    "node": "22.15.0",
+    "frontend": {
+      "passed": 98,
+      "failed": 0
+    },
+    "targetedLint": "passed",
+    "productionBuild": {
+      "exit": 0,
+      "compiled": true,
+      "generatedStaticPages": 20
+    }
+  },
+  "backend": {
+    "origin": "https://maasai-mdc-v1.vercel.app",
+    "aliasChecks": [
+      {
+        "alias": "maasai-mdc-v1.vercel.app",
+        "id": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh",
+        "state": "READY",
+        "target": "production"
+      },
+      {
+        "alias": "maasai-mdc-v1-mdc19.vercel.app",
+        "id": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh",
+        "state": "READY",
+        "target": "production"
+      }
+    ]
+  },
+  "hosted": {
+    "deployed": false,
+    "team": "mdc19",
+    "existingProjects": [
+      "maasai-mdc-v1"
+    ],
+    "approvedHostedIdentityPolicyAvailable": false,
+    "checks": [
+      {
+        "redirectUri": "https://maasai-mdc-frontend.vercel.app/demo",
+        "status": 400,
+        "redirectedToSameOrigin": false,
+        "invalidRedirect": true
+      },
+      {
+        "redirectUri": "http://localhost:3003/demo",
+        "status": 302,
+        "redirectedToSameOrigin": true,
+        "recognizedCallbackError": "login_required",
+        "invalidRedirect": false
+      }
+    ]
+  },
+  "browserEvidence": {
+    "at": "2026-11-30T13:02:51.026Z",
+    "completedAt": "2026-11-30T13:03:06.929Z",
+    "localhost": "http://localhost:3003/demo",
+    "passed": true,
+    "errors": [],
+    "captures": [
+      {
+        "file": "consumer-offering.png",
+        "width": 1094,
+        "height": 227
+      },
+      {
+        "file": "admin-dashboard.png",
+        "width": 1131,
+        "height": 810
+      }
+    ],
+    "writeRequests": 0,
+    "directBrowserBackendRequests": 0,
+    "flows": {
+      "provider": {
+        "registered": false,
+        "validationHttp": 200,
+        "manageHttp": 200,
+        "strongProviderEtag": true,
+        "strongOfferingEtag": true,
+        "managedProvider": "mdc_stage1b_accept_20261126_a",
+        "offeringIds": [
+          "mdc_stage1b_accept_20261126_a_metal",
+          "mdc_stage1b_accept_20261126_a_shaft"
+        ],
+        "providerDeletePresent": false
+      },
+      "consumer": {
+        "certificationCodes": [
+          "APQP",
+          "AS9100_D",
+          "ISO13485_2016",
+          "ISO14001_2015",
+          "ISO9001_2015",
+          "ISO_TS_16949_partial",
+          "aerospace_traceability",
+          "full_traceability"
+        ],
+        "visibleCertificationLabels": [
+          "ISO 9001:2015",
+          "ISO 14001:2015",
+          "Partial ISO/TS 16949 implementation",
+          "Advanced Product Quality Planning",
+          "Aerospace traceability",
+          "Full traceability",
+          "ISO 13485:2016",
+          "AS9100 Rev D / EN 9100:2018"
+        ],
+        "strict": {
+          "http": 200,
+          "contract": "1.0",
+          "mode": "strict",
+          "criteria": {
+            "part_family_specifications": {
+              "module": {
+                "exact": 4
+              }
+            },
+            "part_type_specifications": {},
+            "generic_requirements": {}
+          },
+          "offerings": [
+            {
+              "id": "tasowheel_precision_gears",
+              "provider": "tasowheel",
+              "status": "full_match",
+              "matchedFields": [
+                "module"
+              ],
+              "unknown": []
+            }
+          ],
+          "fallback": false
+        },
+        "lenient": {
+          "http": 200,
+          "contract": "1.0",
+          "mode": "lenient",
+          "criteria": {
+            "part_family_specifications": {},
+            "part_type_specifications": {},
+            "generic_requirements": {
+              "materials": [
+                "steel",
+                "titanium"
+              ]
+            }
+          },
+          "offerings": [
+            {
+              "id": "precipart_precision_gears",
+              "provider": "precipart",
+              "status": "partial_match",
+              "matchedFields": [],
+              "unknown": [
+                "steel",
+                "titanium"
+              ]
+            },
+            {
+              "id": "tasowheel_precision_gears",
+              "provider": "tasowheel",
+              "status": "full_match",
+              "matchedFields": [
+                "materials"
+              ],
+              "unknown": [
+                "titanium"
+              ]
+            }
+          ],
+          "fallback": false
+        },
+        "details": {
+          "providerId": "tasowheel",
+          "providerHttp": 200,
+          "offeringId": "tasowheel_precision_gears",
+          "offeringHttp": 200,
+          "strongEtags": true
+        },
+        "pdf": {
+          "filename": "tasowheel_precision_gears.pdf",
+          "bytes": 61283
+        },
+        "consumerAdminGuard": true
+      },
+      "admin": {
+        "healthHttp": 200,
+        "filtersHttp": 200,
+        "metrics": [
+          {
+            "name": "Part families",
+            "value": 3
+          },
+          {
+            "name": "Materials",
+            "value": 6
+          },
+          {
+            "name": "Processes",
+            "value": 15
+          },
+          {
+            "name": "Certifications",
+            "value": 8
+          }
+        ],
+        "protectedProvider": "tasowheel",
+        "lookupHttp": 200,
+        "lookupStrongEtag": true,
+        "offerings": [
+          "tasowheel_precision_gears",
+          "tasowheel_precision_shafts"
+        ],
+        "offeringsHttp": 200,
+        "deleteButtonPresent": false
+      },
+      "relayRestrictions": [
+        {
+          "path": "/api/mdc/health",
+          "method": "GET",
+          "http": 401,
+          "code": "keycloak_token_required"
+        },
+        {
+          "path": "/api/mdc/health",
+          "method": "GET",
+          "http": 401,
+          "code": "invalid_keycloak_token"
+        },
+        {
+          "path": "/api/mdc/health",
+          "method": "GET",
+          "http": 403,
+          "code": "local_mdc_only"
+        },
+        {
+          "path": "/api/mdc/arbitrary",
+          "method": "GET",
+          "http": 404,
+          "code": "mdc_route_not_found"
+        },
+        {
+          "path": "/api/mdc/health",
+          "method": "PUT",
+          "http": 405,
+          "code": "method_not_allowed"
+        }
+      ]
+    }
+  }
+}
