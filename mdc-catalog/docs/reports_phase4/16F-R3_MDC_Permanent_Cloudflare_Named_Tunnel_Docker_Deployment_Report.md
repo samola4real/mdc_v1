@@ -1,6 +1,6 @@
 # Task 16F-R3 · R2 Production promotion and permanent tunnel verification
 
-**READY FOR ALIAS-PROMOTION REVIEW · 30 November 2026.** The existing protected R3 Production candidate passed all 19 read-only acceptance checks across the two verification checkpoints. After the scoped Cloudflare rule, the unchanged Python client and all seven pending discovery checks passed through the permanent hostname. Both stable Production aliases remain on R2.
+**R3 PRODUCTION PROMOTED AND VERIFIED · 30 November 2026.** Both stable Production aliases serve the already verified R3 Task 15 deployment through the permanent Cloudflare tunnel. All nine focused post-promotion checks passed. The catalogue and industrial graph fingerprints stayed unchanged, and R2 remains available as the fallback.
 
 [Public Production health](https://maasai-mdc-v1.vercel.app/api/health) · [R3 prompt](../prompts_phase4/16F-R3_MDC_Permanent_Cloudflare_Named_Tunnel_Docker_Deployment_Prompt.md) · [Accepted R2 report](16F-R2_MDC_Production_Fuseki_Endpoint_Rebinding_and_Service_Discovery_Recovery_Report.md)
 
@@ -157,7 +157,7 @@ The final read-only comparison matched the earlier R3 snapshot of three active p
 
 Both `maasai-mdc-v1.vercel.app` and `maasai-mdc-v1-mdc19.vercel.app` remain on `dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k`. The Quick Tunnel path remains available for R2. The resumed work preserved Preview, project-wide Vercel settings, application and frontend source, `main`, database rows and RDF.
 
-**READY FOR ALIAS-PROMOTION REVIEW.** The R3 candidate remains unaliased pending independent review and separate promotion approval.
+**Candidate acceptance checkpoint.** R3 was unaliased at this stage. Section 11 records the later approved promotion.
 
 ## 9. Follow-up Docker recovery
 
@@ -169,11 +169,11 @@ Permanent HTTPS SPARQL returned 200 with 837 triples and revision `7c79b16dba232
 
 Removed `pedantic_banzai` and `unruffled_kapitsa`, both exited Cloudflare CLI probes with no mounts. The active connector shares their image. Image cleanup was deferred to preserve active dependencies and potentially useful verification images. All volumes were preserved. [Recovery timeline, checks and cleanup inventory](./assets/16f-r3-permanent-cloudflare-docker/container-recovery.json)
 
-**READY FOR ALIAS-PROMOTION REVIEW.** Both stable aliases still point to R2. R3 remains unaliased. This recovery did not restart Docker Desktop or rebuild or redeploy either backend.
+**Recovery checkpoint.** Both stable aliases still pointed to R2 at this stage, and R3 was unaliased. This recovery did not restart Docker Desktop or rebuild or redeploy either backend.
 
 ## 10. Final promotion preflight
 
-**PREFLIGHT PASSED · CUTOVER PENDING WRITE PAUSE.** The approved production candidate `dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it` was Ready and unaliased. The existing acceptance matched the Task 15 artifact and permanent Fuseki endpoint pair. At the focused preflight, both `maasai-mdc-v1.vercel.app` and `maasai-mdc-v1-mdc19.vercel.app` still resolved to Ready R2 deployment `dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k`.
+**PREFLIGHT PASSED.** The approved production candidate `dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it` was Ready and unaliased. The existing acceptance matched the Task 15 artifact and permanent Fuseki endpoint pair. At the focused preflight, both `maasai-mdc-v1.vercel.app` and `maasai-mdc-v1-mdc19.vercel.app` still resolved to Ready R2 deployment `dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k`.
 
 All three validation containers were running with `unless-stopped`. The connector and route filter were healthy. The original validation volume and industrial container were present, and both Windows R2 fallback processes were running. Permanent HTTPS SPARQL returned 200 with 837 triples and the expected catalogue revision. The read-only Neon watermark and validation and industrial fingerprints matched the accepted baseline. Graph Store HEAD returned 401 Basic anonymously and 200 with the retained credential.
 
@@ -182,4 +182,35 @@ All three validation containers were running with `unless-stopped`. The connecto
 | Live R2 primary exact Module 4 | Tasowheel only | 200, `tasowheel_precision_gears` | 3584 | `arn1::iad1::8fh28-1796039974669-cda808e94e12` |
 | Protected R3 candidate exact Module 4 | Tasowheel only | 200, `tasowheel_precision_gears` | 3573 | `arn1::iad1::99b67-1796039974660-639c93fb2f66` |
 
-The remaining cutover gate is the operator's catalogue write pause. The session performed only read-only checks and requested the pause before any alias mutation. Promotion and post-promotion checks are pending. Full Docker Desktop restart recovery remains unverified. The trigger for the earlier stop and the reason the connector stayed stopped remain unknown. Image cleanup remains deferred. [Sanitized focused preflight](./assets/16f-r3-permanent-cloudflare-docker/final-promotion-preflight.json)
+The remaining cutover gate is the operator's catalogue write pause. The session performed only read-only checks and requested the pause before any alias mutation. The operator subsequently confirmed the write pause. Section 11 records the promotion and post-cutover checks. Full Docker Desktop restart recovery remains unverified. The trigger for the earlier stop and the reason the connector stayed stopped remain unknown. Image cleanup remains deferred. [Sanitized focused preflight](./assets/16f-r3-permanent-cloudflare-docker/final-promotion-preflight.json)
+
+## 11. Final Production promotion and verification
+
+**R3 PRODUCTION PROMOTED AND VERIFIED · 30 November 2026.** The operator confirmed the catalogue write pause before the cutover. Vercel CLI 48.9.2 promoted the existing `dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it` deployment between 14:09:38 and 14:09:45 EET. The Task 15 package, permanent Fuseki binding and access settings remained the same. The operation used the accepted deployment ID without rebuilding it.
+
+| Stable alias | Before cutover | After cutover |
+| --- | --- | --- |
+| `maasai-mdc-v1.vercel.app` | `dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k` | `dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it`, Ready |
+| `maasai-mdc-v1-mdc19.vercel.app` | `dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k` | `dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it`, Ready |
+
+The primary alias served the accepted Task 15 contract anonymously. The secondary alias retained its Vercel protection and passed authorized checks. Neither client supplied an MDC bearer or actor credential. [Cutover and request evidence](./assets/16f-r3-permanent-cloudflare-docker/final-production-promotion.json)
+
+| Target | Check | Expected | Actual | Time, ms | Vercel request ID |
+| --- | --- | --- | --- | ---: | --- |
+| Primary, anonymous | Health | 200, contract 1.0 | 200, contract 1.0 | 1977 | `arn1::iad1::l5245-1796040634570-5b5fc3b6ed95` |
+| Primary, anonymous | Catalogue filters | 200, exact six Task 15 choices | 200, six expected choices | 241 | `arn1::iad1::hc4w4-1796040636458-f4efc0041b71` |
+| Primary, anonymous | Exact Module 4 | 200, Tasowheel only | 200, `tasowheel_precision_gears` | 2791 | `arn1::iad1::s4v5s-1796040636645-6d8945a10f51` |
+| Primary, anonymous | Exact Module 1 | 200, Precipart and Tasowheel | 200, `precipart_precision_gears`, `tasowheel_precision_gears` | 1475 | `arn1::iad1::x98td-1796040639433-c2458dced930` |
+| Primary, anonymous | Exact Module 12 | 200, zero offerings | 200, zero offerings | 1517 | `arn1::iad1::pkxsx-1796040640918-42f95317c265` |
+| Secondary, anonymous | Anonymous protection | Vercel protection response | 401, Vercel protection | 152 | `arn1::4klwg-1796040634595-21aa740f275e` |
+| Secondary, Vercel-authorized | Health | 200, contract 1.0 | 200, contract 1.0 | 1913 | `arn1::iad1::vmh8j-1796040634691-02b95a052854` |
+| Secondary, Vercel-authorized | Catalogue filters | 200, exact six Task 15 choices | 200, six expected choices | 170 | `arn1::iad1::4klwg-1796040636559-8cbdc728ddae` |
+| Secondary, Vercel-authorized | Exact Module 4 | 200, Tasowheel only | 200, `tasowheel_precision_gears` | 2637 | `arn1::iad1::4klwg-1796040636730-21dae968fe3e` |
+
+All four discovery searches used the permanent tunnel. The named connector counter advanced from 14 to 30 during the focused window, with four active edge connections before and after. Vercel runtime logs recorded HTTP 200 for all four searches and no unexpected connection, authentication, timeout or server errors. The successful searches carried no fallback warning. Task 15's existing authoritative revision guard remained active.
+
+Pre- and post-cutover PostgreSQL provider, offering, certification and outbox fingerprints matched. The validation graph retained 837 triples and the industrial graph retained 731, with their fingerprints unchanged. The authoritative revision was `7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4`. The operator was advised that the catalogue write pause could end after verification.
+
+R2 `dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k` remains Ready as the fallback. Its Quick Tunnel and Windows route filter processes remained running. The R2 Module 4 preflight passed, and rollback was not needed. Full Docker Desktop restart or reboot recovery remains unverified. The trigger for the earlier coordinated shutdown and the reason the connector stayed stopped remain unknown. Image cleanup remains deferred.
+
+The cutover changed only the two approved Production alias mappings. The application source, project-wide configuration, Preview, catalogue data and `main` were preserved. The live backend retains the accepted Task 15 strict matching behavior.
