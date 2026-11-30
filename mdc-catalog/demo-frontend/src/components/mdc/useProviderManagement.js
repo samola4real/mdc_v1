@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import {
     createOffering, deleteOffering, getOffering, getProvider, listProviderOfferings, updateOffering, updateProvider
 } from '@/services/mdc/provider.service';
-import { isDisposableMdcId, isDisposableOfferingId } from '@/services/mdc/stage1bScope';
+import { isProviderId, isOfferingId } from '@/services/mdc/identity';
 import {
     buildAddedOffering, buildOfferingEdit, buildProviderEdit, editorDirty, offeringEditor, providerEditor
 } from './providerManagementDraft';
@@ -10,7 +10,7 @@ import { emptyRegistrationForm, hasRegistrationDraft } from './providerRegistrat
 import { createRegistrationRequestGuard, safeText } from './providerRegistrationFlow';
 import {
     acceptParentRevision, afterVerifiedOfferingDeletion, canResumeDeletion, clearOfferingDeletion, confirmDeletionText,
-    deletionRequest, exactList, exactOffering, exactProvider, executeManagementWrite, isDisposableOfferingRow,
+    deletionRequest, exactList, exactOffering, exactProvider, executeManagementWrite, isOfferingRowForProvider,
     loadManagementSnapshot, observeManagementTarget, observedWrite, strongEtag, writeRecovery
 } from './providerManagementFlow';
 
@@ -60,10 +60,10 @@ export function useProviderManagement(filters, onRegistrationReadBack, onActionR
     const { provider, offering, add, offeringDeletions } = state;
     const providerId = provider?.resource.data.provider_id;
     const offeringId = offering?.resource.data.offering_id;
-    const manageable = isDisposableMdcId(providerId);
-    const manageableOffering = manageable && isDisposableOfferingId(offeringId, providerId);
-    const providerEditable = manageable && strongEtag(provider.resource.etag);
-    const offeringEditable = manageableOffering && strongEtag(offering.resource.etag);
+    const providerLoaded = isProviderId(providerId);
+    const providerEditable = providerLoaded && strongEtag(provider.resource.etag);
+    const offeringEditable = providerLoaded && isOfferingId(offeringId, providerId)
+        && offering.resource.data.provider_id === providerId && strongEtag(offering.resource.etag);
     const providerChanges = providerEditable ? buildProviderEdit(provider, filters) : null;
     const offeringChanges = offeringEditable ? buildOfferingEdit(offering, filters) : null;
     const newOffering = add && buildAddedOffering(add.draft, provider.resource.data, filters);
@@ -138,7 +138,7 @@ export function useProviderManagement(filters, onRegistrationReadBack, onActionR
     };
 
     const startAdd = () => {
-        if (!manageable || !filters || busy || add || !confirmDiscard(offeringPending, 'add an offering')) return;
+        if (!providerLoaded || !filters || busy || add || !confirmDiscard(offeringPending, 'add an offering')) return;
         setState((current) => ({
             ...current,
             offering: offering && offeringEditor(offering.resource),
@@ -198,7 +198,7 @@ export function useProviderManagement(filters, onRegistrationReadBack, onActionR
         && Object.keys(changes.patch).length > 0 && Object.keys(changes.errors).length === 0;
     const canSaveProvider = Boolean(canSave(provider, providerChanges));
     const canSaveOffering = !offeringDeletions[offeringId] && Boolean(canSave(offering, offeringChanges));
-    const canCreate = Boolean(add && !busy && manageable && filters && !add.recovery
+    const canCreate = Boolean(add && !busy && providerLoaded && filters && !add.recovery
         && !offeringDeletions[newOffering.payload.offering_id]
         && add.duplicateId !== newOffering.payload.offering_id && Object.keys(newOffering.errors).length === 0);
     const saveRequest = (entity) => ({
@@ -241,7 +241,7 @@ export function useProviderManagement(filters, onRegistrationReadBack, onActionR
         || (id === offeringId && offering?.recovery) || add?.recovery?.request.offeringId === id);
     const removeOffering = (id) => {
         const row = state.offerings.find(({ offering_id }) => offering_id === id);
-        if (!isDisposableOfferingRow(providerId, row) || offeringDeleteDisabled(id)) return;
+        if (!isOfferingRowForProvider(providerId, row) || offeringDeleteDisabled(id)) return;
         return run('Checking offering for deletion', async () => {
             if (!confirmDiscard(id === offeringId && offeringPending, 'delete this offering')) return;
             const target = await exactOffering(providerId, id, services);
@@ -314,7 +314,7 @@ export function useProviderManagement(filters, onRegistrationReadBack, onActionR
     };
 
     return {
-        ...state, lookupId, setLookupId, busy, manageable, manageableOffering, providerEditable, offeringEditable,
+        ...state, lookupId, setLookupId, busy, providerEditable, offeringEditable,
         providerChanges, offeringChanges, newOffering, canSaveProvider, canSaveOffering, canCreate,
         acceptRegistration, lookup, chooseOffering, startAdd, cancelAdd, change, saveProvider, saveOffering, addOffering,
         removeOffering, offeringDeleteDisabled, checkOfferingDeletion, resumeOfferingActions,

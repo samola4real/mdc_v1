@@ -1,11 +1,11 @@
-import { isDisposableMdcId, isDisposableOfferingId } from '../../services/mdc/stage1bScope.js';
+import { isProviderId, isOfferingId } from '../../services/mdc/identity.js';
 import { sameValue } from './providerManagementDraft.js';
 import { registrationValidationFeedback, safeText } from './providerRegistrationFlow.js';
 
 export const strongEtag = (value) => typeof value === 'string' && /^"[\x21\x23-\x7e\x80-\xff]+"$/.test(value);
 
-export const isDisposableOfferingRow = (providerId, row) => (
-    isDisposableMdcId(providerId) && isDisposableOfferingId(row?.offering_id, providerId)
+export const isOfferingRowForProvider = (providerId, row) => (
+    providerId !== undefined && isOfferingId(row?.offering_id, providerId)
     && (!row.provider_id || row.provider_id === providerId)
 );
 
@@ -127,8 +127,8 @@ const validationFeedback = (error, request) => registrationValidationFeedback(
 
 export async function executeManagementWrite(request, services) {
     const { operation, providerId, offeringId, payload, etag } = request;
-    if (!isDisposableMdcId(providerId) || (!isProvider(request) && !isDisposableOfferingId(offeringId, providerId))
-        || (operation !== 'create' && !strongEtag(etag))) return { kind: 'blocked', request };
+    if (!isProviderId(providerId) || (!isProvider(request) && !isOfferingId(offeringId, providerId))
+        || (operation === 'create' ? payload?.offering_id !== offeringId : !strongEtag(etag))) return { kind: 'blocked', request };
 
     let response;
     try {

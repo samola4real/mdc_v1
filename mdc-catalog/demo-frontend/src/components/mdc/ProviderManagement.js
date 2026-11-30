@@ -9,7 +9,7 @@ import { Panel } from 'primereact/panel';
 import ProviderActionResult, { DeletionReview } from './ProviderActionResult';
 import ProviderRegistrationFields from './ProviderRegistrationFields';
 import { catalogueLabel, offeringEditor, providerEditor } from './providerManagementDraft';
-import { isDisposableOfferingRow, strongEtag } from './providerManagementFlow';
+import { isOfferingRowForProvider, strongEtag } from './providerManagementFlow';
 
 function OfferingsTable({ model, filters }) {
     const provider = model.provider?.resource.data;
@@ -23,7 +23,7 @@ function OfferingsTable({ model, filters }) {
         parts: values(filters?.partTypes[offering.part_family], offering.supported_part_types, 'part_type'),
         materials: values(filters?.materials, offering.generic_capabilities?.materials, 'material'),
         processes: values(filters?.processes, offering.generic_capabilities?.processes, 'process'),
-        canDelete: isDisposableOfferingRow(provider.provider_id, offering)
+        canDelete: isOfferingRowForProvider(provider.provider_id, offering)
     }));
     return (
         <DataTable value={rows} dataKey="id" paginator={rows.length > 3} rows={3}
@@ -37,7 +37,7 @@ function OfferingsTable({ model, filters }) {
             <Column field="parts" header="Supported part types" />
             <Column field="materials" header="Materials" />
             <Column field="processes" header="Processes" />
-            <Column header="Actions" body={(row) => row.canDelete && (
+            <Column header="Actions" body={(row) => row.canDelete ? (
                 <Button type="button" icon="pi pi-trash" severity="danger" text size="small" tooltip="Delete offering"
                     aria-label={'Delete offering ' + row.offering + ' (' + row.id + ')'}
                     disabled={model.offeringDeleteDisabled(row.id)}
@@ -48,7 +48,7 @@ function OfferingsTable({ model, filters }) {
                         event.stopPropagation();
                         model.removeOffering(row.id);
                     }} />
-            )} />
+            ) : null} />
         </DataTable>
     );
 }
@@ -131,7 +131,7 @@ function SaveButton({ label, enabled, onClick }) {
 }
 
 export default function ProviderManagement({ model, filters, filterError, retryFilters, registrationContext }) {
-    const { provider, offering, add, manageable, busy } = model;
+    const { provider, offering, add, busy } = model;
     const pending = Boolean(busy);
     const rejected = model.result?.kind === 'rejected' ? model.result : null;
     const errorsFor = (entity, changes) => ({
@@ -160,15 +160,12 @@ export default function ProviderManagement({ model, filters, filterError, retryF
                         <InputText id="providerLookup" value={model.lookupId} disabled={pending} onChange={(event) => model.setLookupId(event.target.value)} />
                     </div>
                     <Button type="submit" label="Load provider" icon="pi pi-search" outlined disabled={pending || !model.lookupId.trim()} />
-                    {manageable && !add && (
+                    {providerData && !add && (
                         <Button type="button" label="Add offering" icon="pi pi-plus" outlined disabled={pending || !filters}
                             onClick={model.startAdd} />
                     )}
                 </form>
                 {providerData && <p className="mt-0"><strong>Loaded provider</strong> {providerData.provider_name} ({providerData.provider_id})</p>}
-                {provider && !manageable && (
-                    <Message severity="info" text="This provider is read-only. Changes are available for designated test records only." className="w-full mb-3" />
-                )}
                 <OfferingsTable model={model} filters={filters} />
                 {offeringData && !add && <p className="mt-3 mb-0"><strong>Selected offering</strong> {offeringData.offering_name}</p>}
                 {pending && <div role="status">{busy}…</div>}
@@ -182,7 +179,7 @@ export default function ProviderManagement({ model, filters, filterError, retryF
 
             {provider && (
                 <fieldset disabled={pending} className="mdc-provider-registration flex flex-column gap-4 border-none p-0 m-0" aria-busy={pending}>
-                    {manageable && !model.providerEditable && (
+                    {!model.providerEditable && (
                         <Message severity="warn" text="Load a current provider revision to make edits." />
                     )}
                     <ManagedFields key={providerData.provider_id} entity="provider" form={provider.draft} filters={filters}
@@ -208,7 +205,7 @@ export default function ProviderManagement({ model, filters, filterError, retryF
                     )}
                     {offering && !add && (
                         <>
-                            {model.manageableOffering && !model.offeringEditable && (
+                            {!model.offeringEditable && (
                                 <Message severity="warn" text="Load a current offering revision to make edits." />
                             )}
                             <ManagedFields key={offeringData.offering_id} entity="offering" form={offering.draft} filters={filters}

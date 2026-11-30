@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Button from './MaaSAIButton';
-import { Message } from 'primereact/message';
 import { getCatalogFilters, normalizeCatalogFilters } from '@/services/mdc/catalog.service';
-import { DISPOSABLE_PROVIDER_PREFIX } from '@/services/mdc/stage1bScope';
 import { ProviderActionToast, useProviderActionToast } from './ProviderActionResult';
 import ProviderManagement from './ProviderManagement';
 import ProviderRegistration, { RegistrationOutcome } from './ProviderRegistration';
@@ -64,8 +62,6 @@ export default function ProviderDemoPanel() {
     return (
         <div className="flex flex-column gap-4">
             <ProviderActionToast toast={toast} />
-            <Message severity="info" text={'Registration and changes are available for designated test records only. Provider IDs must start with ' + DISPOSABLE_PROVIDER_PREFIX + '.'}
-                className="w-full justify-content-start" />
             <div className="flex flex-wrap gap-2">
                 <Button label="Register New Provider" icon="pi pi-plus" outlined={mode !== 'register'}
                     disabled={busy} onClick={() => switchMode('register')} />

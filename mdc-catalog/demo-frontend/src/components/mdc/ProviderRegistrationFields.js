@@ -170,7 +170,7 @@ export default function ProviderRegistrationFields({ form, filters, errors, onCh
                     {field('providerName', 'Provider name', { required: true })}
                     {field('providerId', 'Provider ID', {
                         required: true, viewOnly: readOnly || update,
-                        help: 'Start with mdc_stage1b_. Use lowercase letters, digits and single underscores. The ID stays fixed after registration.'
+                        help: 'Use lowercase letters, digits and single underscores. The ID stays fixed after registration.'
                     })}
                     {field('country', 'Country', { required: true })}
                     {field('description', 'Company description', { kind: 'area', width: '' })}

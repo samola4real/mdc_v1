@@ -9,8 +9,8 @@ import {
     loadManagementSnapshot, observeManagementTarget, observedWrite, writeRecovery
 } from '../src/components/mdc/providerManagementFlow.js';
 
-const firstId = 'mdc_stage1b_admin_lookup_a';
-const secondId = 'mdc_stage1b_admin_lookup_b';
+const firstId = 'precision_works';
+const secondId = 'comparison_provider';
 const resource = (id, etag = '"loaded-revision"') => ({
     data: { provider_id: id, provider_name: 'Fixture ' + id, country: 'Finland' }, etag
 });
@@ -61,7 +61,7 @@ test('only the latest exact Admin lookup can populate the summary when reads res
     assert.equal(lookup.isPending(), false);
 });
 
-test('Admin delete eligibility requires the loaded ID, disposable scope and its strong revision', () => {
+test('Admin delete eligibility requires the exact loaded ID and its strong revision', () => {
     assert.equal(canDeleteAdminProvider(resource(firstId), firstId), true);
     assert.equal(canDeleteAdminProvider(resource(firstId), secondId), false);
     assert.equal(canDeleteAdminProvider(null, firstId), false);
@@ -69,7 +69,7 @@ test('Admin delete eligibility requires the loaded ID, disposable scope and its 
         assert.equal(canDeleteAdminProvider(resource(firstId, tag), firstId), false);
     }
     for (const baseline of ['tasowheel', 'precipart']) {
-        assert.equal(canDeleteAdminProvider(resource(baseline), baseline), false);
+        assert.equal(canDeleteAdminProvider(resource(baseline), baseline), true);
     }
 });
 
@@ -159,7 +159,7 @@ test('the Admin view keeps its guard and renders the accepted dashboard blocks w
     assert.doesNotMatch(view, /<pre\b|JSON\.stringify|Health response|Catalogue filter response|search readiness/);
 });
 
-test('View provider reads the exact protected provider and its selected offering and capabilities', async () => {
+test('View provider reads the exact provider and its selected offering and capabilities', async () => {
     const id = 'tasowheel';
     const first = { provider_id: id, offering_id: 'tasowheel_fixture_gear', part_family: 'gear' };
     const second = {
@@ -187,7 +187,7 @@ test('View provider reads the exact protected provider and its selected offering
     assert.equal(snapshot.provider.data.provider_id, id);
     assert.equal(snapshot.offering.data.offering_id, first.offering_id);
     assert.equal(selected.data.family_capabilities.length_mm.max, 330);
-    assert.equal(canDeleteAdminProvider(snapshot.provider, id), false);
+    assert.equal(canDeleteAdminProvider(snapshot.provider, id), true);
     assert.deepEqual(calls, [['provider', id], ['list', id], ['offering', first.offering_id], ['offering', second.offering_id]]);
 });
 

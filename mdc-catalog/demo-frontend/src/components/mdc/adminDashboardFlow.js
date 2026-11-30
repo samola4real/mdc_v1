@@ -1,4 +1,4 @@
-import { isDisposableMdcId } from '../../services/mdc/stage1bScope.js';
+import { isProviderId } from '../../services/mdc/identity.js';
 import { exactProvider, strongEtag } from './providerManagementFlow.js';
 
 export async function readAdminAvailability({ getBackendHealth, getCatalogFilters, normalizeCatalogFilters }) {
@@ -42,5 +42,5 @@ export function createAdminProviderLookup(services) {
 }
 
 export const canDeleteAdminProvider = (provider, id) => (
-    isDisposableMdcId(id) && provider?.data?.provider_id === id && strongEtag(provider.etag)
+    isProviderId(id) && provider?.data?.provider_id === id && strongEtag(provider.etag)
 );

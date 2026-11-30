@@ -14,7 +14,7 @@ export function actionToastMessage(feedback) {
 const rejectionHelp = {
     400: 'Review the highlighted information and correct the rejected fields.',
     401: 'Sign in with MaaSAI Keycloak.',
-    403: 'Check your verified role and the disposable ID scope.',
+    403: 'Check that your signed-in account has permission for this operation.',
     404: 'Load the current record to review its availability.',
     409: 'Choose a different offering ID or load the existing offering to review it.'
 };
@@ -63,7 +63,7 @@ export function registrationFeedback(result) {
         return notice('warn', 'Registration outcome could not be confirmed', registrationReadBack[readBack.kind], receipt);
     }
     const duplicate = {
-        provider_already_exists: 'Load the existing provider or use a different disposable provider ID.',
+        provider_already_exists: 'Load the existing provider or use a different provider ID.',
         offering_already_exists: 'Choose a different offering ID for this provider.'
     };
     return notice('error', 'Registration was rejected',

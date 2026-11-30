@@ -7,13 +7,13 @@ import {
 } from '../src/components/mdc/providerManagementDraft.js';
 import {
     acceptParentRevision, afterVerifiedOfferingDeletion, canResumeDeletion, confirmDeletionText, deletionRequest,
-    exactOffering, executeManagementWrite, isDisposableOfferingRow, loadManagementSnapshot, observeManagementTarget,
+    exactOffering, executeManagementWrite, isOfferingRowForProvider, loadManagementSnapshot, observeManagementTarget,
     observedWrite, strongEtag, writeRecovery
 } from '../src/components/mdc/providerManagementFlow.js';
 import { actionToastMessage, managementFeedback, registrationFeedback } from '../src/components/mdc/providerActionFeedback.js';
 import { emptyRegistrationForm } from '../src/components/mdc/providerRegistrationPayload.js';
 
-const providerId = 'mdc_stage1b_manage_fixture';
+const providerId = 'precision_works';
 const offeringId = providerId + '_roller';
 const alternateId = providerId + '_alternate';
 const family = 'metal_part';
@@ -293,7 +293,7 @@ test('Add offering uses the locked provider identity and the registration offeri
     assert.equal(payload.part_type_capabilities.block.bounding_box_mm.length_mm.max, 120);
     assert.equal(payload.part_type_capabilities.roller.outer_diameter_mm.max, 68);
     assert.equal(payload.custom_capability_fields.tolerance_class_fit, 'H8');
-    assert.ok(buildAddedOffering({ ...form, offeringId: 'mdc_stage1b_other_new' }, provider(), filters).errors.offeringId);
+    assert.ok(buildAddedOffering({ ...form, offeringId: 'other_provider_new' }, provider(), filters).errors.offeringId);
 });
 
 const save = (changes = { offering_name: 'Edited' }) => ({
@@ -306,11 +306,12 @@ const reply = (data = {}, status = 200) => ({ status, data: {
 } });
 const missing = () => { throw { status: 404, code: 'offering_not_found' }; };
 
-test('strong revisions and disposable ownership are required for writes', async () => {
+test('strong revisions and exact offering ownership are required for writes', async () => {
     assert.equal(strongEtag('"old-revision"'), true);
     for (const tag of [null, 'unquoted', 'W/"weak"', '"with spaces"', '"x"\r\n']) assert.equal(strongEtag(tag), false);
     for (const request of [
-        { ...save(), providerId: 'tasowheel' }, { ...save(), offeringId: 'different' }, { ...save(), etag: 'W/"weak"' }
+        { ...save(), providerId: 'tasowheel' }, { ...save(), offeringId: 'different' }, { ...save(), etag: 'W/"weak"' },
+        { ...save(), etag: undefined }, { ...save(), operation: 'create', payload: { offering_id: alternateId } }
     ]) {
         assert.equal((await executeManagementWrite(request, { updateOffering: () => assert.fail('unsafe write') })).kind, 'blocked');
     }
@@ -346,14 +347,16 @@ test('lookup restores only the requested offering and rejects a mismatched provi
     }), /requested provider and offering/);
 });
 
-test('412 retains the submitted patch and a separate read presents the exact latest revision', async () => {
+test('412 and 428 retain the submitted patch for a separate exact-revision read', async () => {
     const request = save();
-    const outcome = await executeManagementWrite(request, {
-        updateOffering: () => { throw { status: 412 }; },
-        getOffering: () => assert.fail('412 requires deliberate review')
-    });
-    assert.equal(outcome.kind, 'conflict');
-    assert.deepEqual(writeRecovery(outcome).request, request);
+    for (const status of [412, 428]) {
+        const outcome = await executeManagementWrite(request, {
+            updateOffering: () => { throw { status }; },
+            getOffering: () => assert.fail('Precondition failure requires deliberate review')
+        });
+        assert.equal(outcome.kind, 'conflict');
+        assert.deepEqual(writeRecovery(outcome).request, request);
+    }
     const latest = await observeManagementTarget(request, { getOffering: async () => resource(offering(), '"next"') });
     assert.equal(latest.resource.etag, '"next"');
     assert.equal(latest.matches, false);
@@ -423,9 +426,9 @@ test('deletion and Add use exact identities and only canonical 404 establishes a
 test('the clicked offering supplies its own current revision and exact deletion confirmation', async () => {
     const selected = offeringEditor(resource(offering(), '"selected-revision"'));
     const alternate = { ...offering(), offering_id: alternateId, offering_name: 'Alternate offering' };
-    assert.equal(isDisposableOfferingRow(providerId, alternate), true);
-    assert.equal(isDisposableOfferingRow(providerId, { ...alternate, provider_id: 'other' }), false);
-    assert.equal(isDisposableOfferingRow('tasowheel', { offering_id: 'tasowheel_precision_gears' }), false);
+    assert.equal(isOfferingRowForProvider(providerId, alternate), true);
+    assert.equal(isOfferingRowForProvider(providerId, { ...alternate, provider_id: 'other' }), false);
+    assert.equal(isOfferingRowForProvider('tasowheel', { offering_id: 'tasowheel_precision_gears' }), true);
     const detail = await exactOffering(providerId, alternateId, {
         getOffering: async (id) => {
             assert.equal(id, alternateId);
@@ -526,14 +529,14 @@ test('event notifications require verified success and keep pending sync, confli
     assert.equal(actionToastMessage(stale).sticky, true);
     const forbidden = managementFeedback({ kind: 'rejected', request, status: 403 });
     assert.equal(forbidden.severity, 'error');
-    assert.match(forbidden.detail, /verified role.*disposable/);
+    assert.match(forbidden.detail, /account has permission/);
 });
 
 test('the Provider offerings table retains its columns and wires actions to the clicked row', () => {
     const view = readFileSync(new URL('../src/components/mdc/ProviderManagement.js', import.meta.url), 'utf8');
     const columns = [...view.matchAll(/<Column\b[^>]*?header="([^"]+)"/g)].map(([, header]) => header);
     assert.deepEqual(columns, ['Provider', 'Offering', 'Service category', 'Part family', 'Supported part types', 'Materials', 'Processes', 'Actions']);
-    assert.match(view, /row\.canDelete &&/);
+    assert.match(view, /row\.canDelete \?[\s\S]*?\) : null/);
     assert.match(view, /aria-label=\{[^}]*row\.id/);
     assert.match(view, /event\.stopPropagation\(\);\s+model\.removeOffering\(row\.id\);/);
     assert.doesNotMatch(view, /Delete provider|Delete records/);

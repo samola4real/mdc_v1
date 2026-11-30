@@ -1,0 +1,57 @@
+{
+  "at": "2026-11-30T14:01:11.083Z",
+  "origin": "http://localhost:3003",
+  "loaded": {
+    "providerText": "Loaded provider Precision Works (precision_works)",
+    "readOnly": true,
+    "actions": [
+      "false",
+      "false"
+    ],
+    "toast": null,
+    "rows": [
+      "Large-module precision gears",
+      "Precision plain and stepped shafts"
+    ]
+  },
+  "selected": {
+    "providerText": "Loaded provider Precision Works (precision_works)",
+    "readOnly": true,
+    "actions": [
+      "false",
+      "false"
+    ],
+    "toast": null,
+    "rows": [
+      "Large-module precision gears",
+      "Precision plain and stepped shafts"
+    ]
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/mdc/providers/precision_works",
+      "http": 200,
+      "strongEtag": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/providers/precision_works/offerings",
+      "http": 200,
+      "strongEtag": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/offerings/precision_works_gears",
+      "http": 200,
+      "strongEtag": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/mdc/offerings/precision_works_shafts",
+      "http": 200,
+      "strongEtag": true
+    }
+  ],
+  "writeRequests": 0
+}

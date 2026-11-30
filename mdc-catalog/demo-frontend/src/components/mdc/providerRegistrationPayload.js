@@ -1,5 +1,5 @@
 import { BOX_PART_TYPES, ROUND_PART_TYPES, buildProviderPreviewPayload, emptyProviderForm } from './providerPayloadBuilder.js';
-import { isDisposableMdcId, isDisposableOfferingId } from '../../services/mdc/stage1bScope.js';
+import { isProviderId, isOfferingId } from '../../services/mdc/identity.js';
 
 export const SUPPORT_STATUSES = [
     { label: 'Confirmed', value: 'confirmed' },
@@ -208,12 +208,12 @@ export function buildRegistrationPayload(form, filters) {
     requiredText(errors, 'offeringName', form.offeringName, 'the offering name', 255);
     if (!providerId) errors.providerId = 'Enter a provider ID.';
     else if (providerId.length > 255) errors.providerId = 'Use at most 255 characters for the provider ID.';
-    else if (!isDisposableMdcId(providerId)) {
-        errors.providerId = 'Use mdc_stage1b_ followed by lowercase letters or numbers in groups separated by single underscores.';
+    else if (!isProviderId(providerId)) {
+        errors.providerId = 'Use lowercase letters or digits in groups separated by single underscores.';
     }
     if (!offeringId) errors.offeringId = 'Enter an offering ID.';
     else if (offeringId.length > 512) errors.offeringId = 'Use at most 512 characters for the offering ID.';
-    else if (!isDisposableOfferingId(offeringId, providerId)) {
+    else if (!isOfferingId(offeringId, providerId)) {
         errors.offeringId = 'Use the complete provider ID followed by an underscore and an offering suffix.';
     }
     const serviceCategory = filters?.serviceCategoryByFamily[form.partFamily] || '';

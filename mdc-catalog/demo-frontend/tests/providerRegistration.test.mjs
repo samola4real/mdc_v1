@@ -10,7 +10,7 @@ import {
     readBackRegistration, registrationPayloadKey, registrationRetryBlocked, submitRegistration, validateRegistration
 } from '../src/components/mdc/providerRegistrationFlow.js';
 import { buildOfferingCreation, buildProviderPatches, emptyProviderForm, hydrateProviderForm } from '../src/components/mdc/providerPayloadBuilder.js';
-import { isDisposableMdcId } from '../src/services/mdc/stage1bScope.js';
+import { isProviderId } from '../src/services/mdc/identity.js';
 
 const options = (...items) => items.map((value) => ({ label: value, value }));
 const filters = {
@@ -22,7 +22,7 @@ const filters = {
     materials: options('steel', 'aluminum'),
     processes: options('machining', 'hobbing')
 };
-const providerId = 'mdc_stage1b_registration_test';
+const providerId = 'new_manufacturing_provider';
 const offeringId = providerId + '_offering';
 const draft = (partFamily = 'metal_part') => ({
     ...emptyRegistrationForm(), providerId, offeringId, providerName: 'Test company', country: 'Finland',
@@ -44,7 +44,7 @@ test('blank registration has no seeded selections and shows only the contractual
     const { errors } = build(blank);
     assert.deepEqual(Object.keys(errors).sort(), ['country', 'offeringId', 'offeringName', 'partFamily', 'providerId', 'providerName']);
     assert.deepEqual(build(draft()).errors, {});
-    assert.match(build({ ...draft(), offeringId: 'mdc_stage1b_another_id' }).errors.offeringId, /complete provider ID/);
+    assert.match(build({ ...draft(), offeringId: 'another_provider_offering' }).errors.offeringId, /complete provider ID/);
 });
 
 test('family changes derive categories, confirm before discard and retain shared capabilities', () => {
@@ -325,7 +325,7 @@ test('duplicate rejection preserves identity and uncertain responses use read-on
     });
     assert.equal(duplicate.kind, 'rejected');
     assert.equal(registrationRetryBlocked(duplicate, payload), true);
-    assert.equal(registrationRetryBlocked(duplicate, { ...payload, provider_id: 'mdc_stage1b_different' }), false);
+    assert.equal(registrationRetryBlocked(duplicate, { ...payload, provider_id: 'different_provider' }), false);
     let posts = 0;
     const postCommit = await submitRegistration(payload, validation, {
         ...reads, registerProvider: async () => { posts++; throw { status: 503, publicationId: 'pending-receipt' }; }
@@ -359,7 +359,7 @@ test('the request guard suppresses concurrent submissions and releases after com
     assert.equal(await once(async () => 'next'), 'next');
 });
 
-test('legacy update and add preserve opaque extensions and retain the baseline read-only guard', () => {
+test('legacy update and add preserve opaque extensions and accept existing catalogue identities', () => {
     const { payload } = build({
         ...draft(), otherCertifications: [row(1, 'Test certificate')],
         familyDetails: { tolerance: '0.05 mm', qualityToleranceStandard: 'ISO 286', toleranceClassFit: 'H7' },
@@ -392,8 +392,8 @@ test('legacy update and add preserve opaque extensions and retain the baseline r
     assert.equal(add.offering_id, offeringId);
     assert.equal(add.support_status, 'candidate_requiring_confirmation');
     assert.equal(add.supported_part_types[0].support_status, 'candidate_requiring_confirmation');
-    assert.equal(isDisposableMdcId('tasowheel'), false);
-    assert.equal(isDisposableMdcId('precipart'), false);
+    assert.equal(isProviderId('tasowheel'), true);
+    assert.equal(isProviderId('precipart'), true);
 });
 
 test('registration and the shared Update/Add view do not mount the advanced payload panel', () => {

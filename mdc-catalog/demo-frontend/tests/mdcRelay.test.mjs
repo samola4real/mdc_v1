@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { exportJWK, generateKeyPair, SignJWT } from 'jose';
-import route, { allowsDisposableWrite, resolveEndpoint, verifyAccessRoles } from '../src/pages/api/mdc/[...path].js';
+import route, { hasValidWriteIdentity, resolveEndpoint, verifyAccessRoles } from '../src/pages/api/mdc/[...path].js';
 import { exactOffering, loadManagementSnapshot, strongEtag } from '../src/components/mdc/providerManagementFlow.js';
 import { readBackRegistration } from '../src/components/mdc/providerRegistrationFlow.js';
 import { formatSuitability } from '../src/components/mdc/searchResultFormatters.js';
@@ -9,10 +9,10 @@ import {
     buildProviderPatches, buildProviderPreviewPayload, emptyProviderForm, hydrateProviderForm
 } from '../src/components/mdc/providerPayloadBuilder.js';
 
-const providerId = 'mdc_stage1b_test';
+const providerId = 'precision_works';
 const offeringId = providerId + '_primary';
 const issuer = 'https://login.maasai-srv.cigip.upv.es/realms/MAASAI';
-const audience = 'offline-stage1b-test';
+const audience = 'offline-mdc-relay-test';
 const provider = {
     provider_id: providerId, provider_name: 'Test provider', country: 'Finland',
     custom_provider_fields: { description: 'Original note', external_reference: 'retained' },
@@ -84,20 +84,20 @@ test('removing a custom field preserves opaque and sibling values', () => {
     assert.deepEqual(changed.custom_offering_fields, { opaque: { facts: [1] }, other: 'keep' });
 });
 
-test('server route and disposable scope deny legacy paths, traversal, mismatched IDs, and real writes', () => {
+test('relay verifies valid identities and rejects malformed routes and mismatched ownership', () => {
     assert.equal(resolveEndpoint(['demo', 'provider-publication', 'state'], 'POST'), null);
     assert.equal(resolveEndpoint(['providers', '../real'], 'PATCH'), null);
     assert.equal(resolveEndpoint(['providers', providerId, 'offerings', 'bad'], 'POST'), null);
-    assert.equal(allowsDisposableWrite(resolveEndpoint(['providers', 'tasowheel'], 'PATCH'), {}), false);
-    assert.equal(allowsDisposableWrite(resolveEndpoint(['offerings', 'precipart_precision_gears'], 'DELETE'), {}), false);
-    assert.equal(allowsDisposableWrite(resolveEndpoint(['providers', providerId, 'offerings'], 'POST'), { offering_id: 'mdc_stage1b_other_thing' }), false);
-    assert.equal(allowsDisposableWrite(resolveEndpoint(['provider-publication'], 'POST'), {
+    assert.equal(hasValidWriteIdentity(resolveEndpoint(['providers', 'tasowheel'], 'PATCH'), {}), true);
+    assert.equal(hasValidWriteIdentity(resolveEndpoint(['offerings', 'precipart_precision_gears'], 'DELETE'), {}), true);
+    assert.equal(hasValidWriteIdentity(resolveEndpoint(['providers', providerId, 'offerings'], 'POST'), { offering_id: 'other_company_thing' }), false);
+    assert.equal(hasValidWriteIdentity(resolveEndpoint(['provider-publication'], 'POST'), {
         provider_id: providerId, offerings: [{ offering_id: offeringId }]
     }), true);
 });
 
 const { privateKey, publicKey } = await generateKeyPair('RS256');
-const kid = 'stage1b-offline-test';
+const kid = 'mdc-relay-offline-test';
 const fixture = (claims = {}, options = {}) => {
     const token = new SignJWT({
         azp: 'myClient', typ: 'Bearer',
@@ -190,8 +190,8 @@ test('offline transport preserves exact ETag and receipt, strips identity header
     assert.equal((await invoke({ method: 'PATCH', path, authorization: 'Bearer ' + consumer })).statusCode, 403);
     const authorization = 'Bearer ' + await fixture();
     assert.equal((await invoke({
-        method: 'PATCH', path: ['providers', 'tasowheel'], body: {}, authorization
-    })).statusCode, 403);
+        method: 'PATCH', path: ['providers', 'invalid--id'], body: {}, authorization
+    })).statusCode, 404);
     assert.equal(upstream.length, 0);
     const reply = await invoke({ method: 'PATCH', path, body: { provider_name: 'Updated' }, authorization,
         extraHeaders: { 'if-match': tag, 'x-mdc-actor-id': 'browser-actor',
@@ -295,7 +295,7 @@ test('signed strict and lenient discovery use the same fixed Production origin',
     }
 });
 
-test('offline relay requires signed Admin for provider deletion and retains disposable scope for every role', async (t) => {
+test('offline relay permits provider deletion only for a signed Admin across valid catalogue identities', async (t) => {
     const jwk = { ...await exportJWK(publicKey), kid, alg: 'RS256' };
     const config = { MDC_KEYCLOAK_AUDIENCE: audience, MDC_KEYCLOAK_ROLE_SOURCE: 'client', MDC_VERCEL_PROTECTION_BYPASS: 'offline-fixture-only' };
     const previous = Object.keys(config).map((key) => [key, process.env[key]]);
@@ -328,17 +328,15 @@ test('offline relay requires signed Admin for provider deletion and retains disp
         assert.equal(reply.statusCode, 403);
         assert.equal(reply.data.error.code, 'mdc_role_forbidden');
     }
-    for (const path of [['providers', 'tasowheel'], ['providers', 'precipart'], ['offerings', 'tasowheel_precision_gears']]) {
-        const reply = await remove(path, admin);
-        assert.equal(reply.statusCode, 403);
-        assert.equal(reply.data.error.code, 'disposable_identity_required');
-    }
+    const baselinePaths = [['providers', 'tasowheel'], ['providers', 'precipart'], ['offerings', 'tasowheel_precision_gears']];
+    assert.equal((await remove(['providers', 'invalid__id'], admin)).statusCode, 404);
     assert.equal(forwarded.length, 0);
+    for (const path of baselinePaths) assert.equal((await remove(path, admin)).statusCode, 200);
     assert.equal((await remove(providerPath, admin)).statusCode, 200);
     assert.equal((await remove(offeringPath, provider)).statusCode, 200);
     assert.equal((await remove(offeringPath, admin)).statusCode, 200);
     const production = 'https://maasai-mdc-v1.vercel.app/api/';
-    assert.deepEqual(forwarded, [providerPath, offeringPath, offeringPath].map((path) => ({
+    assert.deepEqual(forwarded, [...baselinePaths, providerPath, offeringPath, offeringPath].map((path) => ({
         url: production + path.join('/'), method: 'DELETE', etag: tag
     })));
 });
@@ -452,4 +450,55 @@ test('offline default relay verifies session before forwarding and fails closed 
     userInfoStatus = 503;
     assert.equal((await invoke(health)).statusCode, 503);
     assert.equal(forwarded.length, 1);
+});
+
+test('catalogue identity lengths and format are neutral across current and historical records', async () => {
+    const { isProviderId, isOfferingId } = await import('../src/services/mdc/identity.js');
+    for (const id of ['precision_works', 'tasowheel', 'precipart', 'mdc_stage1b_previous_provider', 'a', 'a'.repeat(255)]) {
+        assert.equal(isProviderId(id), true);
+        assert.equal(isOfferingId(id + '_gears', id), true);
+    }
+    for (const id of [null, '', 'Uppercase', 'with-dash', 'two__underscores', '_start', 'end_', 'a\n', 'a'.repeat(256)]) {
+        assert.equal(isProviderId(id), false);
+        assert.equal(isOfferingId('precision_works_gears', id ?? ''), false);
+    }
+    assert.equal(isOfferingId('a_' + 'b'.repeat(510), 'a'), true);
+    assert.equal(isOfferingId('a_' + 'b'.repeat(511), 'a'), false);
+    assert.equal(isOfferingId('tasowheel_precision_gears', 'precision_works'), false);
+});
+
+test('mock registration, validation and adding an offering use the canonical routes and reject cross-owner IDs', async (t) => {
+    const jwk = { ...await exportJWK(publicKey), kid, alg: 'RS256' };
+    const config = { MDC_KEYCLOAK_AUDIENCE: audience, MDC_KEYCLOAK_ROLE_SOURCE: 'client' };
+    const previous = Object.keys(config).map((key) => [key, process.env[key]]);
+    t.after(() => previous.forEach(([key, value]) => {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+    }));
+    Object.assign(process.env, config);
+    const upstream = [];
+    t.mock.method(globalThis, 'fetch', async (url, options) => {
+        if (String(url) === issuer + '/protocol/openid-connect/certs') return Response.json({ keys: [jwk] });
+        upstream.push({ url, headers: options.headers });
+        return Response.json({ contract_version: '1.0' }, { status: String(url).endsWith('/validation') ? 200 : 201 });
+    });
+    const authorization = 'Bearer ' + await fixture();
+    const provider_id = 'new_manufacturing_provider';
+    const body = { provider_id, offerings: [{ offering_id: provider_id + '_gears' }] };
+    const post = (path, payload) => invoke({ method: 'POST', path, authorization, body: payload });
+    assert.equal((await post(['provider-publication', 'validation'], body)).statusCode, 200);
+    assert.equal((await post(['provider-publication'], body)).statusCode, 201);
+    assert.equal((await post(['provider-publication'], { ...body, provider_id: 'INVALID' })).statusCode, 400);
+    const add = ['providers', 'precipart', 'offerings'];
+    assert.equal((await post(add, { offering_id: 'precision_works_gears' })).data.error.code, 'invalid_lifecycle_identity');
+    assert.equal((await post(add, { offering_id: 'precipart_another_gear' })).statusCode, 201);
+    assert.equal((await post(add, { offering_name: 'Server-assigned ID scenario' })).statusCode, 201);
+    assert.equal(upstream.length, 4);
+    for (const { url, headers } of upstream) {
+        assert.equal(new URL(url).origin, 'https://maasai-mdc-v1.vercel.app');
+        const outgoing = new Headers(headers);
+        assert.equal(outgoing.has('authorization'), false);
+        assert.equal(outgoing.has('cookie'), false);
+        assert.equal(outgoing.has('x-vercel-protection-bypass'), false);
+    }
 });

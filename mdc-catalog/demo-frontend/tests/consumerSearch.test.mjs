@@ -260,7 +260,7 @@ test('active Consumer and shared catalogue screens omit development copy and dia
         'pages/demo/index.js', 'pages/demo/provider.js', 'pages/demo/consumer-search.js'];
     for (const screen of screens) {
         const source = readFileSync(new URL('../src/' + screen, import.meta.url), 'utf8');
-        assert.doesNotMatch(source, /MDC Demo Console|Demo Admin|demo role|local vocabulary|Stage 1B demo|MDC Preview|Request payload preview|Advanced\/debug|Backend error details|Match score/i, screen);
+        assert.doesNotMatch(source, /MDC Demo Console|Demo Admin|demo role|local vocabulary|MDC Preview|Request payload preview|Advanced\/debug|Backend error details|Match score/i, screen);
         if (consumer.includes(screen)) assert.doesNotMatch(source, /<pre\b|SearchPayloadPreview|JSON\.stringify/, screen);
     }
 });

@@ -1,7 +1,7 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { getDefaultRuntimeConfig } from '../../../config/runtimeConfig.js';
 import { normalizeDemoRoles } from '../../../components/mdc/demoAuth.js';
-import { isDisposableMdcId, isDisposableOfferingId } from '../../../services/mdc/stage1bScope.js';
+import { isProviderId, isOfferingId } from '../../../services/mdc/identity.js';
 
 const mdcOrigin = 'https://maasai-mdc-v1.vercel.app';
 const { realmUrl: issuer, clientId } = getDefaultRuntimeConfig().keycloak;
@@ -40,17 +40,20 @@ export const resolveEndpoint = (segments, method) => {
     let roles = providerRoles;
     if (method === 'GET' && (resource === 'provider' || resource === 'offering')) roles = demoRoles;
     if (method === 'DELETE' && resource === 'provider') roles = ['admin'];
-    return { path, id, resource, methods: lifecycleMethods[resource], roles, write: method !== 'GET' };
+    const validId = resource === 'offering' ? isOfferingId(id) : isProviderId(id);
+    return validId ? { path, id, resource, methods: lifecycleMethods[resource], roles, write: method !== 'GET' } : null;
 };
 
-export const allowsDisposableWrite = (route, body) => {
+export const hasValidWriteIdentity = (route, body) => {
     if (route.path === 'provider-publication') {
-        return isDisposableMdcId(body?.provider_id) && Array.isArray(body.offerings)
+        return isProviderId(body?.provider_id) && Array.isArray(body.offerings)
             && body.offerings.length > 0
-            && body.offerings.every((offering) => isDisposableOfferingId(offering?.offering_id, body.provider_id));
+            && body.offerings.every((offering) => isOfferingId(offering?.offering_id, body.provider_id));
     }
-    if (route.resource === 'offerings') return isDisposableOfferingId(body?.offering_id, route.id);
-    return route.resource === 'offering' ? isDisposableOfferingId(route.id) : isDisposableMdcId(route.id);
+    if (route.resource === 'offerings') {
+        return isProviderId(route.id) && (body?.offering_id === undefined || isOfferingId(body.offering_id, route.id));
+    }
+    return route.resource === 'offering' ? isOfferingId(route.id) : isProviderId(route.id);
 };
 
 const confirmKeycloakSession = async (token, subject) => {
@@ -106,7 +109,7 @@ const localRequest = (req) => {
         && (!req.headers.origin || req.headers.origin === 'http://' + host);
 };
 
-export default async function stage1bMdc(req, res) {
+export default async function mdcRelay(req, res) {
     res.setHeader('Cache-Control', 'no-store');
     if (!localRequest(req)) return fail(res, 403, 'local_mdc_only', 'This demo API is available on loopback only.');
 
@@ -139,8 +142,8 @@ export default async function stage1bMdc(req, res) {
     if (!endpoint.roles.some((role) => roles.includes(role))) {
         return fail(res, 403, 'mdc_role_forbidden', 'Your verified Keycloak role cannot use this MDC operation.');
     }
-    if (endpoint.write && !allowsDisposableWrite(endpoint, req.body)) {
-        return fail(res, 403, 'disposable_identity_required', 'Writes require Stage 1B disposable provider and offering IDs.');
+    if (endpoint.write && !hasValidWriteIdentity(endpoint, req.body)) {
+        return fail(res, 400, 'invalid_lifecycle_identity', 'Use a valid provider ID and an offering ID that begins with its owning provider ID.');
     }
 
     const conditional = req.headers['if-match'];

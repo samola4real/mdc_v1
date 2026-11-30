@@ -4,7 +4,6 @@ import { InputText } from 'primereact/inputtext';
 import { Message } from 'primereact/message';
 import { Panel } from 'primereact/panel';
 import { deleteProvider, getProvider } from '@/services/mdc/provider.service';
-import { isDisposableMdcId } from '@/services/mdc/stage1bScope';
 import AdminProviderView from './AdminProviderView';
 import ProviderActionResult, { DeletionReview, ProviderActionToast, useProviderActionToast } from './ProviderActionResult';
 import { canDeleteAdminProvider, createAdminProviderLookup } from './adminDashboardFlow';
@@ -29,7 +28,6 @@ export default function AdminProviderDeletion({ filters }) {
     const { provider, recovery, result, loading } = state;
     const id = lookupId.trim();
     const record = provider?.data.provider_id === id ? provider.data : null;
-    const disposable = isDisposableMdcId(record?.provider_id);
     const canDelete = !loading && !recovery && canDeleteAdminProvider(provider, id);
 
     useEffect(() => providerLookup.invalidate, [providerLookup]);
@@ -152,8 +150,7 @@ export default function AdminProviderDeletion({ filters }) {
                 </div>
             )}
             {record && <AdminProviderView providerId={record.provider_id} filters={filters} visible={viewVisible} onHide={() => setViewVisible(false)} />}
-            {record && !disposable && <Message severity="info" text="This provider is read-only. Only designated test records can be deleted." />}
-            {disposable && !strongEtag(provider.etag) && <Message severity="warn" text="Load a current provider revision to delete this provider." />}
+            {record && !strongEtag(provider.etag) && <Message severity="warn" text="Load a current provider revision to delete this provider." />}
             <ProviderActionResult result={result} />
             <DeletionReview recovery={recovery} busy={Boolean(busy)} onCheck={check} onResume={resume} />
         </Panel>
