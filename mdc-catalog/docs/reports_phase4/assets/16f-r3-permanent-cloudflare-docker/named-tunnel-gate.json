@@ -1,0 +1,32 @@
+{
+  "status": "awaiting authorized Cloudflare zone and named connector token",
+  "authorizedCloudflareAccountAccessAvailable": false,
+  "managedHostnameVerified": false,
+  "cloudflareConfigurationPresence": {
+    "namedTokenFileExists": false,
+    "existingCredentialConfigFileExtensions": [],
+    "runtimeFilterSha256": "cf51b0550cbf648fbd1824c8a3ffec3b32889a6f517cadc167a3c3306e5db5f7",
+    "wranglerInstalled": false,
+    "environmentKeyPresence": {
+      "CF_API_TOKEN": false,
+      "TUNNEL_TOKEN": false,
+      "CLOUDFLARE_API_TOKEN": false,
+      "CF_ACCOUNT_ID": false,
+      "CLOUDFLARE_ZONE_ID": false,
+      "CLOUDFLARE_ACCOUNT_ID": false,
+      "CLOUDFLARE_API_KEY": false
+    },
+    "originCertificateExists": false
+  },
+  "securedLocalTokenPath": "C:\\Users\\Elahi\\AppData\\Local\\MaaSAI\\mdc-stage2-fuseki\\named-tunnel\\tunnel-token.txt",
+  "ownerAndSystemOnly": true,
+  "officialConnectorImage": {
+    "supportsReady": true,
+    "supportsTokenFile": true,
+    "version": "cloudflared version 2026.8.3 (built 2026-08-31-10:17 UTC)",
+    "image": "cloudflare/cloudflared@sha256:51c9cefcb4569df44e1ad403ab1d3d8065aa8e84339bcfc6aee75502e1140339"
+  },
+  "dockerConnectorRunning": false,
+  "r3ProductionCandidateCreated": false,
+  "workingR2QuickTunnelPreserved": true
+}

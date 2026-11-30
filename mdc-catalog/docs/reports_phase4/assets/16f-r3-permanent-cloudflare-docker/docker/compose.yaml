@@ -1,0 +1,22 @@
+name: mdc-fuseki-named-tunnel
+services:
+  route-filter:
+    container_name: mdc-fuseki-validation-route-filter
+    build:
+      context: .
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    networks: [validation]
+    healthcheck:
+      test: ["CMD", "node", "/app/healthcheck.cjs"]
+      interval: 30s
+      timeout: 6s
+      retries: 3
+      start_period: 10s
+networks:
+  validation:
+    external: true
+    name: mdc-stage2-validation-tunnel

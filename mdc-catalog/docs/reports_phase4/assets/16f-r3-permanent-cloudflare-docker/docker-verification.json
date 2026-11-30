@@ -1,0 +1,154 @@
+{
+  "network": "mdc-stage2-validation-tunnel",
+  "originalFilterSha256": "cf51b0550cbf648fbd1824c8a3ffec3b32889a6f517cadc167a3c3306e5db5f7",
+  "runningTemplates": {
+    "connectorDependsOnHealthy": "service_healthy",
+    "connectorTokenInMountedFile": true,
+    "filterPortsPublished": false,
+    "connectorInstances": 0,
+    "network": "bridge|mdc-fuseki-validation mdc-fuseki-validation-route-filter ",
+    "containerFilterSha256": "5b6e5dee48a7c5d41abe95641e526f6299dff931ab888ab2f06099036920d570",
+    "connectorPortsPublished": false,
+    "overlayValid": true,
+    "readinessCommand": [
+      "CMD",
+      "cloudflared",
+      "tunnel",
+      "--metrics",
+      "127.0.0.1:2000",
+      "ready"
+    ],
+    "sourceMatch": true,
+    "connectorRestartPolicy": "unless-stopped",
+    "filterRestartPolicy": "unless-stopped"
+  },
+  "restrictedRoutes": {
+    "timestampUtc": "2026-11-30T09:55:30.047Z",
+    "mode": "full",
+    "origin": "http://route-filter:3032",
+    "sparql": {
+      "http": 200,
+      "rows": [
+        {
+          "triples": 837,
+          "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4"
+        }
+      ]
+    },
+    "graphStore": {
+      "anonymous": {
+        "http": 401,
+        "challenge": "basic"
+      },
+      "authenticated": {
+        "http": 200
+      }
+    },
+    "namedGraphs": {
+      "http": 200,
+      "count": 0
+    },
+    "denied": [
+      {
+        "method": "GET",
+        "path": "/",
+        "http": 404
+      },
+      {
+        "method": "GET",
+        "path": "/mdc_validation",
+        "http": 404
+      },
+      {
+        "method": "GET",
+        "path": "/$/server",
+        "http": 404
+      },
+      {
+        "method": "GET",
+        "path": "/$/datasets",
+        "http": 404
+      },
+      {
+        "method": "GET",
+        "path": "/mdc/sparql",
+        "http": 404
+      },
+      {
+        "method": "GET",
+        "path": "/mdc-service-discovery/sparql",
+        "http": 404
+      },
+      {
+        "method": "GET",
+        "path": "/mdc_validation/update",
+        "http": 404
+      },
+      {
+        "method": "GET",
+        "path": "/mdc_validation/data?graph=urn:mdc-r3-check",
+        "http": 404
+      },
+      {
+        "method": "GET",
+        "path": "/mdc_validation/sparql",
+        "http": 404
+      },
+      {
+        "method": "POST",
+        "path": "/mdc_validation/sparql",
+        "contentType": "application/json",
+        "http": 404
+      }
+    ],
+    "pass": true
+  },
+  "isolatedFilterRestart": [
+    {
+      "oldFilterPid": 20468,
+      "kind": "restartMetadata",
+      "fuseki": "0c0377423cb1978de9b8650b8275534bbd70830a39f886dfcab982261f400816|sha256:b1d0c96f19adddef417520184471ac816cf36c6e72936a88ea02b29f4305929a|2026-11-30T07:52:30.431070201Z|mdc_stage2_fuseki_validation_data|{\"3030/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"3031\"}]}|no",
+      "portsPublished": false,
+      "startedAfter": "2026-11-30T09:56:18.385325284Z",
+      "startedBefore": "2026-11-30T09:54:08.916204474Z",
+      "health": "healthy",
+      "containerId": "41b384b296342f948511a881fbeb13d2f2a6fc3821a260fa22ca50f3b3b08176",
+      "quickPid": 36628,
+      "restartPolicy": "unless-stopped"
+    },
+    {
+      "timestampUtc": "2026-11-30T09:56:27.365Z",
+      "mode": "restart",
+      "origin": "http://route-filter:3032",
+      "sparql": {
+        "http": 200,
+        "rows": [
+          {
+            "triples": 837,
+            "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4"
+          }
+        ]
+      },
+      "pass": true
+    }
+  ],
+  "originalFuseki": {
+    "id": "0c0377423cb1978de9b8650b8275534bbd70830a39f886dfcab982261f400816",
+    "image": "sha256:b1d0c96f19adddef417520184471ac816cf36c6e72936a88ea02b29f4305929a",
+    "startedAt": "2026-11-30T07:52:30.431070201Z",
+    "volume": "mdc_stage2_fuseki_validation_data",
+    "hostBinding": "127.0.0.1:3031:3030",
+    "restartPolicy": "no",
+    "stateUnchanged": {
+      "sameContainer": true,
+      "sameImage": true,
+      "sameStartupTime": true,
+      "sameVolume": true,
+      "sameLoopbackBinding": true,
+      "unchangedDb": true,
+      "unchangedGraphs": true
+    }
+  },
+  "dockerDesktopRestartPerformed": false,
+  "namedConnectorRestartPerformed": false
+}
