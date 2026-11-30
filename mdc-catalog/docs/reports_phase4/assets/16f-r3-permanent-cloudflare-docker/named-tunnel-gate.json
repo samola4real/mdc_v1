@@ -1,5 +1,5 @@
 {
-  "status": "candidate discovery blocked by Cloudflare browser-signature denial",
+  "status": "resolved by scoped Cloudflare rule; Python transport and candidate discovery verified",
   "connectorRunning": true,
   "managedHostnameVerified": true,
   "zoneManagementAccess": {
@@ -42,11 +42,46 @@
     ],
     "queryFailed": false
   },
-  "operatorAction": {
+  "workingR2QuickTunnelPreserved": true,
+  "priorOperatorAction": {
     "type": "Cloudflare Configuration Rule",
     "zone": "maasai-mdc.com",
     "setting": "Browser Integrity Check Off",
     "expression": "(http.host eq \"fuseki.maasai-mdc.com\" and (\n  (http.request.method eq \"POST\" and\n   http.request.uri.path eq \"/mdc_validation/sparql\") or\n  (http.request.method in {\"GET\" \"HEAD\" \"PUT\"} and\n   http.request.uri.path eq \"/mdc_validation/data\" and\n   http.request.uri.query eq \"default\")\n))"
   },
-  "workingR2QuickTunnelPreserved": true
+  "activeRule": {
+    "id": "04e6e59814f44978986054c0fd54bfa6",
+    "rulesetId": "6f5c30cd43a544d2adf84b7b1910bbaa",
+    "enabled": true,
+    "zone": "maasai-mdc.com",
+    "setting": "Browser Integrity Check Off for match only",
+    "zoneWideBrowserIntegrityCheck": "ON",
+    "scope": "(http.host eq \"fuseki.maasai-mdc.com\" and (\n  (http.request.method eq \"POST\" and\n   http.request.uri.path eq \"/mdc_validation/sparql\") or\n  (http.request.method in {\"GET\" \"HEAD\" \"PUT\"} and\n   http.request.uri.path eq \"/mdc_validation/data\" and\n   http.request.uri.query eq \"default\")\n))",
+    "configurationVerification": "operator and Cloudflare plugin"
+  },
+  "pythonAfter": {
+    "client": "Task 15 urllib defaults",
+    "http": 200,
+    "cfRay": "a62967951fc9e849-HEL",
+    "rows": [
+      {
+        "triples": 837,
+        "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4"
+      }
+    ],
+    "pass": true
+  },
+  "pythonGraphStoreAfter": {
+    "client": "Task 15 urllib defaults",
+    "anonymous": {
+      "http": 401,
+      "challenge": "basic",
+      "ray": "a6296c3bcc0dbe71-HEL"
+    },
+    "authenticated": {
+      "http": 200,
+      "ray": "a6296c3c5c37f45d-HEL"
+    },
+    "pass": true
+  }
 }
