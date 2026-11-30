@@ -170,7 +170,7 @@ Stage A ends at independent review. The next operator decision is approval of th
 
 ## 7. Stage B meeting-priority release, 30 November 2026
 
-**READY FOR STAGE B PROMOTION REVIEW.** The protected Production candidate is staged and passed all 28 focused checks. Both stable aliases continue to serve accepted R3.
+The protected Production candidate passed all 28 focused checks during staging. Both stable aliases served accepted R3 until the cutover documented below.
 
 | Item | Verified result |
 | --- | --- |
@@ -202,6 +202,22 @@ The 13 valid searches preserved the detailed contract 1.0 evidence and returned 
 
 Read-only Neon checks before and after staging returned identical provider, offering, certification and outbox fingerprints, with three providers, five offerings, 94 events and zero unsettled events. The validation graph held 837 triples at revision `7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4`. The industrial graph held 731 triples. Both graph fingerprints matched before and after. The PostgreSQL watermark and graph revision also matched the accepted R3 baseline.
 
-The shared Demo Metal Works shaft still stores spline module `value: 2`. Stage A verified both shafts at exact module 2 in the corrected isolated catalogue. The shared correction awaits explicit approval or deferral, and a correction would require the confirmed write pause and fresh ETag procedure in §5. Precipart's certificate publication remains deferred. The read-only acceptance left shared data compatible with the retained R3 rollback deployment. Any subsequent rollback decision must account for intervening data changes separately from alias assignment.
+The shared Demo Metal Works shaft still stores spline module `value: 2`. Stage A verified both shafts at exact module 2 in the corrected isolated catalogue. The operator deferred the shared correction for this cutover. A future correction would require the confirmed write pause and fresh ETag procedure in §5. Precipart's certificate publication remains deferred. The read-only acceptance left shared data compatible with the retained R3 rollback deployment. Any subsequent rollback decision must account for intervening data changes separately from alias assignment.
 
-For the frontend, the stable base remains `https://maasai-mdc-v1.vercel.app` and still serves R3. After approved promotion, the same base will serve Stage B with contract `1.0`, strict matching by default, explicit lenient opt-in through `match_policy`, eight certification choices from catalogue filters, and the existing detailed discovery evidence. Frontend hosting, Task 16G and main consolidation remain deferred.
+The stable frontend API base `https://maasai-mdc-v1.vercel.app` serves Stage B after the cutover below with contract `1.0`, strict matching by default, explicit lenient opt-in through `match_policy`, eight certification choices from catalogue filters, and the existing detailed discovery evidence. Frontend hosting, Task 16G and main consolidation remain deferred.
+
+### Production promotion and focused verification
+
+**STAGE B PRODUCTION PROMOTED AND VERIFIED · 30 November 2026.** The operator approved the cutover and confirmed that Provider and Marketplace catalogue writes were paused. Vercel accepted the promotion of the existing Ready deployment `dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh` between 14:30:57 and 14:31:02 EET. Both stable aliases resolved to that ID after promotion. Its original build timestamps matched the staged candidate. R3 `dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it` remained Ready as the immediate rollback target.
+
+| Focused check | Expected | Actual |
+| --- | --- | --- |
+| Stable endpoint health and existing alias protection | Public primary health returns contract 1.0. Secondary rejects anonymous requests and serves authorized requests. | Primary returned 200 anonymously. Secondary returned Vercel 401 anonymously and 200 when authorized. Both 200s carried contract 1.0. |
+| Catalogue filters | Exact eight accepted certification codes | Both aliases returned HTTP 200 with the exact eight-code set. |
+| Default strict gear Module 4 | Tasowheel only | Both aliases returned HTTP 200 with `tasowheel_precision_gears` and full module evidence. |
+| Explicit lenient Steel + Titanium | Tasowheel with Steel evidence and unknown Titanium. Precipart partial with both materials unknown. | Both aliases returned HTTP 200 with the two expected offerings and evidence. |
+| Mandatory certification AND | ISO 9001 + ISO 14001 returns Tasowheel. ISO 9001 + AS9100 D returns zero. | Public API returned HTTP 200 for both, with exactly the expected offering sets. |
+
+The 11 focused requests passed. All six searches returned without fallback warnings. Vercel logs recorded six canonical search 200s and zero unexpected errors. The permanent named connector counter increased from 93 to 117 during the search window with four edge connections. A direct HTTPS SPARQL query then returned HTTP 200, 837 triples and authoritative revision `7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4`.
+
+Read-only PostgreSQL and RDF snapshots matched the staged fingerprints. Neon still held three providers, five offerings and 94 outbox events with zero unsettled. The validation and industrial graphs held 837 and 731 triples respectively. The operator deferred the shared Demo Metal Works spline correction and Precipart certification publication. The Stage B API is live at the public stable URL. [Sanitized cutover evidence](assets/task16f-final-production-release/stage-b/production-promotion.json)

@@ -1,0 +1,263 @@
+{
+  "status": "STAGE B PRODUCTION PROMOTED AND VERIFIED",
+  "operatorAuthorization": {
+    "approved": true,
+    "catalogueWritesPaused": true,
+    "sharedSplineCorrection": "deferred",
+    "precipartCertification": "deferred"
+  },
+  "promotion": {
+    "method": "Vercel promote existing Production deployment",
+    "requestedAt": "2026-11-30T12:30:57.029Z",
+    "acknowledgedAt": "2026-11-30T12:31:02.301Z",
+    "deploymentId": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh",
+    "sourceCommit": "ff025fd7b0b9d411cabd7a08f78362767562f6ee",
+    "aliases": [
+      {
+        "host": "maasai-mdc-v1.vercel.app",
+        "fromDeployment": "dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it",
+        "toDeployment": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh"
+      },
+      {
+        "host": "maasai-mdc-v1-mdc19.vercel.app",
+        "fromDeployment": "dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it",
+        "toDeployment": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh"
+      }
+    ],
+    "originalBuiltAt": "2026-11-30T12:20:17.901Z",
+    "noRebuild": true,
+    "rollbackDeployment": {
+      "query": "dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it",
+      "id": "dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it",
+      "url": "maasai-mdc-v1-3983zl26a-mdc19.vercel.app",
+      "project": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+      "state": "READY",
+      "target": "production",
+      "regions": [
+        "iad1"
+      ],
+      "createdAt": 1796036254468,
+      "ready": 1796036273871,
+      "verifiedReady": true
+    }
+  },
+  "verification": {
+    "at": "2026-11-30T12:32:35.599Z",
+    "completedAt": "2026-11-30T12:32:43.961Z",
+    "checks": [
+      {"origin":"https://maasai-mdc-v1-mdc19.vercel.app","label":"Anonymous protection","route":"/api/health","method":"GET","authorized":false,"expected":{"http":401,"contract":null},"pass":true,"vercelRequestId":"arn1::k4qpb-1796041956013-4fe8783d899a","actual":{"http":401,"contract":null,"errorCode":"401"},"ms":279},
+      {"origin":"https://maasai-mdc-v1-mdc19.vercel.app","label":"Health","route":"/api/health","method":"GET","authorized":true,"expected":{"http":200,"contract":"1.0"},"pass":true,"vercelRequestId":"arn1::iad1::kht6g-1796041956131-7e616859ca82","actual":{"http":200,"contract":"1.0"},"ms":1831},
+      {"origin":"https://maasai-mdc-v1.vercel.app","label":"Health","route":"/api/health","method":"GET","authorized":false,"expected":{"http":200,"contract":"1.0"},"pass":true,"vercelRequestId":"arn1::iad1::jrkst-1796041956015-4bf922631fc9","actual":{"http":200,"contract":"1.0"},"ms":2174},
+      {"origin":"https://maasai-mdc-v1-mdc19.vercel.app","label":"Catalogue filters","route":"/api/catalog/filters","method":"GET","authorized":true,"expected":{"http":200,"contract":"1.0","certifications":["APQP","AS9100_D","ISO13485_2016","ISO14001_2015","ISO9001_2015","ISO_TS_16949_partial","aerospace_traceability","full_traceability"]},"pass":true,"vercelRequestId":"arn1::iad1::zg96d-1796041957916-895c57517f83","actual":{"http":200,"contract":"1.0","certifications":["APQP","AS9100_D","ISO13485_2016","ISO14001_2015","ISO9001_2015","ISO_TS_16949_partial","aerospace_traceability","full_traceability"]},"ms":173},
+      {"origin":"https://maasai-mdc-v1.vercel.app","label":"Catalogue filters","route":"/api/catalog/filters","method":"GET","authorized":false,"expected":{"http":200,"contract":"1.0","certifications":["APQP","AS9100_D","ISO13485_2016","ISO14001_2015","ISO9001_2015","ISO_TS_16949_partial","aerospace_traceability","full_traceability"]},"pass":true,"vercelRequestId":"arn1::iad1::8kf2b-1796041957965-604555064641","actual":{"http":200,"contract":"1.0","certifications":["APQP","AS9100_D","ISO13485_2016","ISO14001_2015","ISO9001_2015","ISO_TS_16949_partial","aerospace_traceability","full_traceability"]},"ms":220},
+      {"origin":"https://maasai-mdc-v1-mdc19.vercel.app","label":"Default strict gear module 4","route":"/api/service-discovery/search","method":"POST","authorized":true,"request":{"contract_version":"1.0","request_id":"stage-b-cutover-29872539-7aa4-45d9-b133-d1655083c9d3","consumer_id":"mdc-stage-b-cutover-verification","service_category":"precision_gears","part_family":"gear","part_type":"spur_gear","requirements":{"part_family_specifications":{"module":{"exact":4}}}},"expected":{"http":200,"contract":"1.0","offeringIds":["tasowheel_precision_gears"],"outcomes":[{"id":"tasowheel_precision_gears","status":"full_match","fields":["module"],"unknown":[]}]},"pass":true,"vercelRequestId":"arn1::iad1::8pkdk-1796041958091-5a388ebbf31c","actual":{"http":200,"contract":"1.0","requestId":"stage-b-cutover-29872539-7aa4-45d9-b133-d1655083c9d3","count":1,"offeringIds":["tasowheel_precision_gears"],"outcomes":[{"id":"tasowheel_precision_gears","status":"full_match","fields":["module"],"unknown":[]}],"fallback":false},"ms":1862},
+      {"origin":"https://maasai-mdc-v1.vercel.app","label":"Default strict gear module 4","route":"/api/service-discovery/search","method":"POST","authorized":false,"request":{"contract_version":"1.0","request_id":"stage-b-cutover-48d60397-b7c8-4106-b920-efeb75088d9d","consumer_id":"mdc-stage-b-cutover-verification","service_category":"precision_gears","part_family":"gear","part_type":"spur_gear","requirements":{"part_family_specifications":{"module":{"exact":4}}}},"expected":{"http":200,"contract":"1.0","offeringIds":["tasowheel_precision_gears"],"outcomes":[{"id":"tasowheel_precision_gears","status":"full_match","fields":["module"],"unknown":[]}]},"pass":true,"vercelRequestId":"arn1::iad1::w6dbz-1796041958139-2179d19e994d","actual":{"http":200,"contract":"1.0","requestId":"stage-b-cutover-48d60397-b7c8-4106-b920-efeb75088d9d","count":1,"offeringIds":["tasowheel_precision_gears"],"outcomes":[{"id":"tasowheel_precision_gears","status":"full_match","fields":["module"],"unknown":[]}],"fallback":false},"ms":1839},
+      {"origin":"https://maasai-mdc-v1-mdc19.vercel.app","label":"Lenient Steel and Titanium","route":"/api/service-discovery/search","method":"POST","authorized":true,"request":{"contract_version":"1.0","request_id":"stage-b-cutover-f94165d3-7633-4d04-9ed4-25c4dae774ae","consumer_id":"mdc-stage-b-cutover-verification","service_category":"precision_gears","part_family":"gear","part_type":"spur_gear","requirements":{"generic_requirements":{"materials":["steel","titanium"]}},"match_policy":{"discovery_mode":"lenient"}},"expected":{"http":200,"contract":"1.0","offeringIds":["precipart_precision_gears","tasowheel_precision_gears"],"outcomes":[{"id":"precipart_precision_gears","status":"partial_match","fields":[],"unknown":["steel","titanium"]},{"id":"tasowheel_precision_gears","status":"full_match","fields":["materials"],"unknown":["titanium"]}]},"pass":true,"vercelRequestId":"arn1::iad1::nlmrm-1796041959964-cb802d781f50","actual":{"http":200,"contract":"1.0","requestId":"stage-b-cutover-f94165d3-7633-4d04-9ed4-25c4dae774ae","count":2,"offeringIds":["precipart_precision_gears","tasowheel_precision_gears"],"outcomes":[{"id":"precipart_precision_gears","status":"partial_match","fields":[],"unknown":["steel","titanium"]},{"id":"tasowheel_precision_gears","status":"full_match","fields":["materials"],"unknown":["titanium"]}],"fallback":false},"ms":1497},
+      {"origin":"https://maasai-mdc-v1.vercel.app","label":"Lenient Steel and Titanium","route":"/api/service-discovery/search","method":"POST","authorized":false,"request":{"contract_version":"1.0","request_id":"stage-b-cutover-60112e6d-bf9d-49ce-abe7-e0a9e488caa6","consumer_id":"mdc-stage-b-cutover-verification","service_category":"precision_gears","part_family":"gear","part_type":"spur_gear","requirements":{"generic_requirements":{"materials":["steel","titanium"]}},"match_policy":{"discovery_mode":"lenient"}},"expected":{"http":200,"contract":"1.0","offeringIds":["precipart_precision_gears","tasowheel_precision_gears"],"outcomes":[{"id":"precipart_precision_gears","status":"partial_match","fields":[],"unknown":["steel","titanium"]},{"id":"tasowheel_precision_gears","status":"full_match","fields":["materials"],"unknown":["titanium"]}]},"pass":true,"vercelRequestId":"arn1::iad1::s9kgk-1796041959978-a905d44298ea","actual":{"http":200,"contract":"1.0","requestId":"stage-b-cutover-60112e6d-bf9d-49ce-abe7-e0a9e488caa6","count":2,"offeringIds":["precipart_precision_gears","tasowheel_precision_gears"],"outcomes":[{"id":"precipart_precision_gears","status":"partial_match","fields":[],"unknown":["steel","titanium"]},{"id":"tasowheel_precision_gears","status":"full_match","fields":["materials"],"unknown":["titanium"]}],"fallback":false},"ms":1772},
+      {"origin":"https://maasai-mdc-v1.vercel.app","label":"Required ISO 9001 and ISO 14001","route":"/api/service-discovery/search","method":"POST","authorized":false,"request":{"contract_version":"1.0","request_id":"stage-b-cutover-89ae4367-a0ca-4ddf-ac04-c1640c7e895f","consumer_id":"mdc-stage-b-cutover-verification","service_category":"precision_gears","part_family":"gear","part_type":"spur_gear","requirements":{"generic_requirements":{"certifications":["ISO9001_2015","ISO14001_2015"]}},"match_policy":{"discovery_mode":"lenient"}},"expected":{"http":200,"contract":"1.0","offeringIds":["tasowheel_precision_gears"],"outcomes":[{"id":"tasowheel_precision_gears","status":"full_match","fields":["certifications"],"unknown":[]}]},"pass":true,"vercelRequestId":"arn1::iad1::zprsv-1796041961750-b25cc7c47bc4","actual":{"http":200,"contract":"1.0","requestId":"stage-b-cutover-89ae4367-a0ca-4ddf-ac04-c1640c7e895f","count":1,"offeringIds":["tasowheel_precision_gears"],"outcomes":[{"id":"tasowheel_precision_gears","status":"full_match","fields":["certifications"],"unknown":[]}],"fallback":false},"ms":1064},
+      {"origin":"https://maasai-mdc-v1.vercel.app","label":"Required ISO 9001 and AS9100","route":"/api/service-discovery/search","method":"POST","authorized":false,"request":{"contract_version":"1.0","request_id":"stage-b-cutover-d3ebadb0-1c23-4637-97af-668739d54b8d","consumer_id":"mdc-stage-b-cutover-verification","service_category":"precision_gears","part_family":"gear","part_type":"spur_gear","requirements":{"generic_requirements":{"certifications":["ISO9001_2015","AS9100_D"]}},"match_policy":{"discovery_mode":"lenient"}},"expected":{"http":200,"contract":"1.0","offeringIds":[],"outcomes":[]},"pass":true,"vercelRequestId":"arn1::iad1::g9rvn-1796041962836-46280b54947d","actual":{"http":200,"contract":"1.0","requestId":"stage-b-cutover-d3ebadb0-1c23-4637-97af-668739d54b8d","count":0,"offeringIds":[],"outcomes":[],"fallback":false},"ms":1288}
+    ],
+    "pass": true
+  },
+  "authoritative": {
+    "namedConnector": {
+      "before": {
+        "at": "2026-11-30T12:32:35.079Z",
+        "totalRequests": 93,
+        "edgeConnections": 4,
+        "http": 200
+      },
+      "after": {
+        "at": "2026-11-30T12:32:46.042Z",
+        "totalRequests": 117,
+        "edgeConnections": 4,
+        "http": 200
+      },
+      "requestDelta": 24,
+      "validDiscoveryRequests": 6
+    },
+    "httpsSparql": {
+      "kind": "permanentEndpoint",
+      "at": "2026-11-30T12:32:46.902Z",
+      "url": "https://fuseki.maasai-mdc.com/mdc_validation/sparql",
+      "http": 200,
+      "ray": "a629e075896cb982-HEL",
+      "rows": [
+        {
+          "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+          "triples": 837
+        }
+      ],
+      "pass": true
+    },
+    "allSuccessfulSearchesNoFallback": true,
+    "runtime": {
+      "start": "2026-11-30T12:32:35.599Z",
+      "end": "2026-11-30T12:32:46.042Z",
+      "isError": false,
+      "entries": [
+        {
+          "at": "2026-11-30T12:32:44.024Z",
+          "method": "POST",
+          "route": "/api/service-discovery/search",
+          "level": "info",
+          "source": "function",
+          "status": 200,
+          "infrastructureError": false
+        },
+        {
+          "at": "2026-11-30T12:32:42.734Z",
+          "method": "POST",
+          "route": "/api/service-discovery/search",
+          "level": "info",
+          "source": "function",
+          "status": 200,
+          "infrastructureError": false
+        },
+        {
+          "at": "2026-11-30T12:32:41.665Z",
+          "method": "POST",
+          "route": "/api/service-discovery/search",
+          "level": "info",
+          "source": "function",
+          "status": 200,
+          "infrastructureError": false
+        },
+        {
+          "at": "2026-11-30T12:32:41.380Z",
+          "method": "POST",
+          "route": "/api/service-discovery/search",
+          "level": "info",
+          "source": "function",
+          "status": 200,
+          "infrastructureError": false
+        },
+        {
+          "at": "2026-11-30T12:32:39.897Z",
+          "method": "POST",
+          "route": "/api/service-discovery/search",
+          "level": "info",
+          "source": "function",
+          "status": 200,
+          "infrastructureError": false
+        },
+        {
+          "at": "2026-11-30T12:32:39.869Z",
+          "method": "POST",
+          "route": "/api/service-discovery/search",
+          "level": "info",
+          "source": "function",
+          "status": 200,
+          "infrastructureError": false
+        },
+        {
+          "at": "2026-11-30T12:32:38.058Z",
+          "method": "GET",
+          "route": "/api/catalog/filters",
+          "level": "info",
+          "source": "function",
+          "status": 200,
+          "infrastructureError": false
+        },
+        {
+          "at": "2026-11-30T12:32:38.002Z",
+          "method": "GET",
+          "route": "/api/catalog/filters",
+          "level": "info",
+          "source": "function",
+          "status": 200,
+          "infrastructureError": false
+        },
+        {
+          "at": "2026-11-30T12:32:37.835Z",
+          "method": "GET",
+          "route": "/api/health",
+          "level": "info",
+          "source": "function",
+          "status": 200,
+          "infrastructureError": false
+        },
+        {
+          "at": "2026-11-30T12:32:37.834Z",
+          "method": "GET",
+          "route": "/api/health",
+          "level": "info",
+          "source": "function",
+          "status": 200,
+          "infrastructureError": false
+        }
+      ],
+      "logSearchHttp200": 6,
+      "unexpectedErrors": 0
+    }
+  },
+  "catalogueIntegrity": {
+    "catalogueMutations": 0,
+    "sameAsStageBBaseline": true,
+    "postgres": {
+      "readOnly": true,
+      "baseline": {
+        "name": "mdc_validation",
+        "read_only": "on",
+        "providers": "3",
+        "offerings": "5",
+        "unsettled_events": "0",
+        "events": "94",
+        "watermark_utc": "2026-11-27T08:33:27.824480",
+        "provider_fingerprint": "27b07262ea1a823d43da74e4deba8bb1",
+        "offering_fingerprint": "fbe3a039edadd812de8c5e68316302e9",
+        "certification_fingerprint": "80358acf0bd562bfe1e3356b9cea38b7",
+        "outbox_fingerprint": "7b8e872ab493658edb7dd25ea169ca13"
+      },
+      "postPromotion": {
+        "name": "mdc_validation",
+        "read_only": "on",
+        "providers": "3",
+        "offerings": "5",
+        "unsettled_events": "0",
+        "events": "94",
+        "watermark_utc": "2026-11-27T08:33:27.824480",
+        "provider_fingerprint": "27b07262ea1a823d43da74e4deba8bb1",
+        "offering_fingerprint": "fbe3a039edadd812de8c5e68316302e9",
+        "certification_fingerprint": "80358acf0bd562bfe1e3356b9cea38b7",
+        "outbox_fingerprint": "7b8e872ab493658edb7dd25ea169ca13"
+      }
+    },
+    "rdf": {
+      "baseline": {
+        "at": "2026-11-30T12:24:40.024Z",
+        "validation": {
+          "http": 200,
+          "triples": 837,
+          "sortedBindingSha256": "a39c86566c1eedc4791406bca36f8958fb1b4a844ced0a406a8cf66f8ec15682",
+          "revisions": [
+            "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4"
+          ]
+        },
+        "industrial": {
+          "http": 200,
+          "triples": 731,
+          "sortedBindingSha256": "513a1f00d138dec9edaa7de0d740397fdce0d8f1c1b939d2752007601c65e2d5",
+          "revisions": []
+        }
+      },
+      "postPromotion": {
+        "at": "2026-11-30T12:31:45.720Z",
+        "validation": {
+          "http": 200,
+          "triples": 837,
+          "sortedBindingSha256": "a39c86566c1eedc4791406bca36f8958fb1b4a844ced0a406a8cf66f8ec15682",
+          "revisions": [
+            "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4"
+          ]
+        },
+        "industrial": {
+          "http": 200,
+          "triples": 731,
+          "sortedBindingSha256": "513a1f00d138dec9edaa7de0d740397fdce0d8f1c1b939d2752007601c65e2d5",
+          "revisions": []
+        }
+      }
+    }
+  }
+}
