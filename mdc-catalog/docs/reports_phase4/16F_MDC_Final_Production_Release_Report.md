@@ -166,3 +166,42 @@ The original Task 15 archive accepted the exact spline body and its legacy rollb
 The task branch is `phase4/task16f-final-production-release`. The report follows the implementation commits. The permanent checkout and its :3000 server, both stashes, unrelated edits and untracked logo, existing dependencies and ignored configuration were preserved. The :3001 and :3002 servers remained active. Task 16F runs as a separate loopback app at :3003. To restart, open `%TEMP%/mdc-task16f/mdc-catalog/demo-frontend`, use the approved local server-only Preview access environment, and run `npm run dev -- --hostname 127.0.0.1 --port 3003`.
 
 Stage A ends at independent review. The next operator decision is approval of the Demo correction and production cutover, with a separate scope decision for Precipart and any hosted write probe.
+
+
+## 7. Stage B meeting-priority release, 30 November 2026
+
+**READY FOR STAGE B PROMOTION REVIEW.** The protected Production candidate is staged and passed all 28 focused checks. Both stable aliases continue to serve accepted R3.
+
+| Item | Verified result |
+| --- | --- |
+| Candidate | `dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh` · [Protected candidate](https://maasai-mdc-v1-4vu4und67-mdc19.vercel.app) · Production target, Ready at 14:20:17 EET, region `iad1`, zero aliases |
+| Source | Stage A commit `ff025fd7b0b9d411cabd7a08f78362767562f6ee` · archive SHA-256 `8c39e0c9cbf3eda14fc047e32101174944de3fade685864a31b851e256a76308` · all 204 uploaded source digests matched, with Python 3.12 build success |
+| Stable Production and cutover fallback | R3 `dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it` at both `maasai-mdc-v1.vercel.app` and `maasai-mdc-v1-mdc19.vercel.app` before and after staging. Public R3 health returned 200 and strict Module 4 returned Tasowheel. R2 `dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k` remains an additional fallback. |
+
+The deployment used the R3 deployment-scoped Production settings and paired Neon `mdc_validation` database. Provider publication, validation, strong ETag concurrency and both synchronization flags were enabled. The demo API, Django debug and MDC lifecycle bearer and actor checks were off under the accepted temporary Marketplace profile. Vercel protection remained active on the candidate URL. Both 10-second Fuseki timeouts and existing Graph Store Basic authentication carried over. The query endpoint was `https://fuseki.maasai-mdc.com/mdc_validation/sparql` and the Graph Store endpoint was `https://fuseki.maasai-mdc.com/mdc_validation/data?default`. [Deployment and integrity evidence](assets/task16f-final-production-release/stage-b/deployment-and-integrity.json)
+
+### Focused acceptance
+
+| Check | Expected | Actual |
+| --- | --- | --- |
+| Candidate protection and health | Block anonymous access and return contract 1.0 when authorized | Anonymous 401, authorized 200 with contract 1.0 |
+| Catalogue filters | All eight accepted certification codes | HTTP 200, exact eight-code set including ISO 13485 and AS9100 D |
+| Exact detail reads | All three provider and five offering IDs return strong ETags | All eight returned 200 with exact identities and strong ETags |
+| Retired and demo paths | Disabled demo health, versioned health and versioned search return 404 | All three returned 404 |
+| Default strict gear modules 1, 4 and 12 | Precipart and Tasowheel, Tasowheel only, zero | Matched all three |
+| Lenient Steel + Titanium | Tasowheel with Steel evidence and unknown Titanium, Precipart partial with both unknown | Matched both offers and their evidence |
+| Lenient Aluminum + Titanium | Both gear offers partial with both materials unknown | Matched both offers and their evidence |
+| Mandatory certifications | ISO 9001 + ISO 14001 returns Tasowheel. ISO 9001 + AS9100, ISO 13485 alone and AS9100 alone each return zero. | Matched all four |
+| Roller and plain shaft | Demo Metal Works roller, then both Demo Metal Works and Tasowheel shafts | Exact offering sets matched |
+| Shared spline module 2 | Tasowheel shaft only with the current shared record, in strict and lenient modes | Tasowheel shaft only in both modes |
+| Invalid lenient cutoff | HTTP 400 with `invalid_service_discovery_request` | Exact response matched |
+
+The 13 valid searches preserved the detailed contract 1.0 evidence and returned zero fallback warnings. Vercel logs recorded 13 canonical search 200s, one expected 400 and zero unexpected runtime errors. The named connector served 52 requests during the test window and held four edge connections. Direct HTTPS SPARQL returned the current revision, and Graph Store HEAD returned 401 anonymously and 200 with the existing credential. The 23-case authoritative gate and 50 backend and 98 frontend regression results remain the accepted Stage A evidence. [Focused API matrix](assets/task16f-final-production-release/stage-b/focused-api-matrix.json)
+
+### Catalogue integrity and promotion decision
+
+Read-only Neon checks before and after staging returned identical provider, offering, certification and outbox fingerprints, with three providers, five offerings, 94 events and zero unsettled events. The validation graph held 837 triples at revision `7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4`. The industrial graph held 731 triples. Both graph fingerprints matched before and after. The PostgreSQL watermark and graph revision also matched the accepted R3 baseline.
+
+The shared Demo Metal Works shaft still stores spline module `value: 2`. Stage A verified both shafts at exact module 2 in the corrected isolated catalogue. The shared correction awaits explicit approval or deferral, and a correction would require the confirmed write pause and fresh ETag procedure in §5. Precipart's certificate publication remains deferred. The read-only acceptance left shared data compatible with the retained R3 rollback deployment. Any subsequent rollback decision must account for intervening data changes separately from alias assignment.
+
+For the frontend, the stable base remains `https://maasai-mdc-v1.vercel.app` and still serves R3. After approved promotion, the same base will serve Stage B with contract `1.0`, strict matching by default, explicit lenient opt-in through `match_policy`, eight certification choices from catalogue filters, and the existing detailed discovery evidence. Frontend hosting, Task 16G and main consolidation remain deferred.

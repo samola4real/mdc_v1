@@ -1,0 +1,557 @@
+{
+  "dateLocal": "2026-11-30 (Europe/Helsinki)",
+  "deployment": {
+    "id": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh",
+    "url": "https://maasai-mdc-v1-4vu4und67-mdc19.vercel.app",
+    "project": "mdc19/maasai-mdc-v1",
+    "target": "production",
+    "state": "READY",
+    "createdAt": "2026-11-30T12:20:02.250Z",
+    "readyAt": "2026-11-30T12:20:17.901Z",
+    "regions": [
+      "iad1"
+    ],
+    "skippedAutomaticDomains": true,
+    "aliasesBeforeChecks": [],
+    "aliasesAfterChecks": [],
+    "anonymousHealthHttp": 401,
+    "authorizedHealthHttp": 200,
+    "build": {
+      "runtime": "Python 3.12",
+      "downloadedSourceFiles": 204,
+      "completed": true
+    }
+  },
+  "source": {
+    "artifact": "8c39e0c9cbf3eda14fc047e32101174944de3fade685864a31b851e256a76308",
+    "commit": "ff025fd7b0b9d411cabd7a08f78362767562f6ee",
+    "expectedCount": 204,
+    "matching": 204,
+    "miss": [],
+    "extraSource": [],
+    "nonSource": [
+      "out/python"
+    ],
+    "sourceTree": {
+      "totalFiles": 205,
+      "returnedFiles": 205,
+      "truncated": false
+    },
+    "passed": true
+  },
+  "profile": {
+    "deploymentScopedKeys": [
+      "DJANGO_SETTINGS_MODULE",
+      "DATABASE_URL",
+      "MDC_PROVIDER_PUBLICATION_ENABLED",
+      "MDC_PROVIDER_VALIDATION_ENABLED",
+      "MDC_PROVIDER_LIFECYCLE_AUTH_REQUIRED",
+      "MDC_PROVIDER_LIFECYCLE_ACTOR_REQUIRED",
+      "MDC_PROVIDER_CONCURRENCY_REQUIRED",
+      "MDC_DEMO_API_ENABLED",
+      "MDC_CATALOG_SYNC_ENABLED",
+      "MDC_CATALOG_AUTO_SYNC_ENABLED",
+      "FUSEKI_TIMEOUT_SECONDS",
+      "FUSEKI_SYNC_TIMEOUT_SECONDS",
+      "SERVICE_DISCOVERY_FUSEKI_QUERY_ENDPOINT",
+      "SERVICE_DISCOVERY_FUSEKI_GRAPH_STORE_ENDPOINT",
+      "SERVICE_DISCOVERY_FUSEKI_USERNAME",
+      "SERVICE_DISCOVERY_FUSEKI_PASSWORD"
+    ],
+    "inheritedRequiredKeys": [
+      "DJANGO_SECRET_KEY",
+      "DJANGO_ALLOWED_HOSTS"
+    ],
+    "settingsModule": "config.settings_production",
+    "djangoDebug": false,
+    "database": "mdc_validation",
+    "providerPublication": true,
+    "providerValidation": true,
+    "lifecycleBearerRequired": false,
+    "lifecycleActorRequired": false,
+    "concurrencyRequired": true,
+    "demoApiEnabled": false,
+    "semanticSyncEnabled": true,
+    "automaticSemanticSyncEnabled": true,
+    "queryTimeoutSeconds": 10,
+    "syncTimeoutSeconds": 10,
+    "sparql": "https://fuseki.maasai-mdc.com/mdc_validation/sparql",
+    "graphStore": "https://fuseki.maasai-mdc.com/mdc_validation/data?default",
+    "retainedGraphStoreAuthentication": "Basic",
+    "projectEnvironmentChanged": false
+  },
+  "liveR3": {
+    "source": "c6980293c5de9fd1e9d7449d664be8fa847d3a2e",
+    "before": {
+      "primary": {
+        "id": "dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it",
+        "state": "READY",
+        "target": "production",
+        "projectId": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+        "url": "maasai-mdc-v1-3983zl26a-mdc19.vercel.app"
+      },
+      "secondary": {
+        "id": "dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it",
+        "state": "READY",
+        "target": "production",
+        "projectId": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+        "url": "maasai-mdc-v1-3983zl26a-mdc19.vercel.app"
+      }
+    },
+    "after": {
+      "primary": {
+        "host": "maasai-mdc-v1.vercel.app",
+        "id": "dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it",
+        "url": "maasai-mdc-v1-3983zl26a-mdc19.vercel.app",
+        "state": "READY",
+        "target": "production"
+      },
+      "secondary": {
+        "host": "maasai-mdc-v1-mdc19.vercel.app",
+        "id": "dpl_8NYvL5ZQaJMwrxRjeZHWHMse32it",
+        "url": "maasai-mdc-v1-3983zl26a-mdc19.vercel.app",
+        "state": "READY",
+        "target": "production"
+      }
+    },
+    "publicReadChecks": [
+      {
+        "alias": "https://maasai-mdc-v1.vercel.app",
+        "label": "health",
+        "route": "/api/health",
+        "authorized": false,
+        "http": 200,
+        "ms": 2060,
+        "vercelRequestId": "arn1::iad1::qvgv9-1796041212791-251a7c9982a9",
+        "contract": "1.0",
+        "fallback": false,
+        "pass": true
+      },
+      {
+        "alias": "https://maasai-mdc-v1.vercel.app",
+        "label": "module4",
+        "route": "/api/service-discovery/search",
+        "authorized": false,
+        "request": {
+          "contract_version": "1.0",
+          "request_id": "r3-cutover-f9031640-9d76-4cee-a003-eabf08a3de86",
+          "consumer_id": "mdc-r3-promotion-verification",
+          "service_category": "precision_gears",
+          "part_family": "gear",
+          "part_type": "spur_gear",
+          "requirements": {
+            "part_family_specifications": {
+              "module": {
+                "exact": 4
+              }
+            }
+          }
+        },
+        "http": 200,
+        "ms": 2147,
+        "vercelRequestId": "arn1::iad1::6hr6c-1796041212787-e370e00e5627",
+        "contract": "1.0",
+        "offerings": [
+          "tasowheel_precision_gears"
+        ],
+        "fallback": false,
+        "pass": true
+      }
+    ],
+    "additionalR2Fallback": "dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k"
+  },
+  "dataIntegrity": {
+    "postgresReadOnly": {
+      "before": {
+        "name": "mdc_validation",
+        "read_only": "on",
+        "providers": "3",
+        "offerings": "5",
+        "unsettled_events": "0",
+        "events": "94",
+        "watermark_utc": "2026-11-27T08:33:27.824480",
+        "provider_fingerprint": "27b07262ea1a823d43da74e4deba8bb1",
+        "offering_fingerprint": "fbe3a039edadd812de8c5e68316302e9",
+        "certification_fingerprint": "80358acf0bd562bfe1e3356b9cea38b7",
+        "outbox_fingerprint": "7b8e872ab493658edb7dd25ea169ca13"
+      },
+      "after": {
+        "name": "mdc_validation",
+        "read_only": "on",
+        "providers": "3",
+        "offerings": "5",
+        "unsettled_events": "0",
+        "events": "94",
+        "watermark_utc": "2026-11-27T08:33:27.824480",
+        "provider_fingerprint": "27b07262ea1a823d43da74e4deba8bb1",
+        "offering_fingerprint": "fbe3a039edadd812de8c5e68316302e9",
+        "certification_fingerprint": "80358acf0bd562bfe1e3356b9cea38b7",
+        "outbox_fingerprint": "7b8e872ab493658edb7dd25ea169ca13"
+      },
+      "identical": true
+    },
+    "localGraphs": {
+      "before": {
+        "at": "2026-11-30T12:17:25.848Z",
+        "validation": {
+          "http": 200,
+          "triples": 837,
+          "sortedBindingSha256": "a39c86566c1eedc4791406bca36f8958fb1b4a844ced0a406a8cf66f8ec15682",
+          "revisions": [
+            "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4"
+          ]
+        },
+        "industrial": {
+          "http": 200,
+          "triples": 731,
+          "sortedBindingSha256": "513a1f00d138dec9edaa7de0d740397fdce0d8f1c1b939d2752007601c65e2d5",
+          "revisions": []
+        }
+      },
+      "after": {
+        "at": "2026-11-30T12:24:40.024Z",
+        "validation": {
+          "http": 200,
+          "triples": 837,
+          "sortedBindingSha256": "a39c86566c1eedc4791406bca36f8958fb1b4a844ced0a406a8cf66f8ec15682",
+          "revisions": [
+            "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4"
+          ]
+        },
+        "industrial": {
+          "http": 200,
+          "triples": 731,
+          "sortedBindingSha256": "513a1f00d138dec9edaa7de0d740397fdce0d8f1c1b939d2752007601c65e2d5",
+          "revisions": []
+        }
+      },
+      "identical": true
+    },
+    "permanentEndpointPreflight": {
+      "sparql": 200,
+      "rows": [
+        {
+          "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+          "triples": 837
+        }
+      ],
+      "ray": "a629cb091aaf4b88-HEL",
+      "graphStore": {
+        "anonymous": 401,
+        "challenge": "basic",
+        "authenticated": 200
+      },
+      "passed": true
+    },
+    "sharedDemoShaftSplineModule": {
+      "value": 2,
+      "confidence": "declared",
+      "source_type": "provider_confirmed"
+    },
+    "catalogueMutationRequests": 0,
+    "preparationOrRecoveryWrites": 0
+  },
+  "namedConnector": {
+    "container": "mdc-fuseki-validation-cloudflared",
+    "metricsBefore": {
+      "at": "2026-11-30T12:23:46.175Z",
+      "totalRequests": 37,
+      "edgeConnections": 4,
+      "http": 200
+    },
+    "metricsAfter": {
+      "at": "2026-11-30T12:24:11.860Z",
+      "totalRequests": 89,
+      "edgeConnections": 4,
+      "http": 200
+    },
+    "requestDelta": 52,
+    "validDiscoveryRequests": 13,
+    "noFallbackWarnings": true
+  },
+  "runtimeLogs": {
+    "periodUtc": {
+      "start": "2026-11-30T12:23:46.665Z",
+      "end": "2026-11-30T12:24:11.860Z"
+    },
+    "deployment": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh",
+    "requestAccessLogs": [
+      {
+        "at": "2026-11-30T12:24:09.424Z",
+        "method": "POST",
+        "route": "/api/service-discovery/search",
+        "level": "info",
+        "source": "function",
+        "status": 400,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:24:09.251Z",
+        "method": "POST",
+        "route": "/api/service-discovery/search",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:24:08.212Z",
+        "method": "POST",
+        "route": "/api/service-discovery/search",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:24:06.673Z",
+        "method": "POST",
+        "route": "/api/service-discovery/search",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:24:05.070Z",
+        "method": "POST",
+        "route": "/api/service-discovery/search",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:24:03.816Z",
+        "method": "POST",
+        "route": "/api/service-discovery/search",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:24:02.705Z",
+        "method": "POST",
+        "route": "/api/service-discovery/search",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:24:01.685Z",
+        "method": "POST",
+        "route": "/api/service-discovery/search",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:24:00.642Z",
+        "method": "POST",
+        "route": "/api/service-discovery/search",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:23:59.043Z",
+        "method": "POST",
+        "route": "/api/service-discovery/search",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:23:57.543Z",
+        "method": "POST",
+        "route": "/api/service-discovery/search",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:23:56.572Z",
+        "method": "POST",
+        "route": "/api/service-discovery/search",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:23:54.944Z",
+        "method": "POST",
+        "route": "/api/service-discovery/search",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:23:53.327Z",
+        "method": "POST",
+        "route": "/api/service-discovery/search",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:23:51.331Z",
+        "method": "POST",
+        "route": "/api/v1/service-discovery/search",
+        "level": "info",
+        "source": "function",
+        "status": 404,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:23:51.155Z",
+        "method": "GET",
+        "route": "/api/v1/health",
+        "level": "info",
+        "source": "function",
+        "status": 404,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:23:50.993Z",
+        "method": "GET",
+        "route": "/api/demo/health",
+        "level": "info",
+        "source": "function",
+        "status": 404,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:23:50.832Z",
+        "method": "GET",
+        "route": "/api/offerings/tasowheel_precision_shafts",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:23:50.537Z",
+        "method": "GET",
+        "route": "/api/offerings/tasowheel_precision_gears",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:23:50.228Z",
+        "method": "GET",
+        "route": "/api/offerings/precipart_precision_gears",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:23:49.811Z",
+        "method": "GET",
+        "route": "/api/offerings/mdc_stage1b_accept_20261126_a_shaft",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:23:49.518Z",
+        "method": "GET",
+        "route": "/api/offerings/mdc_stage1b_accept_20261126_a_metal",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:23:49.071Z",
+        "method": "GET",
+        "route": "/api/providers/tasowheel",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:23:48.737Z",
+        "method": "GET",
+        "route": "/api/providers/precipart",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:23:48.417Z",
+        "method": "GET",
+        "route": "/api/providers/mdc_stage1b_accept_20261126_a",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:23:47.738Z",
+        "method": "GET",
+        "route": "/api/catalog/filters",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      },
+      {
+        "at": "2026-11-30T12:23:47.570Z",
+        "method": "GET",
+        "route": "/api/health",
+        "level": "info",
+        "source": "function",
+        "status": 200,
+        "infrastructureError": false
+      }
+    ],
+    "warnings": [
+      {
+        "at": "2026-11-30T12:24:09.424Z",
+        "method": "POST",
+        "route": "/api/service-discovery/search",
+        "level": "warn"
+      },
+      {
+        "at": "2026-11-30T12:23:51.331Z",
+        "method": "POST",
+        "route": "/api/v1/service-discovery/search",
+        "level": "warn"
+      },
+      {
+        "at": "2026-11-30T12:23:51.155Z",
+        "method": "GET",
+        "route": "/api/v1/health",
+        "level": "warn"
+      },
+      {
+        "at": "2026-11-30T12:23:50.993Z",
+        "method": "GET",
+        "route": "/api/demo/health",
+        "level": "warn"
+      }
+    ],
+    "canonicalSearchHttp": {
+      "ok": 13,
+      "invalid": 1
+    },
+    "get200": 10,
+    "errors": [],
+    "passed": true
+  }
+}
