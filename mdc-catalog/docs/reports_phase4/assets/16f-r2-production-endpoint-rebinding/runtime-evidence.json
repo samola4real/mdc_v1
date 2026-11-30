@@ -1,0 +1,184 @@
+{
+  "deploymentId": "dpl_FwFwNV7kGCSmoUsHjx9AyM37q94k",
+  "candidateRuntimeRequests": [
+    {
+      "timestampUtc": "2026-11-30T09:12:09.748Z",
+      "method": "POST",
+      "path": "/api/service-discovery/search",
+      "status": 400
+    },
+    {
+      "timestampUtc": "2026-11-30T09:12:09.572Z",
+      "method": "POST",
+      "path": "/api/service-discovery/search",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T09:12:08.304Z",
+      "method": "POST",
+      "path": "/api/service-discovery/search",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T09:12:06.877Z",
+      "method": "POST",
+      "path": "/api/service-discovery/search",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T09:12:05.645Z",
+      "method": "POST",
+      "path": "/api/service-discovery/search",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T09:12:04.167Z",
+      "method": "POST",
+      "path": "/api/service-discovery/search",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T09:12:02.935Z",
+      "method": "POST",
+      "path": "/api/service-discovery/search",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T09:12:00.896Z",
+      "method": "GET",
+      "path": "/api/demo/health",
+      "status": 404
+    },
+    {
+      "timestampUtc": "2026-11-30T09:12:00.737Z",
+      "method": "GET",
+      "path": "/api/offerings/tasowheel_precision_shafts",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T09:12:00.454Z",
+      "method": "GET",
+      "path": "/api/offerings/tasowheel_precision_gears",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T09:12:00.037Z",
+      "method": "GET",
+      "path": "/api/offerings/precipart_precision_gears",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T09:11:59.754Z",
+      "method": "GET",
+      "path": "/api/offerings/mdc_stage1b_accept_20261126_a_shaft",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T09:11:59.463Z",
+      "method": "GET",
+      "path": "/api/offerings/mdc_stage1b_accept_20261126_a_metal",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T09:11:59.034Z",
+      "method": "GET",
+      "path": "/api/providers/tasowheel",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T09:11:58.588Z",
+      "method": "GET",
+      "path": "/api/providers/precipart",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T09:11:58.124Z",
+      "method": "GET",
+      "path": "/api/providers/mdc_stage1b_accept_20261126_a",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T09:11:56.652Z",
+      "method": "GET",
+      "path": "/api/catalog/filters",
+      "status": 200
+    },
+    {
+      "timestampUtc": "2026-11-30T09:11:56.096Z",
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200
+    }
+  ],
+  "expectedWarnings": [
+    {
+      "timestampUtc": "2026-11-30T09:12:09.748Z",
+      "path": "/api/service-discovery/search",
+      "status": 400
+    }
+  ],
+  "connectionAuthTimeoutOrServerErrors": [],
+  "queryFailed": false,
+  "revision": "7c79b16dba232163baa27d0c6553c298572f9475aa4c508ad6d4ded80e4348d4",
+  "authoritativeSourceGuard": {
+    "sourceCommit": "c6980293c5de9fd1e9d7449d664be8fa847d3a2e",
+    "checksBeforeAndAfter": true,
+    "flags": {
+      "sync": true,
+      "autoSync": true
+    },
+    "runtimeLogsCapture": "HTTP status and timestamp",
+    "proof": "verified source guard; independent revision equality; per-case connector counters; expected actual responses"
+  },
+  "searchCorrelations": [
+    {
+      "label": "spur_module_1",
+      "http": 200,
+      "requestId": "r2-668d3ab0-995e-4926-b734-ed18671b03e8",
+      "vercelRequestId": "arn1::iad1::wq625-1796029921005-630a36e3184d",
+      "tunnelRequestDelta": 4
+    },
+    {
+      "label": "spur_module_4",
+      "http": 200,
+      "requestId": "r2-ee7d5c6c-b68a-406c-be18-01073eb377a4",
+      "vercelRequestId": "arn1::iad1::ks9c6-1796029923027-82dfa63eaa8b",
+      "tunnelRequestDelta": 4
+    },
+    {
+      "label": "spur_module_12",
+      "http": 200,
+      "requestId": "r2-9c4509b6-37e2-4a7d-bcbf-27ed3309499f",
+      "vercelRequestId": "arn1::iad1::vbx7c-1796029924264-3ef4c120d0a4",
+      "tunnelRequestDelta": 4
+    },
+    {
+      "label": "roller",
+      "http": 200,
+      "requestId": "r2-3a2688f2-7618-48ff-8056-424aa0ada0c4",
+      "vercelRequestId": "arn1::iad1::qnjnc-1796029925731-15b67d23d84b",
+      "tunnelRequestDelta": 4
+    },
+    {
+      "label": "plain_shaft",
+      "http": 200,
+      "requestId": "r2-e8d004b5-33f4-405c-81b4-8890b98b5697",
+      "vercelRequestId": "arn1::iad1::br69f-1796029926970-574440df2a10",
+      "tunnelRequestDelta": 4
+    },
+    {
+      "label": "strict_generic_steel",
+      "http": 200,
+      "requestId": "r2-aafc54c0-8423-48b7-ab64-3beeee37e37d",
+      "vercelRequestId": "arn1::iad1::shrpf-1796029928389-c1a6543bfeb2",
+      "tunnelRequestDelta": 4
+    },
+    {
+      "label": "invalid_lenient_policy",
+      "http": 400,
+      "requestId": "r2-ed05f6c3-b88b-437d-bc2c-fd48a715790b",
+      "vercelRequestId": "arn1::iad1::l4blc-1796029929668-d827442b4e65",
+      "tunnelRequestDelta": 0
+    }
+  ]
+}
