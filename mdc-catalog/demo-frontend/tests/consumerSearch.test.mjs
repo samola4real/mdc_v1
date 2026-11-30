@@ -83,6 +83,11 @@ test('each submitted search generates a unique request ID and uses a neutral fal
     assert.equal(second.consumer_id, first.consumer_id);
     assert.equal(buildSearchPayload(form, catalog).payload.consumer_id, 'consumer_service_discovery');
     assert.deepEqual(first.requirements, expected({}, {}));
+    assert.deepEqual(first.match_policy, { discovery_mode: 'strict' });
+    const certified = build({ ...form, certifications: ['ISO9001_2015'] }).payload;
+    assert.deepEqual(certified.match_policy, { discovery_mode: 'strict' });
+    const preferred = build({ ...form, processes: ['milling'] }).payload;
+    assert.deepEqual(preferred.match_policy, { discovery_mode: 'lenient' });
 });
 
 test('quality can be omitted and both fields are required when one is entered', () => {

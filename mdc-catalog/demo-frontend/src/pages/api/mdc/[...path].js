@@ -3,8 +3,7 @@ import { getDefaultRuntimeConfig } from '../../../config/runtimeConfig.js';
 import { normalizeDemoRoles } from '../../../components/mdc/demoAuth.js';
 import { isDisposableMdcId, isDisposableOfferingId } from '../../../services/mdc/stage1bScope.js';
 
-const preview = 'https://maasai-mdc-v1-y1vib2sq7-mdc19.vercel.app';
-const discoveryPreview = 'https://maasai-mdc-v1-7l62onih5-mdc19.vercel.app';
+const mdcOrigin = 'https://maasai-mdc-v1.vercel.app';
 const { realmUrl: issuer, clientId } = getDefaultRuntimeConfig().keycloak;
 const issuerKeys = createRemoteJWKSet(new URL(issuer + '/protocol/openid-connect/certs'), { timeoutDuration: 5000 });
 const userInfoEndpoint = new URL(issuer + '/protocol/openid-connect/userinfo');
@@ -144,8 +143,6 @@ export default async function stage1bMdc(req, res) {
         return fail(res, 403, 'disposable_identity_required', 'Writes require Stage 1B disposable provider and offering IDs.');
     }
 
-    const bypass = process.env.MDC_VERCEL_PROTECTION_BYPASS;
-    if (!bypass) return fail(res, 503, 'preview_access_unconfigured', 'The local server needs approved Vercel Preview access.');
     const conditional = req.headers['if-match'];
     const alternate = req.headers['x-mdc-if-match'];
     if ((conditional && alternate && conditional !== alternate)
@@ -153,9 +150,9 @@ export default async function stage1bMdc(req, res) {
         return fail(res, 400, 'invalid_concurrency_precondition', 'Provide one current strong ETag.');
     }
     const etag = conditional || alternate;
-    const headers = { Accept: 'application/json', 'x-vercel-protection-bypass': bypass };
+    const headers = { Accept: 'application/json' };
     if (req.method === 'GET' && ['provider', 'offering'].includes(endpoint.resource)) {
-        // Preview compression weakens the lifecycle ETag needed for a conditional write.
+        // Request an uncompressed lifecycle representation so its ETag stays strong.
         headers['Accept-Encoding'] = 'identity';
     }
     if (etag && ['PATCH', 'DELETE'].includes(req.method)) headers['X-MDC-If-Match'] = etag;
@@ -167,16 +164,14 @@ export default async function stage1bMdc(req, res) {
         headers['Content-Type'] = 'application/json';
     }
     try {
-        const readOperation = req.method === 'GET' || endpoint.path === 'service-discovery/search';
-        const upstreamOrigin = readOperation ? discoveryPreview : preview;
-        const upstream = await fetch(upstreamOrigin + '/api/' + endpoint.path, {
+        const upstream = await fetch(mdcOrigin + '/api/' + endpoint.path, {
             method: req.method, headers, redirect: 'error', signal: AbortSignal.timeout(12000),
             body: sendsBody ? JSON.stringify(req.body) : undefined
         });
         const data = await upstream.json().catch(() => null);
         if (data?.contract_version !== '1.0') {
-            return fail(res, upstream.ok ? 502 : upstream.status, 'preview_response_unavailable',
-                'The protected Preview did not return an MDC response. Check local Preview access.');
+            return fail(res, upstream.ok ? 502 : upstream.status, 'mdc_response_unavailable',
+                'MDC did not return a valid response. Check the resource before retrying a write.');
         }
         const responseTag = upstream.headers.get('etag');
         if (responseTag) res.setHeader('ETag', responseTag);
@@ -184,6 +179,6 @@ export default async function stage1bMdc(req, res) {
         res.setHeader('Content-Type', 'application/json');
         return res.end(JSON.stringify(data));
     } catch {
-        return fail(res, 502, 'preview_connection_failed', 'The protected Preview did not respond. Check the resource before retrying a write.');
+        return fail(res, 502, 'mdc_connection_failed', 'MDC did not respond. Check the resource before retrying a write.');
     }
 }

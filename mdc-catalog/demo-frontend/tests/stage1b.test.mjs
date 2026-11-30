@@ -194,17 +194,19 @@ test('offline transport preserves exact ETag and receipt, strips identity header
     })).statusCode, 403);
     assert.equal(upstream.length, 0);
     const reply = await invoke({ method: 'PATCH', path, body: { provider_name: 'Updated' }, authorization,
-        extraHeaders: { 'if-match': tag, 'x-mdc-actor-id': 'browser-actor' } });
+        extraHeaders: { 'if-match': tag, 'x-mdc-actor-id': 'browser-actor',
+            'x-vercel-protection-bypass': 'incoming-fixture', cookie: 'session=fixture' } });
     assert.equal(reply.statusCode, 503);
     assert.equal(reply.headers.ETag, tag);
     assert.equal(reply.data.publication_id, 'offline-receipt');
     assert.equal(reply.data.sync_status, 'pending');
     const [{ url, options }] = upstream;
-    assert.equal(url, 'https://maasai-mdc-v1-y1vib2sq7-mdc19.vercel.app/api/providers/' + providerId);
+    assert.equal(url, 'https://maasai-mdc-v1.vercel.app/api/providers/' + providerId);
     assert.equal(options.headers['X-MDC-If-Match'], tag);
-    assert.equal(options.headers['x-vercel-protection-bypass'], 'offline-fixture-only');
+    assert.equal(options.headers['x-vercel-protection-bypass'], undefined);
     assert.equal(options.headers.Authorization, undefined);
     assert.equal(options.headers['x-mdc-actor-id'], undefined);
+    assert.equal(new Headers(options.headers).get('cookie'), null);
     assert.equal(options.redirect, 'error');
 });
 
@@ -250,17 +252,17 @@ test('signed Consumer can read only the two exact lifecycle details and cannot u
         assert.equal((await invoke({ method, path, authorization, body: {} })).statusCode, 403);
     }
     assert.deepEqual(requests.map(({ url }) => url), detailPaths.map((path) => (
-        'https://maasai-mdc-v1-7l62onih5-mdc19.vercel.app/api/' + path.join('/')
+        'https://maasai-mdc-v1.vercel.app/api/' + path.join('/')
     )));
     for (const { options } of requests) {
         assert.equal(options.method, 'GET');
         assert.equal(options.headers['Accept-Encoding'], 'identity');
         assert.equal(options.headers.Authorization, undefined);
-        assert.equal(options.headers['x-vercel-protection-bypass'], 'offline-fixture-only');
+        assert.equal(options.headers['x-vercel-protection-bypass'], undefined);
     }
 });
 
-test('signed strict and lenient discovery use the same fixed read-only Preview origin', async (t) => {
+test('signed strict and lenient discovery use the same fixed Production origin', async (t) => {
     const jwk = { ...await exportJWK(publicKey), kid, alg: 'RS256' };
     const config = { MDC_KEYCLOAK_AUDIENCE: audience, MDC_KEYCLOAK_ROLE_SOURCE: 'client', MDC_VERCEL_PROTECTION_BYPASS: 'offline-fixture-only' };
     const previous = Object.keys(config).map((key) => [key, process.env[key]]);
@@ -283,12 +285,12 @@ test('signed strict and lenient discovery use the same fixed read-only Preview o
     assert.equal((await invoke({ method: 'POST', path, body, authorization: consumer })).statusCode, 200);
     assert.equal((await invoke({ method: 'POST', path, body: {}, authorization: consumer })).statusCode, 200);
     assert.deepEqual(requests.map(({ url }) => url), [
-        'https://maasai-mdc-v1-7l62onih5-mdc19.vercel.app/api/service-discovery/search',
-        'https://maasai-mdc-v1-7l62onih5-mdc19.vercel.app/api/service-discovery/search'
+        'https://maasai-mdc-v1.vercel.app/api/service-discovery/search',
+        'https://maasai-mdc-v1.vercel.app/api/service-discovery/search'
     ]);
     for (const { options } of requests) {
         assert.equal(options.headers.Authorization, undefined);
-        assert.equal(options.headers['x-vercel-protection-bypass'], 'offline-fixture-only');
+        assert.equal(options.headers['x-vercel-protection-bypass'], undefined);
         assert.equal(options.redirect, 'error');
     }
 });
@@ -335,13 +337,13 @@ test('offline relay requires signed Admin for provider deletion and retains disp
     assert.equal((await remove(providerPath, admin)).statusCode, 200);
     assert.equal((await remove(offeringPath, provider)).statusCode, 200);
     assert.equal((await remove(offeringPath, admin)).statusCode, 200);
-    const preview = 'https://maasai-mdc-v1-y1vib2sq7-mdc19.vercel.app/api/';
+    const production = 'https://maasai-mdc-v1.vercel.app/api/';
     assert.deepEqual(forwarded, [providerPath, offeringPath, offeringPath].map((path) => ({
-        url: preview + path.join('/'), method: 'DELETE', etag: tag
+        url: production + path.join('/'), method: 'DELETE', etag: tag
     })));
 });
 
-test('offline detail reads preserve the strong Preview revision through registration handoff and offering reload', async (t) => {
+test('offline detail reads preserve the strong Production revision through registration handoff and offering reload', async (t) => {
     const jwk = { ...await exportJWK(publicKey), kid, alg: 'RS256' };
     const config = { MDC_KEYCLOAK_AUDIENCE: audience, MDC_KEYCLOAK_ROLE_SOURCE: 'client', MDC_VERCEL_PROTECTION_BYPASS: 'offline-fixture-only' };
     const previous = Object.keys(config).map((key) => [key, process.env[key]]);
@@ -367,7 +369,7 @@ test('offline detail reads preserve the strong Preview revision through registra
             return Response.json({ contract_version: '1.0', provider_id: providerId, offerings: [offering] });
         }
         assert.equal(path, '/api/offerings/' + offeringId);
-        // The Preview returns a weak ETag when it compresses the offering detail.
+        // Vercel can weaken an ETag when it compresses the offering detail.
         const etag = encoding === 'identity' ? uncompressedOfferingTag : 'W/' + offeringTag;
         return Response.json({ contract_version: '1.0', ...offering }, { headers: etag ? { ETag: etag } : {} });
     });
@@ -427,7 +429,7 @@ test('offline default relay verifies session before forwarding and fails closed 
     const health = { method: 'GET', path: ['health'], authorization: provider, extraHeaders: { 'x-mdc-actor-id': 'offline-actor' } };
     assert.equal((await invoke(health)).statusCode, 200);
     assert.equal(forwarded.length, 1);
-    assert.equal(forwarded[0].url, 'https://maasai-mdc-v1-7l62onih5-mdc19.vercel.app/api/health');
+    assert.equal(forwarded[0].url, 'https://maasai-mdc-v1.vercel.app/api/health');
     assert.equal(forwarded[0].options.headers.Authorization, undefined);
     assert.equal(forwarded[0].options.headers['x-mdc-actor-id'], undefined);
 

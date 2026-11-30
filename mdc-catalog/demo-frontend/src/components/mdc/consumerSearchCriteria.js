@@ -189,7 +189,7 @@ export const buildSearchPayload = (form, catalogue, subject) => {
             part_family: partFamily,
             part_type: partType,
             requirements,
-            match_policy: { discovery_mode: 'lenient' }
+            match_policy: { discovery_mode: materials.length || processes.length ? 'lenient' : 'strict' }
         }
     };
 };

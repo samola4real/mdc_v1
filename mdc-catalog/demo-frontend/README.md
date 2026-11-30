@@ -1,61 +1,33 @@
 # MDC Demo Frontend
 
-This existing Next.js Pages Router application uses the MaaSAI Keycloak login and
-Provider, Consumer and Admin pages to exercise the accepted Stage 2 MDC Preview.
+The Next.js application uses MaaSAI Keycloak for the Provider, Consumer and Admin areas. The same-origin relay connects all MDC operations to the accepted Stage B Production API.
 
-## Local Stage 2 setup
+## Local demonstration
 
-The Docker runtime is Node.js 20.18.0. Use a compatible Node runtime and npm that
-supports the existing lockfile. Start the server on loopback.
+Use Node.js 20.18 or later with the existing npm lockfile. If dependencies are already installed, start with the second command.
 
 ```bash
 npm ci
-npm run dev -- --hostname 127.0.0.1 --port 3000
+npm run dev -- --hostname 127.0.0.1 --port 3003
 ```
 
-Open `http://localhost:3000/demo` with the approved test account. The existing
-Keycloak client must permit that localhost redirect and web origin. Next.js
-loads the approved Preview credential from the server environment or the
-Git-ignored `.env.local`.
+Open [the demo](http://localhost:3003/demo) with an approved test account. The MAASAI realm's `myClient` must allow that localhost redirect and web origin.
 
-```dotenv
-MDC_VERCEL_PROTECTION_BYPASS=<approved-Stage-2-Preview-bypass>
-```
+The loopback session policy verifies the Keycloak signature, issuer, expiry, subject, token type and authorized client. It confirms the subject through Keycloak UserInfo and recognizes the signed demo roles. An approved `MDC_KEYCLOAK_AUDIENCE` enables audience validation and requires `MDC_KEYCLOAK_ROLE_SOURCE` set to `client` or `realm`. A role source alone limits the loopback policy to that claim.
 
-The loopback session policy verifies the signed MAASAI Keycloak access token,
-expiry, subject, token type and `myClient` authorized party. It confirms the same
-subject through Keycloak UserInfo and recognizes signed demo roles from the realm
-and `myClient` claims. Keep the Preview credential in the server environment.
+The browser sends its Keycloak access token to the same-origin `/api/mdc` route. The relay checks the permitted method, route, role and disposable scope, then forwards to `https://maasai-mdc-v1.vercel.app`. Only the required content and conditional headers go upstream. Writes use provider IDs starting with `mdc_stage1b_` and offering IDs prefixed by their provider ID. Conditional changes carry the current strong ETag. Only the Admin Area can delete a provider.
 
-An explicitly configured `MDC_KEYCLOAK_AUDIENCE` enables strict audience
-validation and requires `MDC_KEYCLOAK_ROLE_SOURCE` set to `client` or `realm`
-for the approved role claim. A role source alone restricts the loopback session
-policy to that claim. The relay is available on loopback only.
-
-The browser sends its Keycloak access token to `/api/mdc` on the same origin.
-The server checks the verified role and forwards only the canonical routes to
-the protected Stage 2 eligibility Preview at
-`https://maasai-mdc-v1-y1vib2sq7-mdc19.vercel.app`. Writes use disposable provider IDs starting with
-`mdc_stage1b_` and offering IDs prefixed by their provider ID. The client uses
-canonical `If-Match` with the current resource ETag. The server uses the
-existing `X-MDC-If-Match` header alias upstream. Successful Stage 2 lifecycle
-requests return `completed / synced / succeeded` after automatic publication.
+Consumer discovery sends strict searches for technical and certification criteria. Selecting material or process preferences explicitly opts into lenient searches while keeping technical and certification criteria mandatory. [Discovery contract](../docs/Partner_API/MaaSAI_MDC_API_Documentation.md#6-service-discovery-search)
 
 ## Verification
 
 ```bash
-node --experimental-default-type=module tests/stage1b.test.mjs
+node --experimental-default-type=module --test tests/*.test.mjs
 npm run lint
 npm run build
 ```
 
-Use unique disposable IDs, confirm each persisted change, and delete the test
-records with fresh ETags. The Consumer page uses current catalogue filters and
-canonical results. Admin health checks API liveness.
-
-Consumer discovery returns offerings with confirmed support for the selected
-part type and every supplied requirement. The MaaS Recommendation System ranks
-those eligible offerings. [Discovery contract](../docs/Partner_API/MaaSAI_MDC_API_Documentation.md#6-service-discovery-search)
+For a read-only demonstration, use Provider validation and management, Consumer searches and PDF export, and Admin availability and provider lookups.
 
 ## Repository and release boundary
 
