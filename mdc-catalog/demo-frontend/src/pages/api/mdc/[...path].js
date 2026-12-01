@@ -109,9 +109,19 @@ const localRequest = (req) => {
         && (!req.headers.origin || req.headers.origin === 'http://' + host);
 };
 
+const hostedRequest = (req) => {
+    const origin = process.env.MDC_HOSTED_ORIGIN ?? 'https://' + (process.env.VERCEL_URL ?? '');
+    if (!/^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin)) return false;
+    return req.headers.host === new URL(origin).host
+        && req.headers['x-forwarded-proto'] === 'https'
+        && (req.headers.origin === undefined || req.headers.origin === origin);
+};
+
 export default async function mdcRelay(req, res) {
     res.setHeader('Cache-Control', 'no-store');
-    if (!localRequest(req)) return fail(res, 403, 'local_mdc_only', 'This demo API is available on loopback only.');
+    const hosted = process.env.VERCEL === '1';
+    if (hosted && !hostedRequest(req)) return fail(res, 403, 'mdc_origin_forbidden', 'Use the approved HTTPS MDC frontend.');
+    if (!hosted && !localRequest(req)) return fail(res, 403, 'local_mdc_only', 'This demo API is available on loopback only.');
 
     const endpoint = resolveEndpoint(req.query.path, req.method);
     if (!endpoint) return fail(res, 404, 'mdc_route_not_found', 'This MDC route is unavailable.');
@@ -127,15 +137,15 @@ export default async function mdcRelay(req, res) {
 
     const audience = process.env.MDC_KEYCLOAK_AUDIENCE?.trim();
     const roleSource = process.env.MDC_KEYCLOAK_ROLE_SOURCE?.trim();
-    if ((audience || roleSource) && !['client', 'realm'].includes(roleSource)) {
-        return fail(res, 503, 'identity_configuration_required', 'Set a supported Keycloak role source for the configured identity policy.');
+    if ((hosted && !audience) || ((hosted || audience || roleSource) && !['client', 'realm'].includes(roleSource))) {
+        return fail(res, 503, 'identity_configuration_required', 'MDC identity policy requires an approved audience and signed role source for hosted access.');
     }
     let roles;
     try {
         roles = await verifyAccessRoles(match[1], audience, roleSource);
     } catch (error) {
         if (['ERR_JWKS_TIMEOUT', 'ERR_JWKS_INVALID', 'ERR_KEYCLOAK_USERINFO'].includes(error?.code) || error instanceof TypeError) {
-            return fail(res, 503, 'keycloak_unavailable', 'The local server could not verify the Keycloak session.');
+            return fail(res, 503, 'keycloak_unavailable', 'The MDC server could not verify the Keycloak session.');
         }
         return fail(res, 401, 'invalid_keycloak_token', 'Sign in again with MaaSAI Keycloak.');
     }

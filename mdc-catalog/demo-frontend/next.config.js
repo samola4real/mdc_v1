@@ -23,9 +23,6 @@ const nextConfig = {
     // Hide the `X-Powered-By: Next.js` header.
     poweredByHeader: false,
 
-    // SWC minification (default in 13+, kept explicit for clarity).
-    swcMinify: true,
-
     // React Strict Mode catches the double-init bug we hit with Keycloak; keep it on.
     reactStrictMode: true,
 

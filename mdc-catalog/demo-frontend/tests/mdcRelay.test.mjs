@@ -502,3 +502,56 @@ test('mock registration, validation and adding an offering use the canonical rou
         assert.equal(outgoing.has('x-vercel-protection-bypass'), false);
     }
 });
+
+test('hosted relay pins HTTPS origin and requires an explicit signed Keycloak policy', async (t) => {
+    const env = {
+        VERCEL: '1', VERCEL_URL: 'mdc-frontend-build.vercel.app', MDC_HOSTED_ORIGIN: undefined,
+        MDC_KEYCLOAK_AUDIENCE: undefined, MDC_KEYCLOAK_ROLE_SOURCE: undefined
+    };
+    for (const [name, value] of Object.entries(env)) {
+        const previous = process.env[name];
+        t.after(() => {
+            if (previous === undefined) delete process.env[name];
+            else process.env[name] = previous;
+        });
+        if (value === undefined) delete process.env[name];
+        else process.env[name] = value;
+    }
+    const host = env.VERCEL_URL;
+    const origin = 'https://' + host;
+    const headers = { host, origin, 'x-forwarded-proto': 'https' };
+    const call = (options = {}) => invoke({
+        method: 'GET', path: ['health'], remoteAddress: '192.0.2.5', ...options,
+        extraHeaders: { ...headers, ...options.extraHeaders }
+    });
+    const check = async (options, status, code) => {
+        const result = await call(options);
+        assert.equal(result.statusCode, status);
+        if (code) assert.equal(result.data.error.code, code);
+    };
+    const jwk = { ...await exportJWK(publicKey), kid, alg: 'RS256' };
+    let reads = 0;
+    t.mock.method(globalThis, 'fetch', async (url, options) => {
+        if (String(url) === issuer + '/protocol/openid-connect/certs') return Response.json({ keys: [jwk] });
+        assert.equal(String(url), 'https://maasai-mdc-v1.vercel.app/api/health');
+        assert.equal(new Headers(options.headers).has('authorization'), false);
+        reads += 1;
+        return Response.json({ contract_version: '1.0' });
+    });
+    const authorization = 'Bearer ' + await fixture();
+    await check({}, 401, 'keycloak_token_required');
+    await check({ extraHeaders: { origin: 'https://other.example' } }, 403, 'mdc_origin_forbidden');
+    await check({ extraHeaders: { host: 'another.vercel.app' } }, 403, 'mdc_origin_forbidden');
+    await check({ extraHeaders: { 'x-forwarded-proto': 'http' } }, 403, 'mdc_origin_forbidden');
+    await check({ path: ['unlisted'] }, 404, 'mdc_route_not_found');
+    await check({ authorization }, 503, 'identity_configuration_required');
+    process.env.MDC_KEYCLOAK_AUDIENCE = audience;
+    await check({ authorization }, 503, 'identity_configuration_required');
+    process.env.MDC_KEYCLOAK_ROLE_SOURCE = 'client';
+    await check({ authorization: 'Bearer a.b.c' }, 401, 'invalid_keycloak_token');
+    await check({ authorization: 'Bearer ' + await fixture({}, { audience: 'other' }) }, 401, 'invalid_keycloak_token');
+    await check({ authorization, method: 'DELETE', path: ['providers', providerId] }, 403, 'mdc_role_forbidden');
+    assert.equal(reads, 0);
+    await check({ authorization }, 200);
+    assert.equal(reads, 1);
+});
