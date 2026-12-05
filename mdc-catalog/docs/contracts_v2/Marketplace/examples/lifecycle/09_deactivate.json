@@ -1,0 +1,19 @@
+{
+  "method": "PATCH",
+  "path": "/api/offerings/example_spur_gear_manufacturing",
+  "headers": {
+    "X-MDC-Contract-Version": "2.0",
+    "X-MDC-If-Match": "\"CURRENT_OFFERING_ETAG\""
+  },
+  "request_body": {
+    "is_active": false
+  },
+  "expected_http_status": 200,
+  "illustrative_response": {
+    "contract_version": "2.0",
+    "status": "completed",
+    "message": "Offering successfully updated.",
+    "provider_id": "example_spur_gear",
+    "offering_id": "example_spur_gear_manufacturing"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "method": "PATCH",
+  "path": "/api/offerings/example_spur_gear_manufacturing",
+  "headers": {
+    "X-MDC-Contract-Version": "2.0",
+    "Content-Type": "application/json",
+    "X-MDC-If-Match": "\"CURRENT_RESOURCE_ETAG\""
+  },
+  "request_body": {
+    "contract_version": "2.0",
+    "family_capabilities": {
+      "module": {
+        "min": 1,
+        "max": 12
+      },
+      "diametral_pitch": null
+    },
+    "generic_capabilities": {
+      "lead_time_weeks": {
+        "min": 2,
+        "max": 5
+      }
+    }
+  },
+  "expected_http_status": 200,
+  "illustrative_response": {
+    "contract_version": "2.0",
+    "status": "completed",
+    "message": "Offering successfully updated.",
+    "provider_id": "example_spur_gear",
+    "offering_id": "example_spur_gear_manufacturing"
+  },
+  "response_headers": {
+    "ETag": "\"NEW_OR_CURRENT_ETAG\""
+  }
+}

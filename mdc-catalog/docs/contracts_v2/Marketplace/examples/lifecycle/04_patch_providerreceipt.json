@@ -1,0 +1,25 @@
+{
+  "method": "PATCH",
+  "path": "/api/providers/example_spur_gear",
+  "headers": {
+    "X-MDC-Contract-Version": "2.0",
+    "Content-Type": "application/json",
+    "X-MDC-If-Match": "\"CURRENT_RESOURCE_ETAG\""
+  },
+  "request_body": {
+    "provider_name": "Example Precision Engineering Oy",
+    "custom_provider_fields": {
+      "description": "Updated description."
+    }
+  },
+  "expected_http_status": 200,
+  "illustrative_response": {
+    "contract_version": "2.0",
+    "status": "completed",
+    "message": "Provider information successfully updated.",
+    "provider_id": "example_spur_gear"
+  },
+  "response_headers": {
+    "ETag": "\"NEW_OR_CURRENT_ETAG\""
+  }
+}

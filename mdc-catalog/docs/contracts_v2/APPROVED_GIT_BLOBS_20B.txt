@@ -1,0 +1,16 @@
+# Additional approved Phase 2/3 original artifacts for Task 20B: Git blob SHA-1, two spaces, repository-root-relative path.
+# Verify together with APPROVED_GIT_BLOBS.txt (33 original 20A references). 14 additional original files; 47 total.
+d07742579d9ef1f45de6a5fe6319e219c4905d94  mdc-catalog/docs/contracts_v2/Marketplace/examples/lifecycle/01_get_providerread.json
+2ba5efcce6b05a84de482cc8b96f0009ac704825  mdc-catalog/docs/contracts_v2/Marketplace/examples/lifecycle/02_get_offeringlist.json
+ef35aa4a2a5f33420922649989b9d561c3fbe4fc  mdc-catalog/docs/contracts_v2/Marketplace/examples/lifecycle/03_get_offeringdetail.json
+e34f562ee515ca52445b7f0c658f224b06614efc  mdc-catalog/docs/contracts_v2/Marketplace/examples/lifecycle/04_patch_providerreceipt.json
+8e714909b50bb0eea55c4112958cdeae36d795c2  mdc-catalog/docs/contracts_v2/Marketplace/examples/lifecycle/05_post_offeringreceipt.json
+5559302bf71a2194382b7a9ed9fd3fe288fe6a55  mdc-catalog/docs/contracts_v2/Marketplace/examples/lifecycle/06_patch_offeringreceipt.json
+95f4f6282c68e28f167a3c5e98680590d4b78918  mdc-catalog/docs/contracts_v2/Marketplace/examples/lifecycle/07_delete_offeringreceipt.json
+839c3dfc8368b079e1caa62b88988d9dfa4d60fc  mdc-catalog/docs/contracts_v2/Marketplace/examples/lifecycle/08_delete_providerreceipt.json
+47687cf1ca3c6d287026364c140b1dc884d65ab3  mdc-catalog/docs/contracts_v2/Marketplace/examples/lifecycle/09_deactivate.json
+259b0d22636f59477e872c8bbd875a858e35740b  mdc-catalog/docs/contracts_v2/Marketplace/examples/responses/lifecycle_412.json
+03a2fb7d511552cfeb3deadaa6bbfae542317ae9  mdc-catalog/docs/contracts_v2/Marketplace/examples/responses/registration_201.json
+8fe12980c2d2b46561f9bda7e0eea74cad711754  mdc-catalog/docs/contracts_v2/Marketplace/examples/responses/registration_409.json
+1c6d53b094712b0bbe57ff13f376ed2700a6d614  mdc-catalog/docs/contracts_v2/Marketplace/examples/responses/registration_503_committed.json
+6e648d43e9288ec5afb8157fe72b41e089b920fc  mdc-catalog/docs/prompts_phase4/20B_MDC_v2_Publication_Lifecycle_Sync_Prompt.md

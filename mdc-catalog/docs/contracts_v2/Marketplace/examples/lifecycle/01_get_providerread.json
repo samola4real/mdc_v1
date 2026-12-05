@@ -1,0 +1,42 @@
+{
+  "method": "GET",
+  "path": "/api/providers/example_spur_gear",
+  "headers": {
+    "X-MDC-Contract-Version": "2.0"
+  },
+  "request_body": null,
+  "expected_http_status": 200,
+  "illustrative_response": {
+    "contract_version": "2.0",
+    "provider_id": "example_spur_gear",
+    "provider_name": "Example Spur gear Oy",
+    "country": "Finland",
+    "status": "active",
+    "certifications": [
+      {
+        "code": "ISO9001_2015"
+      },
+      {
+        "code": "ISO14001_2015"
+      }
+    ],
+    "custom_provider_fields": {
+      "description": "Fictional provider for API design illustration.",
+      "additional_certifications": [
+        "ISO 45001:2018"
+      ]
+    },
+    "offerings": [
+      {
+        "offering_id": "example_spur_gear_manufacturing",
+        "offering_name": "Spur gear manufacturing",
+        "service_category": "precision_gears",
+        "part_family": "gear",
+        "is_active": true
+      }
+    ]
+  },
+  "response_headers": {
+    "ETag": "\"NEW_OR_CURRENT_ETAG\""
+  }
+}

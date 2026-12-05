@@ -1,0 +1,8 @@
+{
+  "contract_version": "2.0",
+  "status": "failed",
+  "error": {
+    "code": "offering_precondition_failed",
+    "message": "This offering has changed since it was retrieved. Reload before updating."
+  }
+}

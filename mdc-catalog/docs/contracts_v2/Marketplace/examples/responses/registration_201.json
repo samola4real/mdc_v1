@@ -1,0 +1,9 @@
+{
+  "contract_version": "2.0",
+  "status": "completed",
+  "message": "Provider and offerings successfully published.",
+  "provider_id": "example_spur_gear",
+  "offering_ids": [
+    "example_spur_gear_manufacturing"
+  ]
+}
