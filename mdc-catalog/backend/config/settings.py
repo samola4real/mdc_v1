@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 import os
 from pathlib import Path
 
+from corsheaders.defaults import default_headers
 from dotenv import load_dotenv
 
 from config.env import env_bool, env_float, env_list
@@ -98,6 +99,8 @@ FUSEKI_SYNC_TIMEOUT_SECONDS = env_float(
     FUSEKI_TIMEOUT_SECONDS,
 )
 
+MDC_API_V2_ENABLED = env_bool("MDC_API_V2_ENABLED", False)
+
 MDC_DEMO_API_ENABLED = env_bool("MDC_DEMO_API_ENABLED", True)
 MDC_PROVIDER_PUBLICATION_ENABLED = env_bool(
     "MDC_PROVIDER_PUBLICATION_ENABLED",
@@ -144,6 +147,8 @@ ALLOWED_HOSTS = env_list(
     "DJANGO_ALLOWED_HOSTS",
     ["localhost", "127.0.0.1", "[::1]"],
 )
+
+CORS_ALLOW_HEADERS = (*default_headers, "x-mdc-contract-version")
 
 # Local development frontend origins.
 CORS_ALLOWED_ORIGINS = env_list(

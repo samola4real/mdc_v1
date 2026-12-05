@@ -1,7 +1,9 @@
+from django.views.decorators.vary import vary_on_headers
 from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
+from apps.api.contract_negotiation import CONTRACT_HEADER, V2, negotiate_contract
 from apps.api.lifecycle_security import (
     attach_etag,
     authenticate_lifecycle_request,
@@ -12,6 +14,7 @@ from apps.api.public_contract import (
     build_public_catalog_filters,
     build_public_health_response,
 )
+from apps.ontology.service_discovery_registry_v2 import build_catalog_filters_v2
 from apps.providers.provider_lifecycle_repository import (
     get_offering_lifecycle,
     get_provider_lifecycle,
@@ -24,9 +27,14 @@ def health(request):
     return Response(build_public_health_response())
 
 
+@vary_on_headers(CONTRACT_HEADER)
 @api_view(["GET"])
 def catalog_filters(request):
-    return Response(build_public_catalog_filters())
+    version, error = negotiate_contract(request)
+    if error is not None:
+        return error
+    builder = build_catalog_filters_v2 if version == V2 else build_public_catalog_filters
+    return Response(builder())
 
 
 def _not_found(entity):
@@ -44,6 +52,7 @@ def _trusted_read_or_response(request):
     return error_response
 
 
+@vary_on_headers(CONTRACT_HEADER)
 @api_view(["GET", "PATCH", "DELETE"])
 def provider_detail(request, provider_id):
     if request.method == "PATCH":
@@ -54,6 +63,9 @@ def provider_detail(request, provider_id):
         return provider_delete(request, provider_id)
 
     error_response = _trusted_read_or_response(request)
+    if error_response is not None:
+        return error_response
+    _, error_response = negotiate_contract(request)
     if error_response is not None:
         return error_response
 
@@ -67,6 +79,7 @@ def provider_detail(request, provider_id):
     )
 
 
+@vary_on_headers(CONTRACT_HEADER)
 @api_view(["GET", "POST"])
 def provider_offerings(request, provider_id):
     if request.method == "POST":
@@ -74,6 +87,9 @@ def provider_offerings(request, provider_id):
         return provider_offering_create(request, provider_id)
 
     error_response = _trusted_read_or_response(request)
+    if error_response is not None:
+        return error_response
+    _, error_response = negotiate_contract(request)
     if error_response is not None:
         return error_response
 
@@ -89,6 +105,7 @@ def provider_offerings(request, provider_id):
     )
 
 
+@vary_on_headers(CONTRACT_HEADER)
 @api_view(["GET", "PATCH", "DELETE"])
 def offering_detail(request, offering_id):
     if request.method == "PATCH":
@@ -99,6 +116,9 @@ def offering_detail(request, offering_id):
         return offering_delete(request, offering_id)
 
     error_response = _trusted_read_or_response(request)
+    if error_response is not None:
+        return error_response
+    _, error_response = negotiate_contract(request)
     if error_response is not None:
         return error_response
 

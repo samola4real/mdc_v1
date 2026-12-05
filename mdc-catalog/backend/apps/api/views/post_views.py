@@ -4,19 +4,20 @@ from django.conf import settings
 from django.db import DatabaseError
 from rest_framework import status
 from rest_framework.decorators import api_view
-from rest_framework.exceptions import ValidationError
+from rest_framework.exceptions import ParseError, ValidationError
 from rest_framework.response import Response
 
+from apps.api.contract_negotiation import V2, negotiate_contract
 from apps.api.lifecycle_security import (
     attach_etag,
     authenticate_lifecycle_request,
     get_if_match_or_error,
 )
+from apps.api.publication_v2 import PublicationValidationError, normalize_publication_v2
 from apps.api.public_contract import (
     PUBLIC_CONTRACT_VERSION,
     build_public_error,
     build_public_service_discovery_response,
-    validate_contract_version,
 )
 from apps.api.service_discovery_publication_serializers import (
     ServiceDiscoveryPublicationSerializer,
@@ -80,13 +81,6 @@ def _write_disabled():
     )
 
 
-def _contract_payload(request):
-    payload = deepcopy(request.data)
-    requested_contract_version = payload.pop("contract_version", None)
-    validate_contract_version(requested_contract_version)
-    return payload
-
-
 def _invalid(code, message, details):
     return Response(
         build_public_error(
@@ -147,14 +141,20 @@ def _write_exception_response(exc):
     )
 
 
+def _select_payload(request):
+    data = request.data
+    version, error = negotiate_contract(request, data)
+    if error is not None:
+        return None, None, error
+    payload = deepcopy(data)
+    if isinstance(payload, dict):
+        payload.pop("contract_version", None)
+    return payload, version, None
+
+
 def _parse_contract_or_response(request):
-    try:
-        return _contract_payload(request), None
-    except ValueError as exc:
-        return None, Response(
-            build_public_error(code="unsupported_contract_version", message=str(exc)),
-            status=status.HTTP_400_BAD_REQUEST,
-        )
+    payload, _, error = _select_payload(request)
+    return payload, error
 
 
 def _trusted_context_or_response(request, *, write=False):
@@ -246,12 +246,12 @@ def provider_update(request, provider_id):
         return security_error
     if not getattr(settings, "MDC_PROVIDER_PUBLICATION_ENABLED", False):
         return _write_disabled()
-    expected_etag, precondition_error = get_if_match_or_error(request)
-    if precondition_error is not None:
-        return precondition_error
     payload, error_response = _parse_contract_or_response(request)
     if error_response is not None:
         return error_response
+    expected_etag, precondition_error = get_if_match_or_error(request)
+    if precondition_error is not None:
+        return precondition_error
     serializer = ProviderPatchSerializer(data=payload)
     try:
         serializer.is_valid(raise_exception=True)
@@ -276,6 +276,9 @@ def provider_delete(request, provider_id):
         return security_error
     if not getattr(settings, "MDC_PROVIDER_PUBLICATION_ENABLED", False):
         return _write_disabled()
+    _, error_response = negotiate_contract(request)
+    if error_response is not None:
+        return error_response
     expected_etag, precondition_error = get_if_match_or_error(
         request, required=True
     )
@@ -334,12 +337,12 @@ def offering_update(request, offering_id):
         return security_error
     if not getattr(settings, "MDC_PROVIDER_PUBLICATION_ENABLED", False):
         return _write_disabled()
-    expected_etag, precondition_error = get_if_match_or_error(request)
-    if precondition_error is not None:
-        return precondition_error
     payload, error_response = _parse_contract_or_response(request)
     if error_response is not None:
         return error_response
+    expected_etag, precondition_error = get_if_match_or_error(request)
+    if precondition_error is not None:
+        return precondition_error
     serializer = OfferingPatchSerializer(data=payload)
     try:
         serializer.is_valid(raise_exception=True)
@@ -363,6 +366,9 @@ def offering_delete(request, offering_id):
         return security_error
     if not getattr(settings, "MDC_PROVIDER_PUBLICATION_ENABLED", False):
         return _write_disabled()
+    _, error_response = negotiate_contract(request)
+    if error_response is not None:
+        return error_response
     expected_etag, precondition_error = get_if_match_or_error(
         request, required=True
     )
@@ -400,18 +406,19 @@ def provider_publication_validation(request):
             status=status.HTTP_403_FORBIDDEN,
         )
 
-    payload = deepcopy(request.data)
-    requested_contract_version = payload.pop("contract_version", None)
     try:
-        validate_contract_version(requested_contract_version)
-    except ValueError as exc:
-        return Response(
-            build_public_error(
-                code="unsupported_contract_version",
-                message=str(exc),
-            ),
-            status=status.HTTP_400_BAD_REQUEST,
-        )
+        payload, version, error_response = _select_payload(request)
+    except ParseError:
+        version, error_response = negotiate_contract(request)
+        if error_response is not None:
+            return error_response
+        if version == V2:
+            return _invalid_publication_v2({"field": "$", "message": "Must contain valid JSON."})
+        raise
+    if error_response is not None:
+        return error_response
+    if version == V2:
+        return _publication_validation_v2(payload)
 
     serializer = ServiceDiscoveryPublicationSerializer(data=payload)
     try:
@@ -449,21 +456,35 @@ def provider_publication_validation(request):
     )
 
 
+def _invalid_publication_v2(error):
+    return Response(
+        {
+            "contract_version": V2,
+            "valid": False,
+            "message": "Provider publication payload is invalid.",
+            "errors": [error],
+        },
+        status=status.HTTP_400_BAD_REQUEST,
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+def _publication_validation_v2(payload):
+    try:
+        normalize_publication_v2(payload)
+    except PublicationValidationError as exc:
+        return _invalid_publication_v2(exc.as_field_error())
+    return Response(
+        {"contract_version": V2, "valid": True, "message": "Provider publication payload is valid."},
+        headers={"Cache-Control": "no-store"},
+    )
+
+
 @api_view(["POST"])
 def service_discovery_search(request):
-    payload = request.data.copy()
-    requested_contract_version = payload.pop("contract_version", None)
-
-    try:
-        validate_contract_version(requested_contract_version)
-    except ValueError as exc:
-        return Response(
-            build_public_error(
-                code="unsupported_contract_version",
-                message=str(exc),
-            ),
-            status=status.HTTP_400_BAD_REQUEST,
-        )
+    payload, error_response = _parse_contract_or_response(request)
+    if error_response is not None:
+        return error_response
 
     serializer = ServiceDiscoverySearchRequestSerializer(data=payload)
 
