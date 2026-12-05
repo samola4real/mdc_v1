@@ -30,7 +30,7 @@ def _offering_summary(offering):
     }
 
 
-def _offering_payload(offering, *, include_etag=False):
+def _offering_payload(offering, *, include_etag=False, contract_version="1.0"):
     payload = {
         **_offering_summary(offering),
         "provider_id": offering.provider.provider_id,
@@ -43,12 +43,12 @@ def _offering_payload(offering, *, include_etag=False):
     }
     if include_etag:
         payload["_etag"] = build_entity_etag(
-            "offering", offering.offering_id, offering.updated_at
+            "offering", offering.offering_id, offering.updated_at, contract_version=contract_version
         )
     return payload
 
 
-def get_provider_lifecycle(provider_id):
+def get_provider_lifecycle(provider_id, *, contract_version="1.0"):
     """Return all lifecycle states, including draft providers and inactive offerings."""
     provider = (
         Provider.objects.filter(provider_id=provider_id)
@@ -83,7 +83,7 @@ def get_provider_lifecycle(provider_id):
             _offering_summary(offering) for offering in provider.lifecycle_offerings
         ],
         "_etag": build_entity_etag(
-            "provider", provider.provider_id, provider.updated_at
+            "provider", provider.provider_id, provider.updated_at, contract_version=contract_version
         ),
     }
 
@@ -101,14 +101,14 @@ def list_provider_lifecycle_offerings(provider_id):
     return [_offering_payload(offering) for offering in offerings]
 
 
-def get_offering_lifecycle(offering_id):
+def get_offering_lifecycle(offering_id, *, contract_version="1.0"):
     offering = (
         Offering.objects.filter(offering_id=offering_id)
         .select_related("provider")
         .first()
     )
     return (
-        _offering_payload(offering, include_etag=True)
+        _offering_payload(offering, include_etag=True, contract_version=contract_version)
         if offering is not None
         else None
     )

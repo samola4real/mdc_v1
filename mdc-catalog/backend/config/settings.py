@@ -148,7 +148,8 @@ ALLOWED_HOSTS = env_list(
     ["localhost", "127.0.0.1", "[::1]"],
 )
 
-CORS_ALLOW_HEADERS = (*default_headers, "x-mdc-contract-version")
+CORS_ALLOW_HEADERS = (*default_headers, "x-mdc-contract-version", "if-match", "x-mdc-if-match", "x-mdc-actor-id")
+CORS_EXPOSE_HEADERS = ("ETag",)
 
 # Local development frontend origins.
 CORS_ALLOWED_ORIGINS = env_list(

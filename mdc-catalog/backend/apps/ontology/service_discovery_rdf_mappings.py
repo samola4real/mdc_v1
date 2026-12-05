@@ -44,6 +44,7 @@ PART_TYPE_CONCEPTS = {
 CAPABILITY_FIELD_CONCEPTS = {
     "module": MDC.Module,
     "diametral_pitch": MDC.DiametralPitch,
+    "number_of_teeth": MDC.NumberOfTeeth,
     "outside_diameter_mm": MDC.OutsideDiameterMm,
     "gear_quality": MDC.GearQuality,
     "length_mm": MDC.LengthMm,
@@ -99,6 +100,8 @@ PROCESS_CONCEPTS = {
     "surface_grinding": MDC.SurfaceGrinding,
     "milling": MDC.Milling,
     "turn_mill": MDC.TurnMill,
+    "heat_treatment": MDC.HeatTreatment,
+    "inspection": MDC.InspectionProcess,
 }
 
 CERTIFICATION_CONCEPTS = {

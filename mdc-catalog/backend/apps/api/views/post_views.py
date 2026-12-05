@@ -8,6 +8,8 @@ from rest_framework.exceptions import ParseError, ValidationError
 from rest_framework.response import Response
 
 from apps.api.contract_negotiation import V2, negotiate_contract
+from apps.api.lifecycle_v2_response import guarded_error, public_failure, sync_configuration_error, write_receipt
+from apps.api.publication_lifecycle_v2 import offering_create_data, registration_data
 from apps.api.lifecycle_security import (
     attach_etag,
     authenticate_lifecycle_request,
@@ -206,16 +208,58 @@ def _write_response(result, http_status):
     return attach_etag(Response(result, status=http_status), etag)
 
 
+def _v2_lifecycle_write(request, operation, handler, *args, status_code, **kwargs):
+    config_error = sync_configuration_error()
+    if config_error is not None:
+        return config_error
+    try:
+        result = handler(*args, contract_version=V2, **kwargs)
+    except PublicationValidationError as exc:
+        return _v2_lifecycle_invalid(exc)
+    except (LifecycleConflict, LifecycleInvalidOfferingIdentity, LifecycleNotFound, LifecyclePreconditionFailed, LifecycleWriteError) as exc:
+        if isinstance(exc, LifecycleConflict):
+            message = (
+                "A provider with this ID already exists."
+                if exc.code == "provider_already_exists"
+                else "An offering with this ID already exists."
+            )
+            return public_failure(409, exc.code, message)
+        if isinstance(exc, LifecyclePreconditionFailed):
+            entity = exc.entity
+            return public_failure(
+                412, f"{entity}_precondition_failed",
+                f"This {entity} has changed since it was retrieved. Reload before updating.",
+            )
+        return guarded_error(request, _write_exception_response(exc), V2)
+    return write_receipt(result, operation, status_code)
+
+
+def _v2_lifecycle_invalid(exc):
+    return public_failure(
+        400, "invalid_provider_publication", "The provider lifecycle payload is invalid.",
+        errors=[exc.as_field_error()],
+    )
+
+
 @api_view(["POST"])
 def provider_publication(request):
     security, security_error = _trusted_context_or_response(request, write=True)
     if security_error is not None:
-        return security_error
+        return guarded_error(request, security_error)
     if not getattr(settings, "MDC_PROVIDER_PUBLICATION_ENABLED", False):
-        return _write_disabled()
-    payload, error_response = _parse_contract_or_response(request)
+        return guarded_error(request, _write_disabled())
+    payload, version, error_response = _select_payload(request)
     if error_response is not None:
         return error_response
+    if version == V2:
+        try:
+            canonical = registration_data(payload)
+        except PublicationValidationError as exc:
+            return _v2_lifecycle_invalid(exc)
+        return _v2_lifecycle_write(
+            request, "register", register_provider, canonical, request.data,
+            status_code=201, actor_id=security.actor_id,
+        )
     serializer = ServiceDiscoveryPublicationSerializer(data=payload)
     try:
         is_valid = serializer.is_valid()
@@ -243,15 +287,25 @@ def provider_publication(request):
 def provider_update(request, provider_id):
     security, security_error = _trusted_context_or_response(request, write=True)
     if security_error is not None:
-        return security_error
+        return guarded_error(request, security_error)
     if not getattr(settings, "MDC_PROVIDER_PUBLICATION_ENABLED", False):
-        return _write_disabled()
-    payload, error_response = _parse_contract_or_response(request)
+        return guarded_error(request, _write_disabled())
+    payload, version, error_response = _select_payload(request)
     if error_response is not None:
         return error_response
-    expected_etag, precondition_error = get_if_match_or_error(request)
+    expected_etag, precondition_error = get_if_match_or_error(request, required=version == V2)
     if precondition_error is not None:
-        return precondition_error
+        return guarded_error(request, precondition_error, version)
+    if version == V2:
+        if (
+            isinstance(payload, dict) and "status" in payload
+            and not getattr(settings, "MDC_PROVIDER_LIFECYCLE_AUTH_REQUIRED", False)
+        ):
+            return public_failure(403, "provider_status_forbidden", "Provider status changes require trusted authorization.")
+        return _v2_lifecycle_write(
+            request, "provider_update", update_provider, provider_id, payload, request.data,
+            status_code=200, actor_id=security.actor_id, expected_etag=expected_etag,
+        )
     serializer = ProviderPatchSerializer(data=payload)
     try:
         serializer.is_valid(raise_exception=True)
@@ -273,17 +327,22 @@ def provider_update(request, provider_id):
 def provider_delete(request, provider_id):
     security, security_error = _trusted_context_or_response(request, write=True)
     if security_error is not None:
-        return security_error
+        return guarded_error(request, security_error)
     if not getattr(settings, "MDC_PROVIDER_PUBLICATION_ENABLED", False):
-        return _write_disabled()
-    _, error_response = negotiate_contract(request)
+        return guarded_error(request, _write_disabled())
+    version, error_response = negotiate_contract(request)
     if error_response is not None:
         return error_response
     expected_etag, precondition_error = get_if_match_or_error(
         request, required=True
     )
     if precondition_error is not None:
-        return precondition_error
+        return guarded_error(request, precondition_error, version)
+    if version == V2:
+        return _v2_lifecycle_write(
+            request, "provider_delete", delete_provider, provider_id,
+            status_code=200, actor_id=security.actor_id, expected_etag=expected_etag,
+        )
     try:
         result = delete_provider(
             provider_id,
@@ -304,12 +363,21 @@ def provider_delete(request, provider_id):
 def provider_offering_create(request, provider_id):
     security, security_error = _trusted_context_or_response(request, write=True)
     if security_error is not None:
-        return security_error
+        return guarded_error(request, security_error)
     if not getattr(settings, "MDC_PROVIDER_PUBLICATION_ENABLED", False):
-        return _write_disabled()
-    payload, error_response = _parse_contract_or_response(request)
+        return guarded_error(request, _write_disabled())
+    payload, version, error_response = _select_payload(request)
     if error_response is not None:
         return error_response
+    if version == V2:
+        try:
+            canonical = offering_create_data(payload, provider_id)
+        except PublicationValidationError as exc:
+            return _v2_lifecycle_invalid(exc)
+        return _v2_lifecycle_write(
+            request, "offering_create", add_provider_offering, provider_id, canonical, request.data,
+            status_code=201, actor_id=security.actor_id,
+        )
     serializer = OfferingCreateSerializer(
         data=payload,
         context={"provider_id": provider_id},
@@ -334,15 +402,20 @@ def provider_offering_create(request, provider_id):
 def offering_update(request, offering_id):
     security, security_error = _trusted_context_or_response(request, write=True)
     if security_error is not None:
-        return security_error
+        return guarded_error(request, security_error)
     if not getattr(settings, "MDC_PROVIDER_PUBLICATION_ENABLED", False):
-        return _write_disabled()
-    payload, error_response = _parse_contract_or_response(request)
+        return guarded_error(request, _write_disabled())
+    payload, version, error_response = _select_payload(request)
     if error_response is not None:
         return error_response
-    expected_etag, precondition_error = get_if_match_or_error(request)
+    expected_etag, precondition_error = get_if_match_or_error(request, required=version == V2)
     if precondition_error is not None:
-        return precondition_error
+        return guarded_error(request, precondition_error, version)
+    if version == V2:
+        return _v2_lifecycle_write(
+            request, "offering_update", update_offering, offering_id, payload, request.data,
+            status_code=200, actor_id=security.actor_id, expected_etag=expected_etag,
+        )
     serializer = OfferingPatchSerializer(data=payload)
     try:
         serializer.is_valid(raise_exception=True)
@@ -363,17 +436,22 @@ def offering_update(request, offering_id):
 def offering_delete(request, offering_id):
     security, security_error = _trusted_context_or_response(request, write=True)
     if security_error is not None:
-        return security_error
+        return guarded_error(request, security_error)
     if not getattr(settings, "MDC_PROVIDER_PUBLICATION_ENABLED", False):
-        return _write_disabled()
-    _, error_response = negotiate_contract(request)
+        return guarded_error(request, _write_disabled())
+    version, error_response = negotiate_contract(request)
     if error_response is not None:
         return error_response
     expected_etag, precondition_error = get_if_match_or_error(
         request, required=True
     )
     if precondition_error is not None:
-        return precondition_error
+        return guarded_error(request, precondition_error, version)
+    if version == V2:
+        return _v2_lifecycle_write(
+            request, "offering_delete", delete_offering, offering_id,
+            status_code=200, actor_id=security.actor_id, expected_etag=expected_etag,
+        )
     try:
         result = delete_offering(
             offering_id,

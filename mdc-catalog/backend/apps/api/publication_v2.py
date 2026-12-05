@@ -64,7 +64,7 @@ def _child(path, key):
     return f"{path}.{key}" if path else key
 
 
-def _safe_json(value, path=""):
+def _safe_json(value, path="", *, allow_null=False):
     if isinstance(value, dict):
         for key, item in value.items():
             if not isinstance(key, str) or "\0" in key:
@@ -72,17 +72,17 @@ def _safe_json(value, path=""):
             field = _child(path, key)
             if key.casefold().replace("-", "_") in _PRIVATE_KEYS:
                 _fail(field, "This field is prohibited in provider publication.")
-            _safe_json(item, field)
+            _safe_json(item, field, allow_null=allow_null)
     elif isinstance(value, list):
         for index, item in enumerate(value):
-            _safe_json(item, f"{path}[{index}]")
+            _safe_json(item, f"{path}[{index}]", allow_null=allow_null)
     elif isinstance(value, str):
         if "\0" in value:
             _fail(path, "Strings must not contain NUL characters.")
     elif isinstance(value, float):
         if not isfinite(value):
             _fail(path, "Must be a finite JSON number.")
-    elif type(value) not in (int, bool):
+    elif type(value) not in (int, bool) and not (allow_null and value is None):
         _fail(path, "Must be a non-null JSON value.")
 
 
@@ -174,10 +174,15 @@ def _declaration_list(key, value, path):
     identity = {"materials": "material", "processes": "process", "certifications": "code"}[key]
     allowed = _FIELDS[key]["provider"]["allowed_keys"]
     records = []
+    seen = set()
     for index, item in _array(value, path):
         field = f"{path}[{index}]"
         _object(item, field, allowed=allowed, required=(identity,))
         _choice(item[identity], _OPTIONS[key], _child(field, identity))
+        code = item[identity]
+        if code in seen:
+            _fail(_child(field, identity), "Duplicate declaration code.")
+        seen.add(code)
         if "available_grades" in item:
             _texts(item["available_grades"], _child(field, "available_grades"), unique=True)
         record = {**deepcopy(item), **_DECLARATION}

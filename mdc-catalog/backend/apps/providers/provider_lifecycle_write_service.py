@@ -6,6 +6,7 @@ from django.db import DatabaseError, IntegrityError, transaction
 from django.db.models import Max
 from django.utils import timezone
 
+from apps.api.publication_lifecycle_v2 import offering_patch_data, provider_patch_data, _declaration_read
 from apps.api.service_discovery_publication_serializers import (
     validate_lifecycle_offering,
 )
@@ -120,6 +121,7 @@ def _create_publication(
     submitted_payload,
     *,
     actor_id=None,
+    contract_version="1.0",
 ):
     now = timezone.now()
     return ProviderPublication.objects.create(
@@ -127,7 +129,7 @@ def _create_publication(
         provider_id_snapshot=provider.provider_id,
         operation=operation,
         status=ProviderPublication.Status.SYNC_PENDING,
-        contract_version="1.0",
+        contract_version=contract_version,
         submitted_payload=deepcopy(submitted_payload),
         normalized_payload=_provider_snapshot(provider),
         submitted_by_external_id=actor_id,
@@ -159,6 +161,7 @@ def _create_deletion_publication(
     entity_id,
     actor_id=None,
     offering_ids=None,
+    contract_version="1.0",
 ):
     """Persist a durable, deliberately minimal tombstone before row deletion."""
     now = timezone.now()
@@ -174,7 +177,7 @@ def _create_deletion_publication(
         provider_id_snapshot=provider.provider_id,
         operation=ProviderPublication.Operation.DELETE,
         status=ProviderPublication.Status.SYNC_PENDING,
-        contract_version="1.0",
+        contract_version=contract_version,
         submitted_payload={},
         normalized_payload={"tombstone": tombstone},
         submitted_by_external_id=actor_id,
@@ -250,6 +253,44 @@ def _create_certifications(provider, certifications):
     ])
 
 
+def _replace_provider_certifications(provider, declarations):
+    existing = {row.code: row for row in provider.certifications.all()}
+    for index, declaration in enumerate(declarations):
+        code = declaration["code"]
+        old = existing.pop(code, None)
+        if old is None:
+            ProviderCertification.objects.create(provider=provider, sequence_index=index, **declaration)
+        elif _declaration_read("certifications", _certification_payload(old)) is None:
+            old.source_type = declaration["source_type"]
+            old.confidence = declaration["confidence"]
+            old.source_note = None
+            old.source_note_present = False
+            old.sequence_index = index
+            old.save(update_fields=["source_type", "confidence", "source_note", "source_note_present", "sequence_index"])
+        elif old.sequence_index != index:
+            old.sequence_index = index
+            old.save(update_fields=["sequence_index"])
+    remove = [
+        row.pk for row in existing.values()
+        if _declaration_read("certifications", _certification_payload(row)) is not None
+    ]
+    if remove:
+        provider.certifications.filter(pk__in=remove).delete()
+
+
+def _lock_offering_parent_first(offering_id):
+    """Match provider deletion's lock order before checking the offering ETag."""
+    try:
+        owner_id = Offering.objects.values_list("provider_id", flat=True).get(offering_id=offering_id)
+        provider = Provider.objects.select_for_update().get(pk=owner_id)
+        offering = Offering.objects.select_for_update().get(
+            provider_id=owner_id, offering_id=offering_id,
+        )
+    except (Offering.DoesNotExist, Provider.DoesNotExist) as exc:
+        raise LifecycleNotFound("offering") from exc
+    return provider, offering
+
+
 def _create_offering(provider, item, sequence_index, *, offering_id=None):
     return Offering.objects.create(
         provider=provider,
@@ -261,6 +302,7 @@ def _create_offering(provider, item, sequence_index, *, offering_id=None):
         part_family=item["part_family"],
         support_status=item["support_status"],
         sequence_index=sequence_index,
+        is_active=item.get("is_active", True),
         **{field: deepcopy(item.get(field, [] if field == "supported_part_types" else {}))
            for field in OFFERING_JSON_FIELDS},
     )
@@ -298,15 +340,15 @@ def _resolve_new_offering_id(provider_id, offering_data):
     return named_id
 
 
-def _entity_etag(entity_type, row):
+def _entity_etag(entity_type, row, contract_version):
     external_id = row.provider_id if entity_type == "provider" else row.offering_id
-    return build_entity_etag(entity_type, external_id, row.updated_at)
+    return build_entity_etag(entity_type, external_id, row.updated_at, contract_version=contract_version)
 
 
-def _assert_expected_etag(entity_type, row, expected_etag):
+def _assert_expected_etag(entity_type, row, expected_etag, contract_version):
     if expected_etag is None:
         return
-    if not compare_etags(_entity_etag(entity_type, row), expected_etag):
+    if not compare_etags(_entity_etag(entity_type, row, contract_version), expected_etag):
         raise LifecyclePreconditionFailed(entity_type)
 
 
@@ -323,7 +365,7 @@ def _touch_provider(provider):
 
 def _result(publication, provider, offering_ids, *, offering_id=None, etag=None):
     result = {
-        "contract_version": "1.0",
+        "contract_version": publication.contract_version,
         "status": "accepted",
         "operation": publication.operation,
         "provider_id": provider.provider_id,
@@ -347,7 +389,7 @@ def _deletion_result(
     offering_ids=None,
 ):
     result = {
-        "contract_version": "1.0",
+        "contract_version": publication.contract_version,
         "status": "accepted",
         "operation": ProviderPublication.Operation.DELETE,
         "target": {
@@ -364,14 +406,15 @@ def _deletion_result(
     return result
 
 
-def register_provider(validated_data, submitted_payload, *, actor_id=None):
+def register_provider(validated_data, submitted_payload, *, actor_id=None, contract_version="1.0"):
     provider_id = validated_data["provider_id"]
-    normalized = normalize_service_discovery_publication(validated_data)
     if Provider.objects.filter(provider_id=provider_id).exists():
         raise LifecycleConflict("provider_already_exists")
-    offering_ids = [
-        offering["offering_id"] for offering in normalized["offerings"]
-    ]
+    offerings = (
+        normalize_service_discovery_publication(validated_data)["offerings"]
+        if contract_version == "1.0" else validated_data["offerings"]
+    )
+    offering_ids = [offering["offering_id"] for offering in offerings]
     if Offering.objects.filter(offering_id__in=offering_ids).exists():
         raise LifecycleConflict("offering_already_exists")
     try:
@@ -390,7 +433,7 @@ def register_provider(validated_data, submitted_payload, *, actor_id=None):
                     provider,
                     item,
                     index,
-                    offering_id=normalized["offerings"][index]["offering_id"],
+                    offering_id=offering_ids[index],
                 )
                 for index, item in enumerate(validated_data["offerings"])
             ]
@@ -401,6 +444,7 @@ def register_provider(validated_data, submitted_payload, *, actor_id=None):
                 ProviderPublication.Operation.CREATE,
                 submitted_payload,
                 actor_id=actor_id,
+                contract_version=contract_version,
             )
             _create_sync_event(publication, CatalogueSyncEvent.EntityType.PROVIDER, provider_id)
             for offering in offerings:
@@ -411,7 +455,7 @@ def register_provider(validated_data, submitted_payload, *, actor_id=None):
             publication,
             provider,
             [offering.offering_id for offering in offerings],
-            etag=_entity_etag("provider", provider),
+            etag=_entity_etag("provider", provider, contract_version),
         )
     except IntegrityError as exc:
         try:
@@ -433,6 +477,7 @@ def update_provider(
     *,
     actor_id=None,
     expected_etag=None,
+    contract_version="1.0",
 ):
     try:
         with transaction.atomic():
@@ -441,7 +486,9 @@ def update_provider(
             except Provider.DoesNotExist as exc:
                 raise LifecycleNotFound("provider") from exc
 
-            _assert_expected_etag("provider", provider, expected_etag)
+            _assert_expected_etag("provider", provider, expected_etag, contract_version)
+            if contract_version == "2.0":
+                changes = provider_patch_data(changes, provider)
 
             update_fields = []
             for field in (
@@ -452,8 +499,11 @@ def update_provider(
                     setattr(provider, field, deepcopy(changes[field]))
                     update_fields.append(field)
             if "certifications" in changes:
-                provider.certifications.all().delete()
-                _create_certifications(provider, changes["certifications"])
+                if contract_version == "2.0":
+                    _replace_provider_certifications(provider, changes["certifications"])
+                else:
+                    provider.certifications.all().delete()
+                    _create_certifications(provider, changes["certifications"])
 
             provider.updated_at = timezone.now()
             provider.save(update_fields=[*update_fields, "updated_at"])
@@ -463,6 +513,7 @@ def update_provider(
                 ProviderPublication.Operation.UPDATE,
                 submitted_payload,
                 actor_id=actor_id,
+                contract_version=contract_version,
             )
             _create_sync_event(
                 publication, CatalogueSyncEvent.EntityType.PROVIDER, provider.provider_id
@@ -475,7 +526,7 @@ def update_provider(
             publication,
             provider,
             offering_ids,
-            etag=_entity_etag("provider", provider),
+            etag=_entity_etag("provider", provider, contract_version),
         )
     except DatabaseError as exc:
         raise LifecycleWriteError from exc
@@ -487,6 +538,7 @@ def add_provider_offering(
     submitted_payload,
     *,
     actor_id=None,
+    contract_version="1.0",
 ):
     offering_id = offering_data.get("offering_id")
     try:
@@ -509,6 +561,7 @@ def add_provider_offering(
                 ProviderPublication.Operation.UPDATE,
                 submitted_payload,
                 actor_id=actor_id,
+                contract_version=contract_version,
             )
             _create_sync_event(
                 publication, CatalogueSyncEvent.EntityType.OFFERING, offering.offering_id
@@ -518,7 +571,7 @@ def add_provider_offering(
             provider,
             [offering.offering_id],
             offering_id=offering.offering_id,
-            etag=_entity_etag("offering", offering),
+            etag=_entity_etag("offering", offering, contract_version),
         )
     except (LifecycleConflict, LifecycleInvalidOfferingIdentity):
         raise
@@ -540,31 +593,27 @@ def update_offering(
     *,
     actor_id=None,
     expected_etag=None,
+    contract_version="1.0",
 ):
     try:
         with transaction.atomic():
-            try:
-                offering = (
-                    Offering.objects.select_for_update()
-                    .select_related("provider")
-                    .get(offering_id=offering_id)
-                )
-            except Offering.DoesNotExist as exc:
-                raise LifecycleNotFound("offering") from exc
-            provider = Provider.objects.select_for_update().get(pk=offering.provider_id)
-            _assert_expected_etag("offering", offering, expected_etag)
+            provider, offering = _lock_offering_parent_first(offering_id)
+            _assert_expected_etag("offering", offering, expected_etag, contract_version)
 
-            complete = {
-                "service_category": offering.service_category,
-                "offering_name": changes.get("offering_name", offering.offering_name),
-                "part_family": offering.part_family,
-                "support_status": changes.get("support_status", offering.support_status),
-                **{
-                    field: deepcopy(changes.get(field, getattr(offering, field)))
-                    for field in OFFERING_JSON_FIELDS
-                },
-            }
-            validate_lifecycle_offering(complete)
+            if contract_version == "2.0":
+                changes = offering_patch_data(changes, offering)
+            else:
+                complete = {
+                    "service_category": offering.service_category,
+                    "offering_name": changes.get("offering_name", offering.offering_name),
+                    "part_family": offering.part_family,
+                    "support_status": changes.get("support_status", offering.support_status),
+                    **{
+                        field: deepcopy(changes.get(field, getattr(offering, field)))
+                        for field in OFFERING_JSON_FIELDS
+                    },
+                }
+                validate_lifecycle_offering(complete)
             update_fields = []
             for field in OFFERING_MUTABLE_FIELDS:
                 if field in changes:
@@ -578,6 +627,7 @@ def update_offering(
                 ProviderPublication.Operation.UPDATE,
                 submitted_payload,
                 actor_id=actor_id,
+                contract_version=contract_version,
             )
             _create_sync_event(
                 publication, CatalogueSyncEvent.EntityType.OFFERING, offering.offering_id
@@ -587,13 +637,13 @@ def update_offering(
             provider,
             [offering.offering_id],
             offering_id=offering.offering_id,
-            etag=_entity_etag("offering", offering),
+            etag=_entity_etag("offering", offering, contract_version),
         )
     except DatabaseError as exc:
         raise LifecycleWriteError from exc
 
 
-def delete_provider(provider_id, *, actor_id=None, expected_etag=None):
+def delete_provider(provider_id, *, actor_id=None, expected_etag=None, contract_version="1.0"):
     """Delete a provider aggregate after durable tombstones are committed."""
     try:
         with transaction.atomic():
@@ -604,7 +654,7 @@ def delete_provider(provider_id, *, actor_id=None, expected_etag=None):
             except Provider.DoesNotExist as exc:
                 raise LifecycleNotFound("provider") from exc
 
-            _assert_expected_etag("provider", provider, expected_etag)
+            _assert_expected_etag("provider", provider, expected_etag, contract_version)
             offering_ids = list(
                 provider.offerings.select_for_update()
                 .order_by("sequence_index", "offering_id")
@@ -621,6 +671,7 @@ def delete_provider(provider_id, *, actor_id=None, expected_etag=None):
                 entity_type=CatalogueSyncEvent.EntityType.PROVIDER,
                 entity_id=provider_id,
                 actor_id=actor_id,
+                contract_version=contract_version,
                 offering_ids=offering_ids,
             )
             _create_sync_event(
@@ -649,20 +700,12 @@ def delete_provider(provider_id, *, actor_id=None, expected_etag=None):
         raise LifecycleWriteError from exc
 
 
-def delete_offering(offering_id, *, actor_id=None, expected_etag=None):
+def delete_offering(offering_id, *, actor_id=None, expected_etag=None, contract_version="1.0"):
     """Delete one offering and advance its parent aggregate revision."""
     try:
         with transaction.atomic():
-            try:
-                offering = (
-                    Offering.objects.select_for_update()
-                    .select_related("provider")
-                    .get(offering_id=offering_id)
-                )
-            except Offering.DoesNotExist as exc:
-                raise LifecycleNotFound("offering") from exc
-            provider = Provider.objects.select_for_update().get(pk=offering.provider_id)
-            _assert_expected_etag("offering", offering, expected_etag)
+            provider, offering = _lock_offering_parent_first(offering_id)
+            _assert_expected_etag("offering", offering, expected_etag, contract_version)
             provider_id = provider.provider_id
 
             _redact_offering_history(provider, offering_id)
@@ -671,6 +714,7 @@ def delete_offering(offering_id, *, actor_id=None, expected_etag=None):
                 entity_type=CatalogueSyncEvent.EntityType.OFFERING,
                 entity_id=offering_id,
                 actor_id=actor_id,
+                contract_version=contract_version,
             )
             _create_sync_event(
                 publication,

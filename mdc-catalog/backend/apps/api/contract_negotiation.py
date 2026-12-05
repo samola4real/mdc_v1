@@ -17,6 +17,15 @@ V2 = "2.0"
 _AVAILABLE_V2_OPERATIONS = {
     ("catalog-filters", "GET"),
     ("provider-publication-validation", "POST"),
+    ("provider-publication", "POST"),
+    ("provider-detail", "GET"),
+    ("provider-detail", "PATCH"),
+    ("provider-detail", "DELETE"),
+    ("provider-offerings", "GET"),
+    ("provider-offerings", "POST"),
+    ("offering-detail", "GET"),
+    ("offering-detail", "PATCH"),
+    ("offering-detail", "DELETE"),
 }
 
 

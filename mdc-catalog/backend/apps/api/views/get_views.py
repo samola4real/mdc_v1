@@ -8,6 +8,8 @@ from apps.api.lifecycle_security import (
     attach_etag,
     authenticate_lifecycle_request,
 )
+from apps.api.lifecycle_v2_response import guarded_error, public_failure
+from apps.api.publication_lifecycle_v2 import offering_read, provider_read
 from apps.api.public_contract import (
     PUBLIC_CONTRACT_VERSION,
     build_public_error,
@@ -37,7 +39,9 @@ def catalog_filters(request):
     return Response(builder())
 
 
-def _not_found(entity):
+def _not_found(entity, version):
+    if version == V2:
+        return public_failure(404, f"{entity}_not_found", f"The requested {entity} was not found.")
     return Response(
         build_public_error(
             code=f"{entity}_not_found",
@@ -49,7 +53,7 @@ def _not_found(entity):
 
 def _trusted_read_or_response(request):
     _context, error_response = authenticate_lifecycle_request(request, write=False)
-    return error_response
+    return guarded_error(request, error_response) if error_response is not None else None
 
 
 @vary_on_headers(CONTRACT_HEADER)
@@ -65,14 +69,16 @@ def provider_detail(request, provider_id):
     error_response = _trusted_read_or_response(request)
     if error_response is not None:
         return error_response
-    _, error_response = negotiate_contract(request)
+    version, error_response = negotiate_contract(request)
     if error_response is not None:
         return error_response
 
-    provider = get_provider_lifecycle(provider_id)
+    provider = get_provider_lifecycle(provider_id, contract_version=version) if version == V2 else get_provider_lifecycle(provider_id)
     if provider is None:
-        return _not_found("provider")
+        return _not_found("provider", version)
     etag = provider.pop("_etag", None)
+    if version == V2:
+        return _v2_read(provider_read(provider), etag=etag)
     return attach_etag(
         Response({"contract_version": PUBLIC_CONTRACT_VERSION, **provider}),
         etag,
@@ -89,13 +95,15 @@ def provider_offerings(request, provider_id):
     error_response = _trusted_read_or_response(request)
     if error_response is not None:
         return error_response
-    _, error_response = negotiate_contract(request)
+    version, error_response = negotiate_contract(request)
     if error_response is not None:
         return error_response
 
     offerings = list_provider_lifecycle_offerings(provider_id)
     if offerings is None:
-        return _not_found("provider")
+        return _not_found("provider", version)
+    if version == V2:
+        return _v2_read({"provider_id": provider_id, "offerings": [offering_read(item) for item in offerings]})
     return Response(
         {
             "contract_version": PUBLIC_CONTRACT_VERSION,
@@ -118,15 +126,24 @@ def offering_detail(request, offering_id):
     error_response = _trusted_read_or_response(request)
     if error_response is not None:
         return error_response
-    _, error_response = negotiate_contract(request)
+    version, error_response = negotiate_contract(request)
     if error_response is not None:
         return error_response
 
-    offering = get_offering_lifecycle(offering_id)
+    offering = get_offering_lifecycle(offering_id, contract_version=version) if version == V2 else get_offering_lifecycle(offering_id)
     if offering is None:
-        return _not_found("offering")
+        return _not_found("offering", version)
     etag = offering.pop("_etag", None)
+    if version == V2:
+        return _v2_read({"provider_id": offering["provider_id"], **offering_read(offering)}, etag=etag)
     return attach_etag(
         Response({"contract_version": PUBLIC_CONTRACT_VERSION, **offering}),
+        etag,
+    )
+
+
+def _v2_read(data, *, etag=None):
+    return attach_etag(
+        Response({"contract_version": V2, **data}, headers={"Cache-Control": "private, no-store"}),
         etag,
     )

@@ -138,7 +138,7 @@ class Task20AContractTests(SimpleTestCase):
             self.assertEqual(response.status_code, 400, response.json())
 
     def test_incomplete_operations_fail_closed_for_both_version_transports(self):
-        for method, route in _OPERATIONS[2:]:
+        for method, route in _OPERATIONS[-1:]:
             sender = getattr(self.client, method)
             with self.subTest(method=method, route=route, source="header"):
                 response = sender(route, **_HEADER)
