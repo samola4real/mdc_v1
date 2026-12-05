@@ -1,0 +1,11 @@
+{
+  "contract_version": "2.0",
+  "valid": false,
+  "message": "Provider publication payload is invalid.",
+  "errors": [
+    {
+      "field": "offerings[0].family_capabilities.module.min",
+      "message": "Minimum must be less than or equal to maximum."
+    }
+  ]
+}

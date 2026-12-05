@@ -1,0 +1,123 @@
+{
+  "contract_version": "2.0",
+  "provider_id": "example_collar",
+  "provider_name": "Example Collar Oy",
+  "country": "Finland",
+  "certifications": [
+    {
+      "code": "ISO9001_2015"
+    },
+    {
+      "code": "ISO14001_2015"
+    }
+  ],
+  "custom_provider_fields": {
+    "description": "Fictional provider for API design illustration.",
+    "additional_certifications": [
+      "ISO 45001:2018"
+    ]
+  },
+  "offerings": [
+    {
+      "offering_id": "example_collar_manufacturing",
+      "offering_name": "Collar manufacturing",
+      "service_category": "precision_metal_parts",
+      "part_family": "metal_part",
+      "supported_part_types": [
+        {
+          "part_type": "collar"
+        }
+      ],
+      "part_type_capabilities": {
+        "collar": {
+          "inner_diameter_mm": {
+            "min": 5,
+            "max": 100
+          },
+          "outer_diameter_mm": {
+            "min": 10,
+            "max": 250
+          },
+          "overall_length_mm": {
+            "min": 5,
+            "max": 500
+          },
+          "tolerance_mm": {
+            "min": 0.01,
+            "max": 0.05
+          }
+        }
+      },
+      "generic_capabilities": {
+        "materials": [
+          {
+            "material": "steel",
+            "available_grades": [
+              "42CrMo4",
+              "C45"
+            ]
+          }
+        ],
+        "processes": [
+          {
+            "process": "turning",
+            "delivery_mode": "in_house"
+          },
+          {
+            "process": "grinding",
+            "delivery_mode": "in_house"
+          }
+        ],
+        "batch_size": {
+          "min": 10,
+          "max": 2000
+        },
+        "lead_time_weeks": {
+          "min": 2,
+          "max": 6
+        },
+        "certifications": [
+          {
+            "code": "full_traceability"
+          }
+        ],
+        "surface_finish_ra_um": {
+          "min": 0.4,
+          "max": 1.6
+        },
+        "weight_kg": {
+          "min": 0.1,
+          "max": 150
+        }
+      },
+      "custom_offering_fields": {
+        "production_mode": "Batch manufacturing",
+        "industries_served": [
+          "Industrial machinery"
+        ],
+        "other_service_information": "Manufacturing feasibility subject to drawing review."
+      },
+      "custom_capability_fields": {
+        "notes": "Illustrative example only.",
+        "tolerance": "Subject to drawing review.",
+        "surface_finish": "Additional finishing by agreement.",
+        "additional_materials": [
+          {
+            "name": "Bronze",
+            "available_grades": [
+              "CuSn12"
+            ]
+          }
+        ],
+        "additional_processes": [
+          "Polishing"
+        ],
+        "hardness": {
+          "value": "58-62",
+          "unit": "HRC",
+          "notes": "If applicable after heat treatment."
+        }
+      }
+    }
+  ]
+}

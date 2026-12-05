@@ -1,0 +1,35 @@
+# Original Phase 2/3 source artifacts: Git blob SHA-1, two spaces, repository-root-relative path.
+# Verify against git ls-tree -r <handoff-commit>; 33 approved files. This manifest excludes itself and the handoff README.
+45c731fb8d45377f7c492fc09115d19f0e450a69  mdc-catalog/docs/contracts_v2/01_Implementation_Plan.md
+89472ca04af411621c54bf7ff0b25007279d507b  mdc-catalog/docs/contracts_v2/02_Acceptance_Traceability.md
+f0a6c7f7e2b224ad6c64e0197cdebbeb8603ef2e  mdc-catalog/docs/contracts_v2/03_Baseline_Manifest.md
+6a81cd99d483a854840c7be399ee57f31ffc2769  mdc-catalog/docs/contracts_v2/04_Codex_Report_Template.md
+475132e6186c0f7d5f6f5210052af31f2b23598a  mdc-catalog/docs/contracts_v2/Internal/01_Implementation_Design.md
+0a323b49ce7b783f71ec22af34e340b920f3aa2d  mdc-catalog/docs/contracts_v2/Internal/05_Approved_Registry_Snapshot.json
+7a067f4140f8f0906648643d1d45cb2b8af2f143  mdc-catalog/docs/contracts_v2/Internal/12_Internal_Matching_Specification.md
+e0f9e290b3045c2c4d72a465f838d08ba4290896  mdc-catalog/docs/contracts_v2/Internal/13_Acceptance_Test_Plan.md
+86b14bf9894c441a09f61ea6aaae84dc390436a9  mdc-catalog/docs/contracts_v2/Marketplace/02_API_Specification_v2.0.md
+f2f77f64a58bd099dc35985b0a5a7a477c511c53  mdc-catalog/docs/contracts_v2/Marketplace/03_OpenAPI_v2.0.yaml
+bf85abc21e0e9ac12aeb966a38039251bb117ea2  mdc-catalog/docs/contracts_v2/Marketplace/08_Controlled_Vocabularies.json
+77666d5925a9af9cb03d65d7585804aa982287eb  mdc-catalog/docs/contracts_v2/Marketplace/09_Verification_Notes.md
+0a323b49ce7b783f71ec22af34e340b920f3aa2d  mdc-catalog/docs/contracts_v2/Marketplace/examples/filters/response.json
+51a3ee6298c524fce9b39bbf9d21e1fea1b9e480  mdc-catalog/docs/contracts_v2/Marketplace/examples/provider/bevel_gear.json
+390c820690497e2be6d40dc59e252adabb401d9e  mdc-catalog/docs/contracts_v2/Marketplace/examples/provider/block.json
+e7b68d2b0a53a157794152c17e280c2a949fa9c0  mdc-catalog/docs/contracts_v2/Marketplace/examples/provider/bracket.json
+459146eaf44d7dbe9d445f8dab4d02d32b39cfcc  mdc-catalog/docs/contracts_v2/Marketplace/examples/provider/bushing.json
+9263e257701fe4f6f6aae6ef47cd8230fef1b3ce  mdc-catalog/docs/contracts_v2/Marketplace/examples/provider/collar.json
+f790919ce7da1278471aef7a807c516622bc2458  mdc-catalog/docs/contracts_v2/Marketplace/examples/provider/crown_gear.json
+86ed97224de31b166929910a3f6324f2d58d8fdc  mdc-catalog/docs/contracts_v2/Marketplace/examples/provider/helical_gear.json
+4a8cce040376e9fa0e76ae6a14e9873f326cbcb5  mdc-catalog/docs/contracts_v2/Marketplace/examples/provider/hollow_shaft.json
+f2fcb753028ed767ad607cd21b76516f942f6dfd  mdc-catalog/docs/contracts_v2/Marketplace/examples/provider/plain_shaft.json
+cad90fa9d430a2cd67f9a76283fd2d3972d281ef  mdc-catalog/docs/contracts_v2/Marketplace/examples/provider/plate.json
+ba2d9fa37a848d29e77b246f29373c950a7f36c4  mdc-catalog/docs/contracts_v2/Marketplace/examples/provider/roller.json
+016929b75f5fb2bd69aa1c985ad3c251913db6f0  mdc-catalog/docs/contracts_v2/Marketplace/examples/provider/splined_shaft.json
+9e699adb22b3e95233eb1cb705d3a94facf210b3  mdc-catalog/docs/contracts_v2/Marketplace/examples/provider/spur_gear.json
+30c251d0872a5e220f157f658e9483302ba242ef  mdc-catalog/docs/contracts_v2/Marketplace/examples/provider/stepped_shaft.json
+7d0a0e477deb81a0ed4f2362c809b6d5d4c826c2  mdc-catalog/docs/contracts_v2/Marketplace/examples/provider/worm_gear.json
+1c7c414ba96d588febfdebe7b6998233580e2d08  mdc-catalog/docs/contracts_v2/Marketplace/examples/provider/worm_shaft.json
+9591a82650cccd5d5b2d298f94cb51e4c2243130  mdc-catalog/docs/contracts_v2/Marketplace/examples/responses/validation_200.json
+e09d0949c609ef6c674b51032df3b32c8cdde8ed  mdc-catalog/docs/contracts_v2/Marketplace/examples/responses/validation_400.json
+1cef38125d231f08f547ccaab0116e90820aa168  mdc-catalog/docs/contracts_v2/Marketplace/schemas/contract.schema.json
+f6ec711fa7aa3a57be4895bec27e6a8ac9f9cced  mdc-catalog/docs/prompts_phase4/20A_MDC_v2_Foundation_Filters_Validation_Prompt.md

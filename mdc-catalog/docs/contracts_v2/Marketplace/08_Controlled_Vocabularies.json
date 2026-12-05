@@ -1,0 +1,278 @@
+{
+  "service_categories": [
+    {
+      "value": "precision_gears",
+      "label": "Precision gears",
+      "part_family": "gear"
+    },
+    {
+      "value": "precision_shafts",
+      "label": "Precision shafts",
+      "part_family": "shaft"
+    },
+    {
+      "value": "precision_metal_parts",
+      "label": "Precision metal parts",
+      "part_family": "metal_part"
+    }
+  ],
+  "part_families": [
+    {
+      "value": "gear",
+      "label": "Gear",
+      "service_category": "precision_gears"
+    },
+    {
+      "value": "shaft",
+      "label": "Shaft",
+      "service_category": "precision_shafts"
+    },
+    {
+      "value": "metal_part",
+      "label": "Metal parts",
+      "service_category": "precision_metal_parts"
+    }
+  ],
+  "part_types": [
+    {
+      "value": "spur_gear",
+      "label": "Spur gear",
+      "part_family": "gear"
+    },
+    {
+      "value": "helical_gear",
+      "label": "Helical gear",
+      "part_family": "gear"
+    },
+    {
+      "value": "bevel_gear",
+      "label": "Bevel gear",
+      "part_family": "gear"
+    },
+    {
+      "value": "worm_gear",
+      "label": "Worm gear",
+      "part_family": "gear"
+    },
+    {
+      "value": "crown_gear",
+      "label": "Crown gear",
+      "part_family": "gear"
+    },
+    {
+      "value": "plain_shaft",
+      "label": "Plain shaft",
+      "part_family": "shaft"
+    },
+    {
+      "value": "stepped_shaft",
+      "label": "Stepped shaft",
+      "part_family": "shaft"
+    },
+    {
+      "value": "splined_shaft",
+      "label": "Splined shaft",
+      "part_family": "shaft"
+    },
+    {
+      "value": "worm_shaft",
+      "label": "Worm shaft",
+      "part_family": "shaft"
+    },
+    {
+      "value": "hollow_shaft",
+      "label": "Hollow shaft",
+      "part_family": "shaft"
+    },
+    {
+      "value": "block",
+      "label": "Block",
+      "part_family": "metal_part"
+    },
+    {
+      "value": "plate",
+      "label": "Plate",
+      "part_family": "metal_part"
+    },
+    {
+      "value": "bracket",
+      "label": "Bracket",
+      "part_family": "metal_part"
+    },
+    {
+      "value": "bushing",
+      "label": "Bushing",
+      "part_family": "metal_part"
+    },
+    {
+      "value": "roller",
+      "label": "Roller",
+      "part_family": "metal_part"
+    },
+    {
+      "value": "collar",
+      "label": "Collar",
+      "part_family": "metal_part"
+    }
+  ],
+  "materials": [
+    {
+      "value": "steel",
+      "label": "Steel"
+    },
+    {
+      "value": "alloyed_carburizing_steel",
+      "label": "Alloyed carburizing steel"
+    },
+    {
+      "value": "stainless_steel",
+      "label": "Stainless steel"
+    },
+    {
+      "value": "aluminum",
+      "label": "Aluminum"
+    },
+    {
+      "value": "titanium",
+      "label": "Titanium"
+    },
+    {
+      "value": "nickel_alloy",
+      "label": "Nickel alloy"
+    }
+  ],
+  "processes": [
+    {
+      "value": "machining",
+      "label": "Machining"
+    },
+    {
+      "value": "turning",
+      "label": "Turning"
+    },
+    {
+      "value": "milling",
+      "label": "Milling"
+    },
+    {
+      "value": "hobbing",
+      "label": "Hobbing"
+    },
+    {
+      "value": "gear_shaping",
+      "label": "Gear shaping"
+    },
+    {
+      "value": "deburring",
+      "label": "Deburring"
+    },
+    {
+      "value": "hard_turning",
+      "label": "Hard turning"
+    },
+    {
+      "value": "grinding",
+      "label": "Grinding"
+    },
+    {
+      "value": "tooth_grinding",
+      "label": "Tooth grinding"
+    },
+    {
+      "value": "gear_grinding",
+      "label": "Gear grinding / tooth grinding"
+    },
+    {
+      "value": "gear_cutting",
+      "label": "Gear cutting"
+    },
+    {
+      "value": "surface_grinding",
+      "label": "Surface grinding"
+    },
+    {
+      "value": "heat_treatment",
+      "label": "Heat treatment"
+    },
+    {
+      "value": "turn_mill",
+      "label": "Turn-mill"
+    },
+    {
+      "value": "inspection",
+      "label": "Inspection / quality checking"
+    }
+  ],
+  "certifications": [
+    {
+      "value": "ISO9001_2015",
+      "label": "ISO 9001:2015"
+    },
+    {
+      "value": "ISO14001_2015",
+      "label": "ISO 14001:2015"
+    },
+    {
+      "value": "ISO_TS_16949_partial",
+      "label": "Partial ISO/TS 16949 implementation"
+    },
+    {
+      "value": "APQP",
+      "label": "Advanced Product Quality Planning"
+    },
+    {
+      "value": "aerospace_traceability",
+      "label": "Aerospace traceability"
+    },
+    {
+      "value": "full_traceability",
+      "label": "Full traceability"
+    },
+    {
+      "value": "ISO13485_2016",
+      "label": "ISO 13485:2016"
+    },
+    {
+      "value": "AS9100_D",
+      "label": "AS9100 Rev D / EN 9100:2018"
+    }
+  ],
+  "process_delivery_modes": [
+    {
+      "value": "in_house",
+      "label": "In-house"
+    },
+    {
+      "value": "subcontracted",
+      "label": "Subcontracted"
+    },
+    {
+      "value": "unspecified",
+      "label": "Not specified"
+    }
+  ],
+  "gear_quality_standards": [
+    {
+      "value": "DIN",
+      "label": "DIN"
+    },
+    {
+      "value": "ISO",
+      "label": "ISO"
+    }
+  ],
+  "material_grade_suggestions": [
+    {
+      "value": "18CrNiMo7-6",
+      "label": "18CrNiMo7-6"
+    },
+    {
+      "value": "16MnCr5",
+      "label": "16MnCr5"
+    },
+    {
+      "value": "20MnCr5",
+      "label": "20MnCr5"
+    }
+  ]
+}
