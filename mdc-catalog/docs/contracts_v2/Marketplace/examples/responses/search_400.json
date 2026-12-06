@@ -1,0 +1,14 @@
+{
+  "contract_version": "2.0",
+  "request_id": "request_spur_gear",
+  "error": {
+    "code": "invalid_service_discovery_request",
+    "message": "Invalid service discovery request."
+  },
+  "errors": [
+    {
+      "field": "requirements.part_family_specifications.module.exact",
+      "message": "Module must be a positive number."
+    }
+  ]
+}

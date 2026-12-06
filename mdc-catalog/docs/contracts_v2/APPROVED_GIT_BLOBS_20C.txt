@@ -1,0 +1,39 @@
+# Additional original Phase 2/3 source artifacts for Task 20C: Git blob SHA-1, two spaces, repository-root-relative path.
+# Verify with APPROVED_GIT_BLOBS.txt (33) and APPROVED_GIT_BLOBS_20B.txt (14). 36 additional approved files; 83 total.
+# Extracted byte-for-byte from operator-provided archives, CRC and embedded SHA-256 verified.
+3739467ff805599411677167afa1f0bc76e38ba0  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/bevel_gear_request.json
+e67beb9c89b8606e4bee0c5397deef7f0b914a4a  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/bevel_gear_response.json
+aca76d857c2b6cd84ed1247194e48e30622429e3  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/block_request.json
+f8461a861c57ff83cf21cc37f8fc753f2dc68006  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/block_response.json
+86ce6398779b32d3204f2ab8647977f7e191a9da  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/bracket_request.json
+d7f6595e6a10f56c7f29096ad6218c0d48df597e  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/bracket_response.json
+3d5cfc8d76afb68ba0088a75ba44359995543256  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/bushing_request.json
+f206e4c9ac935e5c117555f3f1930d3a6723f17b  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/bushing_response.json
+95bcbc48eb7a9eeb94b6e3f83c10cfac48eee841  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/collar_request.json
+387c587d0c5d12935a58c7bb8cb2cbdc05666046  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/collar_response.json
+e7f068d84dfbdba93eb1160f99ce3e26e5631f34  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/crown_gear_request.json
+69a23f71f0f83dfa88f8e8e15605349a815eb525  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/crown_gear_response.json
+6d839e0e9074e8563cf591b32320412b773d5533  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/helical_gear_request.json
+adf923d93d792fb4238690fe1ddbd60e5d23544a  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/helical_gear_response.json
+99e6d49424aea468ef77036b872eea11f8fca2e5  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/hollow_shaft_request.json
+3b3ffbc9665378ed607fb5da024ebca244913bc7  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/hollow_shaft_response.json
+d58bd5783e6ceac5e9f8b3bbac1ee9bb105f44a1  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/plain_shaft_request.json
+672ab7c68da3a6c304361967a9b82bd2120cb49d  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/plain_shaft_response.json
+413b20fe3d9b453163fd21c5c89851fa5d63d193  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/plate_request.json
+66ce7bd96dce9445cbabe92ac80efe9b8ec4c69b  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/plate_response.json
+eb1b27229212b26d9e44c1411f47f5b5e6bb6a5e  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/roller_request.json
+87fde1e3a169964731b14f270311abf505ecef63  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/roller_response.json
+46835e328da407b34fc9639615aacdb6cdc3669d  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/splined_shaft_request.json
+d8f1e106473e0dcc3cfc37cfe2215f98a90cead3  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/splined_shaft_response.json
+a804760c8356aaaeef8ec8adf225e20d47be748d  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/spur_gear_request.json
+9f39fc4e3c85672a8d06159f0afd8e7672f29b08  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/spur_gear_response.json
+b9a0f1d4f0710a4bdb2d91ba4935d0dcdc28eebf  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/stepped_shaft_request.json
+7ac4eed617684cce5892e1f0a61603a31cd149dc  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/stepped_shaft_response.json
+dcba1af691843a1df36d208f457add2973794b7e  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/worm_gear_request.json
+712d9c9a015bf1faab5ba068f043c77101f5516d  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/worm_gear_response.json
+dccfeadfd173ce4ba6acde7e8b5b276bf0e04397  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/worm_shaft_request.json
+529724ef52ec463649c98f5eb1f5483dd8f24b78  mdc-catalog/docs/contracts_v2/Marketplace/examples/consumer/worm_shaft_response.json
+08d7ba4fa3048f5fda245bb12037b396b36fb22b  mdc-catalog/docs/contracts_v2/Marketplace/examples/responses/search_200_empty.json
+6164ddcb59bbd6ad936092021a99e20e1f6c6b60  mdc-catalog/docs/contracts_v2/Marketplace/examples/responses/search_400.json
+9bc80941edf0ed0d53accee6507b9621304a6a27  mdc-catalog/docs/contracts_v2/Marketplace/examples/responses/search_503.json
+3af81e8e7da02b7810975b753455733e44929890  mdc-catalog/docs/prompts_phase4/20C_MDC_v2_Discovery_Matching_Parity_Prompt.md

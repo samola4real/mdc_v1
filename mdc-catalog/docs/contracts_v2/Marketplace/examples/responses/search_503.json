@@ -1,0 +1,8 @@
+{
+  "contract_version": "2.0",
+  "request_id": "request_spur_gear",
+  "error": {
+    "code": "service_discovery_search_unavailable",
+    "message": "Service discovery is temporarily unavailable."
+  }
+}

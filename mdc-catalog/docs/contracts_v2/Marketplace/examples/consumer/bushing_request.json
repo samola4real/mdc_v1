@@ -1,0 +1,48 @@
+{
+  "contract_version": "2.0",
+  "request_id": "request_bushing",
+  "consumer_id": "example_consumer",
+  "service_category": "precision_metal_parts",
+  "part_family": "metal_part",
+  "part_type": "bushing",
+  "requirements": {
+    "part_type_specifications": {
+      "inner_diameter_mm": {
+        "exact": 30
+      },
+      "outer_diameter_mm": {
+        "exact": 80
+      },
+      "overall_length_mm": {
+        "exact": 40
+      },
+      "flange_diameter_mm": {
+        "exact": 100
+      },
+      "tolerance_mm": {
+        "max": 0.02
+      }
+    },
+    "generic_requirements": {
+      "materials": [
+        "steel",
+        "aluminum"
+      ],
+      "processes": [
+        "turning",
+        "grinding"
+      ],
+      "batch_size": 100,
+      "delivery": {
+        "max_weeks": 6
+      },
+      "certifications": [
+        "ISO9001_2015"
+      ],
+      "surface_finish_ra_um": {
+        "max": 0.8
+      },
+      "weight_kg": 5
+    }
+  }
+}

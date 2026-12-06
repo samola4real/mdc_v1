@@ -1,0 +1,101 @@
+{
+  "contract_version": "2.0",
+  "request_id": "request_splined_shaft",
+  "service_category": "precision_shafts",
+  "part_family": "shaft",
+  "part_type": "splined_shaft",
+  "result_count": 1,
+  "results": [
+    {
+      "provider_id": "example_splined_shaft",
+      "provider_name": "Example Splined shaft Oy",
+      "country": "Finland",
+      "certifications": [
+        {
+          "code": "ISO9001_2015"
+        },
+        {
+          "code": "ISO14001_2015"
+        }
+      ],
+      "offering_id": "example_splined_shaft_manufacturing",
+      "offering_name": "Splined shaft manufacturing",
+      "service_category": "precision_shafts",
+      "part_family": "shaft",
+      "family_capabilities": {
+        "length_mm": {
+          "min": 50,
+          "max": 1000
+        },
+        "outer_diameter_mm": {
+          "min": 10,
+          "max": 250
+        },
+        "tolerance_mm": {
+          "min": 0.01,
+          "max": 0.05
+        }
+      },
+      "part_type_capabilities": {
+        "splined_shaft": {
+          "spline_module": {
+            "min": 0.5,
+            "max": 8
+          },
+          "spline_length_mm": {
+            "min": 20,
+            "max": 300
+          }
+        }
+      },
+      "generic_capabilities": {
+        "materials": [
+          {
+            "material": "steel",
+            "available_grades": [
+              "42CrMo4",
+              "C45"
+            ]
+          }
+        ],
+        "processes": [
+          {
+            "process": "turning",
+            "delivery_mode": "in_house"
+          },
+          {
+            "process": "grinding",
+            "delivery_mode": "in_house"
+          }
+        ],
+        "batch_size": {
+          "min": 10,
+          "max": 2000
+        },
+        "lead_time_weeks": {
+          "min": 2,
+          "max": 6
+        },
+        "certifications": [
+          {
+            "code": "full_traceability"
+          }
+        ],
+        "surface_finish_ra_um": {
+          "min": 0.4,
+          "max": 1.6
+        },
+        "weight_kg": {
+          "min": 0.1,
+          "max": 150
+        }
+      },
+      "custom_offering_fields": {
+        "production_mode": "Batch manufacturing",
+        "industries_served": [
+          "Industrial machinery"
+        ]
+      }
+    }
+  ]
+}
