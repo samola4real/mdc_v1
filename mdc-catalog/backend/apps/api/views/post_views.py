@@ -20,7 +20,9 @@ from apps.api.public_contract import (
     PUBLIC_CONTRACT_VERSION,
     build_public_error,
     build_public_service_discovery_response,
+    build_service_discovery_failure_v2,
 )
+from apps.api.service_discovery_search_v2 import valid_request_id, validate_search_v2
 from apps.api.service_discovery_publication_serializers import (
     ServiceDiscoveryPublicationSerializer,
     validate_lifecycle_offering,
@@ -152,11 +154,6 @@ def _select_payload(request):
     if isinstance(payload, dict):
         payload.pop("contract_version", None)
     return payload, version, None
-
-
-def _parse_contract_or_response(request):
-    payload, _, error = _select_payload(request)
-    return payload, error
 
 
 def _trusted_context_or_response(request, *, write=False):
@@ -560,9 +557,19 @@ def _publication_validation_v2(payload):
 
 @api_view(["POST"])
 def service_discovery_search(request):
-    payload, error_response = _parse_contract_or_response(request)
+    try:
+        payload, version, error_response = _select_payload(request)
+    except ParseError:
+        version, error_response = negotiate_contract(request)
+        if error_response is not None:
+            return error_response
+        if version == V2:
+            return _invalid_search_v2(None, {"field": "$", "message": "Must contain valid JSON."})
+        raise
     if error_response is not None:
         return error_response
+    if version == V2:
+        return _search_v2(payload)
 
     serializer = ServiceDiscoverySearchRequestSerializer(data=payload)
 
@@ -607,3 +614,36 @@ def service_discovery_search(request):
         ),
         status=status.HTTP_200_OK,
     )
+
+
+
+def _invalid_search_v2(request_id, error):
+    return Response(
+        build_service_discovery_failure_v2(
+            request_id=request_id, code="invalid_service_discovery_request",
+            message="Invalid service discovery request.", errors=[error],
+        ),
+        status=400,
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+def _search_v2(payload):
+    request_id = valid_request_id(payload)
+    try:
+        data = validate_search_v2(payload)
+    except PublicationValidationError as exc:
+        return _invalid_search_v2(request_id, exc.as_field_error())
+    canonical = normalize_service_discovery_search_request(data, contract_version=V2)
+    try:
+        result = search_service_discovery_with_runtime_backends(canonical)
+    except (ServiceDiscoveryRuntimeSearchError, DatabaseError):
+        return Response(
+            build_service_discovery_failure_v2(
+                request_id=request_id, code="service_discovery_search_unavailable",
+                message="Service discovery is temporarily unavailable.",
+            ),
+            status=503,
+            headers={"Cache-Control": "no-store"},
+        )
+    return Response(result, headers={"Cache-Control": "no-store"})

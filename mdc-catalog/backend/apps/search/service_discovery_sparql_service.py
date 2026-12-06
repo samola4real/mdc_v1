@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+
 from pathlib import Path
 from typing import Any
 
@@ -66,7 +68,7 @@ def _row_dict(row) -> dict[str, Any]:
     return row.asdict()
 
 
-def _candidate_from_row(row, selection: dict[str, Any]) -> dict:
+def _candidate_from_row(row, selection: dict[str, Any], *, v2=False) -> dict:
     data = _row_dict(row)
     support_status = _string_value(data.get("partTypeSupportStatus"))
     if support_status in {"confirmed", "candidate_requiring_confirmation", "unknown"}:
@@ -90,7 +92,7 @@ def _candidate_from_row(row, selection: dict[str, Any]) -> dict:
         if source_note is not None:
             support["source_note"] = source_note
 
-    return {
+    candidate = {
         "_offering_resource": data["offering"],
         "provider": {
             "provider_id": _string_value(data.get("providerId")),
@@ -112,6 +114,23 @@ def _candidate_from_row(row, selection: dict[str, Any]) -> dict:
             "certifications": [],
         },
     }
+    if v2:
+        provider = candidate["provider"]
+        offering = candidate["offering"]
+        provider["country"] = _string_value(data.get("country"))
+        offering["support_status"] = _string_value(data.get("offeringSupportStatus"))
+        business = {}
+        mode = _string_value(data.get("productionMode"))
+        industries = _string_value(data.get("industriesServedJson"))
+        if mode is not None:
+            business["production_mode"] = mode
+        if industries is not None:
+            try:
+                business["industries_served"] = json.loads(industries)
+            except ValueError as exc:
+                raise ServiceDiscoverySparqlRetrievalError("Invalid catalogue business evidence.") from exc
+        offering["custom_offering_fields"] = business
+    return candidate
 
 
 def _capability_from_row(data: dict[str, Any]) -> dict:
@@ -347,7 +366,7 @@ def assemble_service_discovery_retrieval_projection(
 ) -> dict:
     request = canonical_request.to_dict()
     candidates = [
-        _candidate_from_row(row, request["selection"])
+        _candidate_from_row(row, request["selection"], v2=canonical_request.contract_version == "2.0")
         for row in candidate_rows
     ]
 
@@ -380,7 +399,7 @@ def retrieve_service_discovery_candidates(
 ) -> dict:
     if graph is None:
         graph = load_service_discovery_rdf_graph(ttl_path)
-    if len(graph) == 0:
+    if len(graph) == 0 and canonical_request.contract_version != "2.0":
         raise ServiceDiscoverySparqlRetrievalError(
             "Cannot retrieve harmonized candidates from an empty RDF graph."
         )

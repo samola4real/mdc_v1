@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any
 
@@ -30,6 +31,7 @@ from apps.ontology.service_discovery_rdf_mappings import (
     provider_resource,
 )
 from apps.providers.service_discovery_loaders import load_service_discovery_providers
+from apps.providers.service_discovery_publication import search_business_fields
 from apps.providers.validators import FORBIDDEN_ROUTE_KEYS
 
 
@@ -310,6 +312,12 @@ def _add_offering(graph: Graph, provider: dict[str, Any], offering: dict[str, An
     graph.add((subject, MDC.serviceCategory, _require_mapping(get_service_category_concept, offering["service_category"])))
     graph.add((subject, MDC.supportsPartFamily, _require_mapping(get_part_family_concept, offering["part_family"])))
     graph.add((subject, MDC.supportStatus, Literal(offering["support_status"])))
+
+    business = search_business_fields(offering.get("custom_offering_fields", {}))
+    if "production_mode" in business:
+        graph.add((subject, MDC.productionMode, Literal(business["production_mode"])))
+    if "industries_served" in business:
+        graph.add((subject, MDC.industriesServedJson, Literal(json.dumps(business["industries_served"]))))
 
     for support in offering.get("supported_part_types", []):
         _add_part_type_support(graph, subject, offering_id, support)

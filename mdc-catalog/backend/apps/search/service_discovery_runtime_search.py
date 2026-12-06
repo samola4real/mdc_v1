@@ -2,6 +2,7 @@ from copy import deepcopy
 
 from django.conf import settings
 
+from apps.api.public_contract import build_public_service_discovery_v2
 from apps.providers.catalogue_sync_service import (
     CatalogueSyncError,
     verify_current_catalogue_visibility,
@@ -66,17 +67,26 @@ def search_service_discovery_with_runtime_backends(
     that canonical Fuseki exposes the current DB revision and never falls back
     to checked-in RDF/YAML that may still contain deleted or stale offerings.
     """
-    if getattr(settings, "MDC_CATALOG_AUTO_SYNC_ENABLED", False):
+    v2 = canonical_request.contract_version == "2.0"
+    authoritative = getattr(settings, "MDC_CATALOG_AUTO_SYNC_ENABLED", False)
+    if v2 and not authoritative:
+        raise ServiceDiscoveryRuntimeSearchError("Authoritative catalogue synchronization is disabled.")
+    if authoritative:
+        guard_options = {"require_v2_projection": True} if v2 else {}
         try:
             revision_before = verify_current_catalogue_visibility(
-                timeout_seconds=getattr(settings, "FUSEKI_TIMEOUT_SECONDS", 10.0)
+                timeout_seconds=getattr(settings, "FUSEKI_TIMEOUT_SECONDS", 10.0),
+                **guard_options,
             )
             response = search_service_discovery_catalog_via_fuseki(
                 canonical_request,
                 timeout_seconds=getattr(settings, "FUSEKI_TIMEOUT_SECONDS", 10.0),
             )
+            if v2:
+                response = build_public_service_discovery_v2(response, canonical_request)
             revision_after = verify_current_catalogue_visibility(
-                timeout_seconds=getattr(settings, "FUSEKI_TIMEOUT_SECONDS", 10.0)
+                timeout_seconds=getattr(settings, "FUSEKI_TIMEOUT_SECONDS", 10.0),
+                **guard_options,
             )
             if revision_after != revision_before:
                 raise ServiceDiscoveryRuntimeSearchError(

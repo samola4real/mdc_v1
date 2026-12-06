@@ -26,6 +26,7 @@ _AVAILABLE_V2_OPERATIONS = {
     ("offering-detail", "GET"),
     ("offering-detail", "PATCH"),
     ("offering-detail", "DELETE"),
+    ("service-discovery-search", "POST"),
 }
 
 

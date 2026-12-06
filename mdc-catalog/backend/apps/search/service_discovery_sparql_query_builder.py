@@ -49,6 +49,16 @@ def build_service_discovery_candidate_query(
     service_category, part_family, part_type = _resolve_selection(canonical_request)
     values = f"({_uri(service_category)} {_uri(part_family)} {_uri(part_type)})"
 
+    business_select = ""
+    business_patterns = ""
+    if canonical_request.contract_version == "2.0":
+        business_select = "?country ?productionMode ?industriesServedJson"
+        business_patterns = """
+        OPTIONAL { ?provider mdc:country ?country . }
+        OPTIONAL { ?offering mdc:productionMode ?productionMode . }
+        OPTIONAL { ?offering mdc:industriesServedJson ?industriesServedJson . }
+        """
+
     return f"""
 {PREFIXES}
 
@@ -65,6 +75,7 @@ SELECT
     ?partTypeSourceType
     ?partTypeConfidence
     ?partTypeSourceNote
+    {business_select}
 WHERE {{
     VALUES (?requestedServiceCategory ?requestedPartFamily ?requestedPartType) {{
         {values}
@@ -81,6 +92,7 @@ WHERE {{
     ?provider a mdc:MaaSProvider ;
         mdc:providerId ?providerId ;
         mdc:displayName ?providerName .
+    {business_patterns}
 
     OPTIONAL {{
         ?offering mdc:hasPartTypeSupport ?partTypeSupport .

@@ -3,6 +3,7 @@ from typing import Any
 
 from apps.ontology.mappings import get_material_parent_id
 from apps.providers.service_discovery_loaders import load_service_discovery_providers
+from apps.search.service_discovery_matching_v2 import evaluate_requirements, project_candidate
 from apps.search.service_discovery_request import (
     LENIENT_DISCOVERY_MODE,
     LENIENT_PREFERENCE_FIELDS,
@@ -699,14 +700,15 @@ def search_service_discovery_catalog(
     selection = request["selection"]
     requirements = request["requirements"]
     match_policy = request["match_policy"]
-    lenient = match_policy.get("discovery_mode") == LENIENT_DISCOVERY_MODE
+    v2 = canonical_request.contract_version == "2.0"
+    lenient = not v2 and match_policy.get("discovery_mode") == LENIENT_DISCOVERY_MODE
     generic = requirements.get("generic_requirements", {})
     mandatory = generic
     preferences = {}
     if lenient:
         mandatory = {field: value for field, value in generic.items() if field not in LENIENT_PREFERENCE_FIELDS}
         preferences = {field: value for field, value in generic.items() if field in LENIENT_PREFERENCE_FIELDS and value}
-    minimum_score = None if lenient else match_policy.get("minimum_score")
+    minimum_score = None if v2 or lenient else match_policy.get("minimum_score")
 
     results = []
     for provider, offering in _provider_offering_pairs(provider_records):
@@ -719,22 +721,38 @@ def search_service_discovery_catalog(
         if part_type_evaluation["status"] != "matched":
             continue
 
-        evaluations = [
-            *_evaluate_family_requirements(
-                requirements.get("part_family_specifications", {}),
-                offering,
-            ),
-            *_evaluate_part_type_requirements(
-                requirements.get("part_type_specifications", {}),
-                offering,
-                selection["part_type"],
-            ),
-            *_evaluate_generic_requirements(
-                mandatory,
-                provider,
-                offering,
-            ),
-        ]
+        candidate = None
+        if v2:
+            candidate = project_candidate(provider, offering, selection["part_type"])
+            if candidate is None:
+                continue
+            evaluations = [
+                _base_explanation(
+                    field=field, match_type=category, requested=requested, provided=provided,
+                    status=outcome, reason=None if outcome == "matched" else "Required evidence is unmet.",
+                    coverage=_coverage_for_status(outcome),
+                )
+                for field, category, requested, provided, outcome in evaluate_requirements(
+                    requirements, candidate, selection["part_type"], material_supports=_material_supports_family,
+                )
+            ]
+        else:
+            evaluations = [
+                *_evaluate_family_requirements(
+                    requirements.get("part_family_specifications", {}),
+                    offering,
+                ),
+                *_evaluate_part_type_requirements(
+                    requirements.get("part_type_specifications", {}),
+                    offering,
+                    selection["part_type"],
+                ),
+                *_evaluate_generic_requirements(
+                    mandatory,
+                    provider,
+                    offering,
+                ),
+            ]
 
         if any(item["status"] != "matched" for item in evaluations):
             continue
@@ -752,6 +770,8 @@ def search_service_discovery_catalog(
         if minimum_score is not None and result["match"]["score"] < minimum_score:
             continue
 
+        if candidate is not None:
+            result["_v2_candidate"] = candidate
         results.append(result)
 
     results.sort(

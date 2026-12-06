@@ -18,6 +18,7 @@ class CanonicalServiceDiscoverySearchRequest:
     requirements: dict[str, Any]
     match_policy: dict[str, Any]
     warnings: list[dict[str, Any]] = field(default_factory=list)
+    contract_version: str = "1.0"
 
     def to_dict(self) -> dict[str, Any]:
         return {

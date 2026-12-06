@@ -184,3 +184,25 @@ def build_public_error(
         "contract_version": PUBLIC_CONTRACT_VERSION,
         "error": error,
     }
+
+
+
+def build_public_service_discovery_v2(internal_response, canonical_request):
+    """Expose only the applicable, evidence-backed Option B declarations."""
+    results = [result["_v2_candidate"] for result in internal_response["results"]]
+    return {
+        "contract_version": "2.0",
+        "request_id": canonical_request.request_id,
+        **canonical_request.selection,
+        "result_count": len(results),
+        "results": results,
+    }
+
+
+def build_service_discovery_failure_v2(*, code, message, request_id=None, errors=None):
+    response = {"contract_version": "2.0", "error": {"code": code, "message": message}}
+    if request_id is not None:
+        response["request_id"] = request_id
+    if errors is not None:
+        response["errors"] = errors
+    return response

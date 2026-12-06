@@ -89,6 +89,7 @@ SYNC_LEASE_KEY = "service_discovery_catalogue"
 MAX_REBUILD_ATTEMPTS = 3
 CATALOGUE_STATE_SUBJECT = MDC.CatalogueState
 CATALOGUE_REVISION_PREDICATE = MDC.catalogueRevision
+CATALOGUE_PROJECTION_PREDICATE = MDC.catalogueDiscoveryProjectionVersion
 
 
 @dataclass(frozen=True)
@@ -324,17 +325,25 @@ def _add_catalogue_revision(graph, revision: str) -> None:
             Literal(revision),
         )
     )
+    if getattr(settings, "MDC_API_V2_ENABLED", False):
+        graph.add((CATALOGUE_STATE_SUBJECT, CATALOGUE_PROJECTION_PREDICATE, Literal("2.0")))
 
 
 def _query_visible_revision(
     *,
     query_endpoint: str,
     timeout_seconds: float | None = None,
+    require_v2_projection: bool = False,
 ) -> str:
     timeout = _timeout_seconds(timeout_seconds)
+    required_projection = (
+        f'<{CATALOGUE_STATE_SUBJECT}> <{CATALOGUE_PROJECTION_PREDICATE}> "2.0" .'
+        if require_v2_projection else ""
+    )
     query = f"""
         SELECT ?revision WHERE {{
             <{CATALOGUE_STATE_SUBJECT}> <{CATALOGUE_REVISION_PREDICATE}> ?revision .
+            {required_projection}
         }}
         LIMIT 2
     """
@@ -358,15 +367,18 @@ def _query_visible_revision(
 def verify_current_catalogue_visibility(
     *,
     timeout_seconds: float | None = None,
+    require_v2_projection: bool = False,
 ) -> str:
     """Confirm that canonical Fuseki reads the current committed DB revision."""
     _ensure_sync_enabled()
     query_endpoint, _graph_endpoint = validate_authoritative_fuseki_configuration()
     watermark = _catalogue_write_watermark()
     expected = _revision_for_watermark(watermark)
+    options = {"require_v2_projection": True} if require_v2_projection else {}
     visible = _query_visible_revision(
         query_endpoint=query_endpoint,
         timeout_seconds=timeout_seconds,
+        **options,
     )
     if visible != expected or _catalogue_write_watermark() != watermark:
         raise CatalogueSyncVisibilityError(

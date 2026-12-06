@@ -175,8 +175,9 @@ def _reconstruct_offering(candidate: dict, requested_part_type: str) -> dict:
         "part_type_capabilities": {},
         "generic_capabilities": {},
     }
-    if "support_status" in offering_projection:
-        offering["support_status"] = offering_projection["support_status"]
+    for key in ("support_status", "custom_offering_fields"):
+        if key in offering_projection:
+            offering[key] = offering_projection[key]
 
     support = _require_dict(
         candidate.get("requested_part_type_support"),
@@ -274,6 +275,8 @@ def build_request_scoped_provider_records_from_retrieval(
             },
         )
 
+        if canonical_request.contract_version == "2.0" and provider_projection.get("country"):
+            provider_record["provider"]["country"] = provider_projection["country"]
         offering = _reconstruct_offering(candidate, requested_part_type)
         provider_record["offerings"].append(offering)
 
@@ -304,10 +307,11 @@ def _validate_search_response(response: dict) -> None:
         )
 
 
-def _with_status(response: dict, status: dict) -> dict:
+def _with_status(response: dict, status: dict, *, contract_version: str) -> dict:
     aligned = deepcopy(response)
     aligned["status"] = deepcopy(status)
-    _validate_search_response(aligned)
+    if contract_version == "1.0":
+        _validate_search_response(aligned)
     return aligned
 
 
@@ -330,7 +334,7 @@ def search_service_discovery_catalog_via_local_rdf(
         canonical_request,
         provider_records=provider_records,
     )
-    return _with_status(response, LOCAL_RDF_H5_STATUS)
+    return _with_status(response, LOCAL_RDF_H5_STATUS, contract_version=canonical_request.contract_version)
 
 
 def search_service_discovery_catalog_via_fuseki(
@@ -352,7 +356,7 @@ def search_service_discovery_catalog_via_fuseki(
         canonical_request,
         provider_records=provider_records,
     )
-    return _with_status(response, REMOTE_FUSEKI_H5_STATUS)
+    return _with_status(response, REMOTE_FUSEKI_H5_STATUS, contract_version=canonical_request.contract_version)
 
 
 def normalize_search_response_for_alignment_comparison(

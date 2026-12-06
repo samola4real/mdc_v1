@@ -152,3 +152,16 @@ def normalize_service_discovery_publication(validated_data: dict) -> dict:
         )
 
     return normalized
+
+
+def search_business_fields(data):
+    if not isinstance(data, dict):
+        return {}
+    mode = data.get("production_mode")
+    industries = data.get("industries_served")
+    result = {}
+    if isinstance(mode, str) and mode.strip() and "\0" not in mode:
+        result["production_mode"] = mode
+    if isinstance(industries, list) and all(isinstance(item, str) and item.strip() and "\0" not in item for item in industries):
+        result["industries_served"] = list(industries)
+    return result

@@ -137,18 +137,7 @@ class Task20AContractTests(SimpleTestCase):
             )
             self.assertEqual(response.status_code, 400, response.json())
 
-    def test_incomplete_operations_fail_closed_for_both_version_transports(self):
-        for method, route in _OPERATIONS[-1:]:
-            sender = getattr(self.client, method)
-            with self.subTest(method=method, route=route, source="header"):
-                response = sender(route, **_HEADER)
-                self.assertEqual(response.status_code, 400, response.json())
-                self.assertEqual(response.json()["error"]["code"], "unsupported_contract_version")
-            if method in {"patch", "post"}:
-                with self.subTest(method=method, route=route, source="body"):
-                    response = sender(route, {"contract_version": "2.0"}, format="json")
-                    self.assertEqual(response.status_code, 400, response.json())
-        # GET and DELETE ignore body selectors. The v1 guards still run.
+    def test_only_header_selects_a_contract_for_get_and_delete(self):
         self.assertEqual(
             self.client.get(_FILTERS, {"contract_version": "2.0"}).json()["contract_version"], "1.0",
         )

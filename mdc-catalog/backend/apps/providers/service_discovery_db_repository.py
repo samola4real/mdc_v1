@@ -1,12 +1,14 @@
-"""Explicit bootstrap import and canonical reads; runtime discovery still uses YAML."""
+"""Explicit bootstrap import and canonical reads for service discovery."""
 
 import json
 from copy import deepcopy
 
+from django.conf import settings
 from django.db import transaction
 from django.db.models import Prefetch
 
 from apps.providers.models import Offering, Provider, ProviderCertification
+from apps.providers.service_discovery_publication import search_business_fields
 
 
 class ServiceDiscoveryImportError(ValueError):
@@ -196,6 +198,7 @@ def _active_providers():
 
 
 def _canonical_record(provider):
+    v2_projection = getattr(settings, "MDC_API_V2_ENABLED", False)
     certifications = []
     for row in provider.canonical_certifications:
         certification = {"code": row.code, "source_type": row.source_type, "confidence": row.confidence}
@@ -214,6 +217,11 @@ def _canonical_record(provider):
                 "part_family": row.part_family, "support_status": row.support_status,
                 "supported_part_types": deepcopy(row.supported_part_types),
                 **{field: deepcopy(getattr(row, field)) for field in CAPABILITY_FIELDS},
+                **(
+                    {"custom_offering_fields": business}
+                    if v2_projection and (business := search_business_fields(row.custom_offering_fields))
+                    else {}
+                ),
             }
             for row in provider.canonical_offerings
         ],
