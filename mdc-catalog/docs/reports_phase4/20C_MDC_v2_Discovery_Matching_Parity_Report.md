@@ -94,12 +94,11 @@ git diff --cached --check
 | Run | Total | Passed | Failed or errored | Skipped |
 | --- | ---: | ---: | ---: | ---: |
 | Fresh pre-change full Windows baseline | 628 | 601 | 0 | 27 |
-| Final focused PostgreSQL/Fuseki with Task 20A, Task 20B and v1 regressions | 354 | 354 | 0 | 0 |
+| Final focused PostgreSQL/Fuseki with Task 20A, Task 20B and v1 regressions | 357 | 357 | 0 | 0 |
 | Separate live v1 curated parity suite | 9 | 9 | 0 | 0 |
-| Final full Windows backend | 641 | 607 | 0 | 34 |
-| Supplemental P02 immediate-discovery test | 1 | 1 | 0 | 0 |
+| Final full Windows backend | 644 | 607 | 0 | 37 |
 
-The final full suite’s 34 skips were the 13 original live opt-ins, 14 Task 20B real-target tests and seven Task 20C real-target tests. All 21 Task 20B/20C live tests ran in the focused suite. Nine of the original live opt-ins ran successfully in the separate curated suite. The remaining four are legacy Fuseki probes outside the dedicated harmonized dataset. The v1 strict/lenient probe added two successful read-only cases. Django reported no check issues and no migration changes. Targeted Ruff and staged whitespace checks passed.
+These final counts include the independent-audit closure below. The earlier focused run had 354 passes, and its standalone supplemental P02 probe passed once. The committed P02 integration test ran within the final 357 and is counted once there. The final full Windows run skipped 37 real-service opt-ins. The focused run covered 14 Task 20B and ten Task 20C skips, and the separate curated v1 run covered another nine. Four legacy live Fuseki probes remained skipped. The v1 strict/lenient probe added two successful read-only cases. Django reported no check issues and no migration changes. Targeted Ruff and staged whitespace checks passed.
 
 ## Repository, deployment and release boundary
 
