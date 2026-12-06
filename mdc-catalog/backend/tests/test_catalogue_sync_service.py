@@ -4,13 +4,16 @@ from unittest.mock import patch
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase, override_settings
-from rdflib import Graph
+from rdflib import Graph, Literal
 
 from apps.ontology.service_discovery_rdf_generator import build_service_discovery_graph
 from apps.ontology.service_discovery_rdf_generator import ServiceDiscoveryRdfGenerationError
 from apps.ontology.service_discovery_rdf_mappings import offering_resource
 from apps.providers.catalogue_sync_service import (
+    CATALOGUE_PROJECTION_PREDICATE,
+    CATALOGUE_PROJECTION_VERSION,
     CATALOGUE_REVISION_PREDICATE,
+    CATALOGUE_STATE_SUBJECT,
     CatalogueChangedDuringSync,
     CatalogueSyncConfigurationError,
     CatalogueSyncDisabled,
@@ -157,6 +160,13 @@ class CatalogueSyncServiceTests(TestCase):
         )
         self.assertEqual(len(revision_triples), 1)
         actual.remove(revision_triples[0])
+        projection = (
+            CATALOGUE_STATE_SUBJECT,
+            CATALOGUE_PROJECTION_PREDICATE,
+            Literal(CATALOGUE_PROJECTION_VERSION),
+        )
+        self.assertIn(projection, actual)
+        actual.remove(projection)
         self.assertEqual(set(actual), set(expected))
 
     def test_success_settles_all_events_with_one_graph_replace(self):
@@ -263,7 +273,11 @@ class CatalogueSyncServiceTests(TestCase):
             ),
             1,
         )
-        self.assertEqual(len(captured["graph"]), 1)
+        self.assertEqual(
+            list(captured["graph"].objects(CATALOGUE_STATE_SUBJECT, CATALOGUE_PROJECTION_PREDICATE)),
+            [Literal(CATALOGUE_PROJECTION_VERSION)],
+        )
+        self.assertEqual(len(captured["graph"]), 2)
 
     def test_batch_limit_processes_each_selected_publication_once(self):
         self.make_provider("one")

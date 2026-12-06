@@ -5,7 +5,7 @@ import json
 import os
 from copy import deepcopy
 from io import StringIO
-from unittest import expectedFailure, skipUnless
+from unittest import skipUnless
 
 import requests
 from django.conf import settings
@@ -27,6 +27,10 @@ from apps.providers.catalogue_sync_service import (
     verify_current_catalogue_visibility,
 )
 from apps.providers.models import CatalogueSyncEvent, Offering, Provider, ProviderPublication
+from apps.providers.service_discovery_db_repository import (
+    get_service_discovery_provider_from_db,
+    load_service_discovery_providers_from_db,
+)
 from apps.search.service_discovery_fuseki_service import execute_fuseki_sparql_query
 from tests.test_task20b_v2_lifecycle import _PUBLICATION, _example, _rdf_record, _schema
 from tests.test_task20c_v2_discovery import _SEARCH, _fixture, _search_example
@@ -312,7 +316,7 @@ class Task20E1RealTests(TransactionTestCase):
                 self.assertEqual(_rdf_record(self._graph(), provider_resource(_CONTROL)), control_graph)
                 print(f"20E.1 recovery {method.upper()} {path}: {publication.pk}; 503 -> settled -> noop; {before} -> {after}", flush=True)
 
-    def test_projection_stop_gate_reproduced_with_real_graph(self):
+    def test_disabled_v2_rebuild_prepares_complete_authoritative_graph(self):
         self._register()
         revision = self._assert_current()
         self._search(self.expected)
@@ -327,19 +331,27 @@ class Task20E1RealTests(TransactionTestCase):
 
         with override_settings(MDC_API_V2_ENABLED=False):
             call_command("sync_service_discovery_catalogue", rebuild=True, stdout=StringIO())
-            markers = self._markers()
-            self.assertEqual(len(markers), 1)
-            self.assertEqual(str(markers[0]["revision"]), revision)
-            self.assertNotIn("projection", markers[0])
+            self.assertEqual(self._assert_current(), revision)
+            default_record = load_service_discovery_providers_from_db()[0]
+            self.assertEqual(default_record, get_service_discovery_provider_from_db(_PROVIDER))
+            self.assertNotIn("custom_offering_fields", default_record["offerings"][0])
+            complete_record = load_service_discovery_providers_from_db(include_v2_projection=True)[0]
+            self.assertEqual(
+                complete_record["offerings"][0]["custom_offering_fields"],
+                self.expected["results"][0]["custom_offering_fields"],
+            )
             self.assertEqual(self.client.get("/api/catalog/filters", **_V2).status_code, 400)
             v1_after = self.client.post(_SEARCH, v1_body, format="json", **_AUTH)
             self.assertEqual(v1_after.json(), v1_before.json())
         graph = self._graph()
         self.assertIn(MDC.NumberOfTeeth, set(graph.objects()))
-        self.assertFalse(set(graph.objects(None, MDC.productionMode)))
-        self.assertFalse(set(graph.objects(None, MDC.industriesServedJson)))
-        self._search(None, status=503)
-        print(f"20E.1 projection stop gate: {revision}; one revision, zero v2 markers and zero Option B business values with API v2 disabled", flush=True)
+        self.assertEqual(set(graph.objects(None, MDC.productionMode)), {Literal("Batch manufacturing")})
+        self.assertEqual(
+            set(graph.objects(None, MDC.industriesServedJson)),
+            {Literal(json.dumps(["Industrial machinery"]))},
+        )
+        self._search(self.expected)
+        print(f"20E.3 API v2 off rebuild: {revision}; one revision, one v2 marker, both Option B business values and teeth; unchanged v1; v2 Option B 200 without rebuild", flush=True)
 
     def test_missing_wrong_and_stale_projection_graph_refused(self):
         self._register()
@@ -357,7 +369,6 @@ class Task20E1RealTests(TransactionTestCase):
                 self._put_graph(graph)
                 self._search(None, status=503)
 
-    @expectedFailure
     def test_conflicting_projection_versions_should_be_refused(self):
         self._register()
         graph = self._graph()

@@ -197,8 +197,9 @@ def _active_providers():
     )
 
 
-def _canonical_record(provider):
-    v2_projection = getattr(settings, "MDC_API_V2_ENABLED", False)
+def _canonical_record(provider, *, include_v2_projection: bool | None = None):
+    if include_v2_projection is None:
+        include_v2_projection = getattr(settings, "MDC_API_V2_ENABLED", False)
     certifications = []
     for row in provider.canonical_certifications:
         certification = {"code": row.code, "source_type": row.source_type, "confidence": row.confidence}
@@ -219,7 +220,7 @@ def _canonical_record(provider):
                 **{field: deepcopy(getattr(row, field)) for field in CAPABILITY_FIELDS},
                 **(
                     {"custom_offering_fields": business}
-                    if v2_projection and (business := search_business_fields(row.custom_offering_fields))
+                    if include_v2_projection and (business := search_business_fields(row.custom_offering_fields))
                     else {}
                 ),
             }
@@ -229,9 +230,12 @@ def _canonical_record(provider):
     }
 
 
-def load_service_discovery_providers_from_db():
+def load_service_discovery_providers_from_db(*, include_v2_projection: bool | None = None):
     """Return active providers/offerings in explicit canonical order (three queries)."""
-    return [_canonical_record(provider) for provider in _active_providers()]
+    return [
+        _canonical_record(provider, include_v2_projection=include_v2_projection)
+        for provider in _active_providers()
+    ]
 
 
 def get_service_discovery_provider_from_db(provider_id):

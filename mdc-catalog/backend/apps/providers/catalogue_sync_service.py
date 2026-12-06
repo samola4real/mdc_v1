@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import json
 import math
 import socket
 import uuid
@@ -24,12 +25,14 @@ from django.db import DatabaseError, connection, transaction
 from django.db.models import Count, Max, Min, Q
 from django.utils import timezone
 from rdflib import Literal
+from rdflib.namespace import XSD
 
+from apps.api.contract_negotiation import V2
 from apps.ontology.service_discovery_rdf_generator import (
     ServiceDiscoveryRdfGenerationError,
     build_service_discovery_graph,
 )
-from apps.ontology.service_discovery_rdf_mappings import MDC
+from apps.ontology.service_discovery_rdf_mappings import MDC, offering_resource
 from apps.providers.models import (
     CatalogueSyncEvent,
     CatalogueSyncLease,
@@ -38,6 +41,7 @@ from apps.providers.models import (
 from apps.providers.service_discovery_db_repository import (
     load_service_discovery_providers_from_db,
 )
+from apps.providers.service_discovery_publication import search_business_fields
 from apps.search.service_discovery_fuseki_service import (
     ServiceDiscoveryFusekiRetrievalError,
     execute_fuseki_sparql_query,
@@ -90,12 +94,15 @@ MAX_REBUILD_ATTEMPTS = 3
 CATALOGUE_STATE_SUBJECT = MDC.CatalogueState
 CATALOGUE_REVISION_PREDICATE = MDC.catalogueRevision
 CATALOGUE_PROJECTION_PREDICATE = MDC.catalogueDiscoveryProjectionVersion
+CATALOGUE_PROJECTION_VERSION = "2.0"
 
 
 @dataclass(frozen=True)
 class SyncAttempt:
     publication_id: Any
     event_ids: tuple[Any, ...]
+    contract_version: str
+    publication_status: str
 
 
 def _ensure_sync_enabled() -> None:
@@ -300,8 +307,32 @@ def replace_service_discovery_graph_in_fuseki(
 
 
 def _build_current_db_graph():
-    provider_records = load_service_discovery_providers_from_db()
-    return build_service_discovery_graph(provider_records=provider_records)
+    provider_records = load_service_discovery_providers_from_db(include_v2_projection=True)
+    graph = build_service_discovery_graph(provider_records=provider_records)
+    _validate_business_projection(graph, provider_records)
+    return graph
+
+
+def _validate_business_projection(graph, provider_records) -> None:
+    """Certify the exact allowlisted offering values used to build this graph."""
+    modes = set()
+    industries = set()
+    for record in provider_records:
+        for offering in record["offerings"]:
+            subject = offering_resource(offering["offering_id"])
+            business = search_business_fields(offering.get("custom_offering_fields", {}))
+            if "production_mode" in business:
+                modes.add((subject, Literal(business["production_mode"])))
+            if "industries_served" in business:
+                industries.add((subject, Literal(json.dumps(business["industries_served"]))))
+
+    if (
+        set(graph.subject_objects(MDC.productionMode)) != modes
+        or set(graph.subject_objects(MDC.industriesServedJson)) != industries
+    ):
+        raise ServiceDiscoveryRdfGenerationError(
+            "Catalogue RDF does not faithfully represent the approved offering business projection."
+        )
 
 
 def _catalogue_write_watermark() -> tuple[int, Any]:
@@ -325,8 +356,11 @@ def _add_catalogue_revision(graph, revision: str) -> None:
             Literal(revision),
         )
     )
-    if getattr(settings, "MDC_API_V2_ENABLED", False):
-        graph.add((CATALOGUE_STATE_SUBJECT, CATALOGUE_PROJECTION_PREDICATE, Literal("2.0")))
+    graph.set((
+        CATALOGUE_STATE_SUBJECT,
+        CATALOGUE_PROJECTION_PREDICATE,
+        Literal(CATALOGUE_PROJECTION_VERSION),
+    ))
 
 
 def _query_visible_revision(
@@ -336,12 +370,24 @@ def _query_visible_revision(
     require_v2_projection: bool = False,
 ) -> str:
     timeout = _timeout_seconds(timeout_seconds)
-    required_projection = (
-        f'<{CATALOGUE_STATE_SUBJECT}> <{CATALOGUE_PROJECTION_PREDICATE}> "2.0" .'
-        if require_v2_projection else ""
-    )
+    required_projection = ""
+    revision_term_binding = ""
+    if require_v2_projection:
+        revision_term_binding = "?revisionIsString"
+        state = f"<{CATALOGUE_STATE_SUBJECT}>"
+        predicate = f"<{CATALOGUE_PROJECTION_PREDICATE}>"
+        required_projection = f"""
+            {state} {predicate} ?projection .
+            FILTER(sameTerm(?projection, "{CATALOGUE_PROJECTION_VERSION}"))
+            FILTER NOT EXISTS {{
+                {state} {predicate} ?otherProjection .
+                FILTER(!sameTerm(?otherProjection, ?projection))
+            }}
+            BIND(IF(isLiteral(?revision), sameTerm(DATATYPE(?revision), <{XSD.string}>), false)
+                AS ?revisionIsString)
+        """
     query = f"""
-        SELECT ?revision WHERE {{
+        SELECT ?revision {revision_term_binding} WHERE {{
             <{CATALOGUE_STATE_SUBJECT}> <{CATALOGUE_REVISION_PREDICATE}> ?revision .
             {required_projection}
         }}
@@ -359,8 +405,10 @@ def _query_visible_revision(
         ) from exc
     if len(rows) != 1 or "revision" not in rows[0]:
         raise CatalogueSyncVisibilityError(
-            "The synchronized Fuseki revision marker is missing or ambiguous."
+            "Fuseki did not expose a single revision with the required catalogue markers."
         )
+    if require_v2_projection and rows[0].get("revisionIsString") != Literal(True):
+        raise CatalogueSyncVisibilityError("Fuseki did not expose a string catalogue revision.")
     return str(rows[0]["revision"])
 
 
@@ -374,11 +422,10 @@ def verify_current_catalogue_visibility(
     query_endpoint, _graph_endpoint = validate_authoritative_fuseki_configuration()
     watermark = _catalogue_write_watermark()
     expected = _revision_for_watermark(watermark)
-    options = {"require_v2_projection": True} if require_v2_projection else {}
     visible = _query_visible_revision(
         query_endpoint=query_endpoint,
         timeout_seconds=timeout_seconds,
-        **options,
+        require_v2_projection=require_v2_projection,
     )
     if visible != expected or _catalogue_write_watermark() != watermark:
         raise CatalogueSyncVisibilityError(
@@ -392,13 +439,16 @@ def _publish_current_graph(
     endpoint: str | None = None,
     timeout_seconds: float | None = None,
     verify_visibility: bool = False,
+    require_v2_projection: bool = False,
 ) -> dict[str, Any]:
     query_endpoint = None
     graph_endpoint = endpoint
-    if verify_visibility:
-        query_endpoint, configured_graph_endpoint = (
-            validate_authoritative_fuseki_configuration()
-        )
+    if verify_visibility or require_v2_projection:
+        query_endpoint, configured_graph_endpoint = validate_authoritative_fuseki_configuration()
+        if require_v2_projection and endpoint and endpoint != configured_graph_endpoint:
+            raise CatalogueSyncConfigurationError(
+                "V2 synchronization must use the configured authoritative Graph Store endpoint."
+            )
         graph_endpoint = endpoint or configured_graph_endpoint
 
     for _attempt_number in range(MAX_REBUILD_ATTEMPTS):
@@ -418,10 +468,11 @@ def _publish_current_graph(
         if _catalogue_write_watermark() != watermark_before:
             continue
 
-        if verify_visibility:
+        if query_endpoint is not None:
             visible = _query_visible_revision(
                 query_endpoint=query_endpoint,
                 timeout_seconds=timeout_seconds,
+                require_v2_projection=require_v2_projection,
             )
             if visible != revision:
                 raise CatalogueSyncVisibilityError(
@@ -458,8 +509,9 @@ def rebuild_service_discovery_catalogue(
         _release_sync_lease(lease_token)
 
 
-def _claim_publication(publication_id) -> SyncAttempt | None:
-    """Claim all pending/failed events for one publication in a short transaction."""
+def _claim_publication(publication_id) -> SyncAttempt:
+    """Read the publication contract and claim its eligible events under the same lock."""
+    outside_transaction = connection.get_autocommit()
     with transaction.atomic():
         try:
             publication = ProviderPublication.objects.select_for_update().get(
@@ -467,6 +519,11 @@ def _claim_publication(publication_id) -> SyncAttempt | None:
             )
         except ProviderPublication.DoesNotExist as exc:
             raise CatalogueSyncNotFound("Publication not found.") from exc
+
+        if publication.contract_version == V2 and not outside_transaction:
+            raise CatalogueSyncTransactionError(
+                "Automatic synchronization must run after the lifecycle transaction commits."
+            )
 
         events = list(
             CatalogueSyncEvent.objects.select_for_update()
@@ -476,29 +533,28 @@ def _claim_publication(publication_id) -> SyncAttempt | None:
             )
             .order_by("created_at", "id")
         )
-        if not events:
-            return None
+        if events:
+            claimed_at = timezone.now()
+            for event in events:
+                event.status = CatalogueSyncEvent.Status.PROCESSING
+                event.attempt_count += 1
+                event.last_error = ""
+                # While processing, processed_at records the lease start.
+                event.processed_at = claimed_at
+            CatalogueSyncEvent.objects.bulk_update(
+                events,
+                ["status", "attempt_count", "last_error", "processed_at"],
+            )
 
-        claimed_at = timezone.now()
-        for event in events:
-            event.status = CatalogueSyncEvent.Status.PROCESSING
-            event.attempt_count += 1
-            event.last_error = ""
-            # M7.6 uses processed_at as the processing lease start while a row is
-            # PROCESSING, then replaces it with success/failure completion time.
-            event.processed_at = claimed_at
-        CatalogueSyncEvent.objects.bulk_update(
-            events,
-            ["status", "attempt_count", "last_error", "processed_at"],
-        )
-
-        publication.status = ProviderPublication.Status.SYNC_PENDING
-        publication.completed_at = None
-        publication.save(update_fields=["status", "completed_at"])
+            publication.status = ProviderPublication.Status.SYNC_PENDING
+            publication.completed_at = None
+            publication.save(update_fields=["status", "completed_at"])
 
         return SyncAttempt(
             publication_id=publication.id,
             event_ids=tuple(event.id for event in events),
+            contract_version=publication.contract_version,
+            publication_status=publication.status,
         )
 
 
@@ -650,21 +706,25 @@ def process_publication_sync(
     if verify_visibility:
         validate_authoritative_fuseki_configuration()
     lease_token = _acquire_sync_lease()
+    attempt = None
     try:
         attempt = _claim_publication(publication_id)
-        if attempt is None:
-            if verify_visibility:
-                publication = ProviderPublication.objects.get(pk=publication_id)
-                if publication.status == ProviderPublication.Status.SYNCED:
-                    verify_current_catalogue_visibility(
-                        timeout_seconds=timeout_seconds
-                    )
+        require_v2_projection = attempt.contract_version == V2
+        if not attempt.event_ids:
+            if (verify_visibility or require_v2_projection) and (
+                attempt.publication_status == ProviderPublication.Status.SYNCED
+            ):
+                verify_current_catalogue_visibility(
+                    timeout_seconds=timeout_seconds,
+                    require_v2_projection=require_v2_projection,
+                )
             return {"status": "noop", "event_count": 0, "triple_count": 0}
 
         result = _publish_current_graph(
             endpoint=endpoint,
             timeout_seconds=timeout_seconds,
             verify_visibility=verify_visibility,
+            require_v2_projection=require_v2_projection,
         )
         _finalize_success(attempt)
         return {
@@ -676,7 +736,7 @@ def process_publication_sync(
     except CatalogueSyncBusy:
         raise
     except Exception as exc:
-        if "attempt" not in locals() or attempt is None:
+        if attempt is None or not attempt.event_ids:
             raise
         failure_code = _safe_failure_code(exc)
         _finalize_failure(attempt, failure_code)
