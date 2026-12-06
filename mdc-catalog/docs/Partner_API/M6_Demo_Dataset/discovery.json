@@ -1,0 +1,157 @@
+[
+  {
+    "id": "initial",
+    "request": {
+      "contract_version": "1.0",
+      "request_id": "m6_demo_initial",
+      "consumer_id": "maasai_marketplace",
+      "service_category": "precision_metal_parts",
+      "part_family": "metal_part",
+      "part_type": "bracket",
+      "requirements": {}
+    },
+    "expected_offering_ids": []
+  },
+  {
+    "id": "after_registration",
+    "request": {
+      "request_id": "m6_demo_after_registration",
+      "consumer_id": "maasai_marketplace",
+      "service_category": "precision_metal_parts",
+      "part_family": "metal_part",
+      "part_type": "bracket",
+      "requirements": {},
+      "contract_version": "1.0"
+    },
+    "expected_offering_ids": [
+      "marketplace_m6_demo_template_bracket_primary"
+    ]
+  },
+  {
+    "id": "after_second_offering",
+    "request": {
+      "request_id": "m6_demo_after_second_offering",
+      "consumer_id": "maasai_marketplace",
+      "service_category": "precision_metal_parts",
+      "part_family": "metal_part",
+      "part_type": "bracket",
+      "requirements": {},
+      "contract_version": "1.0"
+    },
+    "expected_offering_ids": [
+      "marketplace_m6_demo_template_bracket_primary",
+      "marketplace_m6_demo_template_bracket_flexible"
+    ]
+  },
+  {
+    "id": "after_provider_update",
+    "request": {
+      "request_id": "m6_demo_after_provider_update",
+      "consumer_id": "maasai_marketplace",
+      "service_category": "precision_metal_parts",
+      "part_family": "metal_part",
+      "part_type": "bracket",
+      "requirements": {},
+      "contract_version": "1.0"
+    },
+    "expected_offering_ids": [
+      "marketplace_m6_demo_template_bracket_primary",
+      "marketplace_m6_demo_template_bracket_flexible"
+    ]
+  },
+  {
+    "id": "after_offering_update",
+    "request": {
+      "request_id": "m6_demo_after_offering_update",
+      "consumer_id": "maasai_marketplace",
+      "service_category": "precision_metal_parts",
+      "part_family": "metal_part",
+      "part_type": "bracket",
+      "requirements": {
+        "part_type_specifications": {
+          "horizontal_flange_length_mm": {
+            "max": 170
+          },
+          "vertical_flange_length_mm": {
+            "max": 70
+          }
+        }
+      },
+      "contract_version": "1.0"
+    },
+    "expected_offering_ids": [
+      "marketplace_m6_demo_template_bracket_flexible"
+    ]
+  },
+  {
+    "id": "after_removal_combined",
+    "request": {
+      "request_id": "m6_demo_after_removal_combined",
+      "consumer_id": "maasai_marketplace",
+      "service_category": "precision_metal_parts",
+      "part_family": "metal_part",
+      "part_type": "bracket",
+      "requirements": {
+        "part_type_specifications": {
+          "horizontal_flange_length_mm": {
+            "max": 170
+          },
+          "vertical_flange_length_mm": {
+            "max": 70
+          }
+        }
+      },
+      "contract_version": "1.0"
+    },
+    "expected_offering_ids": []
+  },
+  {
+    "id": "after_removal_retained",
+    "request": {
+      "request_id": "m6_demo_after_removal_retained",
+      "consumer_id": "maasai_marketplace",
+      "service_category": "precision_metal_parts",
+      "part_family": "metal_part",
+      "part_type": "bracket",
+      "requirements": {
+        "part_type_specifications": {
+          "horizontal_flange_length_mm": {
+            "max": 170
+          }
+        }
+      },
+      "contract_version": "1.0"
+    },
+    "expected_offering_ids": [
+      "marketplace_m6_demo_template_bracket_flexible"
+    ]
+  },
+  {
+    "id": "after_offering_delete",
+    "request": {
+      "request_id": "m6_demo_after_offering_delete",
+      "consumer_id": "maasai_marketplace",
+      "service_category": "precision_metal_parts",
+      "part_family": "metal_part",
+      "part_type": "bracket",
+      "requirements": {},
+      "contract_version": "1.0"
+    },
+    "expected_offering_ids": [
+      "marketplace_m6_demo_template_bracket_primary"
+    ]
+  },
+  {
+    "id": "after_provider_delete",
+    "request": {
+      "request_id": "m6_demo_after_provider_delete",
+      "consumer_id": "maasai_marketplace",
+      "service_category": "precision_metal_parts",
+      "part_family": "metal_part",
+      "part_type": "bracket",
+      "requirements": {},
+      "contract_version": "1.0"
+    },
+    "expected_offering_ids": []
+  }
+]

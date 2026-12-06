@@ -742,6 +742,13 @@ Goal: Deliver a stable MDC backend that the Marketplace team can use without add
   approved deployment configuration/migrations, and an actual joint
   Marketplace-originated integration test.
 
+### Status after M6.6
+
+- M6.4: **BLOCKED**. An external Marketplace participant/client and approval for the exact target and disposable writes are outstanding.
+- M6.5: **BLOCKED**. The joint mutation sequence and its before/after authoritative discovery and revision evidence are outstanding.
+- M6.6: **COMPLETE**. The disposable v1 dataset and the existing recovery procedure were validated offline. See the [demonstration dataset and recovery report](../reports_phase4/M6_6_Demonstration_Dataset_and_Recovery_Report.md).
+- M6.7: **Not authorized**. Joint acceptance and the Production/plenary release gates remain outstanding.
+
 ### Development tasks
 
 |

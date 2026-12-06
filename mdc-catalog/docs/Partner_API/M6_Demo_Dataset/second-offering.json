@@ -1,0 +1,40 @@
+{
+  "offering_id": "marketplace_m6_demo_template_bracket_flexible",
+  "service_category": "precision_metal_parts",
+  "offering_name": "M6 flexible bracket cell",
+  "part_family": "metal_part",
+  "support_status": "confirmed",
+  "supported_part_types": [
+    {
+      "part_type": "bracket",
+      "support_status": "confirmed",
+      "source_type": "provider_confirmed",
+      "confidence": "declared"
+    }
+  ],
+  "family_capabilities": {},
+  "part_type_capabilities": {
+    "bracket": {
+      "horizontal_flange_length_mm": {
+        "max": 160,
+        "source_type": "provider_confirmed",
+        "confidence": "declared"
+      },
+      "vertical_flange_length_mm": {
+        "max": 75,
+        "source_type": "provider_confirmed",
+        "confidence": "declared"
+      }
+    }
+  },
+  "generic_capabilities": {},
+  "custom_offering_fields": {},
+  "custom_capability_fields": {
+    "retained_marker": {
+      "value": 2
+    },
+    "remove_after_patch": {
+      "value": 1
+    }
+  }
+}

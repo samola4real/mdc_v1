@@ -1,0 +1,49 @@
+{
+  "provider": {
+    "provider_name": "Marketplace M6 Disposable Works Updated",
+    "custom_provider_fields": {
+      "marketplace_reference": "joint-test"
+    }
+  },
+  "offering": {
+    "offering_name": "M6 flexible bracket cell updated",
+    "part_type_capabilities": {
+      "bracket": {
+        "horizontal_flange_length_mm": {
+          "max": 180,
+          "source_type": "provider_confirmed",
+          "confidence": "declared"
+        },
+        "vertical_flange_length_mm": {
+          "max": 90,
+          "source_type": "provider_confirmed",
+          "confidence": "declared"
+        }
+      }
+    },
+    "custom_capability_fields": {
+      "retained_marker": {
+        "value": 2
+      },
+      "remove_after_patch": {
+        "value": 1
+      }
+    }
+  },
+  "remove_capability": {
+    "part_type_capabilities": {
+      "bracket": {
+        "horizontal_flange_length_mm": {
+          "max": 180,
+          "source_type": "provider_confirmed",
+          "confidence": "declared"
+        }
+      }
+    },
+    "custom_capability_fields": {
+      "retained_marker": {
+        "value": 2
+      }
+    }
+  }
+}
