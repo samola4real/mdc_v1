@@ -16,9 +16,15 @@ from django.core.management import call_command
 from django.db import DatabaseError, close_old_connections, connection
 from django.test import SimpleTestCase, TransactionTestCase, override_settings
 from jsonschema import Draft202012Validator
+from rdflib import BNode, Graph, URIRef
 from rest_framework.test import APIClient
 
-from apps.ontology.service_discovery_rdf_mappings import MDC
+from apps.ontology.service_discovery_rdf_mappings import (
+    MDC,
+    family_capability_resource,
+    offering_resource,
+    provider_resource,
+)
 from apps.providers.catalogue_sync_service import (
     CATALOGUE_REVISION_PREDICATE,
     CatalogueSyncVisibilityError,
@@ -70,6 +76,28 @@ def _schema(name):
             "components": _CONTRACT["components"],
         }
     )
+
+
+def _rdf_value(graph, subject, predicate):
+    value = graph.value(subject, predicate)
+    return value.toPython() if value is not None else None
+
+
+def _rdf_record(graph, root):
+    """Follow a provider's outgoing RDF links to include its offering evidence."""
+    records = set()
+    seen = set()
+    pending = [root]
+    while pending:
+        subject = pending.pop()
+        if subject in seen:
+            continue
+        seen.add(subject)
+        for triple in graph.triples((subject, None, None)):
+            records.add(triple)
+            if isinstance(triple[2], (URIRef, BNode)):
+                pending.append(triple[2])
+    return records
 
 
 @override_settings(MDC_API_V2_ENABLED=True, MDC_PROVIDER_VALIDATION_ENABLED=True)
@@ -159,7 +187,7 @@ class Task20BRealLifecycleTests(TransactionTestCase):
         data = data if data is not None else _example(type_code)
         response = self.client.post(_PUBLICATION, data, format="json", **_HEADERS)
         diagnostics = (
-            list(CatalogueSyncEvent.objects.values_list("failure_code", flat=True))
+            list(CatalogueSyncEvent.objects.values_list("last_error", flat=True))
             if response.status_code != 201
             else []
         )
@@ -596,6 +624,271 @@ class Task20BRealLifecycleTests(TransactionTestCase):
             "20B evidence: real Fuseki credential rejection, stale revision refusal and outbox recovery verified for registration and deletion."
         )
 
+    def _graph_snapshot(self):
+        response = requests.get(
+            _GRAPH,
+            auth=self.graph_auth,
+            headers={"Accept": "text/turtle"},
+            timeout=10,
+        )
+        response.raise_for_status()
+        return Graph().parse(data=response.text, format="turtle")
+
+    def _provider_rows(self, provider_id):
+        return (
+            list(Provider.objects.filter(provider_id=provider_id).values()),
+            list(
+                Offering.objects.filter(provider__provider_id=provider_id)
+                .order_by("pk")
+                .values()
+            ),
+            list(
+                ProviderCertification.objects.filter(provider__provider_id=provider_id)
+                .order_by("pk")
+                .values()
+            ),
+        )
+
+    def _l11_recovery(
+        self,
+        method,
+        path,
+        *,
+        payload,
+        offering_id,
+        expected_before,
+        expected_after,
+        read_database,
+        read_graph,
+    ):
+        provider_id = "example_spur_gear"
+        control_id = "example_hollow_shaft"
+        self._register()
+        self._register("hollow_shaft")
+        old_revision = verify_current_catalogue_visibility()
+        old_graph = self._graph_snapshot()
+        control_graph = _rdf_record(old_graph, provider_resource(control_id))
+        self.assertTrue(control_graph)
+        control_rows = self._provider_rows(control_id)
+        control_audit = list(
+            ProviderPublication.objects.filter(provider_id_snapshot=control_id).values()
+        )
+        control_events = list(
+            CatalogueSyncEvent.objects.filter(
+                publication__provider_id_snapshot=control_id
+            ).values()
+        )
+        prior_publications = set(
+            ProviderPublication.objects.values_list("pk", flat=True)
+        )
+        events_before = CatalogueSyncEvent.objects.count()
+        self.assertEqual(read_database(), expected_before)
+        self.assertEqual(read_graph(old_graph), expected_before)
+        self.assertEqual(self._v1_search()["result_count"], 1)
+
+        options = dict(_HEADERS)
+        if method in ("patch", "delete"):
+            options["HTTP_X_MDC_IF_MATCH"] = self._get(path)["ETag"]
+        if payload is not None:
+            options.update(data=payload, format="json")
+        with override_settings(
+            SERVICE_DISCOVERY_FUSEKI_PASSWORD="incorrect-task20b-password"
+        ):
+            response = getattr(self.client, method)(path, **options)
+        receipt = response.json()
+        self.assertEqual(response.status_code, 503, receipt)
+        _schema(
+            "OfferingReceiptPending" if offering_id else "ProviderReceiptPending"
+        ).validate(receipt)
+        identifiers = {"provider_id": provider_id}
+        if offering_id:
+            identifiers["offering_id"] = offering_id
+        self.assertEqual(
+            receipt,
+            {
+                "contract_version": "2.0",
+                "status": "publication_pending",
+                **identifiers,
+                "error": {
+                    "code": "catalogue_publication_incomplete",
+                    "message": "The lifecycle change was saved, but catalogue publication is not yet complete.",
+                },
+            },
+        )
+
+        publication = ProviderPublication.objects.exclude(
+            pk__in=prior_publications
+        ).get()
+        self.assertEqual(publication.provider_id_snapshot, provider_id)
+        self.assertEqual(publication.contract_version, "2.0")
+        deleting = method == "delete"
+        self.assertEqual(
+            publication.operation,
+            (
+                ProviderPublication.Operation.DELETE
+                if deleting
+                else ProviderPublication.Operation.UPDATE
+            ),
+        )
+        self.assertEqual(publication.status, ProviderPublication.Status.SYNC_FAILED)
+        self.assertEqual(
+            publication.submitted_payload, payload if payload is not None else {}
+        )
+        event = publication.sync_events.get()
+        self.assertEqual(event.entity_id, offering_id or provider_id)
+        self.assertEqual(event.entity_type, "offering" if offering_id else "provider")
+        self.assertEqual(
+            event.operation,
+            (
+                CatalogueSyncEvent.Operation.DELETE
+                if deleting
+                else CatalogueSyncEvent.Operation.UPSERT
+            ),
+        )
+        self.assertEqual(event.status, CatalogueSyncEvent.Status.FAILED)
+        self.assertEqual(event.last_error, "fuseki_transport_error")
+        self.assertEqual(read_database(), expected_after)
+        committed_rows = self._provider_rows(provider_id)
+        self.assertEqual(set(self._graph_snapshot()), set(old_graph))
+        self.assertEqual(self._revision(), old_revision)
+        with self.assertRaises(CatalogueSyncVisibilityError):
+            verify_current_catalogue_visibility()
+        self.assertEqual(
+            self._v1_search(status=503)["error"]["code"],
+            "service_discovery_search_unavailable",
+        )
+
+        log = StringIO()
+        call_command(
+            "sync_service_discovery_catalogue",
+            publication_id=publication.pk,
+            stdout=log,
+        )
+        self.assertIn(
+            "selected=1; succeeded=1; failed=0; noop=0; events=1", log.getvalue()
+        )
+        publication.refresh_from_db()
+        event.refresh_from_db()
+        self.assertEqual(publication.status, ProviderPublication.Status.SYNCED)
+        self.assertEqual(event.status, CatalogueSyncEvent.Status.SUCCEEDED)
+        self.assertEqual(
+            set(ProviderPublication.objects.values_list("pk", flat=True)),
+            prior_publications | {publication.pk},
+        )
+        self.assertEqual(CatalogueSyncEvent.objects.count(), events_before + 1)
+        self.assertEqual(self._provider_rows(provider_id), committed_rows)
+        self.assertEqual(read_database(), expected_after)
+        new_revision = verify_current_catalogue_visibility()
+        self.assertEqual(new_revision, self._revision())
+        self.assertNotEqual(new_revision, old_revision)
+        new_graph = self._graph_snapshot()
+        self.assertEqual(read_graph(new_graph), expected_after)
+        self.assertEqual(self._provider_rows(control_id), control_rows)
+        self.assertEqual(
+            list(
+                ProviderPublication.objects.filter(
+                    provider_id_snapshot=control_id
+                ).values()
+            ),
+            control_audit,
+        )
+        self.assertEqual(
+            list(
+                CatalogueSyncEvent.objects.filter(
+                    publication__provider_id_snapshot=control_id
+                ).values()
+            ),
+            control_events,
+        )
+        self.assertEqual(
+            _rdf_record(new_graph, provider_resource(control_id)), control_graph
+        )
+        self.assertEqual(self._v1_search()["result_count"], 0 if deleting else 1)
+        print(
+            f"L11 evidence {method.upper()} {path}: 503 pending; "
+            f"{old_revision} -> {new_revision}; one committed mutation recovered.",
+            flush=True,
+        )
+
+    def test_l11_provider_patch_pending_and_recovery(self):
+        identity = "example_spur_gear"
+        self._l11_recovery(
+            "patch",
+            f"/api/providers/{identity}",
+            payload={"provider_name": "Recovered Spur Gear Oy"},
+            offering_id=None,
+            expected_before=_example("spur_gear")["provider_name"],
+            expected_after="Recovered Spur Gear Oy",
+            read_database=lambda: Provider.objects.get(
+                provider_id=identity
+            ).provider_name,
+            read_graph=lambda graph: graph.value(
+                provider_resource(identity), MDC.displayName
+            ).toPython(),
+        )
+
+    def test_l11_add_offering_pending_and_recovery(self):
+        fixture = json.loads(
+            (_EXAMPLES / "examples/lifecycle/05_post_offeringreceipt.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        payload = fixture["request_body"]
+        identity = payload["offering_id"]
+        self._l11_recovery(
+            "post",
+            fixture["path"],
+            payload=payload,
+            offering_id=identity,
+            expected_before=None,
+            expected_after=payload["offering_name"],
+            read_database=lambda: Offering.objects.filter(
+                offering_id=identity,
+                provider__provider_id="example_spur_gear",
+            )
+            .values_list("offering_name", flat=True)
+            .first(),
+            read_graph=lambda graph: _rdf_value(
+                graph, offering_resource(identity), MDC.displayName
+            ),
+        )
+
+    def test_l11_offering_patch_pending_and_recovery(self):
+        identity = "example_spur_gear_manufacturing"
+        self._l11_recovery(
+            "patch",
+            f"/api/offerings/{identity}",
+            offering_id=identity,
+            payload={"family_capabilities": {"module": {"min": 1, "max": 12}}},
+            expected_before=8,
+            expected_after=12,
+            read_database=lambda: Offering.objects.get(
+                offering_id=identity
+            ).family_capabilities["module"]["max"],
+            read_graph=lambda graph: _rdf_value(
+                graph,
+                family_capability_resource(identity, "module"),
+                MDC.maxValue,
+            ),
+        )
+
+    def test_l11_offering_delete_pending_and_recovery(self):
+        identity = "example_spur_gear_manufacturing"
+        self._l11_recovery(
+            "delete",
+            f"/api/offerings/{identity}",
+            payload=None,
+            offering_id=identity,
+            expected_before=identity,
+            expected_after=None,
+            read_database=lambda: Offering.objects.filter(offering_id=identity)
+            .values_list("offering_id", flat=True)
+            .first(),
+            read_graph=lambda graph: _rdf_value(
+                graph, offering_resource(identity), MDC.offeringId
+            ),
+        )
+
     def _v1_search(self, *, status=200):
         response = self.client.post(
             "/api/service-discovery/search",
@@ -729,3 +1022,75 @@ class Task20BRealLifecycleTests(TransactionTestCase):
             self.assertNotIn(
                 {"part_type": "crown_gear"}, getter["supported_part_types"]
             )
+
+    def test_family_only_legacy_patch_invalid_updates_and_cors(self):
+        fixture = next(
+            row
+            for row in load_service_discovery_providers()
+            if row["provider"]["provider_id"] == "demo_machining_provider"
+        )
+        import_service_discovery_provider_records([fixture])
+        identity = fixture["offerings"][0]["offering_id"]
+        route = f"/api/offerings/{identity}"
+        first = self._get(route)
+        self.assertEqual(first.json()["supported_part_types"], [])
+        self.assertEqual(
+            first.json()["family_capabilities"]["outer_diameter_mm"],
+            {"min": 5, "max": 300},
+        )
+        record = Offering.objects.get(offering_id=identity)
+        saved = record.family_capabilities
+        updated = self._patch(
+            route, {"offering_name": "Renamed family-only test fixture"}, first["ETag"]
+        )
+        self.assertEqual(self._get(route).json()["supported_part_types"], [])
+        self.assertTrue(self._visible("offering", identity))
+        record.refresh_from_db()
+        self.assertEqual(saved, record.family_capabilities)
+        before = self._counts(), self._revision(), updated["ETag"]
+        for payload in (
+            {},
+            {"contract_version": "2.0"},
+            {"offering_id": "different"},
+            {"part_family": "metal_part"},
+            {"supported_part_types": []},
+            {"generic_capabilities": {"processes": None}},
+        ):
+            self._patch(route, payload, updated["ETag"], status=400)
+        self.assertEqual(
+            before, (self._counts(), self._revision(), self._get(route)["ETag"])
+        )
+        with override_settings(MDC_PROVIDER_CONCURRENCY_REQUIRED=True):
+            self.assertEqual(
+                self.client.patch(
+                    route,
+                    {"offering_name": "missing token"},
+                    format="json",
+                    **_CREDENTIALS,
+                ).status_code,
+                428,
+            )
+            self.assertEqual(
+                self.client.patch(
+                    route, {"contract_version": "8.0"}, format="json", **_CREDENTIALS
+                ).status_code,
+                400,
+            )
+        cors = self.client.options(
+            route,
+            HTTP_ORIGIN="http://localhost:3000",
+            HTTP_ACCESS_CONTROL_REQUEST_METHOD="PATCH",
+            HTTP_ACCESS_CONTROL_REQUEST_HEADERS="x-mdc-contract-version,x-mdc-if-match",
+        )
+        self.assertIn("x-mdc-if-match", cors.headers["Access-Control-Allow-Headers"])
+        self.assertIn(
+            "ETag",
+            self.client.get(
+                route, HTTP_ORIGIN="http://localhost:3000", **_HEADERS
+            ).headers["Access-Control-Expose-Headers"],
+        )
+        print(
+            "20B legacy/PATCH/CORS evidence: preserved fixture revision",
+            self._revision(),
+            flush=True,
+        )
