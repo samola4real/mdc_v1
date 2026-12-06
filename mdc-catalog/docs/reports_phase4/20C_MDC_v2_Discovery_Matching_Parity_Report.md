@@ -108,3 +108,69 @@ Authenticated GitHub verified repository access and returned zero webhooks, work
 The permanent checkout started at the accepted Task 20B revision. Its preservation snapshot recorded eight modified or untracked paths, two stashes, ignored configuration, the lockfile and the frontend dependency directory. All implementation and testing ran in the isolated worktree. Only the approved handoff documentation, Task 20C backend implementation/tests and this report are included in consolidation. The report commit is the documentation follow-up at the consolidated tip.
 
 Task 20C establishes a verified development baseline. V2 stays disabled by default. Hosted deployments, shared PostgreSQL, the industrial and permanent validation graphs, and the running frontend were outside the write target. DIN/ISO engineering verification and production release remain separate checkpoints. Task 20D was not started.
+
+## Focused independent-audit closure
+
+The closure started from the consolidated Task 20C commit `4af9528948b793c66e91260f4716fff03eae1cce`. All 83 approved Git blob hashes still matched the three manifests. The changes are limited to the v2 evidence projection, the handling of explicit removals, the retrieval of declared type scope, and three repeatable integration tests.
+
+### Legacy scope reconciliation
+
+The baseline projection dropped historical Metal family geometry because the v2 registry correctly has no Metal family output fields. Generic tolerance was likewise omitted even when a confirmed single-type offering gave it a clear scope. The v2 adapter now checks the historical registry and the complete declared type set before projecting compatible evidence. RDFLib and Fuseki retrieve the same declared type context, including types other than the requested one. Both matching and Option B consume the reconciled projection. Unsupported measurements, ambiguous applicability, conflicting comparable bounds and unconfirmed evidence cannot satisfy a technical requirement. Conflicts affect the relevant field or bounding-box axis. The adapter does not infer a plain shaft's outer diameter from its historical principal diameter. The approved v2 projection omits principal diameter. V1 continues to use each independently declared value.
+
+An explicit v2 removal is carried as internal null evidence only when a legacy source might otherwise reintroduce the capability. The original source records remain intact. Removal of one bounding-box component preserves its independently supported siblings. Removing and re-adding a selected Metal type does not restore the retired evidence. Removing a competing type does not make previously ambiguous generic tolerance eligible. The v1 public read and matching paths omit the internal removal metadata. No schema migration was needed.
+
+| Case | Expected and observed on canonical PostgreSQL records, RDFLib, real Fuseki and the public v2 search |
+| --- | --- |
+| Confirmed bracket and bushing | The bracket matched the declared bounding-box axis and scoped generic tolerance. The bushing matched historical rotational exact diameter and family tolerance. Equal family/type duplicates were consistent. Option B returned actual limits. |
+| Ambiguous block and plate | Classification still matched, with no inferred geometry or tolerance. Required ambiguous criteria yielded zero results. |
+| Conflicting roller and gear | Classification still matched. Conflicting rotational diameter or gear module was omitted and failed the respective required criterion. The separate known gear tolerance remained usable. |
+| Inferred and conditional collar evidence | Classification matched. Unconfirmed size and qualified tolerance were omitted and the required tolerance search returned zero. |
+| Two legacy plain shafts | V2 matched the known outer diameter, kept the principal-only offering classification-searchable, and did not project or infer a v2 value from the legacy principal diameter. V1 matched each actual historical principal diameter independently. |
+| Explicit component, field and type removal | The removed axis, box and tolerance failed as required criteria. A nonremoved axis was still present after the partial removal. Re-selecting bracket did not recover its removed fields. Historical canonical source records and the v1 offering read preserved the original declarations. |
+
+The tests are `test_legacy_geometry_tolerance_conflicts_and_plain_shaft_parity` and `test_legacy_projection_removal_does_not_restore_historical_evidence` in `backend/tests/test_task20c_v2_discovery.py`.
+
+### Repeatable P02
+
+`test_p02_immediate_authoritative_discovery_after_each_registration` iterates the sixteen pinned provider fixtures. It requires HTTP 201 and a distinct current PostgreSQL/Fuseki revision, then submits the paired consumer request before the next registration. It requires HTTP 200, validates the response schema, compares the complete approved response, and verifies that the authoritative revision stayed unchanged during that search.
+
+The final real-target run recorded these 16 publication/search pairs and the scope and removal revisions.
+
+```text
+P02 201 -> 200 example_bevel_gear c7557265f295b726a134c18d5507936ffd24d5e88f43131a39200a9c68fde55a
+P02 201 -> 200 example_block f41570fcf123f48c3322727d827cfd5ee8890b3a8d1e5bba64a0aad93f275396
+P02 201 -> 200 example_bracket 4e47047427570edd553c49c0240563c8c107c289237eddd8100ba7a3e7323c10
+P02 201 -> 200 example_bushing 6d2a0eefa5a33afed3c2830c2884aaf7540faf860c0b10d29cd91ed6c63a9a80
+P02 201 -> 200 example_collar 982837ea8dd2d400643681b24cdea1f9f485213f7cd844a76600cc824ce7d7a8
+P02 201 -> 200 example_crown_gear ca24f7fcb1c58b480a7be6d16a1c3dab72b2cd77b9a09a6a3e53794cdb35cc29
+P02 201 -> 200 example_helical_gear d586dc223be98e2b3232eb31d3e66912509d3ea2d7e9185be60028c0c63af17c
+P02 201 -> 200 example_hollow_shaft f9feed7dbdff34d9eab2a66b558ffb6a3552fb7282ecac703b4f69a93535a68c
+P02 201 -> 200 example_plain_shaft 748e397ad522dd41aac5ce44b2334a4cf1750868deaad860ef2e6e3d865b32dc
+P02 201 -> 200 example_plate c2b6db32e850dfdb1e10ebd3799f5cb95251707a2177e9ae6894960ede5bb683
+P02 201 -> 200 example_roller 6b663c5c407762c268352a3a5eed27cf70ba1e8c13de7136705a07a094532ee1
+P02 201 -> 200 example_splined_shaft b65119bf261d92ced1b0d1517b962a653c80c0c62900925a087000cdc5ba8ed3
+P02 201 -> 200 example_spur_gear 302248eb58404002b56c76eae5371c01a532dfc45a0e93f9e59a31d635afe588
+P02 201 -> 200 example_stepped_shaft 07c6f4edc196c9807f3ed2aea766834d69d8431be3722533c5741409f2844acb
+P02 201 -> 200 example_worm_gear c3b650b295b18d720faeab7fe8c1236dd5362efd0118a789f1a0cb0d30cee20b
+P02 201 -> 200 example_worm_shaft 320219851f1eaffa21d870fb79c9a9775be5c460305db64de55065e97b826761
+20C audit scope parity revision a606405870e5b87462342925f52a4b739befbe56e84cf17bd7fcc906a7de74d1
+20C audit removal revisions a606405870e5b87462342925f52a4b739befbe56e84cf17bd7fcc906a7de74d1 -> ce9b423c13008b21a3c485beb37fe7335eab606eb8f47da662507787bfc1e20b -> d4af5cf2a7794102dcbbff07953235620efa20673de3cf0807fa14aee69948c8 -> 17b4792643e3291a3b85287ab709d3d9ad027ab53737ba5137a72b1330a5b06a
+```
+
+### Verification and consolidation safeguards
+
+The final real-target suite used the module list already recorded above with `MDC_TEST20B_REAL=1` and `MDC_TEST20C_REAL=1`. PostgreSQL 16.16 and Fuseki 5.1.0 were new, task-owned containers on an internal network, with temporary storage, no shared mounts and no host port mappings. PostgreSQL's base database had no public tables before Django created its test database. All three Fuseki datasets were empty before fixtures, required authentication at Graph Store, and rejected anonymous PUT with HTTP 401. Only the separate v1 dataset was seeded with the pinned 681-triple Turtle. The other datasets received synthetic records through the existing test architecture. The task containers, network and credential files were removed after the run. The four existing Docker services remained running.
+
+| Command | Passed | Failed | Skipped |
+| --- | ---: | ---: | ---: |
+| `python manage.py test` with the above focused modules and both real opt-ins | 357 | 0 | 0 |
+| `RUN_SERVICE_DISCOVERY_FUSEKI_TESTS=1 python manage.py test tests.test_service_discovery_fuseki_matching_alignment tests.test_service_discovery_fuseki_integration --verbosity 2` | 9 | 0 | 0 |
+| Windows SQLite full suite, `python manage.py test tests` equivalent via the sanitizing launcher | 607 | 0 | 37 |
+
+Of the 37 skips in the full isolated Windows suite, 33 passed in the separate live runs (14 Task 20B, 10 Task 20C and nine curated v1). The four original legacy live probes remained skipped in the final suite.
+
+Django system checks, migration dry run, Ruff on all changed Python files and Git whitespace checks passed. The initial focused runner left the Task 20B endpoint variables empty. No Task 20B fixture writes ran during those setup failures. The final focused run explicitly pointed Task 20B at its dedicated dataset and all 14 real lifecycle tests passed. The full Linux run reached the existing Windows-specific path assertion. An initial Windows runner also omitted subprocess-local dependency configuration and four automatically selected legacy probes reached the default local Fuseki endpoint with SPARQL SELECTs. Those probes performed no writes and those results were excluded from acceptance evidence. The final Windows run used an isolated virtual environment with all four Fuseki endpoints explicitly empty.
+
+GitHub confirmed administrator/push permission, zero webhooks, zero Actions workflows, and zero rules on both target branches. There was no active local hook or tracked CI workflow. Vercel returned zero linked Git projects or origin connections for the repository, and no project webhooks or team integrations. Both stable backend aliases still pointed to `dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh` at preflight. The latest frontend deployment was `dpl_3ZRjFCKRRtgn9q4e76gd3XXbhja6`. The permanent checkout preservation snapshot matched the accepted baseline, including eight modified or untracked paths, the ignored configuration and dependency directory, and both stashes.
+
+Implementation commit `5481a863be0b75349375449f996cce8d6fef6209`. This remains a development-only baseline with the v2 feature flag disabled by default.
