@@ -99,7 +99,7 @@ def provider_offerings(request, provider_id):
     if error_response is not None:
         return error_response
 
-    offerings = list_provider_lifecycle_offerings(provider_id)
+    offerings = list_provider_lifecycle_offerings(provider_id, contract_version=version)
     if offerings is None:
         return _not_found("provider", version)
     if version == V2:

@@ -431,6 +431,248 @@ class Task20CRealDiscoveryTests(TransactionTestCase):
         expected = build_public_service_discovery_v2({"results": []}, request)
         self._assert_parity(data, records, graph, expected)
 
+    def test_p02_immediate_authoritative_discovery_after_each_registration(self):
+        parts = sorted((_EXAMPLES / "examples/provider").glob("*.json"))
+        self.assertEqual(len(parts), 16)
+        revisions = set()
+        for fixture in parts:
+            part_type = fixture.stem
+            with self.subTest(part_type=part_type):
+                receipt = self._register(part_type)
+                revision = self._revision()
+                self.assertNotIn(revision, revisions)
+                expected = _fixture(f"consumer/{part_type}_response.json")
+                self.assertEqual(self._search(_search_example(part_type)), expected)
+                self.assertEqual(self._revision(), revision)
+                revisions.add(revision)
+                print(f"P02 201 -> 200 {receipt['provider_id']} {revision}", flush=True)
+
+    def _audit_legacy(self, label, part_type, *, family=None, scoped=None, generic=None, other=()):
+        request = _classification(part_type)
+        identity = f"audit_{label}"
+        return {
+            "provider": {
+                "provider_id": identity,
+                "display_name": label,
+                "country": "Finland",
+                "certifications": [],
+            },
+            "offerings": [{
+                "offering_id": identity,
+                "provider_id": identity,
+                "name": label,
+                "service_category": request["service_category"],
+                "part_family": request["part_family"],
+                "support_status": "confirmed",
+                "supported_part_types": [
+                    {
+                        "part_type": key, "support_status": "confirmed",
+                        "source_type": "curated", "confidence": "curated",
+                    }
+                    for key in (part_type, *other)
+                ],
+                "family_capabilities": family or {},
+                "part_type_capabilities": {part_type: scoped} if scoped else {},
+                "generic_capabilities": generic or {},
+            }],
+        }
+
+    def _audit_response(self, request, *expected):
+        records = load_service_discovery_providers_from_db()
+        expected_results = [
+            {
+                "provider_id": f"audit_{label}",
+                "provider_name": label,
+                "country": "Finland",
+                "certifications": [],
+                "offering_id": f"audit_{label}",
+                "offering_name": label,
+                "service_category": request["service_category"],
+                "part_family": request["part_family"],
+                **projection,
+            }
+            for label, projection in expected
+        ]
+        self._assert_parity(
+            request, records, build_service_discovery_graph(records),
+            {
+                "contract_version": "2.0",
+                "request_id": request["request_id"],
+                **{key: request[key] for key in ("service_category", "part_family", "part_type")},
+                "result_count": len(expected_results),
+                "results": expected_results,
+            },
+        )
+
+    def test_legacy_geometry_tolerance_conflicts_and_plain_shaft_parity(self):
+        evidence = {"source_type": "curated", "confidence": "curated", "unit": "mm"}
+        box = {"length_mm": {**evidence, "min": 10, "max": 80}}
+        tolerance = {**evidence, "min": 0.02, "max": 0.05}
+        diameter = {**evidence, "exact": 32}
+        import_service_discovery_provider_records([
+            self._audit_legacy("prismatic", "bracket", family={"bounding_box_mm": box},
+                               generic={"tolerance_mm": tolerance}),
+            self._audit_legacy("rotational", "bushing",
+                               family={"outer_diameter_mm": diameter, "tolerance_mm": tolerance},
+                               scoped={"outer_diameter_mm": {**evidence, "min": 32, "max": 32}}),
+            self._audit_legacy("ambiguous", "block", family={"bounding_box_mm": box},
+                               generic={"tolerance_mm": tolerance}, other=("plate",)),
+            self._audit_legacy("conflict", "roller",
+                               family={"outer_diameter_mm": diameter},
+                               scoped={"outer_diameter_mm": {**evidence, "exact": 40}}),
+            self._audit_legacy("unknown", "collar",
+                               family={"outer_diameter_mm": {**diameter, "confidence": "inferred"}},
+                               generic={"tolerance_mm": {**tolerance, "qualifier": "conditional"}}),
+            self._audit_legacy("gear", "spur_gear", family={"module": {**evidence, "exact": 4}},
+                               scoped={"module": {**evidence, "exact": 5}},
+                               generic={"tolerance_mm": tolerance}),
+            self._audit_legacy("shaft", "plain_shaft",
+                               family={"outer_diameter_mm": diameter},
+                               scoped={"principal_diameter_mm": {**evidence, "exact": 29}}),
+            self._audit_legacy("shaft_principal_only", "plain_shaft",
+                               scoped={"principal_diameter_mm": {**evidence, "exact": 32}}),
+        ])
+        rebuild_service_discovery_catalogue()
+        revision = self._revision()
+        for part_type, label, group, projection, requirements in (
+            ("bracket", "prismatic", "part_type_specifications",
+             {"bounding_box_mm": {"length_mm": {"min": 10, "max": 80}},
+              "tolerance_mm": {"min": 0.02, "max": 0.05}},
+             {"bounding_box_mm": {"length_mm": {"exact": 40}}, "tolerance_mm": {"max": 0.03}}),
+            ("bushing", "rotational", "part_type_specifications",
+             {"outer_diameter_mm": {"min": 32, "max": 32},
+              "tolerance_mm": {"min": 0.02, "max": 0.05}},
+             {"outer_diameter_mm": {"exact": 32}, "tolerance_mm": {"max": 0.03}}),
+            ("spur_gear", "gear", "part_family_specifications",
+             {"tolerance_mm": {"min": 0.02, "max": 0.05}}, {"tolerance_mm": {"max": 0.03}}),
+            ("plain_shaft", "shaft", "part_family_specifications",
+             {"outer_diameter_mm": {"min": 32, "max": 32}}, {"outer_diameter_mm": {"exact": 32}}),
+        ):
+            with self.subTest(part_type=part_type):
+                scoped = {"part_type_capabilities": {part_type: projection}} if group.startswith(
+                    "part_type"
+                ) else {"family_capabilities": projection}
+                request = {**_classification(part_type), "requirements": {group: requirements}}
+                self._audit_response(request, (label, scoped))
+        for part_type, label, group, field, value in (
+            ("block", "ambiguous", "part_type_specifications", "bounding_box_mm", {"length_mm": {"exact": 40}}),
+            ("plate", "ambiguous", "part_type_specifications", "tolerance_mm", {"max": 0.03}),
+            ("roller", "conflict", "part_type_specifications", "outer_diameter_mm", {"exact": 40}),
+            ("collar", "unknown", "part_type_specifications", "tolerance_mm", {"max": 0.03}),
+            ("spur_gear", None, "part_family_specifications", "module", {"exact": 4}),
+            ("plain_shaft", None, "part_family_specifications", "outer_diameter_mm", {"exact": 29}),
+        ):
+            with self.subTest(part_type=part_type, field=field):
+                request = _classification(part_type)
+                if label:
+                    self._audit_response(request, (label, {}))
+                request["requirements"] = {group: {field: value}}
+                self._audit_response(request)
+
+        shaft = _classification("plain_shaft")
+        self._audit_response(
+            shaft,
+            ("shaft", {"family_capabilities": {"outer_diameter_mm": {"min": 32, "max": 32}}}),
+            ("shaft_principal_only", {}),
+        )
+        # V1 still reads the declared principal diameters independently of outer diameter.
+        shaft.pop("contract_version", None)
+        for exact, expected_id in ((29, "audit_shaft"), (32, "audit_shaft_principal_only")):
+            shaft["requirements"] = {
+                "part_type_specifications": {"principal_diameter_mm": {"exact": exact}}
+            }
+            result = self.client.post(_SEARCH, shaft, format="json")
+            self.assertEqual(result.status_code, 200, result.json())
+            self.assertEqual(result.json()["contract_version"], "1.0")
+            self.assertEqual([row["offering_id"] for row in result.json()["results"]], [expected_id])
+        self.assertEqual(self._revision(), revision)
+        print(f"20C audit scope parity revision {revision}", flush=True)
+
+    def test_legacy_projection_removal_does_not_restore_historical_evidence(self):
+        evidence = {"source_type": "curated", "confidence": "curated", "unit": "mm"}
+        tolerance = {**evidence, "min": 0.02}
+        box = {
+            "length_mm": {**evidence, "max": 80},
+            "width_mm": {**evidence, "max": 20},
+        }
+        import_service_discovery_provider_records([
+            self._audit_legacy("removed", "bracket", family={"bounding_box_mm": box},
+                               generic={"tolerance_mm": tolerance}),
+            self._audit_legacy("removed_shaft", "plain_shaft", generic={"tolerance_mm": tolerance}),
+            self._audit_legacy("removed_type", "spur_gear", generic={"tolerance_mm": tolerance},
+                               other=("helical_gear",)),
+        ])
+        rebuild_service_discovery_catalogue()
+        before = self._revision()
+        bracket = _classification("bracket")
+        self._audit_response(bracket, ("removed", {
+            "part_type_capabilities": {
+                "bracket": {
+                    "bounding_box_mm": {"length_mm": {"max": 80}, "width_mm": {"max": 20}},
+                    "tolerance_mm": {"min": 0.02},
+                }
+            },
+        }))
+        self._patch("/api/offerings/audit_removed", {
+            "part_type_capabilities": {"bracket": {"bounding_box_mm": {"length_mm": None}}},
+        })
+        component_removed = self._revision()
+        self.assertNotEqual(before, component_removed)
+        self._audit_response(bracket, ("removed", {
+            "part_type_capabilities": {
+                "bracket": {"bounding_box_mm": {"width_mm": {"max": 20}}, "tolerance_mm": {"min": 0.02}}
+            },
+        }))
+        self._audit_response({**bracket, "requirements": {
+            "part_type_specifications": {"bounding_box_mm": {"length_mm": {"min": 40}}},
+        }})
+        self._patch("/api/offerings/audit_removed", {
+            "part_type_capabilities": {"bracket": {"bounding_box_mm": None, "tolerance_mm": None}},
+        })
+        removed = self._revision()
+        self.assertNotEqual(before, removed)
+        self._audit_response(bracket, ("removed", {}))
+        for field, value in (
+            ("bounding_box_mm", {"length_mm": {"min": 40}}), ("tolerance_mm", {"max": 0.03}),
+        ):
+            self._audit_response({**bracket, "requirements": {"part_type_specifications": {field: value}}})
+
+        shaft = _classification("plain_shaft")
+        self._audit_response(shaft, ("removed_shaft", {
+            "family_capabilities": {"tolerance_mm": {"min": 0.02}},
+        }))
+        self._patch("/api/offerings/audit_removed_shaft", {"family_capabilities": {"tolerance_mm": None}})
+        self._audit_response(shaft, ("removed_shaft", {}))
+        self._audit_response({**shaft, "requirements": {"part_family_specifications": {
+            "tolerance_mm": {"max": 0.03},
+        }}})
+
+        gear = _classification("spur_gear")
+        self._audit_response(gear, ("removed_type", {}))
+        self._patch("/api/offerings/audit_removed_type", {
+            "supported_part_types": [{"part_type": "spur_gear"}],
+        })
+        self._audit_response(gear, ("removed_type", {}))
+
+        self._patch("/api/offerings/audit_removed", {"supported_part_types": [{"part_type": "plate"}]})
+        self._audit_response(bracket)
+        self._patch("/api/offerings/audit_removed", {"supported_part_types": [{"part_type": "bracket"}]})
+        self._audit_response(bracket, ("removed", {}))
+        records = {
+            row["offerings"][0]["offering_id"]: row["offerings"][0]
+            for row in load_service_discovery_providers_from_db()
+        }
+        self.assertEqual(records["audit_removed"]["family_capabilities"]["bounding_box_mm"], box)
+        self.assertEqual(records["audit_removed"]["generic_capabilities"]["tolerance_mm"], tolerance)
+        self.assertEqual(records["audit_removed_shaft"]["generic_capabilities"]["tolerance_mm"], tolerance)
+        legacy = self.client.get("/api/offerings/audit_removed", **{
+            key: value for key, value in _HEADERS.items() if key not in _V2
+        })
+        self.assertEqual(legacy.status_code, 200, legacy.json())
+        self.assertEqual(legacy.json()["part_type_capabilities"], {})
+        self.assertEqual(legacy.json()["family_capabilities"]["bounding_box_mm"], box)
+        print(f"20C audit removal revisions {before} -> {component_removed} -> {removed} -> {self._revision()}", flush=True)
+
     def test_all_16_registered_profiles_and_full_option_b_parity(self):
         examples = sorted((_EXAMPLES / "examples/provider").glob("*.json"))
         self.assertEqual(len(examples), 16)

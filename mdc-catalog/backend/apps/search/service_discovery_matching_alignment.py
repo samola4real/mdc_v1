@@ -101,6 +101,7 @@ def _capability_record(item: dict) -> dict:
         ("source_type", "source_type"),
         ("confidence", "confidence"),
         ("source_note", "source_note"),
+        ("v2_removed", "v2_removed"),
     ]:
         if source_key in item:
             record[target_key] = _provider_record_value(item[source_key])
@@ -140,6 +141,7 @@ def _process_record(item: dict) -> dict:
         ("source_type", "source_type"),
         ("confidence", "confidence"),
         ("source_note", "source_note"),
+        ("v2_removed", "v2_removed"),
     ]:
         if source_key in item:
             record[target_key] = item[source_key]
@@ -175,7 +177,7 @@ def _reconstruct_offering(candidate: dict, requested_part_type: str) -> dict:
         "part_type_capabilities": {},
         "generic_capabilities": {},
     }
-    for key in ("support_status", "custom_offering_fields"):
+    for key in ("support_status", "custom_offering_fields", "declared_part_types"):
         if key in offering_projection:
             offering[key] = offering_projection[key]
 

@@ -165,3 +165,27 @@ def search_business_fields(data):
     if isinstance(industries, list) and all(isinstance(item, str) and item.strip() and "\0" not in item for item in industries):
         result["industries_served"] = list(industries)
     return result
+
+
+def omit_v2_capability_removals(family, scopes):
+    """Keep internal v2 removal markers out of legacy projections."""
+    def visible(records):
+        result = {}
+        for field, item in records.items():
+            if isinstance(item, dict) and field == "bounding_box_mm":
+                fields = {
+                    key: value for key, value in item.items()
+                    if key != "v2_removed" and value != {"v2_removed": None}
+                }
+                if fields or not item:
+                    result[field] = fields
+            elif item != {"v2_removed": None}:
+                result[field] = item
+        return result
+
+    family = visible(family)
+    scopes = {
+        key: filtered for key, records in scopes.items()
+        if (filtered := visible(records)) or not records
+    }
+    return family, scopes

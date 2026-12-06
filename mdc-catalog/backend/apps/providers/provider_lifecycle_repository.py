@@ -6,6 +6,7 @@ from django.db.models import Prefetch
 
 from apps.providers.lifecycle_revision import build_entity_etag
 from apps.providers.models import Offering, Provider, ProviderCertification
+from apps.providers.service_discovery_publication import omit_v2_capability_removals
 
 
 def _certification_payload(certification):
@@ -41,6 +42,10 @@ def _offering_payload(offering, *, include_etag=False, contract_version="1.0"):
         "custom_offering_fields": deepcopy(offering.custom_offering_fields),
         "custom_capability_fields": deepcopy(offering.custom_capability_fields),
     }
+    if contract_version == "1.0":
+        payload["family_capabilities"], payload["part_type_capabilities"] = (
+            omit_v2_capability_removals(payload["family_capabilities"], payload["part_type_capabilities"])
+        )
     if include_etag:
         payload["_etag"] = build_entity_etag(
             "offering", offering.offering_id, offering.updated_at, contract_version=contract_version
@@ -88,7 +93,7 @@ def get_provider_lifecycle(provider_id, *, contract_version="1.0"):
     }
 
 
-def list_provider_lifecycle_offerings(provider_id):
+def list_provider_lifecycle_offerings(provider_id, *, contract_version="1.0"):
     """Return None for an unknown provider and an ordered list for a known provider."""
     provider = Provider.objects.filter(provider_id=provider_id).only("id").first()
     if provider is None:
@@ -98,7 +103,7 @@ def list_provider_lifecycle_offerings(provider_id):
         .select_related("provider")
         .order_by("sequence_index", "offering_id")
     )
-    return [_offering_payload(offering) for offering in offerings]
+    return [_offering_payload(offering, contract_version=contract_version) for offering in offerings]
 
 
 def get_offering_lifecycle(offering_id, *, contract_version="1.0"):

@@ -3,6 +3,7 @@
 from copy import deepcopy
 
 from apps.api import publication_v2 as declarations
+from apps.ontology.service_discovery_registry import PART_TYPE_PROFILES
 from apps.providers.models import Offering, Provider
 
 _ERROR = declarations.PublicationValidationError
@@ -117,13 +118,15 @@ def _merge_range(field, value, existing, path):
     return checked
 
 
-def _merge_capabilities(current, supplied, path, fields):
+def _merge_capabilities(current, supplied, path, fields, *, legacy_fields=()):
     declarations._object(supplied, path, allowed=fields)
     revised = deepcopy(current)
     for key, value in supplied.items():
         location = f"{path}.{key}"
         if value is None:
             revised.pop(key, None)
+            if key in legacy_fields:
+                revised[key] = {"v2_removed": None}
         elif key == "bounding_box_mm":
             # Composite components are individually replaced or removed.
             declarations._object(value, location, allowed=_FIELDS[key]["components"])
@@ -131,13 +134,17 @@ def _merge_capabilities(current, supplied, path, fields):
                 declarations._fail(
                     location, "At least one bounding-box component is required."
                 )
+            components = _FIELDS[key]["components"]
             parts = _merge_capabilities(
-                revised.get(key, {}), value, location, _FIELDS[key]["components"]
+                revised.get(key, {}), value, location, components,
+                legacy_fields=components if key in legacy_fields else (),
             )
-            if any(part in parts for part in _FIELDS[key]["components"]):
+            if any(part in parts for part in components):
                 revised[key] = parts
             else:
                 revised.pop(key, None)
+                if key in legacy_fields:
+                    revised[key] = {"v2_removed": None}
         else:
             revised[key] = _merge_range(key, value, revised.get(key), location)
     return revised
@@ -244,6 +251,7 @@ def offering_patch_data(payload, offering):
             payload["family_capabilities"],
             "family_capabilities",
             _PROFILE["family_profiles"][offering.part_family]["fields"],
+            legacy_fields=offering.generic_capabilities.keys() & {"tolerance_mm"},
         )
     if "part_type_capabilities" in payload or removed:
         path = "part_type_capabilities"
@@ -251,12 +259,22 @@ def offering_patch_data(payload, offering):
         scopes = deepcopy(offering.part_type_capabilities)
         for part_type in removed:
             scopes.pop(part_type, None)
+            fields = (
+                _metal_legacy_fields(part_type, offering.family_capabilities, offering.generic_capabilities)
+                if offering.part_family == "metal_part"
+                else offering.generic_capabilities.keys() & {"tolerance_mm"}
+            )
+            if fields:
+                scopes[part_type] = {field: {"v2_removed": None} for field in fields}
         for part_type, changes in supplied.items():
             scopes[part_type] = _merge_capabilities(
                 scopes.get(part_type, {}),
                 changes,
                 f"{path}.{part_type}",
                 _PROFILE["part_type_profiles"][part_type]["fields"],
+                legacy_fields=_metal_legacy_fields(
+                    part_type, offering.family_capabilities, offering.generic_capabilities
+                ) if offering.part_family == "metal_part" else (),
             )
         revised[path] = scopes
     if "generic_capabilities" in payload:
@@ -388,7 +406,56 @@ def offering_summary(record):
     }
 
 
-def offering_read(record):
+def _metal_legacy_fields(part_type, family, generic):
+    common = set(PART_TYPE_PROFILES[part_type]["family_common_fields"])
+    return (family.keys() & common) | (generic.keys() & {"tolerance_mm"})
+
+
+def _legacy_metal_values(part_type, declared, family, generic):
+    for field in _metal_legacy_fields(part_type, family, generic):
+        # The old Metal family scope groups geometry classes. It identifies a
+        # type only when exactly one declared type can own that field.
+        applicable = {
+            name for name in declared
+            if field in PART_TYPE_PROFILES.get(name, {}).get("family_common_fields", ())
+        }
+        records = []
+        if field in family and applicable == {part_type}:
+            records.append(family[field])
+        if field == "tolerance_mm" and field in generic and declared == {part_type}:
+            records.append(generic[field])
+        if records:
+            yield field, [_capability_read(field, item) for item in records]
+
+
+def _reconcile_metal(stored, scoped, legacy_values):
+    for field, historical in legacy_values:
+        if field not in stored:
+            if historical[0] is not None and all(value == historical[0] for value in historical):
+                scoped[field] = historical[0]
+            continue
+        if field == "bounding_box_mm" and isinstance(stored[field], dict) and historical[0]:
+            box = stored[field]
+            current = scoped.get(field, {})
+            can_fill = "v2_removed" not in box and (
+                bool(current) or any(
+                    isinstance(item, dict) and "v2_removed" in item for item in box.values()
+                )
+            )
+            for axis, bounds in historical[0].items():
+                if axis in current and current[axis] != bounds:
+                    del current[axis]
+                elif axis not in box and can_fill:
+                    current[axis] = bounds
+            if current:
+                scoped[field] = current
+            else:
+                scoped.pop(field, None)
+        elif any(value is not None and value != scoped.get(field) for value in historical):
+            scoped.pop(field, None)
+
+
+def offering_read(record, *, requested_type=None):
     result = offering_summary(record)
     profiles = _PROFILE["part_type_profiles"]
     family = record["part_family"]
@@ -400,18 +467,38 @@ def offering_read(record):
             and profiles.get(row.get("part_type"), {}).get("part_family") == family
         )
     )
+    declared = set(record.get("declared_part_types", ())) | {
+        row["part_type"] for row in record["supported_part_types"]
+    }
+    if requested_type is not None:
+        selected = [key for key in selected if key == requested_type]
     result["supported_part_types"] = [{"part_type": key} for key in selected]
     stored_family = record["family_capabilities"]
     stored_types = record["part_type_capabilities"]
+    # Retired type scopes still disambiguate their original historical evidence.
+    declared.update(
+        part_type for part_type, fields in stored_types.items()
+        if any(isinstance(item, dict) and "v2_removed" in item for item in fields.values())
+    )
     family_fields = _PROFILE["family_profiles"].get(family, {}).get("fields", [])
     family_values = _capabilities_read(stored_family, family_fields)
+    generic = record["generic_capabilities"]
+    if family in {"gear", "shaft"} and len(declared) == 1 and selected:
+        tolerance = _capability_read("tolerance_mm", generic.get("tolerance_mm"))
+        if tolerance is not None:
+            if "tolerance_mm" not in stored_family:
+                family_values["tolerance_mm"] = tolerance
+            elif family_values.get("tolerance_mm") != tolerance:
+                family_values.pop("tolerance_mm", None)
     scopes = {}
     for part_type in selected:
         stored = stored_types.get(part_type, {})
         fields = profiles[part_type]["fields"]
         scoped = _capabilities_read(stored, fields)
-        # Never reinstate a deleted type-scoped Metal capability from legacy
-        # family evidence whose applicability was never established.
+        if family == "metal_part":
+            _reconcile_metal(
+                stored, scoped, _legacy_metal_values(part_type, declared, stored_family, generic)
+            )
         for field in family_values.keys() & stored.keys():
             if _capability_read(field, stored[field]) != family_values[field]:
                 del family_values[field]
@@ -421,7 +508,6 @@ def offering_read(record):
         result["family_capabilities"] = family_values
     if scopes:
         result["part_type_capabilities"] = scopes
-    generic = record["generic_capabilities"]
     fields = [key for key in _GENERIC_SECTIONS if key not in _COLLECTIONS]
     public_generic = _capabilities_read(generic, fields)
     for key in _COLLECTIONS & generic.keys():

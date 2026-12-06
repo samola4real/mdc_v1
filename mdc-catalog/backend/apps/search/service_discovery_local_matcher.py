@@ -3,6 +3,7 @@ from typing import Any
 
 from apps.ontology.mappings import get_material_parent_id
 from apps.providers.service_discovery_loaders import load_service_discovery_providers
+from apps.providers.service_discovery_publication import omit_v2_capability_removals
 from apps.search.service_discovery_matching_v2 import evaluate_requirements, project_candidate
 from apps.search.service_discovery_request import (
     LENIENT_DISCOVERY_MODE,
@@ -737,6 +738,10 @@ def search_service_discovery_catalog(
                 )
             ]
         else:
+            family, scopes = omit_v2_capability_removals(
+                offering.get("family_capabilities", {}), offering.get("part_type_capabilities", {})
+            )
+            offering = {**offering, "family_capabilities": family, "part_type_capabilities": scopes}
             evaluations = [
                 *_evaluate_family_requirements(
                     requirements.get("part_family_specifications", {}),

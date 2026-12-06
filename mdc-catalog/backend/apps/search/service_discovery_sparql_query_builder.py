@@ -109,7 +109,7 @@ ORDER BY ?providerId ?offeringId
 
 
 def build_service_discovery_evidence_query(
-    offering_resources: list[URIRef],
+    offering_resources: list[URIRef], *, v2: bool = False,
 ) -> str:
     if not offering_resources:
         raise ServiceDiscoverySparqlQueryBuildError(
@@ -130,6 +130,15 @@ def build_service_discovery_evidence_query(
             "normalizedOrder", "explicitNullField", "sourceType", "confidence", "sourceNote",
         )
     )
+
+    type_support = """
+    UNION
+    {
+        ?offering mdc:hasPartTypeSupport ?evidence .
+        ?evidence mdc:partTypeCode ?partTypeCode .
+        BIND("declared_part_type" AS ?evidenceKind)
+    }
+    """ if v2 else ""
 
     return f"""
 {PREFIXES}
@@ -309,6 +318,7 @@ WHERE {{
         OPTIONAL {{ ?evidence mdc:confidence ?confidence . }}
         OPTIONAL {{ ?evidence mdc:sourceNote ?sourceNote . }}
     }}
+    {type_support}
 }}
 ORDER BY ?offering ?evidenceKind ?sequenceIndex ?evidence ?componentCode ?gradeSequenceIndex ?availableGrade
 """.strip()

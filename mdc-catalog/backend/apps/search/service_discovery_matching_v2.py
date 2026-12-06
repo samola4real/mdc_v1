@@ -1,7 +1,6 @@
 """Strict v2 criteria over the same faithful declarations returned to clients."""
 
 from apps.api.publication_lifecycle_v2 import (
-    _confirmed,
     _declaration_read,
     offering_read,
 )
@@ -10,31 +9,27 @@ from apps.providers.service_discovery_publication import search_business_fields
 
 def project_candidate(provider, offering, part_type):
     """Reuse the management projection, restricted to the requested type."""
-    selected = [
-        item
-        for item in offering.get("supported_part_types", [])
-        if _confirmed(item) and item.get("part_type") == part_type
-    ]
     if (
         provider.get("status", "active") != "active"
         or not offering.get("is_active", True)
         or offering.get("support_status") != "confirmed"
-        or not selected
     ):
         return None
     full = offering_read(
         {
             **offering,
             "offering_name": offering["name"],
-            "supported_part_types": selected,
             "is_active": True,
             "family_capabilities": offering.get("family_capabilities", {}),
             "part_type_capabilities": offering.get("part_type_capabilities", {}),
             "generic_capabilities": offering.get("generic_capabilities", {}),
             "custom_offering_fields": offering.get("custom_offering_fields", {}),
             "custom_capability_fields": {},
-        }
+        },
+        requested_type=part_type,
     )
+    if not full["supported_part_types"]:
+        return None
     projection = {
         "provider_id": provider["provider_id"],
         "provider_name": provider["display_name"],

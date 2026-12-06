@@ -262,6 +262,11 @@ def _attach_evidence(candidates: list[dict], rows) -> None:
         evidence = candidate["evidence"]
         kind = _string_value(data.get("evidenceKind"))
 
+        if kind == "declared_part_type":
+            candidate["offering"].setdefault("declared_part_types", []).append(
+                _string_value(data.get("partTypeCode"))
+            )
+            continue
         if kind == "material":
             key = _material_key(data)
             item = material_groups.get(key)
@@ -417,7 +422,7 @@ def retrieve_service_discovery_candidates(
     if offering_resources:
         try:
             evidence_query = build_service_discovery_evidence_query(
-                offering_resources
+                offering_resources, v2=canonical_request.contract_version == "2.0"
             )
             evidence_rows = list(graph.query(evidence_query))
         except ServiceDiscoverySparqlQueryBuildError:

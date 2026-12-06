@@ -165,6 +165,8 @@ def _add_component_capabilities(graph: Graph, parent, record: dict[str, Any]) ->
         graph.add((component, MDC.componentField, _require_mapping(get_capability_field_concept, component_field)))
         graph.add((component, MDC.fieldCode, Literal(component_field)))
         _add_record_properties(graph, component, component_record)
+        if "v2_removed" in component_record:
+            graph.add((component, MDC.explicitNullField, Literal("v2_removed")))
 
 
 def _add_certification(

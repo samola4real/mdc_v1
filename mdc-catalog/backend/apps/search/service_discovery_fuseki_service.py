@@ -151,7 +151,9 @@ def retrieve_service_discovery_candidates_from_fuseki(
     evidence_rows = []
     offering_resources = service_discovery_candidate_offering_resources(candidate_rows)
     if offering_resources:
-        evidence_query = build_service_discovery_evidence_query(offering_resources)
+        evidence_query = build_service_discovery_evidence_query(
+            offering_resources, v2=canonical_request.contract_version == "2.0"
+        )
         evidence_rows = execute_fuseki_sparql_query(
             evidence_query,
             endpoint=endpoint,
