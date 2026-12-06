@@ -60,6 +60,11 @@ def project_candidate(provider, offering, part_type):
     for key in ("materials", "processes", "certifications"):
         if key in generic and not generic[key]:
             del generic[key]
+    # No grade evidence exists for either an omitted or an empty optional list.
+    # RDF cannot distinguish those two declarations after reconstruction.
+    for material in generic.get("materials", []):
+        if not material.get("available_grades"):
+            material.pop("available_grades", None)
     if not generic:
         projection.pop("generic_capabilities", None)
     return projection
