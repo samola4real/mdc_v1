@@ -90,3 +90,59 @@ On recovery, a fresh fetch, ancestry check, path-overlap check and fast-forward 
 Authenticated GitHub verification returned zero repository webhooks, Actions workflows, main rules, checks and statuses. The tracked trees contained no GitHub workflow, and the local test found no active Git hook. Vercel’s Git deployment context returned zero linked projects and origin connections for the repository. Both project webhook inventories and the team integration list were empty. Both stable backend aliases pointed to `dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh` before and after the implementation push and again during recovery. The separate frontend’s latest READY deployment remained `dpl_3ZRjFCKRRtgn9q4e76gd3XXbhja6`.
 
 V2 remains disabled by default. Hosted deployments, shared PostgreSQL, the existing industrial and permanent validation graphs, and the running frontend were outside the write target. DIN/ISO edition and class-domain engineering checks remain a release checkpoint. Consumer Discovery v2 remains gated for Task 20C.
+
+## L11 supplementary acceptance closure
+
+The independent review found direct evidence for registration and provider DELETE in the original suite and requested equivalent evidence for four more v2 writes. The closure added four real-target regression tests and tracked the previously executed family-only legacy, invalid PATCH and CORS probe. The evidence test commit is `b0ecd3d9be75f83205ad82ce0c93003d5b54df4f`, based on accepted main `8466e63eea32fcfba90b0f6bf77266d471fc53cb`. The Task 20B implementation remains `f6b62c84f1bfd7c2d2dd34d1f3894aad0a983486`. No application, ontology, approved reference, frontend or infrastructure configuration changes were needed.
+
+### Expected and actual outcomes
+
+Each new test registered a spur-gear fixture and an unrelated hollow-shaft control provider in fresh task-owned resources. The lifecycle request used valid API authorization and, where required, a current v2 ETag. Only the graph write password was deliberately invalid for the request. PostgreSQL committed exactly one publication and one event. The real Fuseki failure recorded `fuseki_transport_error` and the API returned the approved HTTP 503 `publication_pending` body, including `provider_id` and `offering_id` where applicable. The tests compared the entire RDF graph before and during the pending state. The graph still held the old revision, and both the authoritative visibility check and v1 discovery rejected it as stale.
+
+After restoring the task credential, the existing `sync_service_discovery_catalogue --publication-id <fixture-publication-id>` command reported one successful publication and one event. It processed the existing event without replaying the lifecycle request. The publication and event reached `synced` and `succeeded` respectively. The tests confirmed unchanged committed provider, offering and certification rows across recovery. The control provider’s rows, certification evidence, publication records, outbox records and linked RDF triples matched their pre-failure snapshots.
+
+| L11 operation | Committed state during the 503 | Authoritative result after recovery | Result |
+| --- | --- | --- | --- |
+| Provider PATCH | Provider name changed to `Recovered Spur Gear Oy`. Receipt contained `example_spur_gear`. | Provider RDF display name changed. | PASS |
+| Add offering | `example_spur_gear_splined_shafts` existed under `example_spur_gear`. Receipt contained both IDs. | The new offering and display name became visible. | PASS |
+| Offering PATCH | `example_spur_gear_manufacturing` had a module maximum of 12. Receipt contained the provider and offering IDs. | The module evidence maximum changed from 8 to 12 in RDF. | PASS |
+| Offering DELETE | `example_spur_gear_manufacturing` was absent from PostgreSQL. Receipt contained the provider and offering IDs. | The offering disappeared from RDF. Authoritative v1 discovery returned zero results for the fixture. | PASS |
+
+The original registration and provider DELETE failure/recovery test also passed in this run. L11 now has explicit real-target failure and recovery evidence for all six v2 mutation paths. The tracked family-only test retained the empty supported-type list and the original diameter evidence while publishing a name-only edit. Six invalid PATCH requests returned 400 with unchanged record counts, ETag and RDF revision. The test also verified v1 precondition ordering and allowed-origin CORS handling for the precondition header and ETag exposure.
+
+### Sanitized revision evidence
+
+The left revision is the current graph before the request and the unchanged stale revision during its 503. The right revision matched PostgreSQL after recovery.
+
+```text
+Provider PATCH
+06fcc6d4cfbc9c6829e7fd801db1fed8fa2bd2981ac33f2624637f140496648a -> 98f1c6be1ef16569dbc106ebf2056396fae05c64e172d26c00b631faf17877c3
+Add offering
+68b414fc449a94f6af279d672cc69b468655103caed69f193f346cd4877bbc3d -> 273533c7be55f8e6970cd110353e7ec262714fe5b548d457a822748561c32a25
+Offering PATCH
+ea2592469ebb4fa567066f9dfe12cb1818a1bc804ed650c809e8c459a2901566 -> 567d08f95795d8c2e3843add5fa7d43f32ec7fbae657c5cab471ad892a093233
+Offering DELETE
+b4c955b739d13451e6f0b191265d132c38a231da32e4e3b68c1fc51e0b8b6038 -> eae983877210de9f4195738a06d3d9671ec0dd8aa5287932f88857f7921aceec
+Family-only PATCH and all six rejected writes
+4dcd5800842c47f760d0711c1b7157a6c40f88991347c97f28e5a4c2dc11a1e7
+```
+
+### Rerun and isolation evidence
+
+The real-target run used new PostgreSQL 16.16 and Fuseki 5.1.0 containers on the dedicated internal `mdc20b-private` network. Docker confirmed no published host ports and task-local tmpfs storage on both containers. Before Django created `test_mdc20b`, the runner checked the empty `mdc20b` database, an empty graph at the exact `mdc_task20b` query endpoint, and an authenticated Graph Store read. The focused run used the existing Python 3.12.14 verification image with a read-only source mount. The full suite used the existing sanitized Windows Python 3.13.15 runner and transient SQLite. After testing, the temporary containers, private network and credential files were verified removed. The existing industrial and validation Fuseki containers, route filter and named tunnel were still running.
+
+```text
+python manage.py test tests.test_task20b_v2_lifecycle tests.test_provider_publication_api tests.test_provider_lifecycle_write_api tests.test_provider_detail_api tests.test_provider_persistence_models tests.test_service_discovery_db_repository tests.test_m1_lifecycle_pilot_readiness tests.test_m2_multi_offering_management tests.test_m3_lifecycle_deletion tests.test_m4_automatic_semantic_sync tests.test_catalogue_sync_service tests.test_catalogue_sync_concurrency tests.test_catalogue_sync_recovery tests.test_p32_vercel_concurrency_header tests.test_p33_fuseki_write_auth tests.test_service_discovery_rdf_generator tests.test_service_discovery_rdf_mappings tests.test_public_api_contract tests.test_task20a_v2_foundation --verbosity 2
+python manage.py test tests
+python -m ruff check tests/test_task20b_v2_lifecycle.py
+git diff --cached --check
+```
+
+| Closure run | Total | Passed | Failed or errored | Skipped |
+| --- | ---: | ---: | ---: | ---: |
+| Real PostgreSQL/Fuseki with Task 20A, Task 20B and required v1 regression modules | 186 | 186 | 0 | 0 |
+| Full isolated Windows backend suite | 628 | 601 | 0 | 27 |
+
+The 27 full-suite skips comprise the 13 existing opt-in live integration checks and the 14 Task 20B tests that require the dedicated services. All 14 Task 20B real-target tests passed in the focused run, including the five added by this closure. Django’s system check, targeted Ruff and staged whitespace checks passed.
+
+Fresh authenticated GitHub checks found zero repository webhooks, Actions workflows, main rules, checks and statuses. The repository had no tracked workflow and the permanent checkout had no active local Git hook. Vercel’s Git deployment context returned zero linked projects or origin connections, both project webhook inventories were empty, and the team reported no integration configurations. The stable backend aliases still pointed to the accepted Stage B deployment `dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh` at the closure preflight. The permanent checkout started at the accepted revision with the original eight changed or untracked paths, two stashes, ignored configuration and dependencies. The closure commits contain only the tracked tests and this report. V2 remains disabled by default, and Task 20C remains out of scope.
