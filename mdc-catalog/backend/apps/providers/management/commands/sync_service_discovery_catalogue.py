@@ -12,6 +12,7 @@ from apps.providers.catalogue_sync_service import (
     CatalogueSyncConfigurationError,
     CatalogueSyncDisabled,
     CatalogueSyncNotFound,
+    CatalogueSyncTransactionError,
     CatalogueSyncTransportError,
     CatalogueSyncVisibilityError,
     process_pending_catalogue_sync,
@@ -103,7 +104,7 @@ class Command(BaseCommand):
             raise CommandError(str(exc)) from None
         except CatalogueSyncConfigurationError as exc:
             raise CommandError(str(exc)) from None
-        except CatalogueSyncNotFound as exc:
+        except (CatalogueSyncNotFound, CatalogueSyncTransactionError) as exc:
             raise CommandError(str(exc)) from None
         except CatalogueChangedDuringSync:
             raise CommandError(

@@ -19,8 +19,10 @@ from apps.providers.service_discovery_db_repository import (
 from apps.providers.service_discovery_loaders import load_service_discovery_providers
 from apps.search.service_discovery_local_matcher import search_service_discovery_catalog
 from tests.test_service_discovery_local_matcher import canonical_request, gear_request, shaft_request
+from tests.offline_catalogue_fixture import offline_bootstrap_settings
 
 
+@offline_bootstrap_settings()
 class ServiceDiscoveryDbRepositoryTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -245,12 +247,14 @@ class ServiceDiscoveryDbRepositoryTests(TestCase):
         Provider.objects.update(custom_provider_fields={"private": "provider"})
         Offering.objects.update(custom_offering_fields={"private": "offering"},
                                 custom_capability_fields={"private": "capability"})
+        self.import_records()
         provider = Provider.objects.get(provider_id="tasowheel")
         publication = ProviderPublication.objects.create(provider=provider, provider_id_snapshot="tasowheel",
                                                          operation="update", submitted_payload={"private": True})
         CatalogueSyncEvent.objects.create(publication=publication, entity_type="provider",
                                            entity_id="tasowheel", operation="upsert")
-        self.import_records()
+        with self.assertRaisesMessage(ServiceDiscoveryImportError, "publication history"):
+            self.import_records()
         self.assertEqual(load_service_discovery_providers_from_db(), self.records)
         provider.refresh_from_db()
         self.assertEqual(provider.custom_provider_fields, {"private": "provider"})

@@ -14,7 +14,7 @@ from apps.providers.service_discovery_loaders import (
 
 
 class Command(BaseCommand):
-    help = "Atomically import curated harmonized YAML snapshots into the configured database."
+    help = "Load curated harmonized YAML into an explicitly enabled offline bootstrap database."
 
     def add_arguments(self, parser):
         parser.add_argument("--directory", type=Path, help="Override the curated provider directory.")

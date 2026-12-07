@@ -3,7 +3,8 @@ from unittest.mock import patch
 
 from django.core.management import call_command
 from django.core.management.base import CommandError
-from django.test import TestCase, override_settings
+from django.db import transaction
+from django.test import TransactionTestCase, override_settings
 from rdflib import Graph, Literal
 
 from apps.ontology.service_discovery_rdf_generator import build_service_discovery_graph
@@ -25,8 +26,8 @@ from apps.providers.catalogue_sync_service import (
     validate_authoritative_fuseki_configuration,
 )
 from apps.providers.models import CatalogueSyncEvent, Offering, Provider, ProviderPublication
-from apps.providers.service_discovery_db_repository import import_service_discovery_provider_records
 from apps.providers.service_discovery_loaders import load_service_discovery_providers
+from tests.offline_catalogue_fixture import bootstrap_provider_records
 
 
 class _Response:
@@ -45,7 +46,7 @@ class _Response:
     SERVICE_DISCOVERY_FUSEKI_GRAPH_STORE_ENDPOINT="http://example.invalid/mdc/data?default",
     FUSEKI_SYNC_TIMEOUT_SECONDS=2,
 )
-class CatalogueSyncServiceTests(TestCase):
+class CatalogueSyncServiceTests(TransactionTestCase):
     def make_provider(self, suffix="one"):
         provider = Provider.objects.create(
             provider_id=f"sync_{suffix}",
@@ -101,7 +102,7 @@ class CatalogueSyncServiceTests(TestCase):
         with patch(
             "apps.providers.catalogue_sync_service.replace_service_discovery_graph_in_fuseki"
         ) as replace:
-            with self.assertRaises(CatalogueSyncTransactionError):
+            with transaction.atomic(), self.assertRaises(CatalogueSyncTransactionError):
                 process_publication_sync(publication.id, verify_visibility=True)
         replace.assert_not_called()
         for event in events:
@@ -134,7 +135,7 @@ class CatalogueSyncServiceTests(TestCase):
 
     def test_graph_store_put_uses_db_backed_turtle(self):
         records = load_service_discovery_providers()
-        import_service_discovery_provider_records(records)
+        bootstrap_provider_records(records)
         expected = build_service_discovery_graph(provider_records=records)
         self.assertEqual(len(expected), 681)
         captured = {}
@@ -301,7 +302,7 @@ class CatalogueSyncServiceTests(TestCase):
 
     def test_rebuild_command_does_not_create_history_or_outbox(self):
         records = load_service_discovery_providers()
-        import_service_discovery_provider_records(records)
+        bootstrap_provider_records(records)
         out = StringIO()
         with patch(
             "apps.providers.catalogue_sync_service.replace_service_discovery_graph_in_fuseki"

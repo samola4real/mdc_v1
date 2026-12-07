@@ -7,7 +7,13 @@ from django.conf import settings
 from django.db import transaction
 from django.db.models import Prefetch
 
-from apps.providers.models import Offering, Provider, ProviderCertification
+from apps.providers.models import (
+    CatalogueSyncEvent,
+    Offering,
+    Provider,
+    ProviderCertification,
+    ProviderPublication,
+)
 from apps.providers.service_discovery_publication import search_business_fields
 
 
@@ -115,14 +121,25 @@ def _validated_records(records):
 
 
 def import_service_discovery_provider_records(records):
-    """Synchronize full provider snapshots atomically; leave absent providers alone.
+    """Load canonical fixtures while the target is exclusively offline for bootstrap."""
+    if not getattr(settings, "MDC_OFFLINE_BOOTSTRAP_IMPORT_ENABLED", False):
+        raise ServiceDiscoveryImportError("Offline catalogue bootstrap import is disabled.")
+    if any(getattr(settings, name, False) for name in (
+        "MDC_API_V2_ENABLED",
+        "MDC_PROVIDER_PUBLICATION_ENABLED",
+        "MDC_CATALOG_SYNC_ENABLED",
+        "MDC_CATALOG_AUTO_SYNC_ENABLED",
+        "MDC_AUTHORITATIVE_PREVIEW_PROOF",
+        "SERVICE_DISCOVERY_FUSEKI_QUERY_ENDPOINT",
+        "SERVICE_DISCOVERY_FUSEKI_GRAPH_STORE_ENDPOINT",
+    )):
+        raise ServiceDiscoveryImportError("Catalogue bootstrap import requires an offline configuration.")
 
-    Missing optional containers become empty lists/dicts. No ontology remapping,
-    publication history, sync events, or runtime source changes are performed.
-    """
     records = _validated_records(records)
     summary = {"providers": 0, "offerings": 0, "certifications": 0}
     with transaction.atomic():
+        if ProviderPublication.objects.exists() or CatalogueSyncEvent.objects.exists():
+            raise ServiceDiscoveryImportError("Catalogue bootstrap import is prohibited after publication history exists.")
         requested_owners = {
             offering["offering_id"]: record["provider"]["provider_id"]
             for record in records for offering in record["offerings"]

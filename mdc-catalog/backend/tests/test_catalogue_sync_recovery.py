@@ -3,7 +3,7 @@ from io import StringIO
 from unittest.mock import patch
 
 from django.core.management import call_command
-from django.test import TestCase, override_settings
+from django.test import TransactionTestCase, override_settings
 from django.utils import timezone
 
 from apps.providers.catalogue_sync_service import (
@@ -20,7 +20,7 @@ from apps.providers.models import CatalogueSyncEvent, Provider, ProviderPublicat
     MDC_CATALOG_SYNC_PROCESSING_LEASE_SECONDS=300,
     SERVICE_DISCOVERY_FUSEKI_GRAPH_STORE_ENDPOINT="http://example.invalid/mdc/data?default",
 )
-class CatalogueSyncRecoveryTests(TestCase):
+class CatalogueSyncRecoveryTests(TransactionTestCase):
     def make_processing(self, suffix, *, age_seconds, attempt_count=1):
         provider = Provider.objects.create(
             provider_id=f"recovery_{suffix}",

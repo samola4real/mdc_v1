@@ -38,10 +38,8 @@ from apps.providers.models import (
     ProviderCertification,
     ProviderPublication,
 )
-from apps.providers.service_discovery_db_repository import (
-    import_service_discovery_provider_records,
-)
 from apps.providers.service_discovery_loaders import load_service_discovery_providers
+from tests.offline_catalogue_fixture import bootstrap_provider_records
 
 _EXAMPLES = (
     Path(__file__).resolve().parents[2] / "docs" / "contracts_v2" / "Marketplace"
@@ -997,7 +995,7 @@ class Task20BRealLifecycleTests(TransactionTestCase):
             in {"tasowheel", "precipart", "demo_metal_works"}
         ]
         self.assertGreaterEqual(len(curated), 2)
-        import_service_discovery_provider_records(curated)
+        bootstrap_provider_records(curated)
         tasowheel = self._get("/api/providers/tasowheel").json()
         shaft_id = next(
             item["offering_id"]
@@ -1029,7 +1027,7 @@ class Task20BRealLifecycleTests(TransactionTestCase):
             for row in load_service_discovery_providers()
             if row["provider"]["provider_id"] == "demo_machining_provider"
         )
-        import_service_discovery_provider_records([fixture])
+        bootstrap_provider_records([fixture])
         identity = fixture["offerings"][0]["offering_id"]
         route = f"/api/offerings/{identity}"
         first = self._get(route)

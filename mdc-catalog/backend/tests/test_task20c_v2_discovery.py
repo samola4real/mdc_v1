@@ -25,7 +25,6 @@ from apps.providers.catalogue_sync_service import (
 )
 from apps.providers.models import ProviderPublication
 from apps.providers.service_discovery_db_repository import (
-    import_service_discovery_provider_records,
     load_service_discovery_providers_from_db,
 )
 from apps.providers.service_discovery_loaders import load_service_discovery_providers
@@ -46,6 +45,7 @@ from apps.search.service_discovery_matching_v2 import (
 from apps.search.service_discovery_normalizer import (
     normalize_service_discovery_search_request,
 )
+from tests.offline_catalogue_fixture import bootstrap_provider_records
 from tests.test_task20b_v2_lifecycle import (
     _EXAMPLES,
     _HEADERS,
@@ -509,7 +509,7 @@ class Task20CRealDiscoveryTests(TransactionTestCase):
         box = {"length_mm": {**evidence, "min": 10, "max": 80}}
         tolerance = {**evidence, "min": 0.02, "max": 0.05}
         diameter = {**evidence, "exact": 32}
-        import_service_discovery_provider_records([
+        bootstrap_provider_records([
             self._audit_legacy("prismatic", "bracket", family={"bounding_box_mm": box},
                                generic={"tolerance_mm": tolerance}),
             self._audit_legacy("rotational", "bushing",
@@ -595,7 +595,7 @@ class Task20CRealDiscoveryTests(TransactionTestCase):
             "length_mm": {**evidence, "max": 80},
             "width_mm": {**evidence, "max": 20},
         }
-        import_service_discovery_provider_records([
+        bootstrap_provider_records([
             self._audit_legacy("removed", "bracket", family={"bounding_box_mm": box},
                                generic={"tolerance_mm": tolerance}),
             self._audit_legacy("removed_shaft", "plain_shaft", generic={"tolerance_mm": tolerance}),
@@ -751,7 +751,7 @@ class Task20CRealDiscoveryTests(TransactionTestCase):
             in {"tasowheel", "precipart", "demo_machining_provider"}
         ]
         self.assertEqual(len(data), 3)
-        import_service_discovery_provider_records(data)
+        bootstrap_provider_records(data)
         rebuild_service_discovery_catalogue()
         self.assertTrue(self._revision())
         self.assertEqual(self._search(_classification("crown_gear"))["result_count"], 0)

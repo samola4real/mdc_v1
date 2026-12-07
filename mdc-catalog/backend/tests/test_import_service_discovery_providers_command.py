@@ -13,8 +13,10 @@ from apps.providers.service_discovery_db_repository import load_service_discover
 from apps.providers.service_discovery_loaders import (
     get_default_service_discovery_provider_dir, load_service_discovery_providers,
 )
+from tests.offline_catalogue_fixture import offline_bootstrap_settings
 
 
+@offline_bootstrap_settings()
 class ImportServiceDiscoveryProvidersCommandTests(TestCase):
     def test_default_directory_import_and_idempotent_summary(self):
         for _ in range(2):

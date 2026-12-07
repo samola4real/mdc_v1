@@ -13,13 +13,13 @@ from apps.api.public_contract import build_public_service_discovery_response
 from apps.providers.catalogue_sync_service import rebuild_service_discovery_catalogue
 from apps.providers.models import CatalogueSyncEvent, Offering, ProviderPublication
 from apps.providers.service_discovery_db_repository import (
-    import_service_discovery_provider_records,
     load_service_discovery_providers_from_db,
 )
 from apps.search.service_discovery_local_matcher import search_service_discovery_catalog
 from apps.search.service_discovery_matching_alignment import (
     search_service_discovery_catalog_via_local_rdf,
 )
+from tests.offline_catalogue_fixture import bootstrap_provider_records
 from tests.test_m4_automatic_semantic_sync import AUTO_SETTINGS
 from tests.test_service_discovery_lenient import canonicalize
 
@@ -70,7 +70,7 @@ class Task16FSplineCorrectionTests(TransactionTestCase):
     def setUp(self):
         self.client = APIClient()
         records = json.loads(SNAPSHOT.read_text(encoding="utf-8"))["records"]
-        import_service_discovery_provider_records(records)
+        bootstrap_provider_records(records)
         self.graph = Graph()
 
         def store(graph, **_):

@@ -306,11 +306,30 @@ def replace_service_discovery_graph_in_fuseki(
         ) from None
 
 
+def _require_current_commit_reads() -> None:
+    if connection.vendor == "postgresql" and not connection.get_autocommit():
+        raise CatalogueSyncTransactionError(
+            "Authoritative catalogue synchronization and verification require PostgreSQL autocommit."
+        )
+
+
+def _read_catalogue_snapshot():
+    """Materialize canonical data and its outbox watermark on the default connection."""
+    _require_current_commit_reads()
+    with transaction.atomic():
+        if connection.vendor == "postgresql":
+            with connection.cursor() as cursor:
+                cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+        watermark = _catalogue_write_watermark()
+        records = load_service_discovery_providers_from_db(include_v2_projection=True)
+    return watermark, records
+
+
 def _build_current_db_graph():
-    provider_records = load_service_discovery_providers_from_db(include_v2_projection=True)
+    watermark, provider_records = _read_catalogue_snapshot()
     graph = build_service_discovery_graph(provider_records=provider_records)
     _validate_business_projection(graph, provider_records)
-    return graph
+    return watermark, graph
 
 
 def _validate_business_projection(graph, provider_records) -> None:
@@ -419,6 +438,7 @@ def verify_current_catalogue_visibility(
 ) -> str:
     """Confirm that canonical Fuseki reads the current committed DB revision."""
     _ensure_sync_enabled()
+    _require_current_commit_reads()
     query_endpoint, _graph_endpoint = validate_authoritative_fuseki_configuration()
     watermark = _catalogue_write_watermark()
     expected = _revision_for_watermark(watermark)
@@ -452,8 +472,7 @@ def _publish_current_graph(
         graph_endpoint = endpoint or configured_graph_endpoint
 
     for _attempt_number in range(MAX_REBUILD_ATTEMPTS):
-        watermark_before = _catalogue_write_watermark()
-        graph = _build_current_db_graph()
+        watermark_before, graph = _build_current_db_graph()
         business_triple_count = len(graph)
         revision = _revision_for_watermark(watermark_before)
         _add_catalogue_revision(graph, revision)
@@ -495,6 +514,7 @@ def rebuild_service_discovery_catalogue(
 ) -> dict[str, int]:
     """Explicit DB -> RDF -> Fuseki rebuild without fabricating outbox history."""
     _ensure_sync_enabled()
+    _require_current_commit_reads()
     lease_token = _acquire_sync_lease()
     try:
         result = _publish_current_graph(
@@ -699,6 +719,7 @@ def process_publication_sync(
 ) -> dict[str, Any]:
     """Attempt one publication once; failed events are retryable on a later call."""
     _ensure_sync_enabled()
+    _require_current_commit_reads()
     if verify_visibility and connection.in_atomic_block:
         raise CatalogueSyncTransactionError(
             "Automatic synchronization must run after the lifecycle transaction commits."

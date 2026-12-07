@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from django.core.management import call_command
 from django.core.management.base import CommandError
-from django.test import TestCase, override_settings
+from django.test import TransactionTestCase, override_settings
 from django.utils import timezone
 
 from apps.ontology.service_discovery_rdf_mappings import offering_resource
@@ -28,7 +28,7 @@ from apps.providers.models import (
     MDC_CATALOG_SYNC_ENABLED=True,
     SERVICE_DISCOVERY_FUSEKI_GRAPH_STORE_ENDPOINT="http://example.invalid/mdc/data?default",
 )
-class CatalogueSyncConcurrencyTests(TestCase):
+class CatalogueSyncConcurrencyTests(TransactionTestCase):
     def make_publication(self, suffix):
         provider = Provider.objects.create(
             provider_id=f"concurrent_{suffix}",
