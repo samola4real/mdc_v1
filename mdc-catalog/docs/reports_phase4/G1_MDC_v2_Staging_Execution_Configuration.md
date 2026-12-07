@@ -1,14 +1,16 @@
-# G1 — Prepared low-cost staging execution configuration
+# G1 — Protected synthetic staging execution configuration
 
-**Prepared for later execution.** The existing backend project injects a project-scoped automation bypass credential. The prerequisite is documented in the [G1 execution report](G1_MDC_v2_Protected_Backend_Staging_Report.md#credential-isolation-follow-up--7-december-2026). Hobby eligibility remains administratively unresolved. Use the approved [low-cost resource packet](G1_MDC_v2_Low_Cost_Staging_Preflight_Addendum.md), with the existing $0 spend cap and 14-day window.
+**Approved for execution once institutional Hobby eligibility is established.** This configuration applies the owner-approved Production-classified exception recorded in the [G1 report](G1_MDC_v2_Protected_Backend_Staging_Report.md#approved-staging-exception-and-offline-execution-preparation). The $0 additional spend cap and 14-day window apply. Keep the existing operational project, deployments, aliases, data and settings outside this work.
 
-## Target and artifact
+## Target and protection before upload
 
-Use existing team `mdc19` (`team_I4nYKNWyc91uzbkoYpRIWk08`) and project `maasai-mdc-v1` (`prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j`). Submit one protected Preview with the generated hostname and Standard Vercel Authentication. The approved source is `d288f70330d25473f9648b61f62d2cbe182eb81b`, tree `90515e7d8beee8617a06a7286aff4c30e8a1ae9f`. Upload from the clean `mdc-catalog` archive root. The source selects Python 3.12 and `backend.config.wsgi:application`; verify the hosted patch version and dependency resolution against the existing candidate manifest. Verify the archive excludes local dotenv, build and link state. Use platform-provided `VERCEL_ENV=preview`; do not override it.
+Create one empty, unlinked `mdc19/maasai-mdc-g1-staging` project in team `team_I4nYKNWyc91uzbkoYpRIWk08`. Require `ssoProtection.deploymentType=all` and `oidcTokenConfig.enabled=false` on the new project ID. Read back the effective settings before uploading any source or environment inputs. Verify no existing deployments, Git link, inherited or integration-supplied operational bindings, automation bypass secret, custom domain, authenticated-share link, trusted-source grant or access exception. Confirm the new project's Production environment scope as the first build uses that scope. Stop on any discrepancy.
+
+Submit one protected first deployment of `d288f70330d25473f9648b61f62d2cbe182eb81b` (tree `90515e7d8beee8617a06a7286aff4c30e8a1ae9f`). Use a clean archive rooted at `mdc-catalog` and verify it excludes local dotenv, build and link state. The accepted source selects Python 3.12 and WSGI entry point `backend.config.wsgi:application`; compare the hosted patch version and dependency resolution with the accepted manifest. Leave `VERCEL_ENV=production` platform-assigned. Only automatically generated, protected Vercel hostnames are in scope. [Deployment protection](https://vercel.com/docs/deployment-protection#all-deployments) · [First-deployment settings](https://vercel.com/docs/deployments/environments#first-deployment)
 
 ## Exact environment inputs
 
-Pass the common list to both stages. Append the corresponding stage-only list. An explicit `KEY=` represents an empty value. A bare key represents an input read by the CLI from the controlled launch process environment. These are CLI argument records and should be passed as individual strings.
+Pass common inputs to both stages and append the stage-only list. An explicit `KEY=` represents an empty value. A bare key represents an input read by the CLI from the controlled launch process environment. Pass the CLI argument records as individual strings.
 
 **Common to build and runtime**
 
@@ -56,7 +58,7 @@ FUSEKI_TIMEOUT_SECONDS=2
 FUSEKI_SYNC_TIMEOUT_SECONDS=2
 ```
 
-The build-time PostgreSQL and Fuseki inputs point to a local sink, and the Django value is a public placeholder used only to satisfy initialization. Build validation and data synchronization are off.
+The build-time PostgreSQL and Fuseki inputs point to a local sink. The Django value is a public build-only placeholder. Validation and synchronization are off at build time.
 
 **Runtime only**
 
@@ -67,19 +69,19 @@ MDC_PROVIDER_LIFECYCLE_SERVICE_TOKEN
 MDC_PROVIDER_VALIDATION_ENABLED=true
 MDC_CATALOG_SYNC_ENABLED=true
 MDC_CATALOG_AUTO_SYNC_ENABLED=true
-MDC_AUTHORITATIVE_PREVIEW_PROOF=true
+MDC_AUTHORITATIVE_PREVIEW_PROOF=false
 SERVICE_DISCOVERY_FUSEKI_QUERY_ENDPOINT=https://fuseki-g1.maasai-mdc.com/mdc_g1/sparql
 SERVICE_DISCOVERY_FUSEKI_GRAPH_STORE_ENDPOINT=https://fuseki-g1.maasai-mdc.com/mdc_g1/data?default
 FUSEKI_TIMEOUT_SECONDS=10
 FUSEKI_SYNC_TIMEOUT_SECONDS=10
 ```
 
-Supply the three bare keys through the operator's approved secret entry flow in the launching process. `DATABASE_URL` is the generated TLS DSN to the new Neon Free project `mdc-g1-staging`, branch `main`, database `mdc_g1_staging` and SELECT-only `mdc_g1_runtime` role. `DJANGO_SECRET_KEY` and `MDC_PROVIDER_LIFECYCLE_SERVICE_TOKEN` must be fresh, staging-only values. Leave setup credentials, Graph Store write credentials, tunnel credentials and operational secrets outside the deployment. The Graph Store URL is present for the application's same-dataset check; the new gateway must reject the route. Both sync flags and `MDC_AUTHORITATIVE_PREVIEW_PROOF` select the authoritative v1 read path. Publication is disabled and independent PostgreSQL and Fuseki barriers prohibit writes.
+Supply the three bare keys through the operator's approved secret entry flow in the launching process. `DATABASE_URL` is the generated TLS DSN to the new Neon Free project `mdc-g1-staging`, branch `main`, database `mdc_g1_staging` and SELECT-only `mdc_g1_runtime` role. `DJANGO_SECRET_KEY` and `MDC_PROVIDER_LIFECYCLE_SERVICE_TOKEN` must be fresh staging-only values. Keep setup credentials, Graph Store writer credentials, tunnel credentials and operational secrets out of the deployment. The Graph Store URL satisfies the application's same-dataset check. The gateway rejects access to the Graph Store. The two sync flags select the canonical v1 read path. Publication is disabled and independent PostgreSQL and Fuseki barriers prohibit runtime writes.
 
-Set `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` in the same process to the exact IDs above. The future command shape is `vercel.cmd deploy --scope mdc19 --target=preview` with `--build-env` before each common/build argument and `--env` before each common/runtime argument. Use a candidate-specific working directory and submit only when the isolation and administrative gates are satisfied. Supply secrets by bare key, keep debug and secret-bearing shell transcripts off and clear the launch environment afterward. No project environment editing, local environment pull, implicit project linking, alias operation or trial upload is part of this procedure.
+Pin `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` in the launching process to the team and newly verified project ID. The approved command shape is `vercel.cmd deploy --scope mdc19 --target=production`, with `--build-env` before each common/build argument and `--env` before each common/runtime argument. Use the clean candidate upload directory. Supply secrets by bare key, keep debug and secret-bearing shell transcripts off, and clear the launch environment afterward. Use no environment pull, implicit project linking, manual alias operation or trial upload.
 
-## Verification boundary
+## Isolated setup and acceptance evidence
 
-1. Before provisioning or upload, verify the project and inherited binding inventory, exact target identities and write-barrier design. Confirm platform precedence for per-deployment overrides including explicit empty values, and secure evidence that this Preview alone cannot receive the project automation bypass secret in either stage. Confirm that its platform OIDC subject has no operational trust grants. If the project cannot meet these conditions without a shared change, stop. The local argument check establishes coverage and serialization only. [CLI deployment options](https://vercel.com/docs/cli/deploy) · [System variables](https://vercel.com/docs/environment-variables/system-environment-variables)
-2. Under the existing execution approval and after administrative clearance, verify the newly assigned task-only Neon and Fuseki identities before isolated setup. Retire setup privileges before runtime use. Prove SELECT-only PostgreSQL and query-only Fuseki, including denial of Graph Store, administrative and arbitrary SPARQL requests, with the approved request and resource limits.
-3. For the one authorized upload, retain sanitized build and runtime evidence of effective scoped bindings. Verify the generated Preview is protected, uses the accepted source/build and receives no operational credentials. Check the isolated database role and revision, synthetic graph revision and the focused acceptance matrix in the G1 report. If effective credential isolation cannot be attested, leave G1 blocked.
+1. After hosting eligibility is established, verify the identities of the approved resources before setup writes. Use the dedicated Neon project and the [approved Docker and Cloudflare resource names](G1_MDC_v2_Low_Cost_Staging_Preflight_Addendum.md). Confirm an empty task database and dataset. Apply the accepted migrations and exclusive offline bootstrap using only [these two fixture files](G1_staging_inputs/providers), then close bootstrap. Rebuild the isolated default graph using the accepted management command and setup writer, verify the projection and revision, retire setup access and prove the SELECT-only runtime role.
+2. Serve `mdc_g1` through the dedicated public synthetic query endpoint only. Use [the exact allowlist](G1_staging_inputs/query_allowlist.json), fixed query-only upstream, and the approved 64 KiB request cap, 1 MiB response cap, two concurrent upstream requests, four-second deadline and 30 requests per minute with a bounded burst. Prove rejected paths, methods, non-allowlisted queries, Graph Store, administration, other datasets and overload. Verify the isolated graph marker and independently observed revision through the authorized setup-side read path. Gateway evidence records only timestamps, allowlist IDs, status and sanitized revision evidence.
+3. Before upload, record the effective protection, names-only environment inventory and data barriers. After the one authorized upload, inventory every Vercel-generated hostname and any automatic alias. Verify anonymous denial and signed-in access on each, actual artifact and flags, isolated target pairing and the report's focused v1, v2-off and lifecycle-denial matrix. Match the database and graph revisions before and after the [synthetic strict Module 4 search](G1_staging_inputs/module_4_request.json), correlate the gateway revision/candidate/evidence/revision sequence and verify the sole eligible offering `example_spur_gear_manufacturing`. This replaces the Preview-only proof log. Record any unmet gate as pending or blocked.

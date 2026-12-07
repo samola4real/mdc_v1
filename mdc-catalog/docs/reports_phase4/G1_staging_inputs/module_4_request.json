@@ -1,0 +1,14 @@
+{
+  "request_id": "g1_strict_module_4",
+  "consumer_id": "g1_synthetic_consumer",
+  "service_category": "precision_gears",
+  "part_family": "gear",
+  "part_type": "spur_gear",
+  "requirements": {
+    "part_family_specifications": {
+      "module": {
+        "exact": 4
+      }
+    }
+  }
+}
