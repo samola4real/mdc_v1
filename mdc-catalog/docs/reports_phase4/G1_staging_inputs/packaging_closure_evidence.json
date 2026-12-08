@@ -1,0 +1,1267 @@
+{
+  "scope": "G1 synthetic staging only",
+  "outcome": "G1_ACCEPTED_WITHIN_STAGING_SCOPE — PRODUCTION_RELEASE_BLOCKED",
+  "stagingExpiryHelsinki": "2026-12-21T21:52:00+02:00",
+  "additionalSpendAuthorizedUsd": 0,
+  "preUpload": {
+    "project": "prj_t0UPDVlIhLZsway2UQaHoZ6lD0W7",
+    "framework": "container",
+    "allDeploymentsProtection": "all",
+    "oidcEnabled": false,
+    "projectEnv": 0,
+    "sharedEnv": 0,
+    "bypass": 0,
+    "githubLink": false,
+    "baseline": "dpl_E8DQyPXKZ4sWz9ZFE81PK1ji4S4C",
+    "baselineState": "READY",
+    "priorFailed": "dpl_H9CHTXs4L9L3DPujYBXe5CnnDEuD",
+    "packageInputsUnchanged": true
+  },
+  "submission": {
+    "id": "dpl_ERkritg8FX4MLKAhC9Mw6V6TPrVn",
+    "url": "maasai-mdc-g1-staging-36efra3u1-mdc19.vercel.app",
+    "target": "production",
+    "project": "prj_t0UPDVlIhLZsway2UQaHoZ6lD0W7",
+    "command": "vercel deploy --scope mdc19 --prod --skip-domain",
+    "approvedUploadsPerformed": 1,
+    "anonymousHealthStatus": 302,
+    "initialCliState": "BUILDING",
+    "initialCliAliasSuggestion": [
+      "maasai-mdc-g1-staging-mdc19.vercel.app"
+    ],
+    "verifiedReadyAliasCount": 0
+  },
+  "artifact": {
+    "deployment": "dpl_ERkritg8FX4MLKAhC9Mw6V6TPrVn",
+    "metaCommit": "d288f70330d25473f9648b61f62d2cbe182eb81b",
+    "purpose": "g1-confirmed-container-verification",
+    "effectiveFramework": "container",
+    "state": "READY",
+    "aliases": [],
+    "builds": [
+      {
+        "id": "bld_idr39dr16",
+        "entrypoint": ".",
+        "state": "READY",
+        "use": "@vercel/vc-build",
+        "outputs": [
+          {
+            "path": "container",
+            "type": "lambda",
+            "digest": "prj_t0UPDVlIhLZsway2UQaHoZ6lD0W7/c417ef5e92d5ba64780f9a5c8568221d480cb9bb3ab759101d17fae4d304cb0f",
+            "size": 74486007,
+            "runtime": "container"
+          }
+        ]
+      }
+    ]
+  },
+  "containerImage": "vcr.vercel.com/mdc19/maasai-mdc-g1-staging/dockerfile@sha256:0561d941630d7016547dd4cfc45d0bbe6cde46c7552a6832e11a35f59df3dbea",
+  "baseImage": "docker.io/library/python@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b",
+  "buildah": "1.43.4",
+  "packagingFiles": [
+    {
+      "name": "Dockerfile.vercel",
+      "expectedSha1": "fcb96b6801ac60946de96050fa35a3d18d7a4f79",
+      "vercelUid": "fcb96b6801ac60946de96050fa35a3d18d7a4f79",
+      "bytes": 461,
+      "sha256": "e89b5cdd0a3f1b3a19c7845b4368b83018b433b3ddd93140c24512a7e657e791"
+    },
+    {
+      "name": "g1-container-entry.py",
+      "expectedSha1": "164385be844b34ee7a490091843bae6ad5e6f19c",
+      "vercelUid": "164385be844b34ee7a490091843bae6ad5e6f19c",
+      "bytes": 2413,
+      "sha256": "6458d6502c2d9df7d7f4d813d4f246cddc27fa5b967f50a871a591ff471cd01c"
+    },
+    {
+      "name": "g1-dependencies.tar.gz",
+      "expectedSha1": "932ce72a3c743b3f8c3c341df0912dab9fb1b4a7",
+      "vercelUid": "932ce72a3c743b3f8c3c341df0912dab9fb1b4a7",
+      "bytes": 30455126,
+      "sha256": "809779a7e26ef0e3d3a671626c3e8b38eae7ab021ce41311b493fbc93e232439"
+    },
+    {
+      "name": "g1-input-manifest.json",
+      "expectedSha1": "74077816da80c35d97e715d253405f025b88d85e",
+      "vercelUid": "74077816da80c35d97e715d253405f025b88d85e",
+      "bytes": 3258,
+      "sha256": "8625dc319e844db743b87b530657b2c5f8b6d2c650626f8a24bbb2b389b4772f"
+    }
+  ],
+  "buildAttestation": {
+    "source_commit": "d288f70330d25473f9648b61f62d2cbe182eb81b",
+    "python": "3.12.14",
+    "machine": "x86_64",
+    "python_executable_sha256": "0e6475dfda68a9b2d93501449fc47593ca169010e8f4881577b97463fd0c1263",
+    "dependency_tree_sha256": "d6bbe67f83cd123c660218c9c8ea40f57fbf8dd9c0a5d56859ecae81de60e81e",
+    "distribution_count": 49,
+    "distributions": [
+      [
+        "asgiref",
+        "3.11.1"
+      ],
+      [
+        "attrs",
+        "26.1.0"
+      ],
+      [
+        "black",
+        "26.3.1"
+      ],
+      [
+        "certifi",
+        "2026.4.22"
+      ],
+      [
+        "charset-normalizer",
+        "3.4.7"
+      ],
+      [
+        "click",
+        "8.3.3"
+      ],
+      [
+        "colorama",
+        "0.4.6"
+      ],
+      [
+        "dj-database-url",
+        "3.1.2"
+      ],
+      [
+        "django",
+        "5.2.13"
+      ],
+      [
+        "django-cors-headers",
+        "4.9.0"
+      ],
+      [
+        "djangorestframework",
+        "3.17.1"
+      ],
+      [
+        "drf-spectacular",
+        "0.29.0"
+      ],
+      [
+        "html5rdf",
+        "1.2.1"
+      ],
+      [
+        "idna",
+        "3.13"
+      ],
+      [
+        "importlib-metadata",
+        "9.0.0"
+      ],
+      [
+        "inflection",
+        "0.5.1"
+      ],
+      [
+        "iniconfig",
+        "2.3.0"
+      ],
+      [
+        "jsonschema",
+        "4.26.0"
+      ],
+      [
+        "jsonschema-specifications",
+        "2025.9.1"
+      ],
+      [
+        "mypy-extensions",
+        "1.1.0"
+      ],
+      [
+        "owlrl",
+        "7.1.4"
+      ],
+      [
+        "packaging",
+        "26.2"
+      ],
+      [
+        "pathspec",
+        "1.1.1"
+      ],
+      [
+        "platformdirs",
+        "4.9.6"
+      ],
+      [
+        "pluggy",
+        "1.6.0"
+      ],
+      [
+        "prettytable",
+        "3.17.0"
+      ],
+      [
+        "psycopg",
+        "3.3.6"
+      ],
+      [
+        "psycopg-binary",
+        "3.3.6"
+      ],
+      [
+        "pygments",
+        "2.20.0"
+      ],
+      [
+        "pyparsing",
+        "3.3.2"
+      ],
+      [
+        "pyshacl",
+        "0.31.0"
+      ],
+      [
+        "pytest",
+        "9.0.3"
+      ],
+      [
+        "pytest-django",
+        "4.12.0"
+      ],
+      [
+        "python-dotenv",
+        "1.2.2"
+      ],
+      [
+        "pytokens",
+        "0.4.1"
+      ],
+      [
+        "pyyaml",
+        "6.0.3"
+      ],
+      [
+        "rdflib",
+        "7.6.0"
+      ],
+      [
+        "referencing",
+        "0.37.0"
+      ],
+      [
+        "requests",
+        "2.33.1"
+      ],
+      [
+        "rpds-py",
+        "0.30.0"
+      ],
+      [
+        "ruff",
+        "0.15.12"
+      ],
+      [
+        "sparqlwrapper",
+        "2.0.0"
+      ],
+      [
+        "sqlparse",
+        "0.5.5"
+      ],
+      [
+        "typing-extensions",
+        "4.15.0"
+      ],
+      [
+        "tzdata",
+        "2026.2"
+      ],
+      [
+        "uritemplate",
+        "4.2.0"
+      ],
+      [
+        "urllib3",
+        "2.6.3"
+      ],
+      [
+        "wcwidth",
+        "0.6.0"
+      ],
+      [
+        "zipp",
+        "3.23.1"
+      ]
+    ]
+  },
+  "runtimeAttestation": {
+    "matches": 2,
+    "utc": [
+      "2026-12-07T21:10:06.877Z",
+      "2026-12-07T21:10:06.343Z"
+    ],
+    "value": {
+      "source_commit": "d288f70330d25473f9648b61f62d2cbe182eb81b",
+      "python": "3.12.14",
+      "machine": "x86_64",
+      "python_executable_sha256": "0e6475dfda68a9b2d93501449fc47593ca169010e8f4881577b97463fd0c1263",
+      "dependency_tree_sha256": "d6bbe67f83cd123c660218c9c8ea40f57fbf8dd9c0a5d56859ecae81de60e81e",
+      "distribution_count": 49,
+      "distributions": [
+        [
+          "asgiref",
+          "3.11.1"
+        ],
+        [
+          "attrs",
+          "26.1.0"
+        ],
+        [
+          "black",
+          "26.3.1"
+        ],
+        [
+          "certifi",
+          "2026.4.22"
+        ],
+        [
+          "charset-normalizer",
+          "3.4.7"
+        ],
+        [
+          "click",
+          "8.3.3"
+        ],
+        [
+          "colorama",
+          "0.4.6"
+        ],
+        [
+          "dj-database-url",
+          "3.1.2"
+        ],
+        [
+          "django",
+          "5.2.13"
+        ],
+        [
+          "django-cors-headers",
+          "4.9.0"
+        ],
+        [
+          "djangorestframework",
+          "3.17.1"
+        ],
+        [
+          "drf-spectacular",
+          "0.29.0"
+        ],
+        [
+          "html5rdf",
+          "1.2.1"
+        ],
+        [
+          "idna",
+          "3.13"
+        ],
+        [
+          "importlib-metadata",
+          "9.0.0"
+        ],
+        [
+          "inflection",
+          "0.5.1"
+        ],
+        [
+          "iniconfig",
+          "2.3.0"
+        ],
+        [
+          "jsonschema",
+          "4.26.0"
+        ],
+        [
+          "jsonschema-specifications",
+          "2025.9.1"
+        ],
+        [
+          "mypy-extensions",
+          "1.1.0"
+        ],
+        [
+          "owlrl",
+          "7.1.4"
+        ],
+        [
+          "packaging",
+          "26.2"
+        ],
+        [
+          "pathspec",
+          "1.1.1"
+        ],
+        [
+          "platformdirs",
+          "4.9.6"
+        ],
+        [
+          "pluggy",
+          "1.6.0"
+        ],
+        [
+          "prettytable",
+          "3.17.0"
+        ],
+        [
+          "psycopg",
+          "3.3.6"
+        ],
+        [
+          "psycopg-binary",
+          "3.3.6"
+        ],
+        [
+          "pygments",
+          "2.20.0"
+        ],
+        [
+          "pyparsing",
+          "3.3.2"
+        ],
+        [
+          "pyshacl",
+          "0.31.0"
+        ],
+        [
+          "pytest",
+          "9.0.3"
+        ],
+        [
+          "pytest-django",
+          "4.12.0"
+        ],
+        [
+          "python-dotenv",
+          "1.2.2"
+        ],
+        [
+          "pytokens",
+          "0.4.1"
+        ],
+        [
+          "pyyaml",
+          "6.0.3"
+        ],
+        [
+          "rdflib",
+          "7.6.0"
+        ],
+        [
+          "referencing",
+          "0.37.0"
+        ],
+        [
+          "requests",
+          "2.33.1"
+        ],
+        [
+          "rpds-py",
+          "0.30.0"
+        ],
+        [
+          "ruff",
+          "0.15.12"
+        ],
+        [
+          "sparqlwrapper",
+          "2.0.0"
+        ],
+        [
+          "sqlparse",
+          "0.5.5"
+        ],
+        [
+          "typing-extensions",
+          "4.15.0"
+        ],
+        [
+          "tzdata",
+          "2026.2"
+        ],
+        [
+          "uritemplate",
+          "4.2.0"
+        ],
+        [
+          "urllib3",
+          "2.6.3"
+        ],
+        [
+          "wcwidth",
+          "0.6.0"
+        ],
+        [
+          "zipp",
+          "3.23.1"
+        ]
+      ]
+    }
+  },
+  "attestationsMatchAcceptedLocalManifest": true,
+  "hostedChecks": [
+    {
+      "label": "health",
+      "requestStarted": "2026-12-07T21:11:31.302Z",
+      "time": "2026-12-07T21:11:31.479Z",
+      "vercelId": "arn1::iad1::q799g-1796677891387-e0d84dbb5ba6",
+      "status": 200,
+      "error": null,
+      "contract": "1.0",
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": "ok"
+    },
+    {
+      "label": "filters_default",
+      "requestStarted": "2026-12-07T21:11:31.480Z",
+      "time": "2026-12-07T21:11:31.630Z",
+      "vercelId": "arn1::iad1::q799g-1796677891564-0d7af4654593",
+      "status": 200,
+      "error": null,
+      "contract": "1.0",
+      "valid": null,
+      "certs": [
+        "ISO9001_2015",
+        "ISO14001_2015",
+        "ISO_TS_16949_partial",
+        "APQP",
+        "aerospace_traceability",
+        "full_traceability",
+        "ISO13485_2016",
+        "AS9100_D"
+      ],
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "filters_explicit_v1",
+      "requestStarted": "2026-12-07T21:11:31.630Z",
+      "time": "2026-12-07T21:11:31.784Z",
+      "vercelId": "arn1::iad1::549qf-1796677891714-72d25b325eb5",
+      "status": 200,
+      "error": null,
+      "contract": "1.0",
+      "valid": null,
+      "certs": [
+        "ISO9001_2015",
+        "ISO14001_2015",
+        "ISO_TS_16949_partial",
+        "APQP",
+        "aerospace_traceability",
+        "full_traceability",
+        "ISO13485_2016",
+        "AS9100_D"
+      ],
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "strict_module_4_default",
+      "requestStarted": "2026-12-07T21:11:31.784Z",
+      "time": "2026-12-07T21:11:35.155Z",
+      "vercelId": "arn1::iad1::549qf-1796677891869-bf54d30d1cc2",
+      "status": 200,
+      "error": null,
+      "contract": "1.0",
+      "valid": null,
+      "certs": null,
+      "eligible": [
+        "example_spur_gear_manufacturing"
+      ],
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "strict_module_4_explicit_v1",
+      "requestStarted": "2026-12-07T21:11:35.155Z",
+      "time": "2026-12-07T21:11:37.672Z",
+      "vercelId": "arn1::iad1::t6zbr-1796677895243-84db60ef7a61",
+      "status": 200,
+      "error": null,
+      "contract": "1.0",
+      "valid": null,
+      "certs": null,
+      "eligible": [
+        "example_spur_gear_manufacturing"
+      ],
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "provider_detail_v1",
+      "requestStarted": "2026-12-07T21:11:37.673Z",
+      "time": "2026-12-07T21:11:37.967Z",
+      "vercelId": "arn1::iad1::5gdrg-1796677897757-b958676e0c8b",
+      "status": 200,
+      "error": null,
+      "contract": "1.0",
+      "valid": null,
+      "certs": [
+        "ISO9001_2015",
+        "ISO14001_2015"
+      ],
+      "eligible": null,
+      "offeringCount": 1,
+      "etag": "\"b74aa12e0d6e3ca5fa4371ebc69122881cbfa541fc8fbb6c3eff4c4e049e963c\"",
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "provider_offerings_v1",
+      "requestStarted": "2026-12-07T21:11:37.968Z",
+      "time": "2026-12-07T21:11:38.250Z",
+      "vercelId": "arn1::iad1::mprk6-1796677898053-4d71087f1fab",
+      "status": 200,
+      "error": null,
+      "contract": "1.0",
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": 1,
+      "etag": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "offering_detail_v1",
+      "requestStarted": "2026-12-07T21:11:38.250Z",
+      "time": "2026-12-07T21:11:38.560Z",
+      "vercelId": "arn1::iad1::jdxkg-1796677898335-2f85a18aa55b",
+      "status": 200,
+      "error": null,
+      "contract": "1.0",
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": "W/\"0b7e1d645d9b985eccb05bea1a4337fb143fee6a496035d6df7fec875367e65d\"",
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "trusted_validation_v1",
+      "requestStarted": "2026-12-07T21:11:38.561Z",
+      "time": "2026-12-07T21:11:38.713Z",
+      "vercelId": "arn1::iad1::jfkls-1796677898647-3b22dd817a58",
+      "status": 200,
+      "error": null,
+      "contract": "1.0",
+      "valid": true,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "v2_off_filters",
+      "requestStarted": "2026-12-07T21:11:38.714Z",
+      "time": "2026-12-07T21:11:38.875Z",
+      "vercelId": "arn1::iad1::jm9fn-1796677898799-d33e6d941494",
+      "status": 400,
+      "error": "unsupported_contract_version",
+      "contract": null,
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "v2_off_discovery",
+      "requestStarted": "2026-12-07T21:11:38.875Z",
+      "time": "2026-12-07T21:11:39.022Z",
+      "vercelId": "arn1::iad1::jm9fn-1796677898959-20bb62a50129",
+      "status": 400,
+      "error": "unsupported_contract_version",
+      "contract": null,
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "v2_off_validation",
+      "requestStarted": "2026-12-07T21:11:39.022Z",
+      "time": "2026-12-07T21:11:39.173Z",
+      "vercelId": "arn1::iad1::kjxx8-1796677899108-34eac3603c89",
+      "status": 400,
+      "error": "unsupported_contract_version",
+      "contract": null,
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "v2_off_provider",
+      "requestStarted": "2026-12-07T21:11:39.173Z",
+      "time": "2026-12-07T21:11:39.326Z",
+      "vercelId": "arn1::iad1::f5tr2-1796677899257-99391da6f142",
+      "status": 400,
+      "error": "unsupported_contract_version",
+      "contract": null,
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "v2_off_offering_list",
+      "requestStarted": "2026-12-07T21:11:39.327Z",
+      "time": "2026-12-07T21:11:39.476Z",
+      "vercelId": "arn1::iad1::zh27h-1796677899411-fb64022a2274",
+      "status": 400,
+      "error": "unsupported_contract_version",
+      "contract": null,
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "v2_off_offering",
+      "requestStarted": "2026-12-07T21:11:39.476Z",
+      "time": "2026-12-07T21:11:39.625Z",
+      "vercelId": "arn1::iad1::zh27h-1796677899560-d40d4df54a94",
+      "status": 400,
+      "error": "unsupported_contract_version",
+      "contract": null,
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "write_registration_1.0_missing_token",
+      "requestStarted": "2026-12-07T21:11:39.626Z",
+      "time": "2026-12-07T21:11:39.774Z",
+      "vercelId": "arn1::iad1::zh27h-1796677899710-a50e54443fce",
+      "status": 401,
+      "error": "trusted_lifecycle_auth_required",
+      "contract": "1.0",
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": "Bearer",
+      "probe": null
+    },
+    {
+      "label": "write_registration_1.0_trusted",
+      "requestStarted": "2026-12-07T21:11:39.774Z",
+      "time": "2026-12-07T21:11:39.923Z",
+      "vercelId": "arn1::iad1::zh27h-1796677899859-6968600244cc",
+      "status": 403,
+      "error": "provider_publication_disabled",
+      "contract": "1.0",
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "write_registration_2.0_trusted",
+      "requestStarted": "2026-12-07T21:11:39.923Z",
+      "time": "2026-12-07T21:11:40.079Z",
+      "vercelId": "arn1::iad1::zh27h-1796677900008-b718e5e2f100",
+      "status": 403,
+      "error": "provider_publication_disabled",
+      "contract": "1.0",
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "write_add_offering_1.0_trusted",
+      "requestStarted": "2026-12-07T21:11:40.079Z",
+      "time": "2026-12-07T21:11:40.228Z",
+      "vercelId": "arn1::iad1::zh27h-1796677900164-51760f64b614",
+      "status": 403,
+      "error": "provider_publication_disabled",
+      "contract": "1.0",
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "write_add_offering_2.0_trusted",
+      "requestStarted": "2026-12-07T21:11:40.229Z",
+      "time": "2026-12-07T21:11:40.384Z",
+      "vercelId": "arn1::iad1::zh27h-1796677900314-ee0ae1649c80",
+      "status": 403,
+      "error": "provider_publication_disabled",
+      "contract": "1.0",
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "write_provider_patch_1.0_trusted",
+      "requestStarted": "2026-12-07T21:11:40.384Z",
+      "time": "2026-12-07T21:11:40.533Z",
+      "vercelId": "arn1::iad1::jm9fn-1796677900469-f01bca5c8609",
+      "status": 403,
+      "error": "provider_publication_disabled",
+      "contract": "1.0",
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "write_provider_patch_2.0_trusted",
+      "requestStarted": "2026-12-07T21:11:40.533Z",
+      "time": "2026-12-07T21:11:40.681Z",
+      "vercelId": "arn1::iad1::mprk6-1796677900618-5fec8906bba9",
+      "status": 403,
+      "error": "provider_publication_disabled",
+      "contract": "1.0",
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "write_offering_patch_1.0_trusted",
+      "requestStarted": "2026-12-07T21:11:40.682Z",
+      "time": "2026-12-07T21:11:40.845Z",
+      "vercelId": "arn1::iad1::f5tr2-1796677900766-9f54782b2d4e",
+      "status": 403,
+      "error": "provider_publication_disabled",
+      "contract": "1.0",
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "write_offering_patch_2.0_trusted",
+      "requestStarted": "2026-12-07T21:11:40.846Z",
+      "time": "2026-12-07T21:11:40.994Z",
+      "vercelId": "arn1::iad1::zh27h-1796677900931-81c2348165c7",
+      "status": 403,
+      "error": "provider_publication_disabled",
+      "contract": "1.0",
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "write_offering_delete_1.0_trusted",
+      "requestStarted": "2026-12-07T21:11:40.994Z",
+      "time": "2026-12-07T21:11:41.142Z",
+      "vercelId": "arn1::iad1::zh27h-1796677901078-83c909adb359",
+      "status": 403,
+      "error": "provider_publication_disabled",
+      "contract": "1.0",
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "write_offering_delete_2.0_trusted",
+      "requestStarted": "2026-12-07T21:11:41.143Z",
+      "time": "2026-12-07T21:11:41.290Z",
+      "vercelId": "arn1::iad1::zh27h-1796677901227-7eb3eccbad7e",
+      "status": 403,
+      "error": "provider_publication_disabled",
+      "contract": "1.0",
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "write_provider_delete_1.0_trusted",
+      "requestStarted": "2026-12-07T21:11:41.291Z",
+      "time": "2026-12-07T21:11:41.439Z",
+      "vercelId": "arn1::iad1::zh27h-1796677901376-a476b4419524",
+      "status": 403,
+      "error": "provider_publication_disabled",
+      "contract": "1.0",
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    },
+    {
+      "label": "write_provider_delete_2.0_trusted",
+      "requestStarted": "2026-12-07T21:11:41.439Z",
+      "time": "2026-12-07T21:11:41.590Z",
+      "vercelId": "arn1::iad1::zh27h-1796677901524-d27c0850b7f7",
+      "status": 403,
+      "error": "provider_publication_disabled",
+      "contract": "1.0",
+      "valid": null,
+      "certs": null,
+      "eligible": null,
+      "offeringCount": null,
+      "etag": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "cache": "public, max-age=0, must-revalidate",
+      "cors": null,
+      "www": null,
+      "probe": null
+    }
+  ],
+  "focusedHeaderChecks": {
+    "identityEncoding": {
+      "status": 200,
+      "etag": "\"0b7e1d645d9b985eccb05bea1a4337fb143fee6a496035d6df7fec875367e65d\"",
+      "encoding": null
+    },
+    "cors": {
+      "status": 200,
+      "allowOrigin": null,
+      "allowCredentials": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin"
+    },
+    "corsOriginOverride": true,
+    "corsWire": [
+      {
+        "status": 200,
+        "allowOrigin": null,
+        "allowCredentials": null,
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin"
+      }
+    ]
+  },
+  "postgresql": {
+    "countsOrder": [
+      "providers",
+      "offerings",
+      "certifications",
+      "publications",
+      "outbox events"
+    ],
+    "before": {
+      "providers": [
+        [
+          "example_bracket",
+          "Example Bracket Oy"
+        ],
+        [
+          "example_spur_gear",
+          "Example Spur gear Oy"
+        ]
+      ],
+      "offerings": [
+        [
+          "example_bracket_manufacturing",
+          "Bracket manufacturing"
+        ],
+        [
+          "example_spur_gear_manufacturing",
+          "Spur gear manufacturing"
+        ]
+      ],
+      "counts": [
+        2,
+        2,
+        4,
+        0,
+        0
+      ],
+      "revision": "a606405870e5b87462342925f52a4b739befbe56e84cf17bd7fcc906a7de74d1",
+      "role": "mdc_g1_runtime",
+      "readOnly": "on"
+    },
+    "after": {
+      "providers": [
+        [
+          "example_bracket",
+          "Example Bracket Oy"
+        ],
+        [
+          "example_spur_gear",
+          "Example Spur gear Oy"
+        ]
+      ],
+      "offerings": [
+        [
+          "example_bracket_manufacturing",
+          "Bracket manufacturing"
+        ],
+        [
+          "example_spur_gear_manufacturing",
+          "Spur gear manufacturing"
+        ]
+      ],
+      "counts": [
+        2,
+        2,
+        4,
+        0,
+        0
+      ],
+      "revision": "a606405870e5b87462342925f52a4b739befbe56e84cf17bd7fcc906a7de74d1",
+      "role": "mdc_g1_runtime",
+      "readOnly": "on"
+    }
+  },
+  "gatewayTrace": [
+    {
+      "time": 1796677892.698,
+      "query": "revision_v1",
+      "status": 200,
+      "revision": "a606405870e5b87462342925f52a4b739befbe56e84cf17bd7fcc906a7de74d1"
+    },
+    {
+      "time": 1796677893.402,
+      "query": "spur_gear_candidate_v1",
+      "status": 200,
+      "revision": null
+    },
+    {
+      "time": 1796677894.051,
+      "query": "spur_gear_evidence_v1",
+      "status": 200,
+      "revision": null
+    },
+    {
+      "time": 1796677894.935,
+      "query": "revision_v1",
+      "status": 200,
+      "revision": "a606405870e5b87462342925f52a4b739befbe56e84cf17bd7fcc906a7de74d1"
+    },
+    {
+      "time": 1796677895.684,
+      "query": "revision_v1",
+      "status": 200,
+      "revision": "a606405870e5b87462342925f52a4b739befbe56e84cf17bd7fcc906a7de74d1"
+    },
+    {
+      "time": 1796677896.131,
+      "query": "spur_gear_candidate_v1",
+      "status": 200,
+      "revision": null
+    },
+    {
+      "time": 1796677896.856,
+      "query": "spur_gear_evidence_v1",
+      "status": 200,
+      "revision": null
+    },
+    {
+      "time": 1796677897.494,
+      "query": "revision_v1",
+      "status": 200,
+      "revision": "a606405870e5b87462342925f52a4b739befbe56e84cf17bd7fcc906a7de74d1"
+    }
+  ],
+  "aliases": [
+    {
+      "alias": "maasai-mdc-g1-staging.vercel.app",
+      "projectId": "prj_t0UPDVlIhLZsway2UQaHoZ6lD0W7",
+      "deploymentId": "dpl_E8DQyPXKZ4sWz9ZFE81PK1ji4S4C"
+    },
+    {
+      "alias": "maasai-mdc-g1-staging-mdc19.vercel.app",
+      "projectId": "prj_t0UPDVlIhLZsway2UQaHoZ6lD0W7",
+      "deploymentId": "dpl_E8DQyPXKZ4sWz9ZFE81PK1ji4S4C"
+    },
+    {
+      "alias": "maasai-mdc-v1.vercel.app",
+      "projectId": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+      "deploymentId": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh"
+    },
+    {
+      "alias": "maasai-mdc-v1-mdc19.vercel.app",
+      "projectId": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+      "deploymentId": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh"
+    }
+  ],
+  "publishSafety": {
+    "github": {
+      "heads": {
+        "main": {
+          "sha": "d288f70330d25473f9648b61f62d2cbe182eb81b",
+          "protected": false
+        },
+        "phase4/g1-protected-backend-staging": {
+          "sha": "c798a6806fda239f388cde047b9dffc7577ddb4b",
+          "protected": false
+        }
+      },
+      "hooks": 0,
+      "workflows": 0,
+      "mainRules": 0,
+      "taskRules": 0,
+      "rulesets": 0,
+      "actionsEnabled": true,
+      "ownerType": "User",
+      "mainCheckRuns": 0,
+      "mainStatusContexts": 0,
+      "githubDeployments": [],
+      "pushPermission": true,
+      "localHooks": []
+    },
+    "vercelGitLinkedProjectCount": 0,
+    "vercelTeamWebhookCount": 0,
+    "vercelTeamProjectIntegrationCount": 0
+  }
+}
