@@ -65,3 +65,12 @@ Local rehearsal covers the MDC token, actor presence and ETag boundary. Tenant/o
 - **Data and operations** database and graph IDs, migration and lineage evidence, writers/roles, freeze and exclusive-transition owner, rollback/recovery custodian and permission scope.
 - **Artifact and hosted target** release and Vercel owners, checksum and retained copy, effective redacted setting attestation, supported build target and protection.
 - **Release phase** exact authority, approved action/target/build/flags, permitted writes and operation window, abort trigger, recovery target and named incident owner.
+
+
+## G3.2 OIDC evidence exception — 8 December 2026
+
+**Closed by explicit artifact-specific owner risk acceptance.** Decision owner Afolaranmi Samuel Olaiya, MDC infrastructure owner, accepted the remaining OIDC uncertainty for operational project `mdc19/maasai-mdc-v1`, READY deployment `dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw`, build `bld_80t447bf8`, and the unchanged candidate at `d288f70330d25473f9648b61f62d2cbe182eb81b`.
+
+The owner accepts that usable token issuance, managed builder exposure, Docker build access, runtime request-header injection and external trust relationships remain unresolved. The project flags were read back as disabled during G3.2. The deployment metadata is consistent with the accepted G1 metadata and cannot establish effective credential exclusion. This decision closes the G3.2 evidence gate for the identified artifact only. Any replacement deployment, build or material security setting change requires a fresh decision. Functional, packaging, database and Graph Store barrier, and catalogue integrity results from `9b3d26757e9de54ed84ceb3c33b039af30343bac` remain accepted.
+
+Carry forward a deployment-specific Vercel clarification on issuance, Buildah child-process exposure, runtime header injection, and any build-only platform identity scope. An attestation should report presence, scope and routing without secret values. No support request was submitted. G3.3 freeze, alias promotion, and conditional rollback require separate authorization. [G3 report](G3_MDC_v2_Off_State_Promotion_Preflight_Report.md#artifact-specific-oidc-decision--8-december-2026) · [G3.3 approval packet](G3_3_MDC_Off_State_Promotion_Approval_Packet.md)
