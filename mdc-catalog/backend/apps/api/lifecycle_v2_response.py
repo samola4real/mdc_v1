@@ -7,6 +7,7 @@ from django.db import DatabaseError, connection
 from rest_framework.response import Response
 
 from apps.api.contract_negotiation import V2, negotiate_contract
+from apps.api.gear_quality_scope_v2 import gear_quality_restricted
 from apps.api.lifecycle_security import attach_etag
 from apps.providers.catalogue_sync_service import (
     CatalogueSyncError,
@@ -63,7 +64,8 @@ def sync_configuration_error():
             ("default", "")
         ]:
             raise CatalogueSyncError
-        _graph_store_authorization_header()
+        if _graph_store_authorization_header() is None and gear_quality_restricted():
+            raise CatalogueSyncError
     except (CatalogueSyncError, DatabaseError):
         return public_failure(
             503,

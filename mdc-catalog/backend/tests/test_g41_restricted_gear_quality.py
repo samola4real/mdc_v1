@@ -111,7 +111,7 @@ class RestrictedScopeTests(SimpleTestCase):
             result = self.api.post(_VALIDATION, _example("spur_gear"), format="json", **_HEADERS)
             self.assertEqual(result.status_code, 200)
 
-    def test_all_write_routes_stay_disabled_in_both_versions(self):
+    def test_disabled_publication_and_restricted_v1_routes_stay_disabled(self):
         paths = {
             _PUBLICATION: ("post",),
             "/api/providers/example_spur_gear": ("patch", "delete"),
@@ -120,7 +120,7 @@ class RestrictedScopeTests(SimpleTestCase):
         }
         for flag in (False, True):
             with override_settings(MDC_PROVIDER_PUBLICATION_ENABLED=flag):
-                for version in ("1.0", "2.0"):
+                for version in (("1.0",) if flag else ("1.0", "2.0")):
                     for path, methods in paths.items():
                         for method in methods:
                             with self.subTest(version=version, method=method, path=path, flag=flag):

@@ -2,6 +2,8 @@
 
 from hashlib import sha256
 
+from apps.api.gear_quality_scope_v2 import gear_quality_restricted, restricted_etag
+
 
 def build_entity_etag(entity_type: str, external_id: str, updated_at, *, contract_version="1.0") -> str:
     """Build a strong opaque ETag without exposing internal timestamps."""
@@ -10,4 +12,7 @@ def build_entity_etag(entity_type: str, external_id: str, updated_at, *, contrac
     if contract_version != "1.0":
         revision = f"{contract_version}:{revision}"
     digest = sha256(revision.encode("utf-8")).hexdigest()
-    return f'"{digest}"'
+    etag = f'"{digest}"'
+    if contract_version == "2.0" and gear_quality_restricted():
+        return restricted_etag(etag)
+    return etag

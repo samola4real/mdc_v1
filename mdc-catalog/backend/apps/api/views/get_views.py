@@ -8,7 +8,6 @@ from apps.api.gear_quality_scope_v2 import (
     gear_quality_restricted,
     restrict_filters,
     restrict_offering,
-    restricted_etag,
 )
 from apps.api.lifecycle_security import (
     attach_etag,
@@ -159,8 +158,6 @@ def offering_detail(request, offering_id):
 
 
 def _v2_read(data, *, etag=None):
-    if gear_quality_restricted():
-        etag = restricted_etag(etag)
     return attach_etag(
         Response({"contract_version": V2, **data}, headers={"Cache-Control": "private, no-store"}),
         etag,

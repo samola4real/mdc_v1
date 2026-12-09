@@ -10,6 +10,7 @@ from rest_framework.response import Response
 from apps.api.contract_negotiation import V2, negotiate_contract
 from apps.api.gear_quality_scope_v2 import (
     gear_quality_restricted,
+    offering_quality_error,
     publication_quality_error,
     restrict_offering,
     search_quality_error,
@@ -56,6 +57,7 @@ from apps.providers.catalogue_sync_service import (
     process_publication_sync,
 )
 from apps.providers.models import ProviderPublication
+from apps.providers.restricted_lifecycle_policy import RestrictedEvidenceConflict
 from apps.providers.service_discovery_publication import (
     normalize_service_discovery_publication,
 )
@@ -219,6 +221,11 @@ def _v2_lifecycle_write(request, operation, handler, *args, status_code, **kwarg
         result = handler(*args, contract_version=V2, **kwargs)
     except PublicationValidationError as exc:
         return _v2_lifecycle_invalid(exc)
+    except RestrictedEvidenceConflict:
+        return public_failure(
+            403, "restricted_gear_quality_evidence",
+            "This operation would affect protected gear-quality evidence.",
+        )
     except (LifecycleConflict, LifecycleInvalidOfferingIdentity, LifecycleNotFound, LifecyclePreconditionFailed, LifecycleWriteError) as exc:
         if isinstance(exc, LifecycleConflict):
             message = (
@@ -238,8 +245,34 @@ def _v2_lifecycle_write(request, operation, handler, *args, status_code, **kwarg
 
 
 def _publication_enabled():
-    # The temporary v2 scope is only supported on a read-only deployment.
-    return settings.MDC_PROVIDER_PUBLICATION_ENABLED and not gear_quality_restricted()
+    return settings.MDC_PROVIDER_PUBLICATION_ENABLED and (
+        not gear_quality_restricted()
+        or (
+            settings.MDC_PROVIDER_LIFECYCLE_AUTH_REQUIRED
+            and settings.MDC_PROVIDER_LIFECYCLE_ACTOR_REQUIRED
+        )
+    )
+
+
+def _restricted_write_version(request, version):
+    if gear_quality_restricted() and version != V2:
+        return guarded_error(request, _write_disabled(), version)
+    return None
+
+
+def _restricted_admin_error(actor_id):
+    if gear_quality_restricted() and actor_id not in settings.MDC_RESTRICTED_LIFECYCLE_ADMIN_ACTORS:
+        return public_failure(
+            403, "restricted_lifecycle_admin_required",
+            "This operation requires an authorized lifecycle administrator.",
+        )
+    return None
+
+
+def _restricted_quality_error(check, payload):
+    if gear_quality_restricted() and (error := check(payload)) is not None:
+        return _v2_lifecycle_invalid(PublicationValidationError(error["field"], error["message"]))
+    return None
 
 
 def _v2_lifecycle_invalid(exc):
@@ -259,7 +292,11 @@ def provider_publication(request):
     payload, version, error_response = _select_payload(request)
     if error_response is not None:
         return error_response
+    if (restricted_error := _restricted_write_version(request, version)) is not None:
+        return restricted_error
     if version == V2:
+        if (scope_error := _restricted_quality_error(publication_quality_error, payload)) is not None:
+            return scope_error
         try:
             canonical = registration_data(payload)
         except PublicationValidationError as exc:
@@ -301,10 +338,15 @@ def provider_update(request, provider_id):
     payload, version, error_response = _select_payload(request)
     if error_response is not None:
         return error_response
+    if (restricted_error := _restricted_write_version(request, version)) is not None:
+        return restricted_error
     expected_etag, precondition_error = get_if_match_or_error(request, required=version == V2)
     if precondition_error is not None:
         return guarded_error(request, precondition_error, version)
     if version == V2:
+        if isinstance(payload, dict) and "status" in payload:
+            if (admin_error := _restricted_admin_error(security.actor_id)) is not None:
+                return admin_error
         if (
             isinstance(payload, dict) and "status" in payload
             and not getattr(settings, "MDC_PROVIDER_LIFECYCLE_AUTH_REQUIRED", False)
@@ -341,6 +383,10 @@ def provider_delete(request, provider_id):
     version, error_response = negotiate_contract(request)
     if error_response is not None:
         return error_response
+    if (restricted_error := _restricted_write_version(request, version)) is not None:
+        return restricted_error
+    if version == V2 and (admin_error := _restricted_admin_error(security.actor_id)) is not None:
+        return admin_error
     expected_etag, precondition_error = get_if_match_or_error(
         request, required=True
     )
@@ -377,7 +423,11 @@ def provider_offering_create(request, provider_id):
     payload, version, error_response = _select_payload(request)
     if error_response is not None:
         return error_response
+    if (restricted_error := _restricted_write_version(request, version)) is not None:
+        return restricted_error
     if version == V2:
+        if (scope_error := _restricted_quality_error(offering_quality_error, payload)) is not None:
+            return scope_error
         try:
             canonical = offering_create_data(payload, provider_id)
         except PublicationValidationError as exc:
@@ -416,10 +466,14 @@ def offering_update(request, offering_id):
     payload, version, error_response = _select_payload(request)
     if error_response is not None:
         return error_response
+    if (restricted_error := _restricted_write_version(request, version)) is not None:
+        return restricted_error
     expected_etag, precondition_error = get_if_match_or_error(request, required=version == V2)
     if precondition_error is not None:
         return guarded_error(request, precondition_error, version)
     if version == V2:
+        if (scope_error := _restricted_quality_error(offering_quality_error, payload)) is not None:
+            return scope_error
         return _v2_lifecycle_write(
             request, "offering_update", update_offering, offering_id, payload, request.data,
             status_code=200, actor_id=security.actor_id, expected_etag=expected_etag,
@@ -450,6 +504,10 @@ def offering_delete(request, offering_id):
     version, error_response = negotiate_contract(request)
     if error_response is not None:
         return error_response
+    if (restricted_error := _restricted_write_version(request, version)) is not None:
+        return restricted_error
+    if version == V2 and (admin_error := _restricted_admin_error(security.actor_id)) is not None:
+        return admin_error
     expected_etag, precondition_error = get_if_match_or_error(
         request, required=True
     )

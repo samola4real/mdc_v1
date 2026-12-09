@@ -41,13 +41,37 @@ def search_quality_error(payload):
     )
 
 
+def offering_quality_error(payload, path=""):
+    """Detect attempted use or removal of quality in any technical scope."""
+    if not isinstance(payload, Mapping):
+        return None
+    prefix = f"{path}." if path else ""
+    for scope in ("family_capabilities", "generic_capabilities"):
+        fields = payload.get(scope)
+        if isinstance(fields, Mapping):
+            for key in (_GEAR_QUALITY, "quality"):
+                if key in fields:
+                    return {"field": f"{prefix}{scope}.{key}", "message": _UNAVAILABLE}
+    parts = payload.get("part_type_capabilities")
+    if isinstance(parts, Mapping):
+        for part_type, fields in parts.items():
+            if isinstance(fields, Mapping):
+                for key in (_GEAR_QUALITY, "quality"):
+                    if key in fields:
+                        return {
+                            "field": f"{prefix}part_type_capabilities.{part_type}.{key}",
+                            "message": _UNAVAILABLE,
+                        }
+    return None
+
+
 def publication_quality_error(payload):
     if not isinstance(payload, Mapping):
         return None
     offerings = payload.get("offerings")
     if isinstance(offerings, list):
         for index, offering in enumerate(offerings):
-            error = _quality_error(offering, "family_capabilities", f"offerings[{index}]")
+            error = offering_quality_error(offering, f"offerings[{index}]")
             if error is not None:
                 return error
     return None

@@ -6,6 +6,7 @@ from django.db import DatabaseError, IntegrityError, transaction
 from django.db.models import Max
 from django.utils import timezone
 
+from apps.api.gear_quality_scope_v2 import gear_quality_restricted
 from apps.api.publication_lifecycle_v2 import offering_patch_data, provider_patch_data, _declaration_read
 from apps.api.service_discovery_publication_serializers import (
     validate_lifecycle_offering,
@@ -17,6 +18,12 @@ from apps.providers.models import (
     Provider,
     ProviderCertification,
     ProviderPublication,
+)
+from apps.providers.restricted_lifecycle_policy import (
+    RestrictedEvidenceConflict,
+    has_quality_evidence,
+    offering_has_quality,
+    preserve_offering_scope,
 )
 from apps.providers.service_discovery_publication import (
     OfferingIdentityError,
@@ -186,12 +193,16 @@ def _create_deletion_publication(
     )
 
 
-def _redact_provider_history(provider):
+def _redact_provider_history(provider, *, protect_quality=False):
     """Remove full deleted-provider data while retaining lifecycle evidence."""
     publications = list(
         ProviderPublication.objects.select_for_update().filter(provider=provider)
     )
     for publication in publications:
+        if protect_quality and has_quality_evidence((
+            publication.submitted_payload, publication.normalized_payload, publication.validation_errors,
+        )):
+            raise RestrictedEvidenceConflict
         publication.submitted_payload = {}
         publication.normalized_payload = {}
         publication.validation_errors = {}
@@ -208,7 +219,7 @@ def _redact_provider_history(provider):
         )
 
 
-def _redact_offering_history(provider, offering_id):
+def _redact_offering_history(provider, offering_id, *, protect_quality=False):
     """Remove a target offering from retained aggregate snapshots."""
     publications = list(
         ProviderPublication.objects.select_for_update().filter(provider=provider)
@@ -226,6 +237,13 @@ def _redact_offering_history(provider, offering_id):
         ]
         if len(filtered) == len(offerings):
             continue
+        if protect_quality and has_quality_evidence((
+            publication.submitted_payload,
+            publication.validation_errors,
+            [item for item in offerings
+             if isinstance(item, dict) and item.get("offering_id") == offering_id],
+        )):
+            raise RestrictedEvidenceConflict
         normalized["offerings"] = filtered
         publication.submitted_payload = {}
         publication.normalized_payload = normalized
@@ -489,6 +507,13 @@ def update_provider(
             _assert_expected_etag("provider", provider, expected_etag, contract_version)
             if contract_version == "2.0":
                 changes = provider_patch_data(changes, provider)
+                if (
+                    gear_quality_restricted()
+                    and changes.get("status") == Provider.Status.ACTIVE
+                    and provider.status != Provider.Status.ACTIVE
+                    and any(offering_has_quality(offering) for offering in provider.offerings.select_for_update())
+                ):
+                    raise RestrictedEvidenceConflict
 
             update_fields = []
             for field in (
@@ -602,6 +627,8 @@ def update_offering(
 
             if contract_version == "2.0":
                 changes = offering_patch_data(changes, offering)
+                if gear_quality_restricted():
+                    preserve_offering_scope(offering, changes)
             else:
                 complete = {
                     "service_category": offering.service_category,
@@ -665,7 +692,10 @@ def delete_provider(provider_id, *, actor_id=None, expected_etag=None, contract_
                     "pk", flat=True
                 )
             )
-            _redact_provider_history(provider)
+            protect_quality = contract_version == "2.0" and gear_quality_restricted()
+            if protect_quality and any(offering_has_quality(child) for child in provider.offerings.all()):
+                raise RestrictedEvidenceConflict
+            _redact_provider_history(provider, protect_quality=protect_quality)
             publication = _create_deletion_publication(
                 provider,
                 entity_type=CatalogueSyncEvent.EntityType.PROVIDER,
@@ -708,7 +738,10 @@ def delete_offering(offering_id, *, actor_id=None, expected_etag=None, contract_
             _assert_expected_etag("offering", offering, expected_etag, contract_version)
             provider_id = provider.provider_id
 
-            _redact_offering_history(provider, offering_id)
+            protect_quality = contract_version == "2.0" and gear_quality_restricted()
+            if protect_quality and offering_has_quality(offering):
+                raise RestrictedEvidenceConflict
+            _redact_offering_history(provider, offering_id, protect_quality=protect_quality)
             publication = _create_deletion_publication(
                 provider,
                 entity_type=CatalogueSyncEvent.EntityType.OFFERING,
