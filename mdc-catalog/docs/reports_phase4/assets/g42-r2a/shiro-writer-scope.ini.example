@@ -1,0 +1,22 @@
+# Merge these ordered rules into the existing, owner-managed Shiro file.
+# Preserve the existing realm, hashing/matcher and TLS/trusted proxy settings.
+# Provision role membership via the existing credential custodian. No secrets here.
+#
+# [users]
+# mdc_g42_graph_writer = <owner-injected-secret>, mdcValidationWriter
+# <authorized-recovery-user> = <owner-injected-secret>, mdcValidationRecovery
+# <existing-administrator> = <existing-secret>, admin
+#
+[roles]
+# Retain other active roles. Give no admin role or wildcard to either new identity.
+mdcValidationWriter = mdc-validation-graph:update
+mdcValidationRecovery = mdc-validation-graph:read, mdc-validation-graph:update
+
+# Insert ahead of broader data and catchall rules.
+[urls]
+# Keep the existing query-only service; do not make a query-and-update endpoint anonymous.
+/mdc_validation/sparql = anon
+/mdc_validation/data = authcBasic, rest[mdc-validation-graph]
+# Keep operational /$/ and other dataset rules and confirm neither new role matches.
+# Example strict boundary for the isolated primary service's other routes:
+/mdc_validation/** = authcBasic, roles[admin]

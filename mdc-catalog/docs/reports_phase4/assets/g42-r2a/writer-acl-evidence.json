@@ -1,0 +1,223 @@
+{
+  "result": "pass",
+  "graph_fingerprint_sha256": "7c629dc1dea771dd20e7765dcb2bfb25c61ffbb76f9697b7ba2b14062bec113c",
+  "checks": [
+    {
+      "check": "Anonymous default-graph write",
+      "observed": 401,
+      "expected": [
+        401
+      ]
+    },
+    {
+      "check": "Wrong password default-graph write",
+      "observed": 401,
+      "expected": [
+        401
+      ]
+    },
+    {
+      "check": "Writer default-graph Turtle PUT",
+      "observed": 200,
+      "expected": [
+        200,
+        201,
+        204
+      ]
+    },
+    {
+      "check": "Anonymous SPARQL sees exact published fixture",
+      "observed": 200,
+      "expected": [
+        200
+      ]
+    },
+    {
+      "check": "Writer GET cannot read Graph Store",
+      "observed": 401,
+      "expected": [
+        401,
+        403
+      ]
+    },
+    {
+      "check": "Recovery GET retains Graph Store access",
+      "observed": 200,
+      "expected": [
+        200
+      ]
+    },
+    {
+      "check": "Writer HEAD cannot read Graph Store",
+      "observed": 401,
+      "expected": [
+        401,
+        403
+      ]
+    },
+    {
+      "check": "Recovery HEAD retains Graph Store access",
+      "observed": 200,
+      "expected": [
+        200
+      ]
+    },
+    {
+      "check": "Recovery default-graph PUT retained",
+      "observed": 200,
+      "expected": [
+        200,
+        201,
+        204
+      ]
+    },
+    {
+      "check": "DELETE default graph",
+      "observed": 404,
+      "expected": [
+        404
+      ]
+    },
+    {
+      "check": "POST default graph",
+      "observed": 404,
+      "expected": [
+        404
+      ]
+    },
+    {
+      "check": "PUT wrong content type",
+      "observed": 404,
+      "expected": [
+        404
+      ]
+    },
+    {
+      "check": "PUT named graph",
+      "observed": 404,
+      "expected": [
+        404
+      ]
+    },
+    {
+      "check": "PUT non-exact default query",
+      "observed": 404,
+      "expected": [
+        404
+      ]
+    },
+    {
+      "check": "Update endpoint",
+      "observed": 404,
+      "expected": [
+        404
+      ]
+    },
+    {
+      "check": "Administration",
+      "observed": 404,
+      "expected": [
+        404
+      ]
+    },
+    {
+      "check": "Unrelated dataset",
+      "observed": 404,
+      "expected": [
+        404
+      ]
+    },
+    {
+      "check": "SPARQL query path rejects update form field",
+      "observed": 400,
+      "expected": [
+        400,
+        405,
+        415
+      ]
+    },
+    {
+      "check": "Connector-side reachability [raw DNS, raw IP, gateway]",
+      "observed": [
+        false,
+        false,
+        true
+      ],
+      "expected": [
+        [
+          false,
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "check": "Origin independently denies writer administration",
+      "observed": 401,
+      "expected": [
+        401,
+        403
+      ]
+    },
+    {
+      "check": "Origin independently denies writer update route",
+      "observed": 401,
+      "expected": [
+        401,
+        403
+      ]
+    },
+    {
+      "check": "Origin denies writer unrelated dataset",
+      "observed": 401,
+      "expected": [
+        401,
+        403
+      ]
+    },
+    {
+      "check": "Private administrator retains authorized access",
+      "observed": 200,
+      "expected": [
+        200
+      ]
+    },
+    {
+      "check": "Revoked writer cannot PUT",
+      "observed": 401,
+      "expected": [
+        401
+      ]
+    },
+    {
+      "check": "Graph fingerprint after revocation",
+      "observed": 200,
+      "expected": [
+        200
+      ]
+    },
+    {
+      "check": "Recovery GET after revocation",
+      "observed": 200,
+      "expected": [
+        200
+      ]
+    },
+    {
+      "check": "Recovery PUT after revocation",
+      "observed": 200,
+      "expected": [
+        200,
+        201,
+        204
+      ]
+    },
+    {
+      "check": "Graph unchanged after recovery PUT",
+      "observed": 200,
+      "expected": [
+        200
+      ]
+    }
+  ]
+}
