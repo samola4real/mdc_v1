@@ -4,11 +4,16 @@ import { Card } from 'primereact/card';
 import { Panel } from 'primereact/panel';
 import { getCatalogFilters, normalizeCatalogFilters } from '@/services/mdc/catalog.service';
 import { getBackendHealth } from '@/services/mdc/health.service';
+import { localDemoUi } from '@/services/mdc/localDemoMode';
+import { checkRegistry } from './localDemoModels';
+import LocalDemoProvider from './LocalDemoProvider';
 import AdminProviderDeletion from './AdminProviderDeletion';
 import { readAdminAvailability } from './adminDashboardFlow';
 import StatusTag from './StatusTag';
 
-const availabilityServices = { getBackendHealth, getCatalogFilters, normalizeCatalogFilters };
+const availabilityServices = { getBackendHealth, getCatalogFilters, normalizeCatalogFilters: localDemoUi
+    ? (value) => { const data = checkRegistry(value); return { ...data, partFamilies: data.part_families }; }
+    : normalizeCatalogFilters };
 const availabilityLabels = {
     checking: 'Checking',
     available: 'Available',
@@ -67,7 +72,7 @@ const AdminAuditPanel = () => {
                 <AvailabilityCard title="Backend API" icon="pi-server" status={checks?.apiStatus ?? 'checking'} descriptions={backendDescriptions} />
                 <AvailabilityCard title="Catalogue" icon="pi-database" status={checks?.catalogueStatus ?? 'checking'} descriptions={catalogueDescriptions} />
             </div>
-            <AdminProviderDeletion filters={checks?.filters} />
+            {localDemoUi ? <LocalDemoProvider admin /> : <AdminProviderDeletion filters={checks?.filters} />}
             <Panel className="mdc-admin-section" header={<><i className="pi pi-chart-bar" aria-hidden="true" />Catalogue overview</>}
                 pt={{ title: { role: 'heading', 'aria-level': 2 } }}>
                 {checks?.counts ? (

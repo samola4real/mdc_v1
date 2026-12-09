@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 
-export const DEMO_SELECTED_ROLE_STORAGE_KEY = 'mdc_demo_selected_role';
+import { localDemoUi } from '../../services/mdc/localDemoMode.js';
+
+export const DEMO_SELECTED_ROLE_STORAGE_KEY = localDemoUi ? 'mdc20f_local_selected_role' : 'mdc_demo_selected_role';
 export const DEMO_SELECTED_ROLE_CHANGE_EVENT = 'mdc-demo-selected-role-change';
 
 const DEMO_ROLE_VALUES = ['provider', 'consumer', 'admin'];

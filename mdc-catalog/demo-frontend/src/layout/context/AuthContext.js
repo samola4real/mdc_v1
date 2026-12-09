@@ -2,6 +2,8 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { getKeycloakInstance, initKeycloak } from '@/services/keycloak/keycloak';
 import { getRuntimeConfig } from '@/config/runtimeConfig';
 
+import { localDemoUi } from '@/services/mdc/localDemoMode';
+
 const AuthContext = createContext();
 
 const resolveDisplayName = (keycloakInstance) => {
@@ -60,7 +62,7 @@ const loadRuntimeConfig = async () => {
     return getRuntimeConfig();
 };
 
-export const AuthProvider = ({ children }) => {
+const KeycloakAuthProvider = ({ children }) => {
     const [config, setConfig] = useState(getRuntimeConfig());
     const [keycloak, setKeycloak] = useState(null);
     const [authenticated, setAuthenticated] = useState(false);
@@ -211,5 +213,44 @@ export const AuthProvider = ({ children }) => {
         </AuthContext.Provider>
     );
 };
+
+const DemoAuthProvider = ({ children }) => {
+    const [identity, setIdentity] = useState(null);
+    const [isInitialized, setIsInitialized] = useState(false);
+
+    useEffect(() => {
+        const abort = new AbortController();
+        fetch('/api/mdc-local-session', { cache: 'no-store', signal: abort.signal })
+            .then((response) => response.ok ? response.json() : null)
+            .then((data) => { if (!abort.signal.aborted) setIdentity(data?.identity ?? null); })
+            .catch(() => {})
+            .finally(() => { if (!abort.signal.aborted) setIsInitialized(true); });
+        return () => abort.abort();
+    }, []);
+
+    const login = async (code) => {
+        const response = await fetch('/api/mdc-local-session', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code })
+        });
+        if (!response.ok) return false;
+        const { identity: session } = await response.json();
+        setIdentity(session ?? null);
+        return Boolean(session);
+    };
+    const logout = async () => {
+        const response = await fetch('/api/mdc-local-session', { method: 'DELETE' });
+        if (response.ok) setIdentity(null);
+    };
+    const roles = identity ? [identity.role] : [];
+    const value = {
+        authenticated: Boolean(identity), isInitialized, isLoading: !isInitialized, keycloak: null,
+        config: getRuntimeConfig(), userName: identity?.name ?? '', roles, localDemo: true,
+        demoActor: identity?.actor, login, logout,
+        hasRole: (role) => [role].flat().some((part) => roles.includes(part))
+    };
+    return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+};
+
+export const AuthProvider = localDemoUi ? DemoAuthProvider : KeycloakAuthProvider;
 
 export const useAuth = () => useContext(AuthContext);

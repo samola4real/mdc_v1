@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { localDemoUi } from './localDemoMode';
 import { getMdcApiBaseUrl, getMdcSharedApiPrefix } from '@/config/runtimeConfig';
 import { getKeycloakAccessToken } from '@/services/keycloak/keycloak';
 
@@ -20,7 +21,8 @@ export const normalizeMdcError = (error) => {
         message: apiError?.message || body?.message || error?.message || 'MDC request failed.',
         status: error?.response?.status ?? error?.status ?? null,
         code: apiError?.code,
-        details: apiError?.details ?? null,
+        details: body?.errors ?? apiError?.details ?? null,
+        receipt: body,
         publicationId: body?.publication_id,
         publicationStatus: body?.publication_status,
         syncStatus: body?.sync_status
@@ -34,16 +36,17 @@ const request = async (method, path, data, options = {}) => {
     }
     let token;
     try {
-        token = await getKeycloakAccessToken();
+        token = localDemoUi ? null : await getKeycloakAccessToken();
     } catch {
         throw { status: 401, message: 'Your MaaSAI session could not be refreshed. Sign in again.' };
     }
     try {
         const response = await axios({
             method, url, data, params: options.params,
-            timeout: options.timeout ?? DEFAULT_TIMEOUT_MS,
+            timeout: options.timeout ?? (localDemoUi ? 40000 : DEFAULT_TIMEOUT_MS),
             headers: {
                 'Content-Type': 'application/json',
+                ...(localDemoUi && path !== sharedPath('/health') ? { 'X-MDC-Contract-Version': '2.0' } : {}),
                 ...(options.headers || {}),
                 ...(token ? { Authorization: 'Bearer ' + token } : {})
             }

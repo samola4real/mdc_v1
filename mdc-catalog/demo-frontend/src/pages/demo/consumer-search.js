@@ -1,11 +1,12 @@
 import React from 'react';
+import LocalDemoConsumer from '@/components/mdc/LocalDemoConsumer';
 import ConsumerSearchMockup from '@/components/mdc/ConsumerSearchMockup';
 import DemoRoleGuard from '@/components/mdc/DemoRoleGuard';
 import { useSelectedDemoRole } from '@/components/mdc/demoAuth';
 import { useAuth } from '@/layout/context/AuthContext';
 
 const ConsumerSearch = () => {
-    const { authenticated, keycloak } = useAuth();
+    const { authenticated, keycloak, localDemo, demoActor } = useAuth();
     const role = useSelectedDemoRole();
     const searchScope = JSON.stringify([authenticated, role, keycloak?.subject, keycloak?.sessionId]);
     return (
@@ -17,7 +18,7 @@ const ConsumerSearch = () => {
                 </p>
             </header>
             <DemoRoleGuard allowedRoles={['consumer', 'admin']} pageLabel="Consumer or Admin">
-                <ConsumerSearchMockup key={searchScope} />
+                {localDemo ? <LocalDemoConsumer key={demoActor} /> : <ConsumerSearchMockup key={searchScope} />}
             </DemoRoleGuard>
         </div>
     );

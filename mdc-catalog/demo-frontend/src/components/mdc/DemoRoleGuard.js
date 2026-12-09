@@ -1,4 +1,5 @@
 import React from 'react';
+import LocalDemoLogin from './LocalDemoLogin';
 import Button from './MaaSAIButton';
 import { Card } from 'primereact/card';
 import { Message } from 'primereact/message';
@@ -26,7 +27,7 @@ const LoginPrompt = ({ login }) => (
 );
 
 const DemoRoleGuard = ({ allowedRoles = [], children, pageLabel }) => {
-    const { authenticated, isInitialized, isLoading, keycloak, roles, login } = useAuth();
+    const { authenticated, isInitialized, isLoading, keycloak, roles, login, localDemo } = useAuth();
     const demoRoles = getDemoRolesFromKeycloak(keycloak, roles);
     const primaryRole = getPrimaryDemoRole(demoRoles);
     const selectedRole = useSelectedDemoRole();
@@ -38,7 +39,7 @@ const DemoRoleGuard = ({ allowedRoles = [], children, pageLabel }) => {
     }
 
     if (!authenticated) {
-        return <LoginPrompt login={login} />;
+        return localDemo ? <LocalDemoLogin login={login} /> : <LoginPrompt login={login} />;
     }
 
     if (!primaryRole) {

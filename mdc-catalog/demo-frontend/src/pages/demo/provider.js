@@ -1,6 +1,8 @@
 import React from 'react';
 import { Card } from 'primereact/card';
 import DemoRoleGuard from '@/components/mdc/DemoRoleGuard';
+import LocalDemoProvider from '@/components/mdc/LocalDemoProvider';
+import { localDemoUi } from '@/services/mdc/localDemoMode';
 import ProviderDemoPanel from '@/components/mdc/ProviderDemoPanel';
 
 const ProviderDemo = () => {
@@ -14,7 +16,7 @@ const ProviderDemo = () => {
                 </p>
             </Card>
             <DemoRoleGuard allowedRoles={['provider', 'admin']} pageLabel="Provider or Admin">
-                <ProviderDemoPanel />
+                {localDemoUi ? <LocalDemoProvider /> : <ProviderDemoPanel />}
             </DemoRoleGuard>
         </div>
     );

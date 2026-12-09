@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Button from '@/components/mdc/MaaSAIButton';
+import LocalDemoLogin from '@/components/mdc/LocalDemoLogin';
 import { Card } from 'primereact/card';
 import { Divider } from 'primereact/divider';
 import { Message } from 'primereact/message';
@@ -97,7 +98,7 @@ const RoleActions = ({ role }) => {
 };
 
 const MdcDemoDashboard = () => {
-    const { authenticated, isInitialized, isLoading, keycloak, roles, login, logout } = useAuth();
+    const { authenticated, isInitialized, isLoading, keycloak, roles, login, logout, localDemo } = useAuth();
     const demoRoles = getDemoRolesFromKeycloak(keycloak, roles);
     const primaryRole = getPrimaryDemoRole(demoRoles);
     const selectedRole = useSelectedDemoRole();
@@ -119,6 +120,7 @@ const MdcDemoDashboard = () => {
         }
 
         if (!authenticated) {
+            if (localDemo) return <LocalDemoLogin login={login} />;
             return (
                 <div className="flex flex-column gap-3">
                     <Message

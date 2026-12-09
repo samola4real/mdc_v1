@@ -3,6 +3,8 @@ import { getDefaultRuntimeConfig } from '../../../config/runtimeConfig.js';
 import { normalizeDemoRoles } from '../../../components/mdc/demoAuth.js';
 import { isProviderId, isOfferingId } from '../../../services/mdc/identity.js';
 
+import { localDemoEnabled, relayLocalDemo } from '../../../services/mdc/localDemoServer.js';
+
 const mdcOrigin = 'https://maasai-mdc-v1.vercel.app';
 const { realmUrl: issuer, clientId } = getDefaultRuntimeConfig().keycloak;
 const issuerKeys = createRemoteJWKSet(new URL(issuer + '/protocol/openid-connect/certs'), { timeoutDuration: 5000 });
@@ -119,6 +121,13 @@ const hostedRequest = (req) => {
 
 export default async function mdcRelay(req, res) {
     res.setHeader('Cache-Control', 'no-store');
+    if (localDemoEnabled()) {
+        const endpoint = resolveEndpoint(req.query.path, req.method);
+        if (!endpoint || !endpoint.methods.includes(req.method)) {
+            return res.status(404).json({ contract_version: '2.0', error: { code: 'mdc_route_not_found', message: 'This MDC route is unavailable.' } });
+        }
+        return relayLocalDemo(req, res, endpoint, hasValidWriteIdentity);
+    }
     const hosted = process.env.VERCEL === '1';
     if (hosted && !hostedRequest(req)) return fail(res, 403, 'mdc_origin_forbidden', 'Use the approved HTTPS MDC frontend.');
     if (!hosted && !localRequest(req)) return fail(res, 403, 'local_mdc_only', 'This demo API is available on loopback only.');
