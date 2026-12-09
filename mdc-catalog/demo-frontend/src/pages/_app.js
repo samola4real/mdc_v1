@@ -14,9 +14,9 @@ import { canAccessRoute, isPublicRoute } from '@/config/routes';
 
 const ProtectedContent = ({ Component, pageProps }) => {
     const router = useRouter();
-    const { authenticated, isInitialized, roles } = useAuth();
+    const { authenticated, isInitialized, roles, localDemo } = useAuth();
     const routeIsPublic = isPublicRoute(router.pathname);
-    const canAccess = canAccessRoute(router.pathname, { authenticated, roles });
+    const canAccess = canAccessRoute(router.pathname, { authenticated, roles, localDemo });
 
     useEffect(() => {
         if (!isInitialized || canAccess) {

@@ -58,7 +58,10 @@ export const requiresRoles = (pathname = '') => {
  * Returns true if the given user (with the supplied Keycloak roles) can
  * access the route. Used by both the menu and the central route guard.
  */
-export const canAccessRoute = (pathname, { authenticated, roles = [] } = {}) => {
+export const canAccessRoute = (pathname, { authenticated, roles = [], localDemo = false } = {}) => {
+    // The local enrollment screen must render before a synthetic session exists.
+    if (localDemo && pathname === '/demo') return true;
+
     const access = getRouteAccess(pathname);
 
     if (access === 'public') {

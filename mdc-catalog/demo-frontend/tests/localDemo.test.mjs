@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { canAccessRoute } from '../src/config/routes.js';
 import { demoOperationAllowed, demoRequestAllowed } from '../src/services/mdc/localDemoServer.js';
 import { checkReceipt, checkRegistry, offeringPatch, receiptFeedback, searchBody } from '../src/components/mdc/localDemoModels.js';
 
@@ -77,4 +78,14 @@ test('completed receipts require correct identity and strong ETag; pending and s
     assert.match(feedback.message, /Saved\. Semantic publication is pending\./);
     assert.equal(receiptFeedback({ status: 412 }).locked, true);
     assert.equal(receiptFeedback({ status: 503, code: 'catalogue_publication_unavailable' }).locked, false);
+});
+
+test('signed-out local visitors can reach enrollment without opening workflow or default routes', () => {
+    const guest = { authenticated: false, localDemo: true };
+    assert.equal(canAccessRoute('/demo', guest), true);
+    for (const route of ['/demo/provider', '/demo/consumer-search', '/demo/admin-audit', '/workspace/designer']) {
+        assert.equal(canAccessRoute(route, guest), false);
+    }
+    assert.equal(canAccessRoute('/demo', { ...guest, localDemo: false }), false);
+    assert.equal(canAccessRoute('/demo', { authenticated: false }), false);
 });
