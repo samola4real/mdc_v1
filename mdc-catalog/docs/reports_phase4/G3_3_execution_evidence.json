@@ -555,8 +555,177 @@
     ]
   },
   "closeout": {
-    "ownerReopening": "requested, pending",
-    "rollbackExecuted": false
+    "ownerReopening": "explicitly approved after the maintenance deadline",
+    "observedAt": "2026-12-09T12:23:32.9182776+02:00",
+    "productionRollbackExecuted": false,
+    "maintenanceDeadlineExceededForCleanup": true,
+    "postgresql": {
+      "guardDeadlineExitConfirmed": true,
+      "releaseSentinelWritten": false,
+      "guardBackendPid": 844,
+      "guardSessions": 0,
+      "guardLocks": 0,
+      "queuedWriteLocks": 0,
+      "persistedV2": 0,
+      "snapshot": {
+        "database": "mdc_validation",
+        "tables": {
+          "providers_provider": {
+            "count": 5,
+            "sha256": "69cb9bbf3a242f9c23e6d4dc4702c3820083d1b39c5ed6390d43900a935238ce"
+          },
+          "providers_offering": {
+            "count": 8,
+            "sha256": "38b2a1ff2b965f739cdaaa1d3e995e6304ae1ea6da741285c7cbe06adb3da41f"
+          },
+          "providers_providercertification": {
+            "count": 9,
+            "sha256": "2ecd1e4892c062c611d58d18ab957a7fae5f5eddc120a5ac354599df8ffdc624"
+          },
+          "providers_providerpublication": {
+            "count": 70,
+            "sha256": "dd6536ccae7c6bf29c29f130e2b12efcfda6e77c29f44987133f884ba394fb90"
+          },
+          "providers_cataloguesyncevent": {
+            "count": 99,
+            "sha256": "02546ae09aa8bd563492c65418fbb48bf0553dbe65c7b564f60f268100366057"
+          }
+        },
+        "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+        "leaseActive": 0,
+        "unsettled": 0
+      },
+      "matchesFrozenSnapshot": true
+    },
+    "postDeadlineCatalogueAndGraph": {
+      "health": 200,
+      "filters": 200,
+      "certificationCodes": [
+        "APQP",
+        "AS9100_D",
+        "ISO13485_2016",
+        "ISO14001_2015",
+        "ISO9001_2015",
+        "ISO_TS_16949_partial",
+        "aerospace_traceability",
+        "full_traceability"
+      ],
+      "search": 200,
+      "version": "1.0",
+      "ids": [
+        "demo_provider_gears",
+        "precision_works_gears",
+        "tasowheel_precision_gears"
+      ],
+      "matchOutcomes": [
+        "full_match",
+        "full_match",
+        "full_match"
+      ],
+      "requestId": "g2-reopen-deadline-g33-20261209T104323",
+      "vercelRequestId": "arn1::iad1::6g6qg-1796811884824-2e889c720490",
+      "dataUnchanged": true,
+      "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+      "triples": 1216,
+      "marker": "2.0",
+      "graphDigest": "272297b1d7b3053cfbb2b2cc3bfae042a8df9f8ff349b517f01f1f9577be7709948",
+      "localPublicIsomorphic": true
+    },
+    "cloudflare": {
+      "removedRuleset": "2b0f8f3ebd764822999f8c82a71b881b",
+      "removedRule": "d696e89806fc484da84f027dfbd2eec6",
+      "customEntryPointAbsent": true,
+      "priorConfigurationRules": [
+        "04e6e59814f44978986054c0fd54bfa6",
+        "aa0aab5541d9493892860c07d0121237"
+      ]
+    },
+    "vercel": {
+      "removedRule": "rule_mdc_g3_3_temporary_operational_write_freeze_O2rFXk",
+      "firewallEnabled": true,
+      "customRulesAfter": 0,
+      "managedRulesPreserved": true
+    },
+    "legacyTunnels": {
+      "before": {
+        "processIds": [
+          17556,
+          39660,
+          36628
+        ],
+        "suspendedThreads": 55,
+        "tcpEstablished": 0,
+        "udpEndpoints": 0,
+        "tunnelConfigurationChanged": false
+      },
+      "resumed": {
+        "resumedThreads": 55,
+        "processIds": [
+          17556,
+          39660,
+          36628
+        ]
+      },
+      "after": {
+        "restoredAt": "2026-12-09T12:25:37.8288679+02:00",
+        "processIds": [
+          17556,
+          39660,
+          36628
+        ],
+        "allRestored": true
+      },
+      "operationalContainers": [
+        "mdc-fuseki-validation-cloudflared  Up 8 days (healthy)",
+        "mdc-fuseki-validation-route-filter  Up 8 days (healthy)",
+        "mdc-fuseki-validation 127.0.0.1:3031->3030/tcp Up 8 days"
+      ]
+    },
+    "finalAliasMappings": [
+      {
+        "alias": "maasai-mdc-v1.vercel.app",
+        "id": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw"
+      },
+      {
+        "alias": "maasai-mdc-v1-mdc19.vercel.app",
+        "id": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw"
+      }
+    ],
+    "finalPublicApi": {
+      "publicHealth": "200",
+      "anonymousProtectedHealth": "302",
+      "anonymousGraphStore": "401",
+      "v2Status": "400",
+      "v2Error": "unsupported_contract_version",
+      "verifiedAt": "2026-12-09T12:26:05.2141231+02:00"
+    },
+    "finalProtectedApi": {
+      "rows": [
+        {
+          "label": "health",
+          "status": 200,
+          "error": null,
+          "contract": "1.0",
+          "probe": "ok",
+          "requestId": "arn1::iad1::j7chz-1796811961818-e75192ebaf1c",
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate"
+        },
+        {
+          "label": "publication-denied",
+          "status": 403,
+          "error": "provider_publication_disabled",
+          "contract": "1.0",
+          "probe": null,
+          "requestId": "arn1::iad1::bj5dp-1796811962007-b4bb508dd149",
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate"
+        }
+      ],
+      "origin": "https://maasai-mdc-v1-mdc19.vercel.app"
+    }
   },
   "additionalSpendUsd": 0
 }
