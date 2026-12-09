@@ -1,0 +1,1095 @@
+{
+  "artifact": {
+    "id": "dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn",
+    "build": "bld_hkd220dyx",
+    "host": "maasai-mdc-v1-anw0mo0vh-mdc19.vercel.app",
+    "target": "production",
+    "state": "READY",
+    "substate": "STAGED",
+    "alias": [],
+    "anonymousHealth": 302,
+    "project": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j"
+  },
+  "packaging": {
+    "source": "b5bf42a1588bd307ca3378a5d2e4f0f78899a68f",
+    "sourceTree": "aa352711860cb0d68ac1124a99908849caeeffb3",
+    "verifiedGitBlobs": 852,
+    "archiveNormalizationEntriesRestoredFromGit": 751,
+    "packageHashes": {
+      "Dockerfile.vercel": "e89b5cdd0a3f1b3a19c7845b4368b83018b433b3ddd93140c24512a7e657e791",
+      "g1-container-entry.py": "6458d6502c2d9df7d7f4d813d4f246cddc27fa5b967f50a871a591ff471cd01c",
+      "g1-dependencies.tar.gz": "809779a7e26ef0e3d3a671626c3e8b38eae7ab021ce41311b493fbc93e232439",
+      "g1-input-manifest.json": "ca0adc526667184c10b03a72960aceac2300784023d8961beb7189ae6df7633f"
+    },
+    "baseOci": "sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b",
+    "containerOci": "vcr.vercel.com/mdc19/maasai-mdc-v1/dockerfile@sha256:837ac8e5ccd2e543577bd349f2c1ea58f9f906a80a6e9d3ce6b75d55d58bb514",
+    "containerOutput": {
+      "runtime": null,
+      "path": "container",
+      "digest": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j/a461cee53030ca30928b8a6b300e714c653f7ae6a918611ad00b931176a9941c",
+      "size": 74490364
+    },
+    "buildAttestation": {
+      "source_commit": "b5bf42a1588bd307ca3378a5d2e4f0f78899a68f",
+      "python": "3.12.14",
+      "machine": "x86_64",
+      "python_executable_sha256": "0e6475dfda68a9b2d93501449fc47593ca169010e8f4881577b97463fd0c1263",
+      "dependency_tree_sha256": "d6bbe67f83cd123c660218c9c8ea40f57fbf8dd9c0a5d56859ecae81de60e81e",
+      "distribution_count": 49,
+      "distributions": [
+        [
+          "asgiref",
+          "3.11.1"
+        ],
+        [
+          "attrs",
+          "26.1.0"
+        ],
+        [
+          "black",
+          "26.3.1"
+        ],
+        [
+          "certifi",
+          "2026.4.22"
+        ],
+        [
+          "charset-normalizer",
+          "3.4.7"
+        ],
+        [
+          "click",
+          "8.3.3"
+        ],
+        [
+          "colorama",
+          "0.4.6"
+        ],
+        [
+          "dj-database-url",
+          "3.1.2"
+        ],
+        [
+          "django",
+          "5.2.13"
+        ],
+        [
+          "django-cors-headers",
+          "4.9.0"
+        ],
+        [
+          "djangorestframework",
+          "3.17.1"
+        ],
+        [
+          "drf-spectacular",
+          "0.29.0"
+        ],
+        [
+          "html5rdf",
+          "1.2.1"
+        ],
+        [
+          "idna",
+          "3.13"
+        ],
+        [
+          "importlib-metadata",
+          "9.0.0"
+        ],
+        [
+          "inflection",
+          "0.5.1"
+        ],
+        [
+          "iniconfig",
+          "2.3.0"
+        ],
+        [
+          "jsonschema",
+          "4.26.0"
+        ],
+        [
+          "jsonschema-specifications",
+          "2025.9.1"
+        ],
+        [
+          "mypy-extensions",
+          "1.1.0"
+        ],
+        [
+          "owlrl",
+          "7.1.4"
+        ],
+        [
+          "packaging",
+          "26.2"
+        ],
+        [
+          "pathspec",
+          "1.1.1"
+        ],
+        [
+          "platformdirs",
+          "4.9.6"
+        ],
+        [
+          "pluggy",
+          "1.6.0"
+        ],
+        [
+          "prettytable",
+          "3.17.0"
+        ],
+        [
+          "psycopg",
+          "3.3.6"
+        ],
+        [
+          "psycopg-binary",
+          "3.3.6"
+        ],
+        [
+          "pygments",
+          "2.20.0"
+        ],
+        [
+          "pyparsing",
+          "3.3.2"
+        ],
+        [
+          "pyshacl",
+          "0.31.0"
+        ],
+        [
+          "pytest",
+          "9.0.3"
+        ],
+        [
+          "pytest-django",
+          "4.12.0"
+        ],
+        [
+          "python-dotenv",
+          "1.2.2"
+        ],
+        [
+          "pytokens",
+          "0.4.1"
+        ],
+        [
+          "pyyaml",
+          "6.0.3"
+        ],
+        [
+          "rdflib",
+          "7.6.0"
+        ],
+        [
+          "referencing",
+          "0.37.0"
+        ],
+        [
+          "requests",
+          "2.33.1"
+        ],
+        [
+          "rpds-py",
+          "0.30.0"
+        ],
+        [
+          "ruff",
+          "0.15.12"
+        ],
+        [
+          "sparqlwrapper",
+          "2.0.0"
+        ],
+        [
+          "sqlparse",
+          "0.5.5"
+        ],
+        [
+          "typing-extensions",
+          "4.15.0"
+        ],
+        [
+          "tzdata",
+          "2026.2"
+        ],
+        [
+          "uritemplate",
+          "4.2.0"
+        ],
+        [
+          "urllib3",
+          "2.6.3"
+        ],
+        [
+          "wcwidth",
+          "0.6.0"
+        ],
+        [
+          "zipp",
+          "3.23.1"
+        ]
+      ]
+    },
+    "runtimeAttestation": {
+      "source_commit": "b5bf42a1588bd307ca3378a5d2e4f0f78899a68f",
+      "python": "3.12.14",
+      "machine": "x86_64",
+      "python_executable_sha256": "0e6475dfda68a9b2d93501449fc47593ca169010e8f4881577b97463fd0c1263",
+      "dependency_tree_sha256": "d6bbe67f83cd123c660218c9c8ea40f57fbf8dd9c0a5d56859ecae81de60e81e",
+      "distribution_count": 49,
+      "distributions": [
+        [
+          "asgiref",
+          "3.11.1"
+        ],
+        [
+          "attrs",
+          "26.1.0"
+        ],
+        [
+          "black",
+          "26.3.1"
+        ],
+        [
+          "certifi",
+          "2026.4.22"
+        ],
+        [
+          "charset-normalizer",
+          "3.4.7"
+        ],
+        [
+          "click",
+          "8.3.3"
+        ],
+        [
+          "colorama",
+          "0.4.6"
+        ],
+        [
+          "dj-database-url",
+          "3.1.2"
+        ],
+        [
+          "django",
+          "5.2.13"
+        ],
+        [
+          "django-cors-headers",
+          "4.9.0"
+        ],
+        [
+          "djangorestframework",
+          "3.17.1"
+        ],
+        [
+          "drf-spectacular",
+          "0.29.0"
+        ],
+        [
+          "html5rdf",
+          "1.2.1"
+        ],
+        [
+          "idna",
+          "3.13"
+        ],
+        [
+          "importlib-metadata",
+          "9.0.0"
+        ],
+        [
+          "inflection",
+          "0.5.1"
+        ],
+        [
+          "iniconfig",
+          "2.3.0"
+        ],
+        [
+          "jsonschema",
+          "4.26.0"
+        ],
+        [
+          "jsonschema-specifications",
+          "2025.9.1"
+        ],
+        [
+          "mypy-extensions",
+          "1.1.0"
+        ],
+        [
+          "owlrl",
+          "7.1.4"
+        ],
+        [
+          "packaging",
+          "26.2"
+        ],
+        [
+          "pathspec",
+          "1.1.1"
+        ],
+        [
+          "platformdirs",
+          "4.9.6"
+        ],
+        [
+          "pluggy",
+          "1.6.0"
+        ],
+        [
+          "prettytable",
+          "3.17.0"
+        ],
+        [
+          "psycopg",
+          "3.3.6"
+        ],
+        [
+          "psycopg-binary",
+          "3.3.6"
+        ],
+        [
+          "pygments",
+          "2.20.0"
+        ],
+        [
+          "pyparsing",
+          "3.3.2"
+        ],
+        [
+          "pyshacl",
+          "0.31.0"
+        ],
+        [
+          "pytest",
+          "9.0.3"
+        ],
+        [
+          "pytest-django",
+          "4.12.0"
+        ],
+        [
+          "python-dotenv",
+          "1.2.2"
+        ],
+        [
+          "pytokens",
+          "0.4.1"
+        ],
+        [
+          "pyyaml",
+          "6.0.3"
+        ],
+        [
+          "rdflib",
+          "7.6.0"
+        ],
+        [
+          "referencing",
+          "0.37.0"
+        ],
+        [
+          "requests",
+          "2.33.1"
+        ],
+        [
+          "rpds-py",
+          "0.30.0"
+        ],
+        [
+          "ruff",
+          "0.15.12"
+        ],
+        [
+          "sparqlwrapper",
+          "2.0.0"
+        ],
+        [
+          "sqlparse",
+          "0.5.5"
+        ],
+        [
+          "typing-extensions",
+          "4.15.0"
+        ],
+        [
+          "tzdata",
+          "2026.2"
+        ],
+        [
+          "uritemplate",
+          "4.2.0"
+        ],
+        [
+          "urllib3",
+          "2.6.3"
+        ],
+        [
+          "wcwidth",
+          "0.6.0"
+        ],
+        [
+          "zipp",
+          "3.23.1"
+        ]
+      ]
+    },
+    "fingerprintsMatch": true
+  },
+  "production": {
+    "aliases": [
+      {
+        "host": "maasai-mdc-v1.vercel.app",
+        "id": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw"
+      },
+      {
+        "host": "maasai-mdc-v1-mdc19.vercel.app",
+        "id": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw"
+      }
+    ],
+    "frameworkAfter": "python",
+    "publicHealth": 200,
+    "publicV2Status": 400
+  },
+  "access": {
+    "namedReviewer": true,
+    "protection": "all_except_custom_domains",
+    "automationGrants": 0,
+    "projectOidcEnabled": false,
+    "systemEnvExposure": false
+  },
+  "configuredRuntime": {
+    "MDC_API_V2_ENABLED": true,
+    "MDC_API_V2_RESTRICT_GEAR_QUALITY": true,
+    "MDC_PROVIDER_VALIDATION_ENABLED": true,
+    "MDC_PROVIDER_PUBLICATION_ENABLED": false,
+    "MDC_CATALOG_SYNC_ENABLED": true,
+    "MDC_CATALOG_AUTO_SYNC_ENABLED": true,
+    "MDC_DEMO_API_ENABLED": false,
+    "MDC_OFFLINE_BOOTSTRAP_IMPORT_ENABLED": false,
+    "MDC_AUTHORITATIVE_PREVIEW_PROOF": false,
+    "MDC_PROVIDER_LIFECYCLE_AUTH_REQUIRED": true,
+    "MDC_PROVIDER_LIFECYCLE_ACTOR_REQUIRED": true,
+    "MDC_PROVIDER_CONCURRENCY_REQUIRED": true
+  },
+  "security": {
+    "selectedNamesOnly": [
+      {
+        "runtimeNames": [],
+        "claimKeys": [
+          "sub",
+          "iss",
+          "scope",
+          "aud",
+          "owner",
+          "owner_id",
+          "project",
+          "project_id",
+          "deployment_id",
+          "environment",
+          "plan"
+        ],
+        "id": "dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn",
+        "builderNames": [
+          "VERCEL_OIDC_TOKEN",
+          "VERCEL_ENV_ENC_KEY",
+          "VERCEL_ENCRYPTED_ENV_CONTENT",
+          "VERCEL_ENCRYPTED_ENV_FILENAME"
+        ]
+      },
+      {
+        "runtimeNames": [],
+        "claimKeys": [
+          "sub",
+          "iss",
+          "scope",
+          "aud",
+          "owner",
+          "owner_id",
+          "project",
+          "project_id",
+          "deployment_id",
+          "environment",
+          "plan"
+        ],
+        "id": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw",
+        "builderNames": [
+          "VERCEL_OIDC_TOKEN",
+          "VERCEL_ENV_ENC_KEY",
+          "VERCEL_ENCRYPTED_ENV_CONTENT",
+          "VERCEL_ENCRYPTED_ENV_FILENAME"
+        ]
+      }
+    ],
+    "runtimeNames": [
+      "VERCEL_FLUID",
+      "DATABASE_URL",
+      "DJANGO_ALLOWED_HOSTS",
+      "DJANGO_SECRET_KEY",
+      "DJANGO_SETTINGS_MODULE",
+      "FUSEKI_SYNC_TIMEOUT_SECONDS",
+      "FUSEKI_TIMEOUT_SECONDS",
+      "MDC_API_V2_ENABLED",
+      "MDC_API_V2_RESTRICT_GEAR_QUALITY",
+      "MDC_AUTHORITATIVE_PREVIEW_PROOF",
+      "MDC_CATALOG_AUTO_SYNC_ENABLED",
+      "MDC_CATALOG_SYNC_ENABLED",
+      "MDC_DEMO_API_ENABLED",
+      "MDC_OFFLINE_BOOTSTRAP_IMPORT_ENABLED",
+      "MDC_PROVIDER_CONCURRENCY_REQUIRED",
+      "MDC_PROVIDER_LIFECYCLE_ACTOR_REQUIRED",
+      "MDC_PROVIDER_LIFECYCLE_AUTH_REQUIRED",
+      "MDC_PROVIDER_LIFECYCLE_SERVICE_TOKEN",
+      "MDC_PROVIDER_PUBLICATION_ENABLED",
+      "MDC_PROVIDER_VALIDATION_ENABLED",
+      "PORT",
+      "SERVICE_DISCOVERY_FUSEKI_GRAPH_STORE_ENDPOINT",
+      "SERVICE_DISCOVERY_FUSEKI_QUERY_ENDPOINT",
+      "VERCEL_CACHE_HANDLER_MEMORY_CACHE",
+      "VERCEL_CONNECT_GUARD",
+      "VERCEL_ENABLE_PQC_TLS",
+      "VERCEL_VDC_REMOTE_CACHE_ENABLED"
+    ],
+    "ordinaryBuildNames": [
+      "DATABASE_URL",
+      "DJANGO_ALLOWED_HOSTS",
+      "DJANGO_SECRET_KEY",
+      "DJANGO_SETTINGS_MODULE",
+      "FUSEKI_SYNC_TIMEOUT_SECONDS",
+      "FUSEKI_TIMEOUT_SECONDS",
+      "MDC_API_V2_ENABLED",
+      "MDC_API_V2_RESTRICT_GEAR_QUALITY",
+      "MDC_AUTHORITATIVE_PREVIEW_PROOF",
+      "MDC_CATALOG_AUTO_SYNC_ENABLED",
+      "MDC_CATALOG_SYNC_ENABLED",
+      "MDC_DEMO_API_ENABLED",
+      "MDC_OFFLINE_BOOTSTRAP_IMPORT_ENABLED",
+      "MDC_PROVIDER_CONCURRENCY_REQUIRED",
+      "MDC_PROVIDER_LIFECYCLE_ACTOR_REQUIRED",
+      "MDC_PROVIDER_LIFECYCLE_AUTH_REQUIRED",
+      "MDC_PROVIDER_LIFECYCLE_SERVICE_TOKEN",
+      "MDC_PROVIDER_PUBLICATION_ENABLED",
+      "MDC_PROVIDER_VALIDATION_ENABLED",
+      "PORT",
+      "SERVICE_DISCOVERY_FUSEKI_GRAPH_STORE_ENDPOINT",
+      "SERVICE_DISCOVERY_FUSEKI_QUERY_ENDPOINT"
+    ],
+    "oidcDecision": "pending deployment-specific attestation or owner risk acceptance"
+  },
+  "verifiedApi": {
+    "rows": [
+      {
+        "label": "named-reviewer-health",
+        "status": 200,
+        "etag": null,
+        "vary": "Accept, Cookie, origin",
+        "cache": "public, max-age=0, must-revalidate",
+        "requestId": "arn1::iad1::fhgqw-1796817967536-924a2a1d94b6",
+        "version": "1.0",
+        "pass": true
+      },
+      {
+        "label": "v1-filters-default",
+        "status": 200,
+        "etag": null,
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "cache": "public, max-age=0, must-revalidate",
+        "requestId": "arn1::iad1::628lp-1796817967690-d8c6ab92d4c4",
+        "version": "1.0",
+        "certifications": [
+          "ISO9001_2015",
+          "ISO14001_2015",
+          "ISO_TS_16949_partial",
+          "APQP",
+          "aerospace_traceability",
+          "full_traceability",
+          "ISO13485_2016",
+          "AS9100_D"
+        ],
+        "pass": true
+      },
+      {
+        "label": "v1-filters-explicit",
+        "status": 200,
+        "etag": null,
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "cache": "public, max-age=0, must-revalidate",
+        "requestId": "arn1::iad1::628lp-1796817967839-40037bb15849",
+        "version": "1.0",
+        "pass": true
+      },
+      {
+        "label": "restricted-v2-filters",
+        "status": 200,
+        "etag": null,
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "cache": "public, max-age=0, must-revalidate",
+        "requestId": "arn1::iad1::zsq85-1796817967980-de1ac8f53bfc",
+        "version": "2.0",
+        "registryVersion": "2.0-gear-quality-restricted",
+        "qualityStandards": [],
+        "pass": true
+      },
+      {
+        "label": "v1-strict-module4",
+        "status": 200,
+        "etag": null,
+        "vary": "Accept, Cookie, origin",
+        "cache": "public, max-age=0, must-revalidate",
+        "requestId": "arn1::iad1::fhgqw-1796817968148-9372b69f8b98",
+        "version": "1.0",
+        "ids": [
+          "demo_provider_gears",
+          "precision_works_gears",
+          "tasowheel_precision_gears"
+        ],
+        "pass": true
+      },
+      {
+        "label": "v2-strict-module4-header",
+        "status": 200,
+        "etag": null,
+        "vary": "Accept, Cookie, origin",
+        "cache": "no-store",
+        "requestId": "arn1::iad1::slmsk-1796817970134-d259d069383f",
+        "version": "2.0",
+        "ids": [
+          "demo_provider_gears",
+          "tasowheel_precision_gears"
+        ],
+        "pass": true
+      },
+      {
+        "label": "v2-strict-module4-body",
+        "status": 200,
+        "etag": null,
+        "vary": "Accept, Cookie, origin",
+        "cache": "no-store",
+        "requestId": "arn1::iad1::slmsk-1796817971749-f853ae8f5c52",
+        "version": "2.0",
+        "ids": [
+          "demo_provider_gears",
+          "tasowheel_precision_gears"
+        ],
+        "pass": true
+      },
+      {
+        "label": "v2-strict-zero",
+        "status": 200,
+        "etag": null,
+        "vary": "Accept, Cookie, origin",
+        "cache": "no-store",
+        "requestId": "arn1::iad1::slmsk-1796817973052-aee29907dc42",
+        "version": "2.0",
+        "ids": [],
+        "pass": true
+      },
+      {
+        "label": "v2-version-conflict",
+        "status": 400,
+        "etag": null,
+        "vary": "Accept, Cookie, origin",
+        "cache": "public, max-age=0, must-revalidate",
+        "error": "unsupported_contract_version",
+        "requestId": "arn1::iad1::slmsk-1796817974152-26ad6d2ebb88",
+        "pass": true
+      },
+      {
+        "label": "v2-quality-search-header",
+        "status": 400,
+        "etag": null,
+        "vary": "Accept, Cookie, origin",
+        "cache": "no-store",
+        "error": "invalid_service_discovery_request",
+        "issue": "requirements.part_family_specifications.gear_quality",
+        "requestId": "arn1::iad1::dlx7p-1796817974299-1de419da1777",
+        "version": "2.0",
+        "pass": true
+      },
+      {
+        "label": "v2-quality-validation-header",
+        "status": 400,
+        "etag": null,
+        "vary": "Accept, Cookie, origin",
+        "cache": "no-store",
+        "issue": "offerings[0].family_capabilities.gear_quality",
+        "requestId": "arn1::iad1::dlx7p-1796817974445-27b6fe2f9683",
+        "version": "2.0",
+        "pass": true
+      },
+      {
+        "label": "v2-quality-search-body",
+        "status": 400,
+        "etag": null,
+        "vary": "Accept, Cookie, origin",
+        "cache": "no-store",
+        "error": "invalid_service_discovery_request",
+        "issue": "requirements.part_family_specifications.gear_quality",
+        "requestId": "arn1::iad1::zsq85-1796817974589-c70670794dd5",
+        "version": "2.0",
+        "pass": true
+      },
+      {
+        "label": "v2-quality-validation-body",
+        "status": 400,
+        "etag": null,
+        "vary": "Accept, Cookie, origin",
+        "cache": "no-store",
+        "issue": "offerings[0].family_capabilities.gear_quality",
+        "requestId": "arn1::iad1::6rtln-1796817974752-c01bf2fd8b90",
+        "version": "2.0",
+        "pass": true
+      },
+      {
+        "label": "v2-valid-read-only-validation",
+        "status": 200,
+        "etag": null,
+        "vary": "Accept, Cookie, origin",
+        "cache": "no-store",
+        "requestId": "arn1::iad1::zsq85-1796817975026-c472f9734ed5",
+        "version": "2.0",
+        "pass": true
+      },
+      {
+        "label": "v2-validation-without-service-auth",
+        "status": 401,
+        "etag": null,
+        "vary": "Accept, Cookie, origin",
+        "cache": "public, max-age=0, must-revalidate",
+        "error": "trusted_lifecycle_auth_required",
+        "requestId": "arn1::iad1::zsq85-1796817975179-1527f83e60de",
+        "version": "1.0",
+        "pass": true
+      },
+      {
+        "label": "trusted-v2-offering-detail",
+        "status": 200,
+        "etag": "\"8c1948288c81995cd79dc2058eb0808f18df1509c8d6cdc7193e80eeb55444cf\"",
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "cache": "private, no-store",
+        "requestId": "arn1::iad1::q6522-1796817975487-5f724ebef312",
+        "version": "2.0",
+        "pass": true
+      },
+      {
+        "label": "trusted-v1-offering-detail",
+        "status": 200,
+        "etag": "\"c5cd80f2015938c4ed0b4088a718a51d393d9c41b2174bd1f7292e508014602f\"",
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "cache": "public, max-age=0, must-revalidate",
+        "requestId": "arn1::iad1::l4l9k-1796817975788-5432e67a864c",
+        "version": "1.0",
+        "pass": true
+      },
+      {
+        "label": "trusted-v2-provider-detail",
+        "status": 200,
+        "etag": "\"5617e689ac503139136b5d3dd0c30e55c002d16fb97ea375503137515890855b\"",
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "cache": "private, no-store",
+        "requestId": "arn1::iad1::6rtln-1796817976071-2eab6c442a61",
+        "version": "2.0",
+        "pass": true
+      },
+      {
+        "label": "trusted-v2-offering-list",
+        "status": 200,
+        "etag": null,
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "cache": "private, no-store",
+        "requestId": "arn1::iad1::xzwnq-1796817976381-f75d83b44357",
+        "version": "2.0",
+        "pass": true
+      },
+      {
+        "label": "trusted-v2-offering-repeat",
+        "status": 200,
+        "etag": "\"8c1948288c81995cd79dc2058eb0808f18df1509c8d6cdc7193e80eeb55444cf\"",
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "cache": "private, no-store",
+        "requestId": "arn1::iad1::xzwnq-1796817976643-2c01093117ec",
+        "version": "2.0",
+        "pass": true
+      },
+      {
+        "label": "v2-detail-without-service-auth",
+        "status": 401,
+        "etag": null,
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "cache": "no-store",
+        "error": "trusted_lifecycle_auth_required",
+        "requestId": "arn1::iad1::xzwnq-1796817976920-63c71da02f94",
+        "version": "2.0",
+        "pass": true
+      },
+      {
+        "label": "denied-register-1.0",
+        "status": 403,
+        "etag": null,
+        "vary": "Accept, Cookie, origin",
+        "cache": "public, max-age=0, must-revalidate",
+        "error": "provider_publication_disabled",
+        "requestId": "arn1::iad1::slmsk-1796817977066-e490b64fe639",
+        "version": "1.0",
+        "pass": true
+      },
+      {
+        "label": "denied-provider-patch-1.0",
+        "status": 403,
+        "etag": null,
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "cache": "public, max-age=0, must-revalidate",
+        "error": "provider_publication_disabled",
+        "requestId": "arn1::iad1::l4l9k-1796817977211-ba9ff3b4c4c6",
+        "version": "1.0",
+        "pass": true
+      },
+      {
+        "label": "denied-provider-delete-1.0",
+        "status": 403,
+        "etag": null,
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "cache": "public, max-age=0, must-revalidate",
+        "error": "provider_publication_disabled",
+        "requestId": "arn1::iad1::zxpkj-1796817977355-376cf49964e9",
+        "version": "1.0",
+        "pass": true
+      },
+      {
+        "label": "denied-offering-add-1.0",
+        "status": 403,
+        "etag": null,
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "cache": "public, max-age=0, must-revalidate",
+        "error": "provider_publication_disabled",
+        "requestId": "arn1::iad1::zxpkj-1796817977513-e05d6a9baa28",
+        "version": "1.0",
+        "pass": true
+      },
+      {
+        "label": "denied-offering-patch-1.0",
+        "status": 403,
+        "etag": null,
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "cache": "public, max-age=0, must-revalidate",
+        "error": "provider_publication_disabled",
+        "requestId": "arn1::iad1::zxpkj-1796817977667-0ef7103b05cf",
+        "version": "1.0",
+        "pass": true
+      },
+      {
+        "label": "denied-offering-delete-1.0",
+        "status": 403,
+        "etag": null,
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "cache": "public, max-age=0, must-revalidate",
+        "error": "provider_publication_disabled",
+        "requestId": "arn1::iad1::slmsk-1796817977810-c9f08edccbd8",
+        "version": "1.0",
+        "pass": true
+      },
+      {
+        "label": "denied-register-2.0",
+        "status": 403,
+        "etag": null,
+        "vary": "Accept, Cookie, origin",
+        "cache": "no-store",
+        "error": "provider_publication_disabled",
+        "requestId": "arn1::iad1::slmsk-1796817977956-7d746bcbe5b8",
+        "version": "2.0",
+        "pass": true
+      },
+      {
+        "label": "denied-provider-patch-2.0",
+        "status": 403,
+        "etag": null,
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "cache": "no-store",
+        "error": "provider_publication_disabled",
+        "requestId": "arn1::iad1::h8btf-1796817978104-60b9dffcd5a6",
+        "version": "2.0",
+        "pass": true
+      },
+      {
+        "label": "denied-provider-delete-2.0",
+        "status": 403,
+        "etag": null,
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "cache": "no-store",
+        "error": "provider_publication_disabled",
+        "requestId": "arn1::iad1::h8btf-1796817978251-ccba2698cdac",
+        "version": "2.0",
+        "pass": true
+      },
+      {
+        "label": "denied-offering-add-2.0",
+        "status": 403,
+        "etag": null,
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "cache": "no-store",
+        "error": "provider_publication_disabled",
+        "requestId": "arn1::iad1::zsq85-1796817978396-8526b91ce945",
+        "version": "2.0",
+        "pass": true
+      },
+      {
+        "label": "denied-offering-patch-2.0",
+        "status": 403,
+        "etag": null,
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "cache": "no-store",
+        "error": "provider_publication_disabled",
+        "requestId": "arn1::iad1::zwmdg-1796817978543-3ac473306fd1",
+        "version": "2.0",
+        "pass": true
+      },
+      {
+        "label": "denied-offering-delete-2.0",
+        "status": 403,
+        "etag": null,
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "cache": "no-store",
+        "error": "provider_publication_disabled",
+        "requestId": "arn1::iad1::zsq85-1796817978709-c9164938d3c0",
+        "version": "2.0",
+        "pass": true
+      }
+    ],
+    "wireCors": {
+      "status": 200,
+      "origin": null,
+      "credentials": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+      "intercepted": true,
+      "pass": true
+    },
+    "v1TrustedValidation": {
+      "status": 200,
+      "valid": true,
+      "version": "1.0",
+      "requestId": "arn1::iad1::h7nlj-1796818051164-c9b3b08d4190",
+      "pass": true
+    },
+    "passed": 35
+  },
+  "data": {
+    "before": {
+      "database": {
+        "database": "mdc_validation",
+        "tables": {
+          "providers_provider": {
+            "count": 5,
+            "sha256": "69cb9bbf3a242f9c23e6d4dc4702c3820083d1b39c5ed6390d43900a935238ce"
+          },
+          "providers_offering": {
+            "count": 8,
+            "sha256": "38b2a1ff2b965f739cdaaa1d3e995e6304ae1ea6da741285c7cbe06adb3da41f"
+          },
+          "providers_providercertification": {
+            "count": 9,
+            "sha256": "2ecd1e4892c062c611d58d18ab957a7fae5f5eddc120a5ac354599df8ffdc624"
+          },
+          "providers_providerpublication": {
+            "count": 70,
+            "sha256": "dd6536ccae7c6bf29c29f130e2b12efcfda6e77c29f44987133f884ba394fb90"
+          },
+          "providers_cataloguesyncevent": {
+            "count": 99,
+            "sha256": "02546ae09aa8bd563492c65418fbb48bf0553dbe65c7b564f60f268100366057"
+          }
+        },
+        "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+        "leaseActive": 0,
+        "unsettled": 0
+      },
+      "graphTriples": 1216,
+      "graphDigest": "272297b1d7b3053cfbb2b2cc3bfae042a8df9f8ff349b517f01f1f9577be7709948",
+      "marker": [
+        "2.0"
+      ],
+      "graphRevision": [
+        "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1"
+      ],
+      "publicLoopbackParity": true
+    },
+    "after": {
+      "database": {
+        "database": "mdc_validation",
+        "tables": {
+          "providers_provider": {
+            "count": 5,
+            "sha256": "69cb9bbf3a242f9c23e6d4dc4702c3820083d1b39c5ed6390d43900a935238ce"
+          },
+          "providers_offering": {
+            "count": 8,
+            "sha256": "38b2a1ff2b965f739cdaaa1d3e995e6304ae1ea6da741285c7cbe06adb3da41f"
+          },
+          "providers_providercertification": {
+            "count": 9,
+            "sha256": "2ecd1e4892c062c611d58d18ab957a7fae5f5eddc120a5ac354599df8ffdc624"
+          },
+          "providers_providerpublication": {
+            "count": 70,
+            "sha256": "dd6536ccae7c6bf29c29f130e2b12efcfda6e77c29f44987133f884ba394fb90"
+          },
+          "providers_cataloguesyncevent": {
+            "count": 99,
+            "sha256": "02546ae09aa8bd563492c65418fbb48bf0553dbe65c7b564f60f268100366057"
+          }
+        },
+        "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+        "leaseActive": 0,
+        "unsettled": 0
+      },
+      "graphTriples": 1216,
+      "graphDigest": "272297b1d7b3053cfbb2b2cc3bfae042a8df9f8ff349b517f01f1f9577be7709948",
+      "marker": [
+        "2.0"
+      ],
+      "graphRevision": [
+        "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1"
+      ],
+      "publicLoopbackParity": true
+    },
+    "unchanged": true,
+    "readOnlyRuntime": {
+      "role": "mdc_g3_runtime",
+      "database": "mdc_validation",
+      "defaultReadOnly": "on",
+      "tls": true,
+      "databaseCreate": false,
+      "schemaCreate": false,
+      "tableCount": 6,
+      "selectAllowed": [
+        "providers_cataloguesyncevent",
+        "providers_offering",
+        "providers_provider",
+        "providers_providercertification"
+      ],
+      "tableAndColumnWriteGrants": 0
+    },
+    "freshCanonicalV2Module4": {
+      "python": "3.12.14",
+      "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+      "expectedTriples": 1216,
+      "expectedGraphDigest": "272297b1d7b3053cfbb2b2cc3bfae042a8df9f8ff349b517f01f1f9577be7709948",
+      "offlineModule4Ids": [
+        "demo_provider_gears",
+        "tasowheel_precision_gears"
+      ],
+      "authoritativeMarkerVerified": true,
+      "defaultGraphIsomorphic": true,
+      "offlineOptionBParity": true
+    },
+    "anonymousPermanentGraphStore": 401
+  },
+  "uploadCount": 1,
+  "additionalExpenditureUsd": 0
+}

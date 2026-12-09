@@ -1,0 +1,12 @@
+# G4.1-R2 — Consolidated production promotion approval packet
+
+**Decision pending.** The exact staged artifact is `dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn`, build `bld_hkd220dyx`, source `b5bf42a1588bd307ca3378a5d2e4f0f78899a68f`. It passed 35 hosted acceptance checks with unchanged catalogue and graph evidence. It remains protected and unaliased. [Staging report](G4_1_R2_Protected_Staging_Report.md)
+
+| Decision | Required owner action |
+| --- | --- |
+| Artifact-specific security | Obtain supported Vercel attestation for the exact deployment/build, or explicitly accept the remaining risk of usable OIDC issuance, managed builder/Docker build access, runtime header injection, external trust and the scope or readability of platform encrypted-environment metadata. Retain the disabled project OIDC/system exposure settings, zero bypass grants and the independent DB/Graph Store barriers. The G3 exception does not transfer. |
+| Promotion scope | Separately approve one promotion of this existing READY ID without rebuilding, to `maasai-mdc-v1.vercel.app` and `maasai-mdc-v1-mdc19.vercel.app`. Preserve existing alias protection, public filters/discovery, trusted validation/detail reads and existing legacy frontend restrictions. Keep `MDC_API_V2_RESTRICT_GEAR_QUALITY=True` and publication, demo and offline bootstrap disabled. |
+| Freeze, data and recovery | Confirm Afolaranmi Samuel Olaiya as incident lead and credential custodian, name the live reopening signer and backup delegate, and approve a maximum 60-minute window with the final 15 minutes reserved. Renew the approved writer controls, reverify PostgreSQL/Fuseki watermark and marker, prior compatible G3 eligibility, zero unsettled outbox events, zero active competing leases and unchanged fingerprints. Approve conditional rollback only to `dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw` if fresh eligibility and compatibility pass. |
+| Go/no-go and reopening | Verify before and after both alias mappings, public/protected access, supported registry and v2 Option B, v1 continuity with three Module 4 matches, restricted v2 Module 4 with the freshly attested two offerings, validation, all mutation denials and integrity. Require a live explicit reopening decision. Apply the G3.3 deadline lesson by recording actual guard state and reconciling read-only if the window expires. Keep workload spend at $0. |
+
+G4.2 and Task 20F remain outside this approval request. Approval of the security exception alone does not move either alias.
