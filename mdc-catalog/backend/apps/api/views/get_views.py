@@ -4,6 +4,12 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from apps.api.contract_negotiation import CONTRACT_HEADER, V2, negotiate_contract
+from apps.api.gear_quality_scope_v2 import (
+    gear_quality_restricted,
+    restrict_filters,
+    restrict_offering,
+    restricted_etag,
+)
 from apps.api.lifecycle_security import (
     attach_etag,
     authenticate_lifecycle_request,
@@ -36,7 +42,10 @@ def catalog_filters(request):
     if error is not None:
         return error
     builder = build_catalog_filters_v2 if version == V2 else build_public_catalog_filters
-    return Response(builder())
+    data = builder()
+    if version == V2 and gear_quality_restricted():
+        restrict_filters(data)
+    return Response(data)
 
 
 def _not_found(entity, version):
@@ -103,7 +112,11 @@ def provider_offerings(request, provider_id):
     if offerings is None:
         return _not_found("provider", version)
     if version == V2:
-        return _v2_read({"provider_id": provider_id, "offerings": [offering_read(item) for item in offerings]})
+        items = [offering_read(item) for item in offerings]
+        if gear_quality_restricted():
+            for item in items:
+                restrict_offering(item)
+        return _v2_read({"provider_id": provider_id, "offerings": items})
     return Response(
         {
             "contract_version": PUBLIC_CONTRACT_VERSION,
@@ -135,7 +148,10 @@ def offering_detail(request, offering_id):
         return _not_found("offering", version)
     etag = offering.pop("_etag", None)
     if version == V2:
-        return _v2_read({"provider_id": offering["provider_id"], **offering_read(offering)}, etag=etag)
+        data = {"provider_id": offering["provider_id"], **offering_read(offering)}
+        if gear_quality_restricted():
+            restrict_offering(data)
+        return _v2_read(data, etag=etag)
     return attach_etag(
         Response({"contract_version": PUBLIC_CONTRACT_VERSION, **offering}),
         etag,
@@ -143,6 +159,8 @@ def offering_detail(request, offering_id):
 
 
 def _v2_read(data, *, etag=None):
+    if gear_quality_restricted():
+        etag = restricted_etag(etag)
     return attach_etag(
         Response({"contract_version": V2, **data}, headers={"Cache-Control": "private, no-store"}),
         etag,

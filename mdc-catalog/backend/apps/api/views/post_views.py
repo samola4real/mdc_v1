@@ -8,6 +8,12 @@ from rest_framework.exceptions import ParseError, ValidationError
 from rest_framework.response import Response
 
 from apps.api.contract_negotiation import V2, negotiate_contract
+from apps.api.gear_quality_scope_v2 import (
+    gear_quality_restricted,
+    publication_quality_error,
+    restrict_offering,
+    search_quality_error,
+)
 from apps.api.lifecycle_v2_response import guarded_error, public_failure, sync_configuration_error, write_receipt
 from apps.api.publication_lifecycle_v2 import offering_create_data, registration_data
 from apps.api.lifecycle_security import (
@@ -231,6 +237,11 @@ def _v2_lifecycle_write(request, operation, handler, *args, status_code, **kwarg
     return write_receipt(result, operation, status_code)
 
 
+def _publication_enabled():
+    # The temporary v2 scope is only supported on a read-only deployment.
+    return settings.MDC_PROVIDER_PUBLICATION_ENABLED and not gear_quality_restricted()
+
+
 def _v2_lifecycle_invalid(exc):
     return public_failure(
         400, "invalid_provider_publication", "The provider lifecycle payload is invalid.",
@@ -243,7 +254,7 @@ def provider_publication(request):
     security, security_error = _trusted_context_or_response(request, write=True)
     if security_error is not None:
         return guarded_error(request, security_error)
-    if not getattr(settings, "MDC_PROVIDER_PUBLICATION_ENABLED", False):
+    if not _publication_enabled():
         return guarded_error(request, _write_disabled())
     payload, version, error_response = _select_payload(request)
     if error_response is not None:
@@ -285,7 +296,7 @@ def provider_update(request, provider_id):
     security, security_error = _trusted_context_or_response(request, write=True)
     if security_error is not None:
         return guarded_error(request, security_error)
-    if not getattr(settings, "MDC_PROVIDER_PUBLICATION_ENABLED", False):
+    if not _publication_enabled():
         return guarded_error(request, _write_disabled())
     payload, version, error_response = _select_payload(request)
     if error_response is not None:
@@ -325,7 +336,7 @@ def provider_delete(request, provider_id):
     security, security_error = _trusted_context_or_response(request, write=True)
     if security_error is not None:
         return guarded_error(request, security_error)
-    if not getattr(settings, "MDC_PROVIDER_PUBLICATION_ENABLED", False):
+    if not _publication_enabled():
         return guarded_error(request, _write_disabled())
     version, error_response = negotiate_contract(request)
     if error_response is not None:
@@ -361,7 +372,7 @@ def provider_offering_create(request, provider_id):
     security, security_error = _trusted_context_or_response(request, write=True)
     if security_error is not None:
         return guarded_error(request, security_error)
-    if not getattr(settings, "MDC_PROVIDER_PUBLICATION_ENABLED", False):
+    if not _publication_enabled():
         return guarded_error(request, _write_disabled())
     payload, version, error_response = _select_payload(request)
     if error_response is not None:
@@ -400,7 +411,7 @@ def offering_update(request, offering_id):
     security, security_error = _trusted_context_or_response(request, write=True)
     if security_error is not None:
         return guarded_error(request, security_error)
-    if not getattr(settings, "MDC_PROVIDER_PUBLICATION_ENABLED", False):
+    if not _publication_enabled():
         return guarded_error(request, _write_disabled())
     payload, version, error_response = _select_payload(request)
     if error_response is not None:
@@ -434,7 +445,7 @@ def offering_delete(request, offering_id):
     security, security_error = _trusted_context_or_response(request, write=True)
     if security_error is not None:
         return guarded_error(request, security_error)
-    if not getattr(settings, "MDC_PROVIDER_PUBLICATION_ENABLED", False):
+    if not _publication_enabled():
         return guarded_error(request, _write_disabled())
     version, error_response = negotiate_contract(request)
     if error_response is not None:
@@ -545,6 +556,10 @@ def _invalid_publication_v2(error):
 
 
 def _publication_validation_v2(payload):
+    if gear_quality_restricted():
+        error = publication_quality_error(payload)
+        if error is not None:
+            return _invalid_publication_v2(error)
     try:
         normalize_publication_v2(payload)
     except PublicationValidationError as exc:
@@ -630,6 +645,11 @@ def _invalid_search_v2(request_id, error):
 
 def _search_v2(payload):
     request_id = valid_request_id(payload)
+    restricted = gear_quality_restricted()
+    if restricted:
+        error = search_quality_error(payload)
+        if error is not None:
+            return _invalid_search_v2(request_id, error)
     try:
         data = validate_search_v2(payload)
     except PublicationValidationError as exc:
@@ -646,4 +666,7 @@ def _search_v2(payload):
             status=503,
             headers={"Cache-Control": "no-store"},
         )
+    if restricted:
+        for offering in result["results"]:
+            restrict_offering(offering)
     return Response(result, headers={"Cache-Control": "no-store"})

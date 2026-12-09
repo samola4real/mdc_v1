@@ -1,0 +1,16 @@
+{
+  "contract_version": "2.0",
+  "registry_version": "2.0-gear-quality-restricted",
+  "gear_quality_standards": [],
+  "family_profiles": {
+    "gear": {
+      "fields": [
+        "module",
+        "diametral_pitch",
+        "number_of_teeth",
+        "outside_diameter_mm",
+        "tolerance_mm"
+      ]
+    }
+  }
+}
