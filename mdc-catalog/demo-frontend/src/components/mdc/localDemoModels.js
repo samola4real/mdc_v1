@@ -155,3 +155,39 @@ export function receiptFeedback(error) {
     const details = Array.isArray(error.details) ? error.details.map(({field, message}) => field + ': ' + message).join(' ') : '';
     return { locked: false, severity: 'error', message: details || error.message || 'The catalogue rejected this operation.' };
 }
+
+const readableLabels = {
+    surface_finish_ra_um: 'Surface finish Ra',
+    weight_kg: 'Weight',
+    lead_time_weeks: 'Lead time'
+};
+
+export const fieldLabel = (registry, key) => readableLabels[key] ?? registry.field_definitions[key]?.label
+    ?? key.replaceAll('_', ' ');
+
+export function fieldTitle(registry, key) {
+    const unit = registry.field_definitions[key]?.unit;
+    return fieldLabel(registry, key) + (unit ? ' (' + unit + ')' : '');
+}
+
+export function requirementErrors(registry, fields) {
+    return Object.entries(fields ?? {}).flatMap(([key, value]) => {
+        const definition = registry.field_definitions[key];
+        if (!definition || !hasValue(value)) return [];
+        const label = fieldLabel(registry, key);
+        if (definition.consumer?.input_shape === 'composite_dimensions') {
+            return requirementErrors(registry, value).map((message) => label + ' ' + message);
+        }
+        if (hasValue(value.exact) && (hasValue(value.min) || hasValue(value.max))) {
+            return [label + ': enter either an exact value or a range.'];
+        }
+        if (hasValue(value.min) && hasValue(value.max) && value.min > value.max) {
+            return [label + ': minimum must be less than or equal to maximum.'];
+        }
+        if (definition.minimum_value_exclusive != null && [value, value.exact, value.min, value.max, value.max_weeks]
+            .some((number) => typeof number === 'number' && number <= definition.minimum_value_exclusive)) {
+            return [label + ': enter a value greater than ' + definition.minimum_value_exclusive + '.'];
+        }
+        return [];
+    });
+}

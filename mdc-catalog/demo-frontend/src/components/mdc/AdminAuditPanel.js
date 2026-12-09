@@ -7,6 +7,7 @@ import { getBackendHealth } from '@/services/mdc/health.service';
 import { localDemoUi } from '@/services/mdc/localDemoMode';
 import { checkRegistry } from './localDemoModels';
 import LocalDemoProvider from './LocalDemoProvider';
+import { DemoNotice } from './LocalDemoConsumer';
 import AdminProviderDeletion from './AdminProviderDeletion';
 import { readAdminAvailability } from './adminDashboardFlow';
 import StatusTag from './StatusTag';
@@ -70,9 +71,9 @@ const AdminAuditPanel = () => {
         <>
             <div className="mdc-admin-availability" role="group" aria-label="System availability" aria-live="polite">
                 <AvailabilityCard title="Backend API" icon="pi-server" status={checks?.apiStatus ?? 'checking'} descriptions={backendDescriptions} />
-                <AvailabilityCard title="Catalogue" icon="pi-database" status={checks?.catalogueStatus ?? 'checking'} descriptions={catalogueDescriptions} />
+                <AvailabilityCard title={localDemoUi ? 'Catalogue filters' : 'Catalogue'} icon="pi-database" status={checks?.catalogueStatus ?? 'checking'} descriptions={catalogueDescriptions} />
             </div>
-            {localDemoUi ? <LocalDemoProvider admin /> : <AdminProviderDeletion filters={checks?.filters} />}
+            {!localDemoUi && <AdminProviderDeletion filters={checks?.filters} />}
             <Panel className="mdc-admin-section" header={<><i className="pi pi-chart-bar" aria-hidden="true" />Catalogue overview</>}
                 pt={{ title: { role: 'heading', 'aria-level': 2 } }}>
                 {checks?.counts ? (
@@ -85,6 +86,7 @@ const AdminAuditPanel = () => {
                         ))}
                     </dl>
                 ) : <p className="mdc-admin-catalogue-message">{loading ? 'Checking catalogue…' : 'Catalogue counts are unavailable.'}</p>}
+                {localDemoUi && <p className="mdc-admin-catalogue-message">These totals describe catalogue filter options. The availability checks do not verify semantic synchronization.</p>}
                 <div className="mdc-admin-refresh">
                     <Button type="button" label="Refresh checks" icon="pi pi-refresh" outlined
                         className="mdc-admin-action" loading={loading} disabled={loading} onClick={refresh} />

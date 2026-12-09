@@ -4,9 +4,10 @@ import { Dropdown } from 'primereact/dropdown';
 import { Message } from 'primereact/message';
 import { Toast } from 'primereact/toast';
 import Button from './MaaSAIButton';
-import { FieldGroup } from './LocalDemoFields';
-import { checkDiscovery, checkRegistry, restrictedNotice, searchBody } from './localDemoModels';
-import { formatCapabilityRange } from './searchResultFormatters';
+import StatusTag from './StatusTag';
+import { CapabilitySection, FieldGroup } from './LocalDemoFields';
+import { checkDiscovery, checkRegistry, hasValue, requirementErrors, restrictedNotice, searchBody } from './localDemoModels';
+import { capabilitySections, comparisonRows, registryLabel } from './localDemoPresentation';
 import { createOfferingPdf, offeringPdfFilename } from './offeringPdf';
 import { getCatalogFilters, getOffering, getProvider, searchServiceDiscovery } from '@/services/mdc';
 import { useAuth } from '@/layout/context/AuthContext';
@@ -28,27 +29,14 @@ export function DemoRegistryStatus({ error, retry }) {
     return error
         ? <div className="flex flex-column align-items-start gap-2"><Message severity="error" text={error} />
             <Button label="Retry catalogue filters" onClick={retry} /></div>
-        : <p role="status">Loading catalogue options?</p>;
+        : <p role="status">Loading catalogue options…</p>;
 }
 
-const labelFor = (registry, key) => registry.field_definitions[key]?.label
-    || key.replace(/_/g, ' ');
-
-function valueText(value) {
-    if (Array.isArray(value)) return value.map(valueText).join(', ');
-    if (value && typeof value === 'object') {
-        if (value.material) return value.material + (value.available_grades?.length ? ' (' + value.available_grades.join(', ') + ')' : '');
-        if (value.process) return value.process + (value.delivery_mode ? ' (' + value.delivery_mode.replace(/_/g, ' ') + ')' : '');
-        if (value.code) return value.code;
-        if (value.max_weeks != null) return value.max_weeks + ' weeks maximum';
-        return formatCapabilityRange(value);
-    }
-    return String(value);
-}
-
-function rows(registry, values) {
-    return Object.entries(values ?? {}).filter(([key]) => key !== 'gear_quality' && key !== 'quality')
-        .map(([key, value]) => ({ label: labelFor(registry, key), value: valueText(value) }));
+export function DemoNotice() {
+    return <aside className="mdc-local-notice">
+        <StatusTag value="Isolated local demonstration" status="info" />
+        <p>{restrictedNotice}</p>
+    </aside>;
 }
 
 function Result({ result, request, registry }) {
@@ -56,23 +44,9 @@ function Result({ result, request, registry }) {
     const [error, setError] = useState('');
     const [busy, setBusy] = useState(false);
     const toast = useRef(null);
-    const compare = Object.entries(request.requirements ?? {}).flatMap(([group, fields]) => rows(registry, fields).map(({ label, value }) => ({
-        label, requested: value, provided: valueText(({
-            part_family_specifications: result.family_capabilities,
-            part_type_specifications: result.part_type_capabilities?.[request.part_type],
-            generic_requirements: {
-                ...result.generic_capabilities, certifications: [...(result.certifications ?? []), ...(result.generic_capabilities?.certifications ?? [])]
-            }
-        })[group]?.[Object.keys(fields).find((key) => labelFor(registry, key) === label)] ?? 'See published capabilities'),
-        status: 'Eligible'
-    })));
-    const partTypeLabel = registry.part_types.find((option) => option.value === request.part_type)?.label ?? request.part_type;
-    const sections = [
-        { title: 'Family specifications', rows: rows(registry, result.family_capabilities) },
-        { title: partTypeLabel + ' specifications', rows: rows(registry, result.part_type_capabilities?.[request.part_type]) },
-        { title: 'General capabilities', rows: rows(registry, result.generic_capabilities) },
-        { title: 'Provider certifications', rows: rows(registry, { certifications: result.certifications ?? [] }).filter(({ value }) => value) }
-    ].filter(({ rows: groupRows }) => groupRows.length);
+    const compare = comparisonRows(registry, request, result);
+    const partTypeLabel = registryLabel(registry, 'part_types', request.part_type);
+    const familyLabel = registryLabel(registry, 'part_families', result.part_family);
     const load = async () => {
         if (details || busy) return;
         setBusy(true);
@@ -84,56 +58,83 @@ function Result({ result, request, registry }) {
             if (p?.contract_version !== '2.0' || o?.contract_version !== '2.0' || p.provider_id !== result.provider_id
                 || o.provider_id !== result.provider_id || o.offering_id !== result.offering_id || p.status !== 'active'
                 || o.is_active !== true || o.family_capabilities?.gear_quality) throw new Error('The offering changed. Search again to check availability.');
+            const profile = [
+                { label: 'Country', value: p.country },
+                { label: 'Provider description', value: p.custom_provider_fields?.description },
+                { label: 'Production mode', value: o.custom_offering_fields?.production_mode }
+            ].filter(({ value }) => value);
             setDetails({ providerName: p.provider_name, offeringName: o.offering_name, offeringId: o.offering_id,
                 partTypeLabel, sections: [
-                    { title: 'Provider and service', rows: [
-                        { label: 'Country', value: p.country },
-                        { label: 'Provider description', value: p.custom_provider_fields?.description },
-                        { label: 'Production mode', value: o.custom_offering_fields?.production_mode }
-                    ].filter(({ value }) => value) },
-                    ...sections
-                ].filter(({ rows: groupRows }) => groupRows.length) });
+                    ...(profile.length ? [{ title: 'Provider and service', rows: profile }] : []),
+                    ...capabilitySections(registry, result, [request.part_type])
+                ] });
         } catch (failure) {
             setError(failure.message || 'Published offering details could not be loaded.');
         } finally { setBusy(false); }
     };
     const download = async () => {
         try {
-            const pdf = await createOfferingPdf(details, compare);
+            const rows = compare.map(({ label, requested, provided, unit, status }) => ({
+                label: unit ? label + ' (' + unit + ')' : label, requested, provided, status
+            }));
+            const pdf = await createOfferingPdf(details, rows);
             pdf.save(offeringPdfFilename(result.offering_id));
         } catch {
             toast.current?.show({ severity: 'error', summary: 'The offering PDF could not be created.' });
         }
     };
-    return <Card className="mdc-search-result">
+    return <Card className="mdc-local-card mdc-search-result">
         <Toast ref={toast} position="top-right" />
-        <h3 className="mt-0">{result.offering_name}</h3>
-        <p>{result.provider_name} ? {partTypeLabel}</p>
-        <span className="font-semibold">Eligible</span>
-        <details className="mt-3" onToggle={(event) => { if (event.currentTarget.open) load(); }}>
+        <div className="mdc-local-header">
+            <div>
+                <h3>{result.offering_name}</h3>
+                <p>{[result.provider_name, result.country].filter(Boolean).join(' · ')}</p>
+                <p>{[familyLabel, partTypeLabel].filter(Boolean).join(' / ')}</p>
+            </div>
+            <StatusTag value="Eligible" status="success" />
+        </div>
+        <details className="mdc-local-section" onToggle={(event) => { if (event.currentTarget.open) load(); }}>
             <summary>View offering</summary>
-            {busy && <p role="status">Loading published offering information?</p>}
-            {error && <Message severity="error" text={error} />}
-            {details && <>
-                <h4>Requirement Comparison</h4>
-                {compare.length ? <dl>{compare.map((item, index) => <React.Fragment key={item.label + index}>
-                    <dt className="font-semibold">{item.label}</dt><dd>{item.requested}</dd>
-                </React.Fragment>)}</dl> : <p>No additional requirements were specified.</p>}
-                <h4>Manufacturing Capability Overview</h4>
-                {details.sections.map(({ title, rows: groupRows }) => <section key={title}>
-                    <h5>{title}</h5>
-                    <dl>{groupRows.map(({ label, value }) => <React.Fragment key={label}>
-                        <dt className="font-semibold">{label}</dt><dd>{value}</dd>
-                    </React.Fragment>)}</dl>
-                </section>)}
-                <div className="flex flex-wrap gap-2">
-                    <Button type="button" label="Download Offering" icon="pi pi-download" onClick={download} />
-                    <Button type="button" label="Contact Provider" outlined onClick={() =>
-                        toast.current?.show({ severity: 'info', summary: 'Contacting providers is a future implementation.' })} />
-                </div>
-            </>}
+            <div className="mdc-local-section-content">
+                {busy && <p role="status">Loading published offering information…</p>}
+                {error && <div className="flex flex-column align-items-start gap-2">
+                    <Message severity="error" text={error} />
+                    <Button type="button" label="Retry details" outlined onClick={load} />
+                </div>}
+                {details && <>
+                    <h4>Requirement Comparison</h4>
+                    {compare.length ? <div className="mdc-local-table-wrap" tabIndex={0} role="region" aria-label="Requirement comparison">
+                        <table className="mdc-local-table">
+                            <thead><tr>{['Specification', 'Requested', 'Offered', 'Unit', 'Matching status'].map(
+                                (label) => <th key={label} scope="col">{label}</th>)}</tr></thead>
+                            <tbody>{compare.map((item) => <tr key={item.key}>
+                                <th scope="row">{item.label}</th><td>{item.requested}</td><td>{item.provided}</td>
+                                <td>{item.unit ?? '—'}</td><td>{item.status}</td>
+                            </tr>)}</tbody>
+                        </table>
+                    </div> : <p>No additional requirements were specified.</p>}
+                    <h4>Manufacturing Capability Overview</h4>
+                    <CapabilityOverview sections={details.sections} />
+                    <div className="mdc-local-actions">
+                        <Button type="button" label="Download Offering" icon="pi pi-download" onClick={download} />
+                        <Button type="button" label="Contact Provider" outlined onClick={() =>
+                            toast.current?.show({ severity: 'info', summary: 'Contacting providers is a future implementation.' })} />
+                    </div>
+                </>}
+            </div>
         </details>
     </Card>;
+}
+
+export function CapabilityOverview({ sections }) {
+    return <div className="mdc-local-grid mdc-local-overview">
+        {sections.map(({ title, rows }) => <section key={title}>
+            <h5>{title}</h5>
+            <dl>{rows.map(({ label, value }) => <React.Fragment key={label}>
+                <dt>{label}</dt><dd>{value}</dd>
+            </React.Fragment>)}</dl>
+        </section>)}
+    </div>;
 }
 
 const empty = { family: 'gear', type: 'spur_gear' };
@@ -148,10 +149,16 @@ export default function LocalDemoConsumer() {
     const types = registry.part_types.filter(({ part_family }) => part_family === form.family);
     const search = async (event) => {
         event.preventDefault();
+        if (busy) return;
+        const request = searchBody(registry, form, demoActor, 'req-' + globalThis.crypto.randomUUID());
+        const errors = Object.values(request.requirements ?? {}).flatMap((fields) => requirementErrors(registry, fields));
+        if (errors.length) {
+            setState({ error: errors.join(' ') });
+            return;
+        }
         setBusy(true);
         setState(null);
         try {
-            const request = searchBody(registry, form, demoActor, 'req-' + globalThis.crypto.randomUUID());
             const data = await searchServiceDiscovery(request);
             setState({ request, results: checkDiscovery(data, request) });
         } catch (failure) {
@@ -159,30 +166,44 @@ export default function LocalDemoConsumer() {
                 : failure.message || 'Service discovery is unavailable.' });
         } finally { setBusy(false); }
     };
-    const group = (name, keys) => <FieldGroup {...{ registry, fields: keys, side: 'consumer' }}
-        prefix={'search-' + name} values={form[name]} onChange={(value) => setForm({ ...form, [name]: value })} />;
-    return <div className="flex flex-column gap-4">
-        <Message severity="info" text={restrictedNotice} />
-        <Card title="Manufacturing requirements">
-            <form className="flex flex-column gap-3" onSubmit={search}>
-                <label htmlFor="v2-family">Part family</label>
-                <Dropdown inputId="v2-family" value={form.family} options={registry.part_families} optionLabel="label" optionValue="value"
-                    onChange={(event) => setForm({ family: event.value, type: registry.part_types.find(({ part_family }) => part_family === event.value)?.value })} />
-                <label htmlFor="v2-type">Part type</label>
-                <Dropdown inputId="v2-type" value={form.type} options={types} optionLabel="label" optionValue="value"
-                    onChange={(event) => setForm({ ...form, type: event.value, typeFields: undefined })} />
-                {group('familyFields', registry.family_profiles[form.family]?.fields)}
-                {group('typeFields', registry.part_type_profiles[form.type]?.fields)}
-                {group('genericFields', registry.generic_profiles.consumer)}
-                <div className="flex gap-2">
+    const group = (name, keys, title, initiallyOpen) => keys?.length > 0 && <CapabilitySection
+        title={title + (hasValue(form[name]) ? ' · Requirements set' : '')} initiallyOpen={initiallyOpen}>
+        <FieldGroup {...{ registry, fields: keys, side: 'consumer' }} prefix={'search-' + name} values={form[name]}
+            onChange={(value) => setForm((draft) => ({ ...draft, [name]: value }))} />
+    </CapabilitySection>;
+    return <div className="mdc-local">
+        <DemoNotice />
+        <Card title="Manufacturing requirements" className="mdc-local-card">
+            <form className="mdc-local-stack" onSubmit={search}>
+                <div className="mdc-local-grid">
+                    <div className="mdc-local-field">
+                        <label htmlFor="v2-family">Part family</label>
+                        <Dropdown inputId="v2-family" value={form.family} options={registry.part_families} optionLabel="label" optionValue="value"
+                            onChange={(event) => setForm({ family: event.value, genericFields: form.genericFields,
+                                type: registry.part_types.find(({ part_family }) => part_family === event.value)?.value })} />
+                    </div>
+                    <div className="mdc-local-field">
+                        <label htmlFor="v2-type">Part type</label>
+                        <Dropdown inputId="v2-type" value={form.type} options={types} optionLabel="label" optionValue="value"
+                            onChange={(event) => setForm({ ...form, type: event.value, typeFields: undefined })} />
+                    </div>
+                </div>
+                <p className="mdc-local-note">Technical requirements are optional. Every requirement you enter must be met.</p>
+                {group('familyFields', registry.family_profiles[form.family]?.fields, 'Family specifications', true)}
+                {group('typeFields', registry.part_type_profiles[form.type]?.fields, 'Part specifications')}
+                {group('genericFields', registry.generic_profiles.consumer, 'Materials, processes and other requirements')}
+                <div className="mdc-local-actions">
                     <Button type="submit" label="Search" icon="pi pi-search" loading={busy} />
                     <Button type="button" label="Reset" outlined disabled={busy} onClick={() => { setForm(empty); setState(null); }} />
                 </div>
+                {state?.error && <Message severity="error" text={state.error} />}
             </form>
         </Card>
-        {state?.error && <Message severity="error" text={state.error} />}
-        {state?.results && <section aria-label="Eligible offerings" className="flex flex-column gap-3">
-            <h2>{state.results.length ? 'Eligible manufacturing offerings' : 'No eligible offerings'}</h2>
+        {busy && <p role="status">Searching eligible manufacturing offerings…</p>}
+        {state?.results && <section aria-label="Eligible offerings" className="mdc-local-stack">
+            <h2 role="status">{state.results.length > 0 ? state.results.length + ' eligible manufacturing '
+                + (state.results.length === 1 ? 'offering' : 'offerings') : 'No eligible offerings'}</h2>
+            {!state.results.length && <p className="mdc-local-note">No published offering meets all the submitted requirements. Edit them and search again.</p>}
             {state.results.map((result) => <Result key={state.request.request_id + result.offering_id}
                 {...{ result, request: state.request, registry }} />)}
         </section>}

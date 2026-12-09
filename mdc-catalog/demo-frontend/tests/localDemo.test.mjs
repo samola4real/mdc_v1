@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { canAccessRoute } from '../src/config/routes.js';
 import { demoOperationAllowed, demoRequestAllowed } from '../src/services/mdc/localDemoServer.js';
-import { checkReceipt, checkRegistry, offeringPatch, receiptFeedback, searchBody } from '../src/components/mdc/localDemoModels.js';
+import { checkReceipt, checkRegistry, fieldTitle, offeringPatch, receiptFeedback, requirementErrors, searchBody } from '../src/components/mdc/localDemoModels.js';
+import { capabilitySections, comparisonRows } from '../src/components/mdc/localDemoPresentation.js';
 
 test('demo ingress requires the exact peer, host, non-hosted profile and browser origin', () => {
     const env = {
@@ -88,4 +89,50 @@ test('signed-out local visitors can reach enrollment without opening workflow or
     }
     assert.equal(canAccessRoute('/demo', { ...guest, localDemo: false }), false);
     assert.equal(canAccessRoute('/demo', { authenticated: false }), false);
+});
+
+test('local labels retain the registry unit and dimensional validation rejects conflicting or inverted values', () => {
+    const catalogue = { field_definitions: {
+        surface_finish_ra_um: { label: 'Surface finish ra um', unit: 'µm' },
+        weight_kg: { label: 'Weight kg', unit: 'kg/component' },
+        bounding_box_mm: { label: 'Bounding box', consumer: { input_shape: 'composite_dimensions' } },
+        length_mm: { label: 'Length', unit: 'mm', minimum_value_exclusive: 0 },
+        holes: { label: 'Number of holes', minimum_value: 0 }
+    } };
+    assert.equal(fieldTitle(catalogue, 'surface_finish_ra_um'), 'Surface finish Ra (µm)');
+    assert.equal(fieldTitle(catalogue, 'weight_kg'), 'Weight (kg/component)');
+    assert.match(requirementErrors(catalogue, { bounding_box_mm: { length_mm: { min: 60, max: 40 } } })[0],
+        /Bounding box Length: minimum must be less than or equal to maximum/);
+    assert.match(requirementErrors(catalogue, { length_mm: { exact: 45, max: 50 } })[0], /either an exact value or a range/);
+    assert.match(requirementErrors(catalogue, { length_mm: { exact: 0 } })[0], /greater than 0/);
+    assert.deepEqual(requirementErrors(catalogue, { holes: { exact: 0 }, length_mm: { min: 2 } }), []);
+});
+
+test('Option B comparison keeps provider and offering evidence scoped and shows missing projections plainly', () => {
+    const catalogue = {
+        field_definitions: {
+            module: { label: 'Module', unit: 'mm' },
+            delivery: { label: 'Delivery', unit: 'weeks' },
+            certifications: { label: 'Certifications' },
+            weight_kg: { label: 'Weight kg', unit: 'kg/component' }
+        },
+        certifications: [{ value: 'ISO9001_2015', label: 'ISO 9001:2015' }, { value: 'AS9100_D', label: 'AS9100D' }]
+    };
+    const request = { part_type: 'spur_gear', requirements: {
+        part_family_specifications: { module: { exact: 4 } },
+        generic_requirements: { delivery: { max_weeks: 6 }, certifications: ['AS9100_D', 'ISO9001_2015'], weight_kg: 15 }
+    } };
+    const result = {
+        family_capabilities: { module: { min: 1, max: 8 }, gear_quality: { standard: 'DIN' } },
+        generic_capabilities: { lead_time_weeks: { min: 2, max: 6 }, certifications: [{ code: 'AS9100_D' }] },
+        certifications: [{ code: 'ISO9001_2015' }]
+    };
+    const rows = comparisonRows(catalogue, request, result);
+    assert.deepEqual(rows.map(({ label, requested, provided, unit, status }) => [label, requested, provided, unit, status]), [
+        ['Module', '4', '1–8', 'mm', 'Eligible'],
+        ['Delivery', '≤ 6', '2–6', 'weeks', 'Eligible'],
+        ['Certifications', 'AS9100D, ISO 9001:2015', 'ISO 9001:2015, AS9100D', undefined, 'Eligible'],
+        ['Weight', '15', 'Not shown in the result', 'kg/component', 'Evidence not shown']
+    ]);
+    assert(!JSON.stringify(capabilitySections(catalogue, result, ['spur_gear'])).includes('DIN'));
 });
