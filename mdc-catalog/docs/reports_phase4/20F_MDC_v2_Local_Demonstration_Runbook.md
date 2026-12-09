@@ -2,6 +2,10 @@
 
 ## Open the retained demo
 
+In Brave, open the exact [localhost:3000/demo](http://localhost:3000/demo) address. If an earlier tab returned to the homepage, re-enter the demo address and press Ctrl+Shift+R on that page. Enter an unused code in **Demonstration code** and click **Sign in** within the form. Choose **Consumer**, **Provider** or **Admin** according to the code, then open the corresponding workflow. Use **Sign out** and a fresh code to switch sessions. The frontend restart issued new codes to the private file below.
+
+Task 20F-V corrected the shared route guard so the enrollment page can render before sign-in in local demo mode. A clean Brave profile verified enrollment and the protected workflow for each role, including Consumer Module 4 discovery and direct workflow denial after sign-out. The focused frontend suite passed all 24 tests. The corrected frontend source is `396ff9ffcdfbc10fd984e1d1dcc54ef4075b7cac` and the local build ID is `kBA65YvLM_2M1WX1aXQfk`.
+
 Use the existing Brave browser at [localhost:3000/demo](http://localhost:3000/demo). The owner obtains a one-time Consumer, Provider or Admin code from `%LOCALAPPDATA%\MaaSAI\mdc20f-local\enrollment-codes.json`. Treat that file and the task runtime files as private. Never transfer codes by chat or keep them in screenshots. The signed local session lasts 30 minutes. Use separate codes and sign out between roles. The normal MaaSAI Keycloak flow is outside the local demo profile.
 
 - **Consumer:** open Service Discovery, choose Gear / Spur gear, and search with Module (mm) exact 4. The retained synthetic offering is discoverable. Its restricted projection omits gear quality. Open its details to download the existing offering PDF or display the contact information notice. An exact module of 99 gives an empty result.
