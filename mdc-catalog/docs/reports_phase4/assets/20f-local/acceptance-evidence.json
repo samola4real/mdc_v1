@@ -1,0 +1,286 @@
+{
+  "result": "pass",
+  "checks": [
+    {
+      "check": "Anonymous relay request denied",
+      "http": 401,
+      "code": "demo_session_required"
+    },
+    {
+      "check": "Compiled localhost page demo",
+      "http": 200
+    },
+    {
+      "check": "Compiled localhost page demo/consumer-search",
+      "http": 200
+    },
+    {
+      "check": "Compiled localhost page demo/provider",
+      "http": 200
+    },
+    {
+      "check": "Compiled localhost page demo/admin-audit",
+      "http": 200
+    },
+    {
+      "check": "Signed local session for consumer",
+      "http": 200
+    },
+    {
+      "check": "Signed local session for provider",
+      "http": 200
+    },
+    {
+      "check": "Signed local session for admin",
+      "http": 200
+    },
+    {
+      "check": "Wrong origin denied",
+      "http": 403
+    },
+    {
+      "check": "Explicit v1 local mutation request denied",
+      "http": 400,
+      "code": "invalid_demo_request"
+    },
+    {
+      "check": "Restricted registry",
+      "http": 200
+    },
+    {
+      "check": "Read the exact interrupted synthetic registration",
+      "http": 200
+    },
+    {
+      "check": "Clear only the interrupted synthetic test registration",
+      "http": 200
+    },
+    {
+      "check": "Initial certified bracket result",
+      "http": 200,
+      "offering_ids": []
+    },
+    {
+      "check": "Protected spur Module 4",
+      "http": 200,
+      "offering_ids": [
+        "demo20f_protected_spur_manufacturing"
+      ]
+    },
+    {
+      "check": "Contradictory Module 99",
+      "http": 200,
+      "offering_ids": []
+    },
+    {
+      "check": "Consumer publication denied",
+      "http": 403,
+      "code": "demo_role_forbidden"
+    },
+    {
+      "check": "Provider foreign provider read denied",
+      "http": 403,
+      "code": "demo_role_forbidden"
+    },
+    {
+      "check": "Provider foreign offering update denied",
+      "http": 403,
+      "code": "demo_role_forbidden"
+    },
+    {
+      "check": "Spoofed actor cannot authorize provider status",
+      "http": 403,
+      "code": "demo_role_forbidden"
+    },
+    {
+      "check": "Mandatory gear quality rejected",
+      "http": 400,
+      "code": "invalid_service_discovery_request"
+    },
+    {
+      "check": "Explicit gear quality declaration rejected",
+      "http": 400
+    },
+    {
+      "check": "Provider validation does not persist",
+      "http": 200
+    },
+    {
+      "check": "Validated provider is still absent",
+      "http": 404,
+      "code": "provider_not_found"
+    },
+    {
+      "check": "Registration completed",
+      "http": 201
+    },
+    {
+      "check": "Registration immediately discoverable",
+      "http": 200,
+      "offering_ids": [
+        "demo20f_brackets_primary"
+      ]
+    },
+    {
+      "check": "Provider PATCH completed",
+      "http": 200
+    },
+    {
+      "check": "Stale provider revision rejected",
+      "http": 412,
+      "code": "provider_precondition_failed"
+    },
+    {
+      "check": "Missing provider revision rejected",
+      "http": 428,
+      "code": "concurrency_precondition_required"
+    },
+    {
+      "check": "Provider PATCH remains discoverable",
+      "http": 200,
+      "offering_ids": [
+        "demo20f_brackets_primary"
+      ]
+    },
+    {
+      "check": "Add offering completed",
+      "http": 201
+    },
+    {
+      "check": "Both offerings visible after add",
+      "http": 200,
+      "offering_ids": [
+        "demo20f_brackets_flexible",
+        "demo20f_brackets_primary"
+      ]
+    },
+    {
+      "check": "170 by 80 excluded before PATCH",
+      "http": 200,
+      "offering_ids": []
+    },
+    {
+      "check": "Offering PATCH completed",
+      "http": 200
+    },
+    {
+      "check": "Only flexible offering qualifies after capability PATCH",
+      "http": 200,
+      "offering_ids": [
+        "demo20f_brackets_flexible"
+      ]
+    },
+    {
+      "check": "Provider hard-delete offering denied",
+      "http": 403,
+      "code": "demo_role_forbidden"
+    },
+    {
+      "check": "Protected gear read suppresses quality",
+      "http": 200
+    },
+    {
+      "check": "Protected offering deletion denied",
+      "http": 403,
+      "code": "restricted_gear_quality_evidence"
+    },
+    {
+      "check": "Latest provider aggregate ETag",
+      "http": 200
+    },
+    {
+      "check": "Graph Store failure returns committed pending receipt",
+      "http": 503,
+      "code": "catalogue_publication_incomplete"
+    },
+    {
+      "check": "Pending database change committed",
+      "http": 200
+    },
+    {
+      "check": "Pending catalogue revision cannot serve stale discovery",
+      "http": 503,
+      "code": "service_discovery_search_unavailable"
+    },
+    {
+      "check": "Recovered original publication without mutation replay",
+      "publication_id": "c9c3f664-ad28-40e9-8a55-017407ac0b50"
+    },
+    {
+      "check": "Recovered catalogue can serve supported discovery",
+      "http": 200,
+      "offering_ids": [
+        "demo20f_brackets_flexible",
+        "demo20f_brackets_primary"
+      ]
+    },
+    {
+      "check": "Admin reads scoped provider revision before status update",
+      "http": 200
+    },
+    {
+      "check": "Admin suspension completed",
+      "http": 200
+    },
+    {
+      "check": "Suspended provider excluded",
+      "http": 200,
+      "offering_ids": []
+    },
+    {
+      "check": "Admin reactivation of unprotected provider",
+      "http": 200
+    },
+    {
+      "check": "Reactivated provider discoverable",
+      "http": 200,
+      "offering_ids": [
+        "demo20f_brackets_flexible",
+        "demo20f_brackets_primary"
+      ]
+    },
+    {
+      "check": "Admin reads current flexible offering revision",
+      "http": 200
+    },
+    {
+      "check": "Admin offering DELETE completed",
+      "http": 200
+    },
+    {
+      "check": "Deleted flexible removed from discovery",
+      "http": 200,
+      "offering_ids": [
+        "demo20f_brackets_primary"
+      ]
+    },
+    {
+      "check": "Admin reads current provider revision for deletion",
+      "http": 200
+    },
+    {
+      "check": "Admin provider DELETE completed",
+      "http": 200
+    },
+    {
+      "check": "Deleted provider removed from discovery",
+      "http": 200,
+      "offering_ids": []
+    },
+    {
+      "check": "Unrelated spur remains discoverable",
+      "http": 200,
+      "offering_ids": [
+        "demo20f_protected_spur_manufacturing"
+      ]
+    }
+  ],
+  "final_revision": "b3f6e0f4e5cebc5913b687d2898543238343d725bdf72508c49195f5b3eee2d9",
+  "unrelated_offering_fingerprints": [
+    "demo20f_control_bracket_manufacturing:fce7fbf612f7234c23b9fb6928def3cb",
+    "demo20f_protected_spur_manufacturing:7709ff204db8837fb903b5c6ae12f3b7"
+  ],
+  "source_sha": "507781b76d37e451dedd84f3386848a0873d2905",
+  "build_id": "VQs9FTrGIR69E2cHkgrJT",
+  "initial_revision": "a606405870e5b87462342925f52a4b739befbe56e84cf17bd7fcc906a7de74d1"
+}
