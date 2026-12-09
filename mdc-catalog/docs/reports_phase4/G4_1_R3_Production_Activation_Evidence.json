@@ -621,7 +621,280 @@
     }
   },
   "closeout": {
-    "ownerReopening": "requested, pending"
+    "ownerReopening": "Explicitly approved by primary signer Afolaranmi Samuel Olaiya",
+    "postgresReleaseSignal": {
+      "ownerApproved": true,
+      "signalAt": "2026-12-09T14:39:04.0375226+02:00",
+      "tables": 5,
+      "queuedWriters": 0
+    },
+    "guardReleaseReceipt": "Guard released after no-waiter verification.",
+    "cloudflare": {
+      "removedRuleset": "fd1ebd20d7f04a05b906c9b62c9efda4",
+      "removedRule": "0bc04a64face4ee983b93032c4bc4ae5",
+      "customEntryPointAbsent": true,
+      "priorConfigurationRules": [
+        "04e6e59814f44978986054c0fd54bfa6",
+        "aa0aab5541d9493892860c07d0121237"
+      ]
+    },
+    "vercel": {
+      "removedRule": "rule_mdc_g4_1_r3_temporary_operational_write_freeze_B9OBIQ",
+      "firewallEnabled": true,
+      "customRulesAfter": 0,
+      "managedRulesPreserved": true
+    },
+    "legacyTunnels": {
+      "before": {
+        "processIds": [
+          17556,
+          39660,
+          36628
+        ],
+        "suspendedThreads": 56,
+        "tcpEstablished": 0,
+        "udpEndpoints": 0,
+        "tunnelConfigurationChanged": false
+      },
+      "resumed": {
+        "resumedThreads": 56,
+        "processIds": [
+          17556,
+          39660,
+          36628
+        ]
+      },
+      "after": {
+        "restoredAt": "2026-12-09T14:39:56.6199661+02:00",
+        "processIds": [
+          17556,
+          39660,
+          36628
+        ],
+        "allRestored": true
+      },
+      "operationalContainers": [
+        "mdc-fuseki-validation-cloudflared  Up 9 days (healthy)",
+        "mdc-fuseki-validation-route-filter  Up 9 days (healthy)",
+        "mdc-fuseki-validation 127.0.0.1:3031->3030/tcp Up 9 days"
+      ]
+    },
+    "finalAliasMappings": [
+      {
+        "alias": "maasai-mdc-v1.vercel.app",
+        "id": "dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn"
+      },
+      {
+        "alias": "maasai-mdc-v1-mdc19.vercel.app",
+        "id": "dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn"
+      }
+    ],
+    "finalAccess": {
+      "publicHealth": "200",
+      "anonymousProtectedHealth": "302",
+      "anonymousGraphStore": "401",
+      "verifiedAt": "2026-12-09T14:40:26.7873223+02:00"
+    },
+    "protectedApplicationChecks": {
+      "rows": [
+        {
+          "label": "v2-quality-validation-header",
+          "status": 400,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "no-store",
+          "issue": "offerings[0].family_capabilities.gear_quality",
+          "requestId": "arn1::iad1::n94pc-1796820019835-c8c7169d6549",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "v2-quality-validation-body",
+          "status": 400,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "no-store",
+          "issue": "offerings[0].family_capabilities.gear_quality",
+          "requestId": "arn1::iad1::nnq4m-1796820026573-1cb7777f675a",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "v2-valid-read-only-validation",
+          "status": 200,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "no-store",
+          "requestId": "arn1::iad1::zxpkj-1796820026739-442c1cbf3d32",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "v2-validation-without-service-auth",
+          "status": 401,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "error": "trusted_lifecycle_auth_required",
+          "requestId": "arn1::iad1::457g4-1796820026890-62166b4c127b",
+          "version": "1.0",
+          "pass": true
+        },
+        {
+          "label": "denied-register-1.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::457g4-1796820027039-cb27b4d938b8",
+          "version": "1.0",
+          "pass": true
+        },
+        {
+          "label": "denied-provider-patch-1.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::457g4-1796820027184-283a8278ac5c",
+          "version": "1.0",
+          "pass": true
+        },
+        {
+          "label": "denied-provider-delete-1.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::8f8m8-1796820027343-dededba2762f",
+          "version": "1.0",
+          "pass": true
+        },
+        {
+          "label": "denied-offering-add-1.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::gdtds-1796820027510-609270f83f61",
+          "version": "1.0",
+          "pass": true
+        },
+        {
+          "label": "denied-offering-patch-1.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::fjvsj-1796820027665-876aa6ee4228",
+          "version": "1.0",
+          "pass": true
+        },
+        {
+          "label": "denied-offering-delete-1.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::8f8m8-1796820027811-ae3c2cb096c6",
+          "version": "1.0",
+          "pass": true
+        },
+        {
+          "label": "denied-register-2.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "no-store",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::mlxgl-1796820027977-e0d731c08226",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "denied-provider-patch-2.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "no-store",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::mnddl-1796820028172-0e9a60c2ffe3",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "denied-provider-delete-2.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "no-store",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::vp4fk-1796820028326-216490950a0a",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "denied-offering-add-2.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "no-store",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::457g4-1796820028493-01f28627f727",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "denied-offering-patch-2.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "no-store",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::nf4sx-1796820028641-5ed30c98609f",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "denied-offering-delete-2.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "no-store",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::kzq7c-1796820028794-83476fd2fa4e",
+          "version": "2.0",
+          "pass": true
+        }
+      ],
+      "origin": "https://maasai-mdc-v1-mdc19.vercel.app"
+    },
+    "v1TrustedValidation": {
+      "status": 200,
+      "valid": true,
+      "version": "1.0",
+      "requestId": "arn1::iad1::nrncj-1796820029407-48b7e2e70c44",
+      "pass": true
+    },
+    "finalCatalogue": {
+      "dataUnchanged": true,
+      "guardSessions": 0,
+      "guardShareLocks": 0,
+      "persistedV2": 0,
+      "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+      "triples": 1216,
+      "marker": "2.0",
+      "graphDigest": "272297b1d7b3053cfbb2b2cc3bfae042a8df9f8ff349b517f01f1f9577be7709948",
+      "localPublicIsomorphic": true
+    },
+    "verifiedAt": "2026-12-09T14:41:08.2390759+02:00",
+    "completedWithinWindow": true
   },
   "additionalSpendUsd": 0,
   "rollbackExecuted": false
