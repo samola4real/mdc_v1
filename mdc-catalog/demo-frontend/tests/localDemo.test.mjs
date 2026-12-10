@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { jsPDF } from 'jspdf';
+import { buildOfferingPdf } from '../src/components/mdc/offeringPdf.js';
 import { canAccessRoute } from '../src/config/routes.js';
 import { demoOperationAllowed, demoRequestAllowed } from '../src/services/mdc/localDemoServer.js';
 import { checkReceipt, checkRegistry, fieldTitle, offeringPatch, receiptFeedback, requirementErrors, searchBody } from '../src/components/mdc/localDemoModels.js';
@@ -135,4 +138,50 @@ test('Option B comparison keeps provider and offering evidence scoped and shows 
         ['Weight', '15', 'Not shown in the result', 'kg/component', 'Evidence not shown']
     ]);
     assert(!JSON.stringify(capabilitySections(catalogue, result, ['spur_gear'])).includes('DIN'));
+});
+
+const processRegistry = {
+    field_definitions: { processes: { label: 'Manufacturing processes' } },
+    processes: ['Machining', 'Hobbing', 'Turning', 'Milling'].map((label) => ({ value: label.toLowerCase(), label })),
+    process_delivery_modes: [
+        { value: 'unspecified', label: 'Not specified' },
+        { value: 'in_house', label: 'In-house' },
+        { value: 'subcontracted', label: 'Subcontracted' }
+    ]
+};
+const processProjection = {
+    generic_capabilities: { processes: [
+        { process: 'machining', delivery_mode: 'unspecified' },
+        { process: 'hobbing', delivery_mode: 'in_house' },
+        { process: 'turning', delivery_mode: 'subcontracted' },
+        { process: 'milling' }
+    ] }
+};
+
+test('offering capability and comparison labels omit unspecified process modes without changing evidence', () => {
+    const before = structuredClone(processProjection);
+    const expected = 'Machining, Hobbing (In-house), Turning (Subcontracted), Milling';
+    const sections = capabilitySections(processRegistry, processProjection, []);
+    const request = { requirements: { generic_requirements: { processes: ['machining'] } } };
+
+    assert.equal(sections[0].rows[0].value, expected);
+    assert.equal(comparisonRows(processRegistry, request, processProjection)[0].provided, expected);
+    assert.deepEqual(processProjection, before);
+});
+
+test('the v2 PDF renders the shared process labels and retains explicit delivery modes', () => {
+    const font = readFileSync(new URL('../public/layout/fonts/offering-pdf/DejaVuSans.ttf', import.meta.url)).toString('base64');
+    const sections = capabilitySections(processRegistry, processProjection, []);
+    const written = [];
+    const event = ['preProcessText', ({ text }) => written.push(...[text].flat())];
+    jsPDF.API.events.push(event);
+    try {
+        const pdf = buildOfferingPdf({ providerName: 'Example Provider', offeringName: 'Example Offering', sections }, [], font);
+        assert.match(Buffer.from(pdf.output('arraybuffer')).toString('ascii', 0, 5), /^%PDF-/);
+    } finally {
+        jsPDF.API.events.splice(jsPDF.API.events.indexOf(event), 1);
+    }
+    const rendered = written.join(' ');
+    assert.match(rendered, /Machining, Hobbing \(In-house\), Turning \(Subcontracted\), Milling/);
+    assert.doesNotMatch(rendered, /Not specified/);
 });

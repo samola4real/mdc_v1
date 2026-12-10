@@ -12,7 +12,10 @@ function valueText(registry, key, value) {
             const code = item?.[evidenceKeys[key]] ?? item;
             const label = registryLabel(registry, key, code);
             if (item?.available_grades?.length) return label + ' (' + item.available_grades.join(', ') + ')';
-            if (item?.delivery_mode) return label + ' (' + registryLabel(registry, 'process_delivery_modes', item.delivery_mode) + ')';
+            const mode = item?.delivery_mode;
+            if (key === 'processes' && mode && mode !== 'unspecified') {
+                return label + ' (' + registryLabel(registry, 'process_delivery_modes', mode) + ')';
+            }
             return label;
         });
         return [...new Set(labels)].join(', ');
