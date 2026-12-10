@@ -1,13 +1,14 @@
 # Task 20G.3A-R1 — Protected frontend project preparation checkpoint
 
-**10 December 2026 · Provisioning awaits current Hobby usage and review eligibility evidence.**
+**10 December 2026 · Usage headroom evidenced. Provisioning awaits review eligibility confirmation.**
 
 The owner accepted the preflight at `a53b7bc429dba030ac4f9c1c61239f21f2dc18dc` and authorized one protected review of candidate `fd8e28b451fa7ec050ab43311c0c7ff364eb85a2`, subject to current Hobby usage headroom and eligibility. The seven-day window begins when the isolated artifact reaches READY. [Accepted preflight](20G3A_MDC_Protected_Hosted_Frontend_Preflight_Report.md)
 
 | Gate | Actual result |
 | --- | --- |
 | Plan and account | Authenticated Vercel team metadata confirms active Hobby on `mdc19` and a confirmed owner session. Vercel includes All Deployments protection on Hobby. [Hobby plan](https://vercel.com/docs/plans/hobby) · [All Deployments protection](https://vercel.com/docs/deployment-protection#all-deployments) |
-| Current use and cost | The documented team billing charges endpoint returned HTTP 404 `costs_not_found` for the latest 30-day window examined. That response provides no included-allotment measurements. Current Usage dashboard figures for build, function invocations, active CPU, memory, CDN requests and data transfer are outstanding. Actual expenditure for this checkpoint was $0. [Team Usage dashboard guidance](https://vercel.com/docs/pricing/manage-and-optimize-usage) |
+| Current runtime and transfer headroom | The owner's Vercel Usage screenshots through 10 December show **3,022 / 1,000,000** invocations, **22m 34s / 4h** active CPU, **9.2 / 360 GB-hours** memory, approximately **3,300 / 1,000,000** CDN requests, **8.6 MB / 100 GB** Fast Data Transfer and **4.33 MB / 10 GB** Fast Origin Transfer. The included limits leave ample headroom for the owner-only review. These are owner-provided dashboard observations. [Hobby included usage](https://vercel.com/docs/plans/hobby) |
+| Build capacity and cost | The authenticated 30-day deployment inventory returned **20 visible records** with no next page, including 18 READY and 2 ERROR, and no active build. At the documented 45-minute build cap, those listed records account for at most 15 hours of build time if each used one full build. This estimate covers the visible records. The billing API supplied no metered build total. Hobby includes the Basic build machine and the review authorizes one build. Actual expenditure for this checkpoint was **$0**. [Vercel build limits](https://vercel.com/docs/limits#build-time-per-deployment) · [Basic build pricing](https://vercel.com/docs/builds#pricing) |
 | Review eligibility | Vercel's Hobby terms limit use to personal or non-commercial use. This specific owner-only review awaits an owner attestation or Vercel confirmation. The earlier G1 eligibility decision covered a separate staging activity. [Vercel Terms of Service, Hobby Plan](https://vercel.com/legal/terms#4-hobby-plan) |
 | Project and hostname | The exact authenticated project lookup for `mdc19/maasai-mdc-v2-frontend-review` returned HTTP 404 `not_found`. No project was created. `maasai-mdc-v2-frontend-review.vercel.app` remains the proposed hostname. Assignment, protection, OIDC, system metadata and environment binding checks are pending creation. |
 
