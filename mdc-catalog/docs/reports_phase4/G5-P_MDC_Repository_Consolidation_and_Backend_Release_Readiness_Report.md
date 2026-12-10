@@ -1,0 +1,70 @@
+# G5-P — Preliminary repository consolidation and backend release readiness
+
+**10 December 2026 · Consolidation plan prepared. Operational writer release remains gated.**
+
+Scope is the accepted standalone frontend decision at `18a10e051494d18cdb707ca87c727eaf5f93ba33` and the existing G4.2 process. This assessment uses Git ancestry, tree comparisons, a read-only three-way merge simulation, focused source inspection and accepted verification reports. It does not claim a fresh hosted or real-target acceptance run. [Owner decision](20G_MDC_Standalone_Frontend_and_Backend_Readiness_Record.md)
+
+## 1. Repository consolidation proposal
+
+Authenticated remote refs matched the following snapshots. The named source and evidence commits are already ancestors of the indicated tips.
+
+| Branch or purpose | Exact observed tip | Accepted source and evidence relative to main |
+| --- | --- | --- |
+| `main` | `b5bf42a1588bd307ca3378a5d2e4f0f78899a68f` | G4.1 restricted production source, based on the cumulative candidate `d288f70330d25473f9648b61f62d2cbe182eb81b`. Task 20D.1 evidence is already an ancestor. |
+| `phase4/g41-r1-gear-quality-scope` | `ebc6fbe8cdf8f91096d252c32725f2ec85ddf96c` | G4.1 R1 evidence, R2 staging and R3 production activation through verified reopening. These reports are outside main. |
+| `phase4/g42-publication-readiness` | `f01f3c0f964675df848aa02c80faf62a2a7f23b7` | Direct child of the G4.1 closure. Adds three readiness and decision documents. Incorporating this tip also incorporates all G4.1 reports. |
+| `phase4/g42-r1-restricted-lifecycle` | `ff67e1a469bde6870971b42c3966a8648eff0a05` | Linear from main through G4.2-R1 source `72d0a83610fefb9429eac2f508b048b4f6b932c2`, evidence `86db6e2`, R2 package `a64a350`, and R2A writer isolation evidence. All are outside main. |
+| `phase4/task20f-local-demonstration` | `3f783d75048935af4ebe2e6f38d05c68d5c2efc9` | Continues from R2A via readiness `450393b`, demo source `507781b`, enrollment fix `396ff9f`, R1 final source `476e5a3` and Brave evidence `f0d1ba1`. All are outside main. |
+| `phase4/task20g-standard-frontend` | `18a10e051494d18cdb707ca87c727eaf5f93ba33` | Continues from the 20F closure through Keycloak integration `9bae201`, delivery-mode refinement `7b3926d`, signed-in evidence `d163d92`, trusted API source `fd8e28b` and real evidence `edf44ac`, followed by closure and hosted preparation. All are outside main. |
+
+The Task 20G snapshot adds or changes 91 files relative to main, including 10 backend, 32 frontend and 49 documentation paths. Its entire backend tree matches `72d0a83` byte for byte. The changed backend paths are the restriction policy, lifecycle views and responses, ETags, write service, settings and focused tests. No migration, ontology, matching implementation or dependency change is introduced by this backend delta. The Marketplace documentation delta includes the G4.2-R1 supplement and the four versioned G4.2-R2 package artifacts. The parallel evidence tip adds 10 report/evidence paths relative to main, with **zero overlaps** with the Task 20G snapshot. The three-tree result contained 10 remote additions and zero conflict entries.
+
+Successive frontend tasks touch shared surfaces by design, especially the demo entry, authentication context, same-origin relay and capability UI. Preserve their accepted order. The permanent checkout has three tracked modifications and two stashes. The overlapping tracked path is `mdc-catalog/demo-frontend/src/pages/demo/index.js`. A temporary-copy `git merge-file -p` preview using the current local file, main base and integrated source returned zero conflicts. A later sync must recheck the actual worktree and resulting behavior. It remains optional and separately authorized.
+
+**Minimum safe sequence after separate authorization**
+
+1. Refresh the exact remote refs and repository trigger inventory. Create an isolated integration branch from the Task 20G tip containing this dossier. Merge `f01f3c0` once as the documentation-only side. No cherry-picks or duplicate merges are needed.
+2. Assert that the merged backend tree still equals `72d0a83`, that the frontend subtree equals `fd8e28b`, that both histories are ancestors, and that accepted package hashes and reports are present. Verify the default production publication-off policy and use the accepted isolated suites as the baseline. Run only checks required by any actual source or integration delta.
+3. Before any main push, obtain approval of the exact integration commit and freshly confirm GitHub workflows, hooks, applicable rules and Vercel linkage. Move main by fast-forward only. Git consolidation and deployment are separate actions.
+4. Synchronize the permanent checkout only if specifically approved. Preserve local changes, untracked and ignored files, dependencies and both stashes. Recheck the overlapping demo entry on the intended base before applying anything. Preserve the running localhost:3000 and the Task 20F services independently of Git.
+
+## 2. Backend functionality gap assessment
+
+| Classification | Finding |
+| --- | --- |
+| MDC implementation | No new contract-conformance defect was identified in the approved restricted release scope. Task 20D.1 provides the approved OpenAPI validation contract. Current source retains dual version negotiation, 16 approved profile definitions, controlled vocabularies, verified semantic projection and strict Option B eligibility. PostgreSQL persists canonical state, evidence, outbox and leases. Fuseki discovery verifies the current committed revision and projection marker. Lifecycle source implements gated registration and the five update/delete/create-offering paths, preconditions, restricted evidence preservation and recovery. The inherited evidence covers these on isolated PostgreSQL and Fuseki. |
+| Deliberate restrictions | Validation is dry-run and reserves no identity. Restricted v2 rejects gear-quality declarations and discovery requirements, preserves existing evidence during unrelated changes and denies deletion that would destroy protected evidence. Restricted legacy writes remain denied while v1 reads are preserved. The standard frontend's trusted composition has no operational assignment or credential configured. None of these conditions requires a new feature for the agreed release. |
+| Infrastructure and activation | The dedicated protected writer, operational writer identities, mandatory gateway, actual workload ingress and artifact-specific credential controls are still proposals. Current G4.1 stays read-only. Verify production on its actual environment settings, since repository defaults and isolated fixtures do not prove effective hosted settings. |
+| Marketplace | The intermediary owns verified user identity, actor derivation, tenant-to-provider binding, offering parent authorization, and administrator permissions. MDC owns canonical state, application-level guards, ETags, semantic consistency and operational recovery. Actual partner authorization remains unverified. |
+| External IAM | The standalone frontend retains Keycloak. Hosted Tasks 20G.3A, 20G.3B and 20G.4 remain paused pending the exact IAM confirmation. The empty protected frontend review project is reserved. Marketplace workload verification is a separate gate for the backend writer. |
+| DIN/ISO | Qualified manufacturing engineering approval remains required for standards and editions, applicability by gear geometry and module, evidence and class ordering, and any validated conversion. Keep the approved v2 restriction and existing v1 semantics. Unvalidated cross-system and cross-edition comparisons remain excluded. |
+
+## 3. G4.2 writer execution sequence and approval gates
+
+| Order | Required action and decision |
+| --- | --- |
+| 1. Partner synthetic approval | Receive the checklist below. Confirm the exact review identity, protected staging target, expiry, hosted access controls and $0 eligibility. If reusing G1 for the synthetic Preview, verify that the approved window and isolation still apply, and obtain separate owner approval. Provision dedicated synthetic PostgreSQL and Fuseki only under that approval. Run the joint matrix through the actual Marketplace intermediary. |
+| 2. Operational change approval | Approve the proposed unlinked protected writer project `mdc19/maasai-mdc-g42-writer`, exact accepted source and verified packaging, named access and exact workload trust scope. Retain the G4.1 public aliases and read-only identity. Confirm the operational `mdc_validation` PostgreSQL/Fuseki pair, recovery owner and backup signer, and eligibility under the approved cost cap. |
+| 3. Independent writer boundaries | In a separately approved bounded change window, use TLS and the tested table/column grants for `mdc_g42_writer`. Keep separate owner/bootstrap, reader and recovery access. Add non-admin `mdc_g42_graph_writer` with exact authenticated Turtle PUT on `/mdc_validation/data?default` through the mandatory route filter. Preserve query-only SPARQL and owner-controlled recovery GET/HEAD/PUT. Deny direct origin, admin, SPARQL update, named graphs and other datasets. Preserve the volume and prove that the legacy Quick Tunnels, published ports and alternate paths cannot bypass the filter. Reuse the accepted 28-check isolated ACL evidence. |
+| 4. Protected off-state artifact | Enforce Vercel Authentication and dedicated service-to-service admission using the exact verified workload claims. Keep the MDC service bearer server-side and require the verified actor and explicit administrator allowlist. Keep publication off and maintain independent read-only bindings for off-state checks. Confirm exact source/build identity, protection on every generated host, build/runtime isolation, restricted v2 including gear-quality denial, v1 continuity and fresh equal PostgreSQL/Fuseki revision and singleton marker. Prior artifact-specific security exceptions do not transfer. |
+| 5. Separate activation approval | Confirm a fresh approved write freeze, recoverable encrypted backup, compatible recovery artifact, no competing writers, verified role bindings, and actual Marketplace authorization. Approve only the exact restricted writer deployment/configuration and authorized ingress. Verify public reads, protected authorization and semantic visibility before reopening. Preserve the read-only aliases and require explicit reopening sign-off within the bounded window. |
+| 6. Recovery boundary | Before a committed v2 mutation, deny intake and revoke new bindings on failure. Restore a verified compatible off-state configuration while preserving the previous read path. After a persisted v2 mutation or pending receipt, block new writes and recover with the v2-compatible command `sync_service_discovery_catalogue --publication-id <original-existing-id>`. Reverify the revision, marker and visibility. Do not replay the lifecycle mutation or restore a stale or incompatible graph or Stage B writer. |
+
+[Accepted R2 writer grants and integration plans](https://github.com/samola4real/mdc_v1/blob/a64a3508bed310826b578e5949d39a2f69077660/mdc-catalog/docs/reports_phase4/G4_2_R2_MDC_Marketplace_and_Writer_Readiness_Report.md) · [R2A ACL and recovery evidence](https://github.com/samola4real/mdc_v1/blob/ff67e1a469bde6870971b42c3966a8648eff0a05/mdc-catalog/docs/reports_phase4/G4_2_R2A_MDC_Independent_Writer_Security_Report.md)
+
+## 4. Marketplace developer input checklist
+
+- Name the staging workload owner and credential custodian. Provide issuer/discovery metadata, exact audience and subject, immutable environment binding, supported short-lived server token method and one named reviewer.
+- Describe where the server verifies the user session and derives actor, tenant, provider owner and administrator authority. Show ownership checks at registration and on every provider/offer, including offering parent resolution and delete privilege. Demonstrate rejection of caller-supplied actor, tenant or role overrides and prevention of direct access.
+- Supply two authorized synthetic tenants, an explicit administrator, and missing, revoked or cross-tenant cases. Exercise all six lifecycle routes, trusted reads and dry-run, version negotiation, v1 restrictions, ETags and conflicts. Keep the bearer out of browser requests and evidence.
+- Show a joint pending-publication receipt and recovery via the original publication ID, semantic read-back and unchanged unrelated records. Use the existing package and test matrix. [Marketplace Developer Package 2.0.2-G4.2-R2](https://github.com/samola4real/mdc_v1/blob/a64a3508bed310826b578e5949d39a2f69077660/mdc-catalog/docs/contracts_v2/Marketplace/revisions/G42-R2/README.md)
+
+## 5. Remaining roadmap and exact owner decisions
+
+**Available for separate approval now:** approve isolated repository assembly above, with main and permanent checkout left alone until their explicit approval. If the owner wants consolidation in the same execution, authorize the separately identified fast-forward and safe checkout synchronization after trigger and preservation gates pass.
+
+**Next backend execution approval:** after receipt of actual Marketplace inputs, approve the named synthetic environment, workload and reviewer, whether an existing G1 window can be used, one protected staging artifact, fixture-only writes, recovery rehearsal, expiry, cleanup and $0 limit. Later operational approvals must separately name the writer project, exact DB and graph grants, alternate-ingress changes, credential custodians, freeze, recovery and reopening signers, and the final activation decision.
+
+**Parallel work:** keep G4.1 serving restricted reads and maintain disabled publication. Await manufacturing-domain approval for any gear-quality expansion. Retain the standalone Keycloak frontend, localhost:3000, Task 20F and the empty review project. Resume Tasks 20G.3A, 20G.3B and 20G.4 only at their applicable IAM and execution gates.
+
+No application change, main merge, permanent checkout mutation, infrastructure provisioning, deployment, operational write or test rerun occurred in this assessment.
