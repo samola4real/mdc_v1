@@ -60,8 +60,12 @@ def _not_found(entity, version):
 
 
 def _trusted_read_or_response(request):
-    _context, error_response = authenticate_lifecycle_request(request, write=False)
-    return guarded_error(request, error_response) if error_response is not None else None
+    context, error_response = authenticate_lifecycle_request(request, write=False)
+    return context, guarded_error(request, error_response) if error_response is not None else None
+
+
+def _outside_pilot_scope(context, provider_id):
+    return context.pilot_provider_id is not None and provider_id != context.pilot_provider_id
 
 
 @vary_on_headers(CONTRACT_HEADER)
@@ -74,13 +78,15 @@ def provider_detail(request, provider_id):
         from apps.api.views.post_views import provider_delete
         return provider_delete(request, provider_id)
 
-    error_response = _trusted_read_or_response(request)
+    security, error_response = _trusted_read_or_response(request)
     if error_response is not None:
         return error_response
     version, error_response = negotiate_contract(request)
     if error_response is not None:
         return error_response
 
+    if _outside_pilot_scope(security, provider_id):
+        return _not_found("provider", version)
     provider = get_provider_lifecycle(provider_id, contract_version=version) if version == V2 else get_provider_lifecycle(provider_id)
     if provider is None:
         return _not_found("provider", version)
@@ -100,13 +106,15 @@ def provider_offerings(request, provider_id):
         from apps.api.views.post_views import provider_offering_create
         return provider_offering_create(request, provider_id)
 
-    error_response = _trusted_read_or_response(request)
+    security, error_response = _trusted_read_or_response(request)
     if error_response is not None:
         return error_response
     version, error_response = negotiate_contract(request)
     if error_response is not None:
         return error_response
 
+    if _outside_pilot_scope(security, provider_id):
+        return _not_found("provider", version)
     offerings = list_provider_lifecycle_offerings(provider_id, contract_version=version)
     if offerings is None:
         return _not_found("provider", version)
@@ -135,7 +143,7 @@ def offering_detail(request, offering_id):
         from apps.api.views.post_views import offering_delete
         return offering_delete(request, offering_id)
 
-    error_response = _trusted_read_or_response(request)
+    security, error_response = _trusted_read_or_response(request)
     if error_response is not None:
         return error_response
     version, error_response = negotiate_contract(request)
@@ -143,7 +151,7 @@ def offering_detail(request, offering_id):
         return error_response
 
     offering = get_offering_lifecycle(offering_id, contract_version=version) if version == V2 else get_offering_lifecycle(offering_id)
-    if offering is None:
+    if offering is None or _outside_pilot_scope(security, offering["provider_id"]):
         return _not_found("offering", version)
     etag = offering.pop("_etag", None)
     if version == V2:

@@ -213,7 +213,15 @@ def _write_response(result, http_status):
     return attach_etag(Response(result, status=http_status), etag)
 
 
-def _v2_lifecycle_write(request, operation, handler, *args, status_code, **kwargs):
+def _v2_lifecycle_write(request, operation, handler, *args, status_code, security, **kwargs):
+    if security.pilot_provider_id:
+        pilot_id = security.pilot_provider_id
+        if operation in ("offering_update", "offering_delete"):
+            kwargs["required_provider_id"] = pilot_id
+        else:
+            provider_id = args[0]["provider_id"] if operation == "register" else args[0]
+            if provider_id != pilot_id:
+                return public_failure(403, "mdc_pilot_scope_forbidden", "Only the assigned test provider can be modified.")
     config_error = sync_configuration_error()
     if config_error is not None:
         return config_error
@@ -303,7 +311,7 @@ def provider_publication(request):
             return _v2_lifecycle_invalid(exc)
         return _v2_lifecycle_write(
             request, "register", register_provider, canonical, request.data,
-            status_code=201, actor_id=security.actor_id,
+            status_code=201, security=security, actor_id=security.actor_id,
         )
     serializer = ServiceDiscoveryPublicationSerializer(data=payload)
     try:
@@ -354,7 +362,7 @@ def provider_update(request, provider_id):
             return public_failure(403, "provider_status_forbidden", "Provider status changes require trusted authorization.")
         return _v2_lifecycle_write(
             request, "provider_update", update_provider, provider_id, payload, request.data,
-            status_code=200, actor_id=security.actor_id, expected_etag=expected_etag,
+            status_code=200, security=security, actor_id=security.actor_id, expected_etag=expected_etag,
         )
     serializer = ProviderPatchSerializer(data=payload)
     try:
@@ -395,7 +403,7 @@ def provider_delete(request, provider_id):
     if version == V2:
         return _v2_lifecycle_write(
             request, "provider_delete", delete_provider, provider_id,
-            status_code=200, actor_id=security.actor_id, expected_etag=expected_etag,
+            status_code=200, security=security, actor_id=security.actor_id, expected_etag=expected_etag,
         )
     try:
         result = delete_provider(
@@ -434,7 +442,7 @@ def provider_offering_create(request, provider_id):
             return _v2_lifecycle_invalid(exc)
         return _v2_lifecycle_write(
             request, "offering_create", add_provider_offering, provider_id, canonical, request.data,
-            status_code=201, actor_id=security.actor_id,
+            status_code=201, security=security, actor_id=security.actor_id,
         )
     serializer = OfferingCreateSerializer(
         data=payload,
@@ -476,7 +484,7 @@ def offering_update(request, offering_id):
             return scope_error
         return _v2_lifecycle_write(
             request, "offering_update", update_offering, offering_id, payload, request.data,
-            status_code=200, actor_id=security.actor_id, expected_etag=expected_etag,
+            status_code=200, security=security, actor_id=security.actor_id, expected_etag=expected_etag,
         )
     serializer = OfferingPatchSerializer(data=payload)
     try:
@@ -516,7 +524,7 @@ def offering_delete(request, offering_id):
     if version == V2:
         return _v2_lifecycle_write(
             request, "offering_delete", delete_offering, offering_id,
-            status_code=200, actor_id=security.actor_id, expected_etag=expected_etag,
+            status_code=200, security=security, actor_id=security.actor_id, expected_etag=expected_etag,
         )
     try:
         result = delete_offering(

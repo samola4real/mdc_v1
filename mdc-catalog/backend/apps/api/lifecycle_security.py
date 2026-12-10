@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import timedelta
 from hmac import compare_digest
+import re
 
 from django.conf import settings
+from django.utils import timezone
+from django.utils.dateparse import parse_datetime
 from rest_framework import status
 from rest_framework.response import Response
 
@@ -17,11 +21,14 @@ AUTHORIZATION_HEADER = "Authorization"
 PILOT_CONCURRENCY_HEADER = "X-MDC-If-Match"
 MAX_ACTOR_LENGTH = 255
 MAX_IF_MATCH_LENGTH = 160
+PILOT_ACTOR = "mdc_g42r4_operational_test"
+_PILOT_PROVIDER_PATTERN = re.compile(r"mdc_g42r4_[a-f0-9]{24}")
 
 
 @dataclass(frozen=True)
 class LifecycleSecurityContext:
     actor_id: str | None
+    pilot_provider_id: str | None = None
 
 
 def _error(code: str, message: str, http_status: int, *, authenticate: bool = False):
@@ -57,6 +64,11 @@ def authenticate_lifecycle_request(request, *, write: bool = False):
     boundary. A future Marketplace OAuth/JWT/API-gateway identity can replace
     this helper without changing provider persistence or publication semantics.
     """
+    pilot_provider = settings.MDC_TOKEN_FREE_PILOT_PROVIDER_ID
+    pilot_expiry = settings.MDC_TOKEN_FREE_PILOT_EXPIRES_AT
+    if pilot_provider or pilot_expiry:
+        return _pilot_context(pilot_provider, pilot_expiry)
+
     actor_id, actor_error = _validated_actor_id(request)
     if actor_error is not None:
         return None, actor_error
@@ -100,6 +112,30 @@ def authenticate_lifecycle_request(request, *, write: bool = False):
             )
 
     return LifecycleSecurityContext(actor_id=actor_id), None
+
+
+def _pilot_context(provider_id, expiry):
+    """Limit the separately edge-protected test artifact to one disposable aggregate."""
+    try:
+        deadline = parse_datetime(expiry)
+    except ValueError:
+        deadline = None
+    if (
+        settings.MDC_API_V2_ENABLED
+        and settings.MDC_API_V2_RESTRICT_GEAR_QUALITY
+        and settings.MDC_PROVIDER_LIFECYCLE_AUTH_REQUIRED
+        and settings.MDC_PROVIDER_LIFECYCLE_ACTOR_REQUIRED
+        and settings.MDC_PROVIDER_CONCURRENCY_REQUIRED
+        and _PILOT_PROVIDER_PATTERN.fullmatch(provider_id)
+        and deadline is not None
+        and timezone.is_aware(deadline)
+        and timedelta(0) < deadline - timezone.now() <= timedelta(hours=1)
+    ):
+        return LifecycleSecurityContext(actor_id=PILOT_ACTOR, pilot_provider_id=provider_id), None
+    return None, _error(
+        "mdc_pilot_unavailable", "The operational test window is unavailable.",
+        status.HTTP_403_FORBIDDEN,
+    )
 
 
 def _validate_if_match_value(value: str):
