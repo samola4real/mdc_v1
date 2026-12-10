@@ -16,10 +16,11 @@ Use the dedicated Task 20G worktree. The accepted Task 20F Docker ingress and th
 $taskFrontend = Join-Path $env:TEMP 'mdc-task20g1\mdc-catalog\demo-frontend'
 Set-Location -LiteralPath $taskFrontend
 $env:NEXT_TELEMETRY_DISABLED = '1'
-$bundle = Join-Path $taskFrontend '.next\standalone'
+$bundle = Join-Path $env:TEMP 'mdc-task20g1-r1-7b3926d19591\mdc-catalog\demo-frontend\.next\standalone'
 if (!(Test-Path -LiteralPath (Join-Path $bundle 'server.js'))) {
     npm.cmd ci --ignore-scripts --no-audit --no-fund
     npm.cmd run build
+    $bundle = Join-Path $taskFrontend '.next\standalone'
     Copy-Item -LiteralPath (Join-Path $taskFrontend 'public') -Destination (Join-Path $bundle 'public') -Recurse
     Copy-Item -LiteralPath (Join-Path $taskFrontend '.next\static') -Destination (Join-Path $bundle '.next\static') -Recurse
 }
@@ -30,11 +31,11 @@ $frontend = Start-Process -FilePath (Get-Command node.exe).Source -ArgumentList 
 $frontend.Id
 ~~~
 
-Use a clean shell without inherited MDC or Vercel variables. The standard runtime uses the existing public Keycloak realm and client and the existing loopback session check. It requires no copied environment files, enrollment codes, service tokens or Vercel bypass grants. Record the PID printed at start to identify this listener.
+Use a clean shell without inherited MDC or Vercel variables. The standard runtime uses the existing public Keycloak realm and client and the existing loopback session check. It requires no copied environment files, enrollment codes, service tokens or Vercel bypass grants. Record the PID printed at start to identify this listener. The retained R1 build is CeZ2rQnzt7sYGldE2N5Ag. The prior Task 20G standard bundle remains under the original worktree as the local rollback point.
 
 ## Restore Task 20F
 
-1. Confirm that the PID owning port 3000 is the Task 20G Node process and its command line names the standalone server inside the Task 20G worktree. Stop only that PID.
+1. Confirm that the PID owning port 3000 is the Task 20G Node process and its command line names the recorded Task 20G standalone server. Stop only that PID.
 2. Run **docker start mdc20f-ingress**. The preserved Task 20F ingress is the only container that had published 127.0.0.1:3000. The UI, backend, database, Fuseki and graph gateway were left running.
 3. Check that the **mdc20f-app** address of **mdc20f-ingress** is still **172.21.0.3**, the address pinned by the retained Task 20F UI. Verify **http://localhost:3000/demo** and the enrollment form. Use an unused code from the existing private file.
 4. If the ingress address changed, use the Task 20F runner from its verified dedicated worktree. Recreate only the two task-scoped UI and ingress containers with the retained standalone artifact, letting the runner regenerate the correct address binding and fresh codes. Preserve the PostgreSQL and Fuseki volumes and their running containers. [Task 20F demonstration runbook](20F_MDC_v2_Local_Demonstration_Runbook.md)

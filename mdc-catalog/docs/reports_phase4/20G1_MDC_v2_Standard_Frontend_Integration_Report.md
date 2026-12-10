@@ -1,12 +1,13 @@
 # Task 20G.1 — Standard MaaSAI frontend integration
 
-**Status — Implementation and read-only checks complete. Live Brave sign-in acceptance pending.**
+**Status — Signed-in acceptance closed. The Task 20G.1-R1 correction is running locally.**
 
 | Item | Verified value |
 | --- | --- |
-| Source commit | 9bae20144e64cd935aa9f08f94cd9f79b0f086ba |
+| Original integration source | 9bae20144e64cd935aa9f08f94cd9f79b0f086ba |
+| R1 source | 7b3926d19591e83ace53edd3492f8599d0a66a14 |
 | Integration branch | phase4/task20g-standard-frontend |
-| Local build | DWSr_EjM8h0-bDDSTQIKz, Windows Node 22.15.0, Next.js 15.5.29 |
+| Local build | CeZ2rQnzt7sYGldE2N5Ag, Windows Node 22.15.0, Next.js 15.5.29 |
 | Application | http://localhost:3000 |
 | Operational read backend | Both stable aliases resolve to dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn |
 | Accepted isolated baseline | Task 20F source 476e5a3, report f0d1ba1, closure 3f783d7 and lifecycle backend 72d0a83 |
@@ -51,9 +52,22 @@ Only the labelled Task 20F ingress on port 3000 was stopped. Its accepted UI bun
 
 [Local launch and Task 20F restoration runbook](20G1_MDC_v2_Standard_Frontend_Runbook.md)
 
+## Signed-in acceptance and Task 20G.1-R1
 
-## Brave acceptance checkpoint
+| Evidence source | Verified result |
+| --- | --- |
+| Owner's existing signed-in Brave session | Consumer, Provider and Admin were available on the actual MaaSAI Keycloak account. Role switching worked. Provider management was restricted. Module 4 returned Demo Provider and Tasowheel. Expanded capability details loaded. Admin showed 3 part families, 6 materials, 15 processes and 8 certifications. |
+| Independent checks in the same Brave tab | The Dashboard displayed all three role choices. Provider draft options loaded with validation and registration disabled. Admin metrics and disabled lookup were visible. Before the fix, the Tasowheel expanded card repeated “Not specified”. After loading build CeZ2rQnzt7sYGldE2N5Ag, the live Module 4 search again returned two eligible offerings. Tasowheel’s comparison showed requested 4 mm and offered 0.3–10 mm, and all 12 processes rendered without the suffix. |
+| Read-only G4.1 response and registry checks | The restricted registry maps unspecified to “Not specified”, in_house to “In-house” and subcontracted to “Subcontracted”. The live Module 4 response explicitly assigns unspecified to all 12 Tasowheel processes and all three Demo Provider processes. This is the delivery-mode state expressed by their Option B projection. |
+| Focused automated tests | **39 passed, 0 failed, 0 skipped** with **node --test tests/localDemo.test.mjs tests/consumerOfferingDetails.test.mjs tests/mdcRelay.test.mjs**. The regressions verify that the details and comparison share the same presentation, omitted values remain unadorned, explicitly declared modes survive, source evidence stays unchanged, and the actual PDF renderer writes those same formatted labels. |
+| R1 build and local handoff | The production build succeeded with the unchanged cached dependency lockfile and 20 static pages. Only the standard Task 20G listener was replaced. Port 3000 serves the verified R1 build, and the prior standard bundle is retained for rollback. |
 
-The standard build serves the MaaSAI homepage. The signed-in checks and screenshots are pending an owner sign-in in the existing Brave window. Automatic review rejected launching a separate visible Brave profile due to the prior instruction to use the existing browser. A read-only accessibility check did not find the approved localhost app open in an existing Brave tab.
+The old presentation appended the registry label to any nonempty delivery code. The shared formatter now omits only the unspecified suffix and retains labels for declared modes. Expanded details, comparison rows and the PDF use that shared presentation. No process record, contract, registry, matching rule or backend configuration changed.
 
-Once signed in, verify the available role buttons and open each authorized view. The Consumer check uses Module 4, the ISO 9001:2015 filter, the published offering details, an optional narrow dark viewport and a change to Metal parts / Bracket. Provider and Admin should show their safe unavailable states and disabled operations. Finish by signing out and confirming protected routes send the browser to the homepage. Use only screenshots that exclude personal identity and authentication material.
+The browser checks used the existing signed-in desktop session. R1 left that session signed in. PDF output was verified by the automated renderer test, and no new sign-out or mobile-mode journey was performed during this presentation check.
+
+[Corrected Consumer offering](assets/20g1-r1/consumer.png) · [Provider safe unavailable state](assets/20g1-r1/provider.png) · [Admin filters and restricted management](assets/20g1-r1/admin.png)
+
+Both production aliases still point to **dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn**. The isolated Task 20F environment, permanent checkout and both stashes were preserved. Provider publication remains disabled.
+
+[Task 20G.2 trusted-service and provider assignment readiness](20G2_MDC_Trusted_Service_and_Provider_Assignment_Readiness.md)
