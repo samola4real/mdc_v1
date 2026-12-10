@@ -1,0 +1,31 @@
+{
+  "task": "20G.2",
+  "status": "partial",
+  "base": "d163d92faf79926474f15af653ce3aeb4fa1dbcd",
+  "tests": {
+    "mode": "signed synthetic identities and fixed upstream fixtures",
+    "passed": 55,
+    "failed": 0,
+    "skipped": 0
+  },
+  "verifiedLiveFrontend": {
+    "port": 3000,
+    "http": 200,
+    "build": "CeZ2rQnzt7sYGldE2N5Ag"
+  },
+  "build": {
+    "exact": "spawn EPERM during lint worker startup",
+    "staged": "Lint, optimized compilation and page-data collection succeeded; static generation stopped with DataCloneError"
+  },
+  "realTargets": {
+    "provisioned": false,
+    "postgresFingerprint": null,
+    "fusekiFingerprint": null,
+    "authoritativeRevision": null
+  },
+  "guards": {
+    "approval": "Automatic review failed before execution due to usage limit",
+    "gitCommitsCreated": false,
+    "remotePush": false
+  }
+}

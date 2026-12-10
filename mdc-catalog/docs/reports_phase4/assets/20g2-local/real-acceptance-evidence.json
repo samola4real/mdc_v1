@@ -1,0 +1,382 @@
+{
+  "result": "passed",
+  "checks": [
+    {
+      "check": "Bound Provider capability summary",
+      "status": 200,
+      "contract": "2.0"
+    },
+    {
+      "check": "Provider reads exact assigned record g2alpha",
+      "status": 200,
+      "contract": "2.0"
+    },
+    {
+      "check": "Provider reads own offering list g2alpha",
+      "status": 200,
+      "contract": "2.0"
+    },
+    {
+      "check": "Provider reads exact offering g2alpha_bracket",
+      "status": 200,
+      "contract": "2.0"
+    },
+    {
+      "check": "Relay preserves exact upstream strong ETag for providers/g2alpha"
+    },
+    {
+      "check": "Relay preserves exact upstream strong ETag for offerings/g2alpha_bracket"
+    },
+    {
+      "check": "Provider reads exact assigned record g2alpha_partner",
+      "status": 200,
+      "contract": "2.0"
+    },
+    {
+      "check": "Provider reads own offering list g2alpha_partner",
+      "status": 200,
+      "contract": "2.0"
+    },
+    {
+      "check": "Provider reads exact offering g2alpha_partner_spur",
+      "status": 200,
+      "contract": "2.0"
+    },
+    {
+      "check": "Relay preserves exact upstream strong ETag for providers/g2alpha_partner"
+    },
+    {
+      "check": "Relay preserves exact upstream strong ETag for offerings/g2alpha_partner_spur"
+    },
+    {
+      "check": "Foreign provider lookup denied",
+      "status": 403,
+      "contract": "2.0",
+      "code": "mdc_assignment_forbidden"
+    },
+    {
+      "check": "Foreign offering list denied",
+      "status": 403,
+      "contract": "2.0",
+      "code": "mdc_assignment_forbidden"
+    },
+    {
+      "check": "Prefix-overlap offering denial despite spoofed actor, role and tenant",
+      "status": 403,
+      "contract": "2.0",
+      "code": "mdc_assignment_forbidden"
+    },
+    {
+      "check": "Technical administrator exact provider lookup",
+      "status": 200,
+      "contract": "2.0"
+    },
+    {
+      "check": "Technical administrator exact offering list",
+      "status": 200,
+      "contract": "2.0"
+    },
+    {
+      "check": "Technical administrator exact offering lookup",
+      "status": 200,
+      "contract": "2.0"
+    },
+    {
+      "check": "An admin role without explicit access is denied",
+      "status": 403,
+      "contract": "2.0",
+      "code": "mdc_assignment_forbidden"
+    },
+    {
+      "check": "Trusted read denied for unassigned",
+      "status": 403,
+      "contract": "2.0",
+      "code": "mdc_assignment_forbidden"
+    },
+    {
+      "check": "Trusted read denied for revoked",
+      "status": 403,
+      "contract": "2.0",
+      "code": "mdc_assignment_forbidden"
+    },
+    {
+      "check": "Trusted read denied for consumer",
+      "status": 403,
+      "contract": "2.0",
+      "code": "mdc_assignment_forbidden"
+    },
+    {
+      "check": "Trusted read denied for unauthenticated",
+      "status": 401,
+      "contract": "2.0",
+      "code": "keycloak_token_required"
+    },
+    {
+      "check": "Valid assigned dry-run declaration",
+      "status": 200,
+      "contract": "2.0"
+    },
+    {
+      "check": "Foreign aggregate dry-run denied",
+      "status": 403,
+      "contract": "2.0",
+      "code": "mdc_assignment_forbidden"
+    },
+    {
+      "check": "Known foreign offering dry-run denied despite matching prefix",
+      "status": 403,
+      "contract": "2.0",
+      "code": "mdc_assignment_forbidden"
+    },
+    {
+      "check": "Restricted gear-quality declaration fails validation",
+      "status": 400,
+      "contract": "2.0"
+    },
+    {
+      "check": "Technical administrator without provider assignment cannot submit a provider declaration",
+      "status": 403,
+      "contract": "2.0",
+      "code": "mdc_assignment_forbidden"
+    },
+    {
+      "check": "Lifecycle mutation denied in 1.0 POST provider-publication",
+      "status": 403,
+      "contract": "1.0",
+      "code": "mdc_publication_disabled"
+    },
+    {
+      "check": "Backend independently denies POST provider-publication",
+      "status": 403,
+      "contract": "1.0",
+      "code": "provider_publication_disabled"
+    },
+    {
+      "check": "Lifecycle mutation denied in 1.0 PATCH providers/g2alpha",
+      "status": 403,
+      "contract": "1.0",
+      "code": "mdc_publication_disabled"
+    },
+    {
+      "check": "Backend independently denies PATCH providers/g2alpha",
+      "status": 403,
+      "contract": "1.0",
+      "code": "provider_publication_disabled"
+    },
+    {
+      "check": "Lifecycle mutation denied in 1.0 DELETE providers/g2alpha",
+      "status": 403,
+      "contract": "1.0",
+      "code": "mdc_publication_disabled"
+    },
+    {
+      "check": "Backend independently denies DELETE providers/g2alpha",
+      "status": 403,
+      "contract": "1.0",
+      "code": "provider_publication_disabled"
+    },
+    {
+      "check": "Lifecycle mutation denied in 1.0 POST providers/g2alpha/offerings",
+      "status": 403,
+      "contract": "1.0",
+      "code": "mdc_publication_disabled"
+    },
+    {
+      "check": "Backend independently denies POST providers/g2alpha/offerings",
+      "status": 403,
+      "contract": "1.0",
+      "code": "provider_publication_disabled"
+    },
+    {
+      "check": "Lifecycle mutation denied in 1.0 PATCH offerings/g2alpha_bracket",
+      "status": 403,
+      "contract": "1.0",
+      "code": "mdc_publication_disabled"
+    },
+    {
+      "check": "Backend independently denies PATCH offerings/g2alpha_bracket",
+      "status": 403,
+      "contract": "1.0",
+      "code": "provider_publication_disabled"
+    },
+    {
+      "check": "Lifecycle mutation denied in 1.0 DELETE offerings/g2alpha_bracket",
+      "status": 403,
+      "contract": "1.0",
+      "code": "mdc_publication_disabled"
+    },
+    {
+      "check": "Backend independently denies DELETE offerings/g2alpha_bracket",
+      "status": 403,
+      "contract": "1.0",
+      "code": "provider_publication_disabled"
+    },
+    {
+      "check": "Lifecycle mutation denied in 2.0 POST provider-publication",
+      "status": 403,
+      "contract": "2.0",
+      "code": "mdc_publication_disabled"
+    },
+    {
+      "check": "Backend independently denies POST provider-publication",
+      "status": 403,
+      "contract": "2.0",
+      "code": "provider_publication_disabled"
+    },
+    {
+      "check": "Lifecycle mutation denied in 2.0 PATCH providers/g2alpha",
+      "status": 403,
+      "contract": "2.0",
+      "code": "mdc_publication_disabled"
+    },
+    {
+      "check": "Backend independently denies PATCH providers/g2alpha",
+      "status": 403,
+      "contract": "2.0",
+      "code": "provider_publication_disabled"
+    },
+    {
+      "check": "Lifecycle mutation denied in 2.0 DELETE providers/g2alpha",
+      "status": 403,
+      "contract": "2.0",
+      "code": "mdc_publication_disabled"
+    },
+    {
+      "check": "Backend independently denies DELETE providers/g2alpha",
+      "status": 403,
+      "contract": "2.0",
+      "code": "provider_publication_disabled"
+    },
+    {
+      "check": "Lifecycle mutation denied in 2.0 POST providers/g2alpha/offerings",
+      "status": 403,
+      "contract": "2.0",
+      "code": "mdc_publication_disabled"
+    },
+    {
+      "check": "Backend independently denies POST providers/g2alpha/offerings",
+      "status": 403,
+      "contract": "2.0",
+      "code": "provider_publication_disabled"
+    },
+    {
+      "check": "Lifecycle mutation denied in 2.0 PATCH offerings/g2alpha_bracket",
+      "status": 403,
+      "contract": "2.0",
+      "code": "mdc_publication_disabled"
+    },
+    {
+      "check": "Backend independently denies PATCH offerings/g2alpha_bracket",
+      "status": 403,
+      "contract": "2.0",
+      "code": "provider_publication_disabled"
+    },
+    {
+      "check": "Lifecycle mutation denied in 2.0 DELETE offerings/g2alpha_bracket",
+      "status": 403,
+      "contract": "2.0",
+      "code": "mdc_publication_disabled"
+    },
+    {
+      "check": "Backend independently denies DELETE offerings/g2alpha_bracket",
+      "status": 403,
+      "contract": "2.0",
+      "code": "provider_publication_disabled"
+    },
+    {
+      "check": "Consumer reads restricted v2 registry",
+      "status": 200,
+      "contract": "2.0"
+    },
+    {
+      "check": "Consumer gear-quality requirement explicitly rejected",
+      "status": 400,
+      "contract": "2.0",
+      "code": "invalid_service_discovery_request"
+    },
+    {
+      "check": "Consumer v1 filter continuity",
+      "status": 200,
+      "contract": "1.0"
+    },
+    {
+      "check": "Consumer strict Module 4 discovery, 1.0",
+      "status": 200,
+      "contract": "1.0"
+    },
+    {
+      "check": "Consumer strict Module 4 discovery, 2.0",
+      "status": 200,
+      "contract": "2.0"
+    },
+    {
+      "check": "Runtime gateway refuses SPARQL update form",
+      "status": 400
+    },
+    {
+      "check": "Runtime gateway refuses default Graph Store PUT",
+      "status": 404
+    }
+  ],
+  "before": {
+    "postgres": [
+      "providers_provider:2:4b41509278da2b5346a963d641826b8d",
+      "providers_offering:2:9dedcaf90998c42ce6499e7e77551dab",
+      "providers_providercertification:4:506f2e37563829573c71281c22d5a4a2",
+      "providers_providerpublication:0:d41d8cd98f00b204e9800998ecf8427e",
+      "providers_cataloguesyncevent:0:d41d8cd98f00b204e9800998ecf8427e",
+      "providers_cataloguesynclease:1:ee985f8b13909efda840fec229e2dfbb"
+    ],
+    "fuseki": {
+      "count": 372,
+      "sha256": "1a30ff97f6b6850096df9e15f83b599e620f039294ed831c3892b6ba0d4d6bdc"
+    },
+    "reader": "SELECT-only catalogue role",
+    "authoritative_revision": "a606405870e5b87462342925f52a4b739befbe56e84cf17bd7fcc906a7de74d1"
+  },
+  "after": {
+    "postgres": [
+      "providers_provider:2:4b41509278da2b5346a963d641826b8d",
+      "providers_offering:2:9dedcaf90998c42ce6499e7e77551dab",
+      "providers_providercertification:4:506f2e37563829573c71281c22d5a4a2",
+      "providers_providerpublication:0:d41d8cd98f00b204e9800998ecf8427e",
+      "providers_cataloguesyncevent:0:d41d8cd98f00b204e9800998ecf8427e",
+      "providers_cataloguesynclease:1:ee985f8b13909efda840fec229e2dfbb"
+    ],
+    "fuseki": {
+      "count": 372,
+      "sha256": "1a30ff97f6b6850096df9e15f83b599e620f039294ed831c3892b6ba0d4d6bdc"
+    },
+    "reader": "SELECT-only catalogue role",
+    "authoritative_revision": "a606405870e5b87462342925f52a4b739befbe56e84cf17bd7fcc906a7de74d1"
+  },
+  "retained_task20f_unchanged": true,
+  "verification": {
+    "source": "fd8e28b451fa7ec050ab43311c0c7ff364eb85a2",
+    "backend": "b5bf42a1588bd307ca3378a5d2e4f0f78899a68f",
+    "checks_passed": 58,
+    "checks_failed": 0,
+    "checks_skipped": 0,
+    "isolated_resources_remaining": {
+      "networks": 0,
+      "containers": 0,
+      "volumes": 0
+    },
+    "standard_localhost": {
+      "port": 3000,
+      "build_id": "CeZ2rQnzt7sYGldE2N5Ag",
+      "http": 200
+    },
+    "production_build": {
+      "command": "node node_modules/next/dist/bin/next build",
+      "node": "22.15.0",
+      "next": "15.5.29",
+      "build_id": "rIO_56BTIrP0xVOE3xycN",
+      "generated_static_pages": 20,
+      "standalone": true,
+      "source_files_match_worktree": true,
+      "package_lock_sha256": "b35914816c53191ef0e8d9dfe7997ea2069cbd06344adadebef48b917afd1f64",
+      "standalone_server_sha256": "683b03eb569eb8f3dd81dd429ab51ffa7567a09ada5033ec5efcc20565ffda27"
+    }
+  }
+}
