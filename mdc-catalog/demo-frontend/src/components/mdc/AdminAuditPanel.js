@@ -69,6 +69,7 @@ const AdminAuditPanel = () => {
 
     return (
         <>
+            {localDemoUi && <DemoNotice />}
             <div className="mdc-admin-availability" role="group" aria-label="System availability" aria-live="polite">
                 <AvailabilityCard title="Backend API" icon="pi-server" status={checks?.apiStatus ?? 'checking'} descriptions={backendDescriptions} />
                 <AvailabilityCard title={localDemoUi ? 'Catalogue filters' : 'Catalogue'} icon="pi-database" status={checks?.catalogueStatus ?? 'checking'} descriptions={catalogueDescriptions} />
@@ -92,6 +93,7 @@ const AdminAuditPanel = () => {
                         className="mdc-admin-action" loading={loading} disabled={loading} onClick={refresh} />
                 </div>
             </Panel>
+            {localDemoUi && <LocalDemoProvider admin />}
         </>
     );
 };
