@@ -1,33 +1,37 @@
 # Task 20G.3A-R1 — Protected frontend project preparation checkpoint
 
-**10 December 2026 · Usage headroom evidenced. Provisioning awaits review eligibility confirmation.**
+**10 December 2026 · Empty protected project verified. Candidate upload awaits IAM confirmation.**
 
-The owner accepted the preflight at `a53b7bc429dba030ac4f9c1c61239f21f2dc18dc` and authorized one protected review of candidate `fd8e28b451fa7ec050ab43311c0c7ff364eb85a2`, subject to current Hobby usage headroom and eligibility. The seven-day window begins when the isolated artifact reaches READY. [Accepted preflight](20G3A_MDC_Protected_Hosted_Frontend_Preflight_Report.md)
+The owner accepted the usage evidence at `d705ed8c98cd9731543794c176fac171453c0134` and confirmed that this seven-day, owner-only review is for non-commercial research, technical verification and demonstration. This is the owner's confirmation under the existing Hobby plan. [Accepted preflight](20G3A_MDC_Protected_Hosted_Frontend_Preflight_Report.md) · [Vercel Hobby terms](https://vercel.com/legal/terms#4-hobby-plan)
 
 | Gate | Actual result |
 | --- | --- |
-| Plan and account | Authenticated Vercel team metadata confirms active Hobby on `mdc19` and a confirmed owner session. Vercel includes All Deployments protection on Hobby. [Hobby plan](https://vercel.com/docs/plans/hobby) · [All Deployments protection](https://vercel.com/docs/deployment-protection#all-deployments) |
-| Current runtime and transfer headroom | The owner's Vercel Usage screenshots through 10 December show **3,022 / 1,000,000** invocations, **22m 34s / 4h** active CPU, **9.2 / 360 GB-hours** memory, approximately **3,300 / 1,000,000** CDN requests, **8.6 MB / 100 GB** Fast Data Transfer and **4.33 MB / 10 GB** Fast Origin Transfer. The included limits leave ample headroom for the owner-only review. These are owner-provided dashboard observations. [Hobby included usage](https://vercel.com/docs/plans/hobby) |
-| Build capacity and cost | The authenticated 30-day deployment inventory returned **20 visible records** with no next page, including 18 READY and 2 ERROR, and no active build. At the documented 45-minute build cap, those listed records account for at most 15 hours of build time if each used one full build. This estimate covers the visible records. The billing API supplied no metered build total. Hobby includes the Basic build machine and the review authorizes one build. Actual expenditure for this checkpoint was **$0**. [Vercel build limits](https://vercel.com/docs/limits#build-time-per-deployment) · [Basic build pricing](https://vercel.com/docs/builds#pricing) |
-| Review eligibility | Vercel's Hobby terms limit use to personal or non-commercial use. This specific owner-only review awaits an owner attestation or Vercel confirmation. The earlier G1 eligibility decision covered a separate staging activity. [Vercel Terms of Service, Hobby Plan](https://vercel.com/legal/terms#4-hobby-plan) |
-| Project and hostname | The exact authenticated project lookup for `mdc19/maasai-mdc-v2-frontend-review` returned HTTP 404 `not_found`. No project was created. `maasai-mdc-v2-frontend-review.vercel.app` remains the proposed hostname. Assignment, protection, OIDC, system metadata and environment binding checks are pending creation. |
+| Project and hostname | Created the empty `mdc19/maasai-mdc-v2-frontend-review` project, ID `prj_2ECqLqvPD34d5jzqRvII8EFY2Q0V`. Vercel's domain API verified `maasai-mdc-v2-frontend-review.vercel.app` and confirmed its assignment to that exact project. It is the only assigned domain. Public HTTPS returned 404 while the project had zero deployments. |
+| Protection and reviewer | Vercel Authentication is enabled with All Deployments. Project metadata shows zero automation bypass grants and no protection exceptions, password protection, trusted IPs, trusted sources or OPTIONS allowances. The team inventory returned one confirmed member, owner `samola4real-6623`. Afolaranmi Samuel Olaiya is the sole named reviewer. Signed-in access to the application will be checked after upload. |
+| Build and runtime configuration | Next.js preset, Node 22.x, `npm ci`, and `node --version && npm --version && npm run build`. Vercel system metadata is enabled for the relay's `VERCEL=1` check. Project OIDC is disabled. Hosted build/runtime behavior can be verified only on the deployed artifact. |
+| Credential and project isolation | Project has no Git link, no connector bindings, no team integration configurations, zero project environment variables, and zero linked shared environment variables. Both undecrypted environment inventories completed with no next page. No protected service credential, provider identity assignment or operational configuration was added. |
+| Cost and review window | Expenditure for preparation was **$0**. Accepted owner dashboard evidence showed 3,022 of 1,000,000 invocations, 22m 34s of 4h active CPU, 9.2 of 360 GB-hours memory, about 3,300 CDN requests, 8.6 MB Fast Data Transfer and 4.33 MB Fast Origin Transfer. The preflight separately recorded the build inventory. The seven-day window begins when the exact accepted artifact reaches READY. |
+| Operational continuity | Both stable backend aliases still point to `dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn`. Localhost:3000 returned HTTP 200 on the accepted 20G.1-R1 build `CeZ2rQnzt7sYGldE2N5Ag`. Existing deployments, Task 20F, Keycloak, Marketplace, PostgreSQL, Fuseki and main were preserved. |
 
-## Next authorized step
+## Request for the MaaSAI Keycloak administrator
 
-Once both Hobby gates are evidenced, create the exact empty project through the authenticated Vercel API with the Next.js preset, All Deployments authentication and OIDC disabled. Only on that project, select Node 22.x, verify automatic system metadata is enabled for the relay's `VERCEL=1` check, and read back protection and the assigned hostname. Verify zero deployments, no Git connection, zero bypass grants and exceptions, and zero project or shared operational credential bindings. The sole reviewer remains Afolaranmi Samuel Olaiya using the existing Vercel owner account. [Create Project API](https://vercel.com/docs/rest-api/projects/create-a-new-project) · [Project settings API](https://vercel.com/docs/rest-api/projects/update-an-existing-project)
+Please confirm the following settings for the dedicated, protected MDC frontend review. The verified application origin is **https://maasai-mdc-v2-frontend-review.vercel.app**. Use the existing public client `myClient` in the `MAASAI` realm with issuer `https://login.maasai-srv.cigip.upv.es/realms/MAASAI`. The app uses authorization code flow with PKCE S256. Preserve existing client settings and allowed origins outside this scope.
 
-## Draft IAM request pending hostname assignment
+**Valid Redirect URIs**
 
-For realm `MAASAI`, issuer `https://login.maasai-srv.cigip.upv.es/realms/MAASAI` and existing public client `myClient`, confirm the following once Vercel has assigned the hostname. The examples below use the proposed origin. Substitute the confirmed exact origin if Vercel assigns a different name.
+- `https://maasai-mdc-v2-frontend-review.vercel.app/`
+- `https://maasai-mdc-v2-frontend-review.vercel.app/demo`
+- `https://maasai-mdc-v2-frontend-review.vercel.app/demo/consumer-search`
+- `https://maasai-mdc-v2-frontend-review.vercel.app/demo/provider`
+- `https://maasai-mdc-v2-frontend-review.vercel.app/demo/admin-audit`
 
-- Valid Redirect URIs
-  - `https://maasai-mdc-v2-frontend-review.vercel.app/`
-  - `https://maasai-mdc-v2-frontend-review.vercel.app/demo`
-  - `https://maasai-mdc-v2-frontend-review.vercel.app/demo/consumer-search`
-  - `https://maasai-mdc-v2-frontend-review.vercel.app/demo/provider`
-  - `https://maasai-mdc-v2-frontend-review.vercel.app/demo/admin-audit`
-- Web Origin and post-logout redirect `https://maasai-mdc-v2-frontend-review.vercel.app`. Confirm the exact root serialization expected by the provider for logout.
-- Confirm authorization-code flow with PKCE S256, the exact approved audience in access-token `aud`, and one role source for Consumer, Provider and Admin. Use `client` for `resource_access.myClient.roles` or `realm` for `realm_access.roles`. Confirm the named reviewer holds the necessary grants.
-- Preserve existing IAM entries and use exact URLs. Obtain the IAM administrator's confirmation of all settings before uploading the candidate. [Keycloak JavaScript adapter](https://www.keycloak.org/securing-apps/javascript-adapter)
+**Web Origins** and **Valid Post Logout Redirect URIs**
 
-The preceding preflight showed HTTP 400 for all five proposed callbacks. This checkpoint performed no upload or IAM change and repeated no implementation tests. Production, the existing hosted frontend, Task 20F, localhost:3000 and the operational data were untouched. Provider publication remains disabled and the restricted gear-quality profile stays in force.
+- Web Origin `https://maasai-mdc-v2-frontend-review.vercel.app`
+- Post-logout redirect `https://maasai-mdc-v2-frontend-review.vercel.app`. The app passes `window.location.origin` without a trailing slash. Please confirm that Keycloak accepts this exact value.
+
+Please confirm the exact MDC audience issued in the access token's `aud` claim, `azp=myClient`, and one signed role source for the three approved role grants. Reply with `client` for `resource_access.myClient.roles` or `realm` for `realm_access.roles`, and confirm that the named reviewer holds the authorized Consumer, Provider and Admin grants. Use exact URLs and omit wildcards. Do not send tokens, secrets or user claims. [Keycloak JavaScript adapter requirements](https://www.keycloak.org/securing-apps/javascript-adapter)
+
+## Upload gate
+
+After the IAM administrator confirms the five callbacks, web origin, logout redirect, exact audience and single role source, verify the confirmed settings before uploading the exact source `fd8e28b451fa7ec050ab43311c0c7ff364eb85a2` once. The existing preflight defines the deployment inputs, including the verified hostname for `MDC_HOSTED_ORIGIN`, and the focused hosted acceptance matrix. This checkpoint performed no upload or IAM change. Operational provider publication remains disabled in both API versions and restricted gear quality remains in force. [Deployment configuration and acceptance](20G3A_MDC_Protected_Hosted_Frontend_Preflight_Report.md)
