@@ -1,0 +1,901 @@
+{
+  "window": {
+    "run": "g43-20261209T142858",
+    "start": "2026-12-09T14:28:58.3655187+02:00",
+    "deadline": "2026-12-09T15:28:58.3655187+02:00",
+    "cutoff": "2026-12-09T15:13:58.3655187+02:00",
+    "deadlineEpoch": 1796822938,
+    "promotionCutoffEpoch": 1796822038,
+    "primary": "Afolaranmi Samuel Olaiya",
+    "backup": "Mahboob Elahi"
+  },
+  "candidateRisk": {
+    "decision": "Explicitly accepted by Afolaranmi Samuel Olaiya for this deployment/build/source only",
+    "deployment": "dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn",
+    "build": "bld_hkd220dyx",
+    "source": "b5bf42a1588bd307ca3378a5d2e4f0f78899a68f",
+    "technicalExclusionProved": false,
+    "unresolved": [
+      "usable OIDC issuance",
+      "managed builder or Docker build access",
+      "runtime header injection",
+      "external OIDC trust",
+      "accessibility of secrets associated with encrypted-environment metadata"
+    ]
+  },
+  "preflight": {
+    "candidate": "dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn",
+    "project": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+    "source": "b5bf42a1588bd307ca3378a5d2e4f0f78899a68f",
+    "state": "READY",
+    "substate": "STAGED",
+    "target": "production",
+    "aliasCount": 0,
+    "builds": [
+      "bld_hkd220dyx"
+    ],
+    "builtAt": 1796817825122,
+    "eligible": [
+      {
+        "substate": "STAGED",
+        "id": "dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn",
+        "state": "READY"
+      },
+      {
+        "substate": "PROMOTED",
+        "id": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw",
+        "state": "READY"
+      },
+      {
+        "substate": "PROMOTED",
+        "id": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh",
+        "state": "READY"
+      }
+    ],
+    "current": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw",
+    "framework": "python",
+    "oidc": false,
+    "systemEnvs": false,
+    "bypass": 0,
+    "protection": "all_except_custom_domains",
+    "aliases": [
+      {
+        "deployment": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw",
+        "alias": "maasai-mdc-v1.vercel.app",
+        "project": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j"
+      },
+      {
+        "deployment": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw",
+        "alias": "maasai-mdc-v1-mdc19.vercel.app",
+        "project": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j"
+      }
+    ]
+  },
+  "freeze": {
+    "tunnels": {
+      "processIds": [
+        17556,
+        39660,
+        36628
+      ],
+      "suspendedThreads": 56,
+      "tcpEstablished": 0,
+      "udpEndpoints": 0,
+      "tunnelConfigurationChanged": false
+    },
+    "cloudflare": {
+      "id": "fd1ebd20d7f04a05b906c9b62c9efda4",
+      "rule": {
+        "action": "block",
+        "description": "MDC G4.1-R3 temporary operational write freeze",
+        "enabled": true,
+        "expression": "(http.host eq \"fuseki.maasai-mdc.com\" and starts_with(http.request.uri.path, \"/mdc_validation/data\") and not http.request.method in {\"GET\" \"HEAD\" \"OPTIONS\"})",
+        "id": "0bc04a64face4ee983b93032c4bc4ae5",
+        "last_updated": "2026-12-09T12:29:20.276872Z",
+        "ref": "mdc_g41_r3_temporary_graph_write_freeze",
+        "version": "1"
+      },
+      "phase": "http_request_firewall_custom"
+    },
+    "cloudflareBlocked": {
+      "action": "block",
+      "datetime": "2026-12-09T12:30:21Z",
+      "rayName": "a674054819ba4567",
+      "ruleId": "0bc04a64face4ee983b93032c4bc4ae5",
+      "source": "firewallCustom"
+    },
+    "vercel": {
+      "action": {
+        "mitigate": {
+          "action": "deny"
+        }
+      },
+      "active": true,
+      "conditionGroup": [
+        {
+          "conditions": [
+            {
+              "op": "ninc",
+              "type": "method",
+              "value": [
+                "GET",
+                "HEAD",
+                "OPTIONS",
+                "POST"
+              ]
+            }
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "op": "eq",
+              "type": "method",
+              "value": "POST"
+            },
+            {
+              "op": "neq",
+              "type": "path",
+              "value": "/api/service-discovery/search"
+            }
+          ]
+        }
+      ],
+      "id": "rule_mdc_g4_1_r3_temporary_operational_write_freeze_B9OBIQ",
+      "name": "MDC G4.1-R3 temporary operational write freeze",
+      "valid": true,
+      "validationErrors": null
+    },
+    "edgeProbes": [
+      {
+        "label": "public-write-denied",
+        "status": "HTTP/1.1 403 Forbidden",
+        "edge": [
+          "X-Vercel-Id: arn1::4zzsb-1796819421147-376fe25b0cc7",
+          "X-Vercel-Mitigated: deny"
+        ]
+      },
+      {
+        "label": "cloudflare-write-denied",
+        "status": "HTTP/1.1 403 Forbidden",
+        "edge": "CF-RAY: a674054819ba4567-HEL"
+      },
+      {
+        "label": "cloudflare-read-auth",
+        "status": "HTTP/1.1 401 Unauthorized",
+        "edge": "CF-RAY: a6740548ebfb5584-HEL"
+      },
+      {
+        "label": "anonymous-secondary",
+        "status": "HTTP/1.1 302 Found",
+        "edge": "X-Vercel-Id: arn1::4zzsb-1796819421777-beb816aea491"
+      },
+      {
+        "label": "anonymous-candidate",
+        "status": "HTTP/1.1 302 Found",
+        "edge": "X-Vercel-Id: arn1::h7nlj-1796819421944-b432c2ecd5b3"
+      }
+    ]
+  },
+  "before": {
+    "postgres": {
+      "database": "mdc_validation",
+      "tables": {
+        "providers_provider": {
+          "count": 5,
+          "sha256": "69cb9bbf3a242f9c23e6d4dc4702c3820083d1b39c5ed6390d43900a935238ce"
+        },
+        "providers_offering": {
+          "count": 8,
+          "sha256": "38b2a1ff2b965f739cdaaa1d3e995e6304ae1ea6da741285c7cbe06adb3da41f"
+        },
+        "providers_providercertification": {
+          "count": 9,
+          "sha256": "2ecd1e4892c062c611d58d18ab957a7fae5f5eddc120a5ac354599df8ffdc624"
+        },
+        "providers_providerpublication": {
+          "count": 70,
+          "sha256": "dd6536ccae7c6bf29c29f130e2b12efcfda6e77c29f44987133f884ba394fb90"
+        },
+        "providers_cataloguesyncevent": {
+          "count": 99,
+          "sha256": "02546ae09aa8bd563492c65418fbb48bf0553dbe65c7b564f60f268100366057"
+        }
+      },
+      "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+      "leaseActive": 0,
+      "unsettled": 0,
+      "persistedV2": 0,
+      "activeDirectWriters": 0,
+      "guardTables": 5,
+      "queuedWriteLocks": 0
+    },
+    "canonicalAndG3": [
+      {
+        "python": "3.12.14",
+        "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+        "expectedTriples": 1216,
+        "expectedGraphDigest": "272297b1d7b3053cfbb2b2cc3bfae042a8df9f8ff349b517f01f1f9577be7709948",
+        "offlineModule4Ids": [
+          "demo_provider_gears",
+          "tasowheel_precision_gears"
+        ],
+        "authoritativeMarkerVerified": true,
+        "defaultGraphIsomorphic": true,
+        "offlineOptionBParity": true
+      },
+      {
+        "health": 200,
+        "filters": 200,
+        "certificationCodes": [
+          "APQP",
+          "AS9100_D",
+          "ISO13485_2016",
+          "ISO14001_2015",
+          "ISO9001_2015",
+          "ISO_TS_16949_partial",
+          "aerospace_traceability",
+          "full_traceability"
+        ],
+        "search": 200,
+        "version": "1.0",
+        "ids": [
+          "demo_provider_gears",
+          "precision_works_gears",
+          "tasowheel_precision_gears"
+        ],
+        "matchOutcomes": [
+          "full_match",
+          "full_match",
+          "full_match"
+        ],
+        "requestId": "g2-handoff-g43-20261209T142858",
+        "vercelRequestId": "arn1::iad1::7d8cz-1796819476723-9f69c949b69a",
+        "dataUnchanged": true,
+        "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+        "triples": 1216,
+        "marker": "2.0",
+        "graphDigest": "272297b1d7b3053cfbb2b2cc3bfae042a8df9f8ff349b517f01f1f9577be7709948",
+        "localPublicIsomorphic": true
+      }
+    ]
+  },
+  "promotion": {
+    "requestedAt": "2026-12-09T14:32:03.1696061+02:00",
+    "invocations": 1,
+    "cliExitCode": 0,
+    "noRebuild": true
+  },
+  "after": {
+    "controlPlane": {
+      "deployment": "dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn",
+      "project": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+      "source": "b5bf42a1588bd307ca3378a5d2e4f0f78899a68f",
+      "target": "production",
+      "state": "READY",
+      "substate": "PROMOTED",
+      "buildTime": 1796817825122,
+      "builds": [
+        "bld_hkd220dyx"
+      ],
+      "current": "dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn",
+      "protection": "all_except_custom_domains",
+      "oidcEnabled": false,
+      "systemEnvs": false,
+      "bypass": 0,
+      "aliases": [
+        {
+          "deployment": "dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn",
+          "alias": "maasai-mdc-v1.vercel.app",
+          "project": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j"
+        },
+        {
+          "deployment": "dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn",
+          "alias": "maasai-mdc-v1-mdc19.vercel.app",
+          "project": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j"
+        }
+      ],
+      "eligible": [
+        {
+          "substate": "PROMOTED",
+          "id": "dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn",
+          "state": "READY"
+        },
+        {
+          "substate": "PROMOTED",
+          "id": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw",
+          "state": "READY"
+        }
+      ]
+    },
+    "anonymousSecondary": 302,
+    "anonymousGenerated": 302,
+    "postgres": {
+      "database": "mdc_validation",
+      "tables": {
+        "providers_provider": {
+          "count": 5,
+          "sha256": "69cb9bbf3a242f9c23e6d4dc4702c3820083d1b39c5ed6390d43900a935238ce"
+        },
+        "providers_offering": {
+          "count": 8,
+          "sha256": "38b2a1ff2b965f739cdaaa1d3e995e6304ae1ea6da741285c7cbe06adb3da41f"
+        },
+        "providers_providercertification": {
+          "count": 9,
+          "sha256": "2ecd1e4892c062c611d58d18ab957a7fae5f5eddc120a5ac354599df8ffdc624"
+        },
+        "providers_providerpublication": {
+          "count": 70,
+          "sha256": "dd6536ccae7c6bf29c29f130e2b12efcfda6e77c29f44987133f884ba394fb90"
+        },
+        "providers_cataloguesyncevent": {
+          "count": 99,
+          "sha256": "02546ae09aa8bd563492c65418fbb48bf0553dbe65c7b564f60f268100366057"
+        }
+      },
+      "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+      "leaseActive": 0,
+      "unsettled": 0,
+      "persistedV2": 0,
+      "activeDirectWriters": 0,
+      "guardTables": 5,
+      "queuedWriteLocks": 0
+    },
+    "v1AndGraph": {
+      "health": 200,
+      "filters": 200,
+      "certificationCodes": [
+        "APQP",
+        "AS9100_D",
+        "ISO13485_2016",
+        "ISO14001_2015",
+        "ISO9001_2015",
+        "ISO_TS_16949_partial",
+        "aerospace_traceability",
+        "full_traceability"
+      ],
+      "search": 200,
+      "version": "1.0",
+      "ids": [
+        "demo_provider_gears",
+        "precision_works_gears",
+        "tasowheel_precision_gears"
+      ],
+      "matchOutcomes": [
+        "full_match",
+        "full_match",
+        "full_match"
+      ],
+      "requestId": "g2-post-g43-20261209T142858",
+      "vercelRequestId": "arn1::iad1::nrncj-1796819575514-385f83a02753",
+      "dataUnchanged": true,
+      "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+      "triples": 1216,
+      "marker": "2.0",
+      "graphDigest": "272297b1d7b3053cfbb2b2cc3bfae042a8df9f8ff349b517f01f1f9577be7709948",
+      "localPublicIsomorphic": true
+    },
+    "publicV2": {
+      "filters": 200,
+      "filtersRequest": "arn1::iad1::thch6-1796819579656-f1040e722e80",
+      "search": {
+        "header": {
+          "status": 200,
+          "ids": [
+            "demo_provider_gears",
+            "tasowheel_precision_gears"
+          ],
+          "vercelRequestId": "arn1::iad1::7btqd-1796819579939-264955a53860"
+        },
+        "body": {
+          "status": 200,
+          "ids": [
+            "demo_provider_gears",
+            "tasowheel_precision_gears"
+          ],
+          "vercelRequestId": "arn1::iad1::zsq85-1796819581139-64a18999c0f7"
+        }
+      },
+      "qualityRejection": 400,
+      "qualityRequest": "arn1::iad1::fhgqw-1796819582530-b722bb55d922"
+    },
+    "edgeDeny": [
+      "HTTP/1.1 403 Forbidden",
+      "X-Vercel-Id: arn1::8f8m8-1796819582868-ecf7234a7397",
+      "X-Vercel-Mitigated: deny"
+    ],
+    "protected": {
+      "rows": [
+        {
+          "label": "named-reviewer-health",
+          "status": 200,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "requestId": "arn1::iad1::kzq7c-1796819563837-663de72b5081",
+          "version": "1.0",
+          "pass": true
+        },
+        {
+          "label": "v1-filters-default",
+          "status": 200,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "requestId": "arn1::iad1::nrncj-1796819568757-1d60359b5a7d",
+          "version": "1.0",
+          "certifications": [
+            "ISO9001_2015",
+            "ISO14001_2015",
+            "ISO_TS_16949_partial",
+            "APQP",
+            "aerospace_traceability",
+            "full_traceability",
+            "ISO13485_2016",
+            "AS9100_D"
+          ],
+          "pass": true
+        },
+        {
+          "label": "v1-filters-explicit",
+          "status": 200,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "requestId": "arn1::iad1::zwmdg-1796819568922-e9697727f654",
+          "version": "1.0",
+          "pass": true
+        },
+        {
+          "label": "restricted-v2-filters",
+          "status": 200,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "requestId": "arn1::iad1::nj8hk-1796819569070-41db83d33cf1",
+          "version": "2.0",
+          "registryVersion": "2.0-gear-quality-restricted",
+          "qualityStandards": [],
+          "pass": true
+        },
+        {
+          "label": "v1-strict-module4",
+          "status": 200,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "requestId": "arn1::iad1::h8btf-1796819569241-fbb94fe8a28c",
+          "version": "1.0",
+          "ids": [
+            "demo_provider_gears",
+            "precision_works_gears",
+            "tasowheel_precision_gears"
+          ],
+          "pass": true
+        },
+        {
+          "label": "v2-strict-module4-header",
+          "status": 200,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "no-store",
+          "requestId": "arn1::iad1::x9mmg-1796819571000-16f4c2279c42",
+          "version": "2.0",
+          "ids": [
+            "demo_provider_gears",
+            "tasowheel_precision_gears"
+          ],
+          "pass": true
+        },
+        {
+          "label": "v2-strict-module4-body",
+          "status": 200,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "no-store",
+          "requestId": "arn1::iad1::x9mmg-1796819572798-2224d5080680",
+          "version": "2.0",
+          "ids": [
+            "demo_provider_gears",
+            "tasowheel_precision_gears"
+          ],
+          "pass": true
+        },
+        {
+          "label": "v2-strict-zero",
+          "status": 200,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "no-store",
+          "requestId": "arn1::iad1::6rtln-1796819574261-d058b4558951",
+          "version": "2.0",
+          "ids": [],
+          "pass": true
+        },
+        {
+          "label": "v2-version-conflict",
+          "status": 400,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "error": "unsupported_contract_version",
+          "requestId": "arn1::iad1::slmsk-1796819575966-1a262346ac68",
+          "pass": true
+        },
+        {
+          "label": "v2-quality-search-header",
+          "status": 400,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "no-store",
+          "error": "invalid_service_discovery_request",
+          "issue": "requirements.part_family_specifications.gear_quality",
+          "requestId": "arn1::iad1::8zdbr-1796819576133-b5e710c7ad9e",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "v2-quality-search-body",
+          "status": 400,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "no-store",
+          "error": "invalid_service_discovery_request",
+          "issue": "requirements.part_family_specifications.gear_quality",
+          "requestId": "arn1::iad1::x9mmg-1796819576299-0c620c76ca81",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "trusted-v2-offering-detail",
+          "status": 200,
+          "etag": "\"8c1948288c81995cd79dc2058eb0808f18df1509c8d6cdc7193e80eeb55444cf\"",
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "private, no-store",
+          "requestId": "arn1::iad1::nrncj-1796819576456-af5c7380a3bf",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "trusted-v1-offering-detail",
+          "status": 200,
+          "etag": "\"c5cd80f2015938c4ed0b4088a718a51d393d9c41b2174bd1f7292e508014602f\"",
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "requestId": "arn1::iad1::44vk2-1796819576784-6154c83a353e",
+          "version": "1.0",
+          "pass": true
+        },
+        {
+          "label": "trusted-v2-provider-detail",
+          "status": 200,
+          "etag": "\"5617e689ac503139136b5d3dd0c30e55c002d16fb97ea375503137515890855b\"",
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "private, no-store",
+          "requestId": "arn1::iad1::44vk2-1796819577076-6b0ef5929d3c",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "trusted-v2-offering-list",
+          "status": 200,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "private, no-store",
+          "requestId": "arn1::iad1::6rtln-1796819577370-d626ea697419",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "trusted-v2-offering-repeat",
+          "status": 200,
+          "etag": "\"8c1948288c81995cd79dc2058eb0808f18df1509c8d6cdc7193e80eeb55444cf\"",
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "private, no-store",
+          "requestId": "arn1::iad1::6rtln-1796819577667-94e43b0ff096",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "v2-detail-without-service-auth",
+          "status": 401,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "no-store",
+          "error": "trusted_lifecycle_auth_required",
+          "requestId": "arn1::iad1::n6xrk-1796819577951-637f93417672",
+          "version": "2.0",
+          "pass": true
+        }
+      ],
+      "origin": "https://maasai-mdc-v1-mdc19.vercel.app",
+      "cors": {
+        "status": 200,
+        "origin": null,
+        "credentials": null,
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "intercepted": true,
+        "pass": true
+      }
+    }
+  },
+  "closeout": {
+    "ownerReopening": "Explicitly approved by primary signer Afolaranmi Samuel Olaiya",
+    "postgresReleaseSignal": {
+      "ownerApproved": true,
+      "signalAt": "2026-12-09T14:39:04.0375226+02:00",
+      "tables": 5,
+      "queuedWriters": 0
+    },
+    "guardReleaseReceipt": "Guard released after no-waiter verification.",
+    "cloudflare": {
+      "removedRuleset": "fd1ebd20d7f04a05b906c9b62c9efda4",
+      "removedRule": "0bc04a64face4ee983b93032c4bc4ae5",
+      "customEntryPointAbsent": true,
+      "priorConfigurationRules": [
+        "04e6e59814f44978986054c0fd54bfa6",
+        "aa0aab5541d9493892860c07d0121237"
+      ]
+    },
+    "vercel": {
+      "removedRule": "rule_mdc_g4_1_r3_temporary_operational_write_freeze_B9OBIQ",
+      "firewallEnabled": true,
+      "customRulesAfter": 0,
+      "managedRulesPreserved": true
+    },
+    "legacyTunnels": {
+      "before": {
+        "processIds": [
+          17556,
+          39660,
+          36628
+        ],
+        "suspendedThreads": 56,
+        "tcpEstablished": 0,
+        "udpEndpoints": 0,
+        "tunnelConfigurationChanged": false
+      },
+      "resumed": {
+        "resumedThreads": 56,
+        "processIds": [
+          17556,
+          39660,
+          36628
+        ]
+      },
+      "after": {
+        "restoredAt": "2026-12-09T14:39:56.6199661+02:00",
+        "processIds": [
+          17556,
+          39660,
+          36628
+        ],
+        "allRestored": true
+      },
+      "operationalContainers": [
+        "mdc-fuseki-validation-cloudflared  Up 9 days (healthy)",
+        "mdc-fuseki-validation-route-filter  Up 9 days (healthy)",
+        "mdc-fuseki-validation 127.0.0.1:3031->3030/tcp Up 9 days"
+      ]
+    },
+    "finalAliasMappings": [
+      {
+        "alias": "maasai-mdc-v1.vercel.app",
+        "id": "dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn"
+      },
+      {
+        "alias": "maasai-mdc-v1-mdc19.vercel.app",
+        "id": "dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn"
+      }
+    ],
+    "finalAccess": {
+      "publicHealth": "200",
+      "anonymousProtectedHealth": "302",
+      "anonymousGraphStore": "401",
+      "verifiedAt": "2026-12-09T14:40:26.7873223+02:00"
+    },
+    "protectedApplicationChecks": {
+      "rows": [
+        {
+          "label": "v2-quality-validation-header",
+          "status": 400,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "no-store",
+          "issue": "offerings[0].family_capabilities.gear_quality",
+          "requestId": "arn1::iad1::n94pc-1796820019835-c8c7169d6549",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "v2-quality-validation-body",
+          "status": 400,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "no-store",
+          "issue": "offerings[0].family_capabilities.gear_quality",
+          "requestId": "arn1::iad1::nnq4m-1796820026573-1cb7777f675a",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "v2-valid-read-only-validation",
+          "status": 200,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "no-store",
+          "requestId": "arn1::iad1::zxpkj-1796820026739-442c1cbf3d32",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "v2-validation-without-service-auth",
+          "status": 401,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "error": "trusted_lifecycle_auth_required",
+          "requestId": "arn1::iad1::457g4-1796820026890-62166b4c127b",
+          "version": "1.0",
+          "pass": true
+        },
+        {
+          "label": "denied-register-1.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::457g4-1796820027039-cb27b4d938b8",
+          "version": "1.0",
+          "pass": true
+        },
+        {
+          "label": "denied-provider-patch-1.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::457g4-1796820027184-283a8278ac5c",
+          "version": "1.0",
+          "pass": true
+        },
+        {
+          "label": "denied-provider-delete-1.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::8f8m8-1796820027343-dededba2762f",
+          "version": "1.0",
+          "pass": true
+        },
+        {
+          "label": "denied-offering-add-1.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::gdtds-1796820027510-609270f83f61",
+          "version": "1.0",
+          "pass": true
+        },
+        {
+          "label": "denied-offering-patch-1.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::fjvsj-1796820027665-876aa6ee4228",
+          "version": "1.0",
+          "pass": true
+        },
+        {
+          "label": "denied-offering-delete-1.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::8f8m8-1796820027811-ae3c2cb096c6",
+          "version": "1.0",
+          "pass": true
+        },
+        {
+          "label": "denied-register-2.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "no-store",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::mlxgl-1796820027977-e0d731c08226",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "denied-provider-patch-2.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "no-store",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::mnddl-1796820028172-0e9a60c2ffe3",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "denied-provider-delete-2.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "no-store",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::vp4fk-1796820028326-216490950a0a",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "denied-offering-add-2.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "no-store",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::457g4-1796820028493-01f28627f727",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "denied-offering-patch-2.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "no-store",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::nf4sx-1796820028641-5ed30c98609f",
+          "version": "2.0",
+          "pass": true
+        },
+        {
+          "label": "denied-offering-delete-2.0",
+          "status": 403,
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "no-store",
+          "error": "provider_publication_disabled",
+          "requestId": "arn1::iad1::kzq7c-1796820028794-83476fd2fa4e",
+          "version": "2.0",
+          "pass": true
+        }
+      ],
+      "origin": "https://maasai-mdc-v1-mdc19.vercel.app"
+    },
+    "v1TrustedValidation": {
+      "status": 200,
+      "valid": true,
+      "version": "1.0",
+      "requestId": "arn1::iad1::nrncj-1796820029407-48b7e2e70c44",
+      "pass": true
+    },
+    "finalCatalogue": {
+      "dataUnchanged": true,
+      "guardSessions": 0,
+      "guardShareLocks": 0,
+      "persistedV2": 0,
+      "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+      "triples": 1216,
+      "marker": "2.0",
+      "graphDigest": "272297b1d7b3053cfbb2b2cc3bfae042a8df9f8ff349b517f01f1f9577be7709948",
+      "localPublicIsomorphic": true
+    },
+    "verifiedAt": "2026-12-09T14:41:08.2390759+02:00",
+    "completedWithinWindow": true
+  },
+  "additionalSpendUsd": 0,
+  "rollbackExecuted": false
+}
