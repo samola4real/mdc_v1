@@ -1,8 +1,9 @@
+import { localDemoUi } from '../../services/mdc/localDemoMode.js';
 import { demoIdentity, demoRequestAllowed, enrollDemo, noSession } from '../../services/mdc/localDemoServer.js';
 
 export default async function session(req, res) {
     res.setHeader('Cache-Control', 'no-store');
-    if (!demoRequestAllowed(req)) return res.status(404).end();
+    if (!localDemoUi || !demoRequestAllowed(req)) return res.status(404).end();
     if (req.method === 'GET') return res.status(200).json({ identity: await demoIdentity(req) });
     if (req.method === 'DELETE') {
         noSession(res);

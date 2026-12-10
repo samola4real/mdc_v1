@@ -51,14 +51,14 @@ const failureFeedback = (failure) => ({
     receipt: failure?.receipt?.status === 'publication_pending' ? failure.receipt : undefined
 });
 
-function ProviderFields({ draft, onChange, registry, creating, admin = false }) {
+export function ProviderFields({ draft, onChange, registry, creating, admin = false, assignmentHint }) {
     const prefix = creating ? 'register-' : 'edit-';
     const certificationId = prefix + 'provider-certs';
     const field = (key, label) => <TextField id={prefix + key} {...{ label }}
         value={draft[key]} required onChange={(next) => onChange({ ...draft, [key]: next })} />;
     return <div className="mdc-local-grid">
         {creating && <TextField id="register-provider-id" label="Assigned provider ID" value={draft.provider_id} readOnly
-            hint="This fixed identifier links your local account to the provider and its offerings." />}
+            hint={assignmentHint ?? 'This fixed identifier links your local account to the provider and its offerings.'} />}
         {field('provider_name', 'Provider name')}
         {field('country', 'Country')}
         <div className="mdc-local-field">
@@ -76,14 +76,14 @@ function ProviderFields({ draft, onChange, registry, creating, admin = false }) 
     </div>;
 }
 
-function OfferingFields({ draft, onChange, registry, creating, prefix }) {
+export function OfferingFields({ draft, onChange, registry, creating, prefix, assignmentPending = false }) {
     const group = (key, fields, title) => fields?.length > 0 && <CapabilitySection title={title}>
         <FieldGroup {...{ registry, fields }} side="provider" prefix={prefix + '-' + key} values={draft[key]}
             onChange={(next) => onChange({ ...draft, [key]: next })} />
     </CapabilitySection>;
     return <div className="mdc-local-stack">
         <div className="mdc-local-grid">
-            {creating && <TextField id={prefix + '-id'} label="Offering ID" value={draft.offering_id} required
+            {creating && <TextField id={prefix + '-id'} label="Offering ID" value={draft.offering_id} required readOnly={assignmentPending}
                 onChange={(next) => onChange({ ...draft, offering_id: next })} />}
             <TextField id={prefix + '-name'} label="Offering name" value={draft.offering_name} required
                 onChange={(next) => onChange({ ...draft, offering_name: next })} />

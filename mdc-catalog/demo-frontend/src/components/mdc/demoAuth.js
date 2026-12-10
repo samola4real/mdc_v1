@@ -20,27 +20,22 @@ const ROLE_ALIASES = {
 };
 
 export const normalizeDemoRoles = (roles = []) => {
-    const normalized = roles
-        .map((role) => ROLE_ALIASES[String(role).toLowerCase()])
-        .filter(Boolean);
+    const normalized = roles.flatMap((role) => {
+        if (typeof role !== 'string') return [];
+        const key = role.toLowerCase();
+        return Object.hasOwn(ROLE_ALIASES, key) ? [ROLE_ALIASES[key]] : [];
+    });
 
     return Array.from(new Set(normalized));
 };
 
 export const getDemoRolesFromKeycloak = (keycloak, fallbackRoles = []) => {
-    const token = keycloak?.tokenParsed;
-    const clientId = keycloak?.clientId || keycloak?.client_id;
-    const realmRoles = token?.realm_access?.roles || [];
-    const resourceAccess = token?.resource_access || {};
-    const directClientRoles = clientId ? resourceAccess[clientId]?.roles || [] : [];
-    const allResourceRoles = Object.values(resourceAccess).flatMap((resource) => resource?.roles || []);
-
-    return normalizeDemoRoles([
-        ...fallbackRoles,
-        ...realmRoles,
-        ...directClientRoles,
-        ...allResourceRoles
-    ]);
+    if (!keycloak) return localDemoUi ? normalizeDemoRoles(fallbackRoles) : [];
+    const token = keycloak.tokenParsed;
+    const clientId = keycloak.clientId || keycloak.client_id;
+    const realmRoles = token?.realm_access?.roles;
+    const clientRoles = token?.resource_access?.[clientId]?.roles;
+    return normalizeDemoRoles([realmRoles, clientRoles].flatMap((claims) => Array.isArray(claims) ? claims : []));
 };
 
 export const getPrimaryDemoRole = (demoRoles = []) => {

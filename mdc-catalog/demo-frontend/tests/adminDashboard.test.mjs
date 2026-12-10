@@ -150,12 +150,13 @@ test('the Admin view keeps its guard and renders the accepted dashboard blocks w
     const read = (path) => readFileSync(new URL('../src/' + path, import.meta.url), 'utf8');
     const page = read('pages/demo/admin-audit.js');
     const view = read('components/mdc/AdminAuditPanel.js');
-    const provider = read('components/mdc/AdminProviderDeletion.js');
+    const provider = read('components/mdc/StandardProviderAccess.js');
     assert.match(page, /<h1[^>]*>Admin Dashboard<\/h1>/);
     assert.match(page, /<DemoRoleGuard allowedRoles=\{\['admin'\]\}/);
-    assert.match(view, /Backend API[\s\S]*<AdminProviderDeletion filters=[\s\S]*Catalogue overview/);
-    assert.match(provider, /pi-briefcase[^>]*\/>Provider management/);
-    assert.match(provider, /window\.confirm\(confirmDeletionText\(request, record\)\)/);
+    assert.match(view, /Backend API[\s\S]*Catalogue overview[\s\S]*<LocalDemoProvider admin \/> : <StandardProviderAccess admin \/>/);
+    assert.match(provider, /title="Provider management"/);
+    assert.match(provider, /label="Load provider"[^>]+disabled/);
+    assert.doesNotMatch(provider, /deleteProvider\(|deleteOffering\(|updateProvider\(|updateOffering\(/);
     assert.doesNotMatch(view, /<pre\b|JSON\.stringify|Health response|Catalogue filter response|search readiness/);
 });
 

@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto';
+import { getDemoRolesFromKeycloak } from '../src/components/mdc/demoAuth.js';
+import session from '../src/pages/api/mdc-local-session.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { exportJWK, generateKeyPair, SignJWT } from 'jose';
@@ -162,241 +165,155 @@ test('the API rejects anonymous writes, non-loopback access, and unsupported met
     assert.equal((await invoke({ method: 'PUT', path })).statusCode, 405);
 });
 
-test('offline transport preserves exact ETag and receipt, strips identity headers, and forbids Consumer writes', async (t) => {
-    const jwk = { ...await exportJWK(publicKey), kid, alg: 'RS256' };
-    const key = 'MDC_KEYCLOAK_AUDIENCE';
-    const keys = [key, 'MDC_KEYCLOAK_ROLE_SOURCE', 'MDC_VERCEL_PROTECTION_BYPASS'];
-    const previous = keys.map((name) => process.env[name]);
-    t.after(() => keys.forEach((name, i) => {
-        if (previous[i] === undefined) delete process.env[name];
-        else process.env[name] = previous[i];
-    }));
-    process.env[key] = audience;
-    process.env.MDC_KEYCLOAK_ROLE_SOURCE = 'client';
-    process.env.MDC_VERCEL_PROTECTION_BYPASS = 'offline-fixture-only';
-    const upstream = [];
-    const tag = '"mdc-opaque-revision"';
-    t.mock.method(globalThis, 'fetch', async (url, options) => {
-        if (String(url) === issuer + '/protocol/openid-connect/certs') return Response.json({ keys: [jwk] });
-        upstream.push({ url, options });
-        return Response.json({ contract_version: '1.0', publication_id: 'offline-receipt', sync_status: 'pending',
-            error: { code: 'catalogue_publication_incomplete' } }, { status: 503, headers: { ETag: tag } });
-    });
-    const path = ['providers', providerId];
-    const consumer = await fixture({
-        resource_access: { myClient: { roles: ['consumer'] }, unrelated: { roles: ['admin'] } },
-        realm_access: { roles: ['admin'] }
-    });
-    assert.equal((await invoke({ method: 'PATCH', path, authorization: 'Bearer ' + consumer })).statusCode, 403);
-    const authorization = 'Bearer ' + await fixture();
-    assert.equal((await invoke({
-        method: 'PATCH', path: ['providers', 'invalid--id'], body: {}, authorization
-    })).statusCode, 404);
-    assert.equal(upstream.length, 0);
-    const reply = await invoke({ method: 'PATCH', path, body: { provider_name: 'Updated' }, authorization,
-        extraHeaders: { 'if-match': tag, 'x-mdc-actor-id': 'browser-actor',
-            'x-vercel-protection-bypass': 'incoming-fixture', cookie: 'session=fixture' } });
-    assert.equal(reply.statusCode, 503);
-    assert.equal(reply.headers.ETag, tag);
-    assert.equal(reply.data.publication_id, 'offline-receipt');
-    assert.equal(reply.data.sync_status, 'pending');
-    const [{ url, options }] = upstream;
-    assert.equal(url, 'https://maasai-mdc-v1.vercel.app/api/providers/' + providerId);
-    assert.equal(options.headers['X-MDC-If-Match'], tag);
-    assert.equal(options.headers['x-vercel-protection-bypass'], undefined);
-    assert.equal(options.headers.Authorization, undefined);
-    assert.equal(options.headers['x-mdc-actor-id'], undefined);
-    assert.equal(new Headers(options.headers).get('cookie'), null);
-    assert.equal(options.redirect, 'error');
-});
-
-test('signed Consumer can read only the two exact lifecycle details and cannot use client roles for writes', async (t) => {
-    const jwk = { ...await exportJWK(publicKey), kid, alg: 'RS256' };
-    const config = { MDC_KEYCLOAK_AUDIENCE: audience, MDC_KEYCLOAK_ROLE_SOURCE: 'client', MDC_VERCEL_PROTECTION_BYPASS: 'offline-fixture-only' };
+function useClientPolicy(t) {
+    const config = { MDC_KEYCLOAK_AUDIENCE: audience, MDC_KEYCLOAK_ROLE_SOURCE: 'client' };
     const previous = Object.keys(config).map((key) => [key, process.env[key]]);
     t.after(() => previous.forEach(([key, value]) => {
         if (value === undefined) delete process.env[key];
         else process.env[key] = value;
     }));
     Object.assign(process.env, config);
-    const requests = [];
-    const etag = '"fixture-revision"';
-    t.mock.method(globalThis, 'fetch', async (url, options) => {
-        if (String(url) === issuer + '/protocol/openid-connect/certs') return Response.json({ keys: [jwk] });
-        requests.push({ url: String(url), options });
-        return Response.json({ contract_version: '1.0' }, { headers: { ETag: etag } });
+}
+
+test('standard relay denies every mutation for a signed Admin in both versions and gates trusted operations', async (t) => {
+    useClientPolicy(t);
+    const jwk = { ...await exportJWK(publicKey), kid, alg: 'RS256' };
+    t.mock.method(globalThis, 'fetch', async (url) => {
+        assert.equal(String(url), issuer + '/protocol/openid-connect/certs', 'Denied operations must stay local');
+        return Response.json({ keys: [jwk] });
     });
-    const authorization = 'Bearer ' + await fixture({
-        resource_access: { myClient: { roles: ['consumer'] }, unrelated: { roles: ['admin'] } },
-        realm_access: { roles: ['admin'] }
-    });
-    const detailPaths = [['providers', providerId], ['offerings', offeringId]];
-    for (const path of detailPaths) {
-        assert.equal((await invoke({ method: 'GET', path, extraHeaders: { 'x-mdc-actor-role': 'admin' } })).statusCode, 401);
-        const reply = await invoke({ method: 'GET', path, authorization });
-        assert.equal(reply.statusCode, 200);
-        assert.equal(reply.headers.ETag, etag);
-        assert.equal(reply.headers['Cache-Control'], 'no-store');
-        for (const method of ['PATCH', 'DELETE']) {
-            const denied = await invoke({ method, path, authorization, body: {}, extraHeaders: { 'if-match': etag, 'x-mdc-actor-role': 'admin' } });
-            assert.equal(denied.statusCode, 403);
-            assert.equal(denied.data.error.code, 'mdc_role_forbidden');
+    const authorization = 'Bearer ' + await fixture({ resource_access: { myClient: { roles: ['mdc_admin'] } } });
+    const detailPaths = [['providers', providerId], ['providers', providerId, 'offerings'], ['offerings', offeringId]];
+    const writes = [
+        ['POST', ['provider-publication']],
+        ['PATCH', detailPaths[0]], ['DELETE', detailPaths[0]], ['POST', detailPaths[1]],
+        ['PATCH', detailPaths[2]], ['DELETE', detailPaths[2]]
+    ];
+    for (const version of ['1.0', '2.0']) {
+        const extraHeaders = { 'x-mdc-contract-version': version, 'x-mdc-actor-id': 'untrusted', 'if-match': '"fixture"' };
+        for (const [method, path] of writes) {
+            const reply = await invoke({ method, path, authorization, body: {}, extraHeaders });
+            assert.equal(reply.statusCode, 403);
+            assert.equal(reply.data.error.code, 'mdc_publication_disabled');
+            assert.equal(reply.data.contract_version, version);
+        }
+        for (const [method, path] of [['POST', ['provider-publication', 'validation']], ...detailPaths.map((path) => ['GET', path])]) {
+            const reply = await invoke({ method, path, authorization, body: {}, extraHeaders });
+            assert.equal(reply.statusCode, 503);
+            assert.equal(reply.data.error.code, 'mdc_trusted_service_unavailable');
         }
     }
-    for (const [method, path] of [
-        ['GET', ['providers', providerId, 'offerings']],
-        ['POST', ['providers', providerId, 'offerings']],
-        ['POST', ['provider-publication', 'validation']],
-        ['POST', ['provider-publication']]
-    ]) {
-        assert.equal((await invoke({ method, path, authorization, body: {} })).statusCode, 403);
-    }
-    assert.deepEqual(requests.map(({ url }) => url), detailPaths.map((path) => (
-        'https://maasai-mdc-v1.vercel.app/api/' + path.join('/')
-    )));
-    for (const { options } of requests) {
-        assert.equal(options.method, 'GET');
-        assert.equal(options.headers['Accept-Encoding'], 'identity');
-        assert.equal(options.headers.Authorization, undefined);
-        assert.equal(options.headers['x-vercel-protection-bypass'], undefined);
-    }
+    const provider = 'Bearer ' + await fixture();
+    const providerLookup = await invoke({ method: 'GET', path: detailPaths[0], authorization: provider,
+        extraHeaders: { 'x-mdc-actor-id': 'pretend-provider-owner', 'x-mdc-actor-role': 'admin' } });
+    assert.equal(providerLookup.statusCode, 403);
+    assert.equal(providerLookup.data.error.code, 'mdc_provider_binding_required');
+    const consumer = 'Bearer ' + await fixture({ resource_access: { myClient: { roles: ['consumer'] }, unrelated: { roles: ['admin'] } } });
+    const consumerLookup = await invoke({ method: 'GET', path: detailPaths[2], authorization: consumer });
+    assert.equal(consumerLookup.statusCode, 503);
+    const consumerValidation = await invoke({ method: 'POST', path: ['provider-publication', 'validation'], authorization: consumer, body: {} });
+    assert.equal(consumerValidation.statusCode, 403);
+    assert.equal(consumerValidation.data.error.code, 'mdc_role_forbidden');
 });
 
-test('signed strict and lenient discovery use the same fixed Production origin', async (t) => {
+test('standard relay negotiates v1 and v2 on the pinned public reads and sends only the verified consumer identity', async (t) => {
+    useClientPolicy(t);
     const jwk = { ...await exportJWK(publicKey), kid, alg: 'RS256' };
-    const config = { MDC_KEYCLOAK_AUDIENCE: audience, MDC_KEYCLOAK_ROLE_SOURCE: 'client', MDC_VERCEL_PROTECTION_BYPASS: 'offline-fixture-only' };
-    const previous = Object.keys(config).map((key) => [key, process.env[key]]);
-    t.after(() => previous.forEach(([key, value]) => {
-        if (value === undefined) delete process.env[key];
-        else process.env[key] = value;
-    }));
-    Object.assign(process.env, config);
     const requests = [];
+    let overrideVersion;
     t.mock.method(globalThis, 'fetch', async (url, options) => {
         if (String(url) === issuer + '/protocol/openid-connect/certs') return Response.json({ keys: [jwk] });
         requests.push({ url: String(url), options });
-        return Response.json({ contract_version: '1.0' });
+        return Response.json({ contract_version: overrideVersion ?? options.headers['X-MDC-Contract-Version'] ?? '1.0' },
+            { headers: { ETag: '"upstream-tag"' } });
     });
+    const authorization = 'Bearer ' + await fixture({ resource_access: { myClient: { roles: ['consumer'] } } });
     const path = ['service-discovery', 'search'];
-    const body = { match_policy: { discovery_mode: 'lenient' } };
-    const consumer = 'Bearer ' + await fixture({ resource_access: { myClient: { roles: ['consumer'] } } });
-    assert.equal((await invoke({ method: 'POST', path, body })).statusCode, 401);
-    assert.equal((await invoke({ method: 'POST', path, body, authorization: 'Bearer ' + await fixture() })).statusCode, 403);
-    assert.equal((await invoke({ method: 'POST', path, body, authorization: consumer })).statusCode, 200);
-    assert.equal((await invoke({ method: 'POST', path, body: {}, authorization: consumer })).statusCode, 200);
-    assert.deepEqual(requests.map(({ url }) => url), [
-        'https://maasai-mdc-v1.vercel.app/api/service-discovery/search',
-        'https://maasai-mdc-v1.vercel.app/api/service-discovery/search'
-    ]);
-    for (const { options } of requests) {
-        assert.equal(options.headers.Authorization, undefined);
-        assert.equal(options.headers['x-vercel-protection-bypass'], undefined);
+    const incompatible = await invoke({ method: 'POST', path, body: { contract_version: '1.0' }, authorization,
+        extraHeaders: { 'x-mdc-contract-version': '2.0' } });
+    assert.equal(incompatible.statusCode, 400);
+    assert.equal(requests.length, 0);
+    for (const [declared, header] of [[undefined, undefined], ['1.0', '1.0'], ['2.0', undefined], [undefined, '2.0'], ['2.0', '2.0']]) {
+        const body = { ...(declared && { contract_version: declared }), consumer_id: 'untrusted-browser-id' };
+        const reply = await invoke({ method: 'POST', path, body, authorization,
+            extraHeaders: { 'x-mdc-contract-version': header, 'x-mdc-actor-id': 'spoofed', cookie: 'fixture' } });
+        assert.equal(reply.statusCode, 200);
+        assert.equal(reply.headers.ETag, '"upstream-tag"');
+        assert.equal(reply.headers['Cache-Control'], 'no-store');
+        assert.match(reply.headers.Vary, /X-MDC-Contract-Version/);
+        assert.equal(reply.data.contract_version, header ?? declared ?? '1.0');
+    }
+    const expected = 'maasai-' + createHash('sha256').update(issuer).update('\0').update('offline-user').digest('hex');
+    assert.equal(requests.length, 5);
+    for (const { url, options } of requests) {
+        assert.equal(url, 'https://maasai-mdc-v1.vercel.app/api/service-discovery/search');
+        assert.equal(JSON.parse(options.body).consumer_id, expected);
+        assert.equal(options.cache, 'no-store');
         assert.equal(options.redirect, 'error');
+        const outgoing = new Headers(options.headers);
+        assert.equal(outgoing.has('authorization'), false);
+        assert.equal(outgoing.has('x-mdc-actor-id'), false);
+        assert.equal(outgoing.has('cookie'), false);
     }
+    overrideVersion = '1.0';
+    const mismatch = await invoke({ method: 'GET', path: ['catalog', 'filters'], authorization,
+        extraHeaders: { 'x-mdc-contract-version': '2.0' } });
+    assert.equal(mismatch.statusCode, 502);
+    assert.equal(mismatch.data.error.code, 'mdc_response_unavailable');
 });
 
-test('offline relay permits provider deletion only for a signed Admin across valid catalogue identities', async (t) => {
-    const jwk = { ...await exportJWK(publicKey), kid, alg: 'RS256' };
-    const config = { MDC_KEYCLOAK_AUDIENCE: audience, MDC_KEYCLOAK_ROLE_SOURCE: 'client', MDC_VERCEL_PROTECTION_BYPASS: 'offline-fixture-only' };
-    const previous = Object.keys(config).map((key) => [key, process.env[key]]);
-    t.after(() => previous.forEach(([key, value]) => {
-        if (value === undefined) delete process.env[key];
-        else process.env[key] = value;
-    }));
-    Object.assign(process.env, config);
-
-    const forwarded = [];
-    t.mock.method(globalThis, 'fetch', async (url, options) => {
-        if (String(url) === issuer + '/protocol/openid-connect/certs') return Response.json({ keys: [jwk] });
-        forwarded.push({ url, method: options.method, etag: options.headers['X-MDC-If-Match'] });
-        return Response.json({ contract_version: '1.0' });
+test('standard-build enrollment endpoint stays disabled even with the synthetic runtime switch set', async (t) => {
+    const name = 'MDC_LOCAL_DEMO_ENABLED';
+    const previous = process.env[name];
+    t.after(() => {
+        if (previous === undefined) delete process.env[name];
+        else process.env[name] = previous;
     });
-    const signed = async (role) => 'Bearer ' + await fixture({
-        resource_access: { myClient: { roles: [role] } }
-    });
-    const providerPath = ['providers', providerId];
-    const offeringPath = ['offerings', offeringId];
-    const tag = '"current-revision"';
-    const remove = (path, authorization) => invoke({
-        method: 'DELETE', path, authorization, extraHeaders: { 'if-match': tag, 'x-mdc-role': 'admin' }
-    });
-    const provider = await signed('mdc_provider');
-    const consumer = await signed('mdc_consumer');
-    const admin = await signed('mdc_admin');
-    for (const [path, authorization] of [[providerPath, provider], [providerPath, consumer], [offeringPath, consumer]]) {
-        const reply = await remove(path, authorization);
-        assert.equal(reply.statusCode, 403);
-        assert.equal(reply.data.error.code, 'mdc_role_forbidden');
-    }
-    const baselinePaths = [['providers', 'tasowheel'], ['providers', 'precipart'], ['offerings', 'tasowheel_precision_gears']];
-    assert.equal((await remove(['providers', 'invalid__id'], admin)).statusCode, 404);
-    assert.equal(forwarded.length, 0);
-    for (const path of baselinePaths) assert.equal((await remove(path, admin)).statusCode, 200);
-    assert.equal((await remove(providerPath, admin)).statusCode, 200);
-    assert.equal((await remove(offeringPath, provider)).statusCode, 200);
-    assert.equal((await remove(offeringPath, admin)).statusCode, 200);
-    const production = 'https://maasai-mdc-v1.vercel.app/api/';
-    assert.deepEqual(forwarded, [...baselinePaths, providerPath, offeringPath, offeringPath].map((path) => ({
-        url: production + path.join('/'), method: 'DELETE', etag: tag
-    })));
-});
-
-test('offline detail reads preserve the strong Production revision through registration handoff and offering reload', async (t) => {
-    const jwk = { ...await exportJWK(publicKey), kid, alg: 'RS256' };
-    const config = { MDC_KEYCLOAK_AUDIENCE: audience, MDC_KEYCLOAK_ROLE_SOURCE: 'client', MDC_VERCEL_PROTECTION_BYPASS: 'offline-fixture-only' };
-    const previous = Object.keys(config).map((key) => [key, process.env[key]]);
-    t.after(() => previous.forEach(([key, value]) => {
-        if (value === undefined) delete process.env[key];
-        else process.env[key] = value;
-    }));
-    Object.assign(process.env, config);
-
-    const providerTag = '"provider-revision"';
-    const offeringTag = '"offering-revision"';
-    let uncompressedOfferingTag = offeringTag;
-    t.mock.method(globalThis, 'fetch', async (url, options) => {
-        if (String(url) === issuer + '/protocol/openid-connect/certs') return Response.json({ keys: [jwk] });
-        const path = new URL(url).pathname;
-        const encoding = new Headers(options.headers).get('accept-encoding');
-        assert.equal(options.method, 'GET');
-        if (path === '/api/providers/' + providerId) {
-            return Response.json({ contract_version: '1.0', ...provider }, { headers: { ETag: providerTag } });
-        }
-        if (path === '/api/providers/' + providerId + '/offerings') {
-            assert.equal(encoding, null);
-            return Response.json({ contract_version: '1.0', provider_id: providerId, offerings: [offering] });
-        }
-        assert.equal(path, '/api/offerings/' + offeringId);
-        // Vercel can weaken an ETag when it compresses the offering detail.
-        const etag = encoding === 'identity' ? uncompressedOfferingTag : 'W/' + offeringTag;
-        return Response.json({ contract_version: '1.0', ...offering }, { headers: etag ? { ETag: etag } : {} });
-    });
-
-    const authorization = 'Bearer ' + await fixture();
-    const getDetail = async (...path) => {
-        const { data, statusCode, headers } = await invoke({ method: 'GET', path, authorization });
-        assert.equal(statusCode, 200);
-        return { data, status: statusCode, etag: headers.ETag ?? null };
+    process.env[name] = 'True';
+    let status;
+    const res = {
+        setHeader() {},
+        status(code) { status = code; return this; },
+        end() {}
     };
+    for (const method of ['GET', 'POST', 'DELETE']) {
+        await session({ method, headers: {}, socket: {} }, res);
+        assert.equal(status, 404);
+    }
+    assert.equal((await invoke({ method: 'GET', path: ['catalog', 'filters'] })).statusCode, 401);
+});
+
+test('MDC role display only recognizes the designated Keycloak client and realm role claims', () => {
+    const auth = { clientId: 'myClient', tokenParsed: {
+        realm_access: { roles: ['maas_consumer', 'constructor'] },
+        resource_access: { myClient: { roles: ['mdc_provider'] }, unrelated: { roles: ['admin'] } }
+    } };
+    assert.deepEqual(getDemoRolesFromKeycloak(auth, ['admin']), ['consumer', 'provider']);
+    assert.deepEqual(getDemoRolesFromKeycloak(null, ['admin']), []);
+    assert.deepEqual(getDemoRolesFromKeycloak({ clientId: 'myClient' }, ['admin']), []);
+});
+
+test('management helpers keep strong resource ETags and reject weak and missing preconditions', async () => {
+    const providerTag = '"provider-revision"';
+    let offeringTag = '"offering-revision"';
     const services = {
-        getProvider: (id) => getDetail('providers', id),
-        listProviderOfferings: async (id) => (await getDetail('providers', id, 'offerings')).data,
-        getOffering: (id) => getDetail('offerings', id)
+        getProvider: async () => ({ data: provider, etag: providerTag }),
+        listProviderOfferings: async () => ({ provider_id: providerId, offerings: [offering] }),
+        getOffering: async () => ({ data: offering, etag: offeringTag })
     };
     const readBack = await readBackRegistration({ providerId, offeringId }, services);
     assert.equal(readBack.kind, 'matching');
     const reloaded = await loadManagementSnapshot(providerId, offeringId, services);
-    for (const snapshot of [readBack.snapshot, reloaded]) {
-        assert.equal(snapshot.provider.etag, providerTag);
-        assert.equal(snapshot.offering.etag, offeringTag);
-        assert.equal(snapshot.offering.data.offering_id, offeringId);
+    for (const { provider: p, offering: o } of [readBack.snapshot, reloaded]) {
+        assert.equal(p.etag, providerTag);
+        assert.equal(o.etag, offeringTag);
+        assert.equal(o.data.offering_id, offeringId);
     }
     assert.equal((await exactOffering(providerId, offeringId, services)).etag, offeringTag);
-
-    for (const etag of ['W/' + offeringTag, null]) {
-        uncompressedOfferingTag = etag;
+    for (const tag of ['W/"weak"', null]) {
+        offeringTag = tag;
         const resource = await exactOffering(providerId, offeringId, services);
-        assert.equal(resource.etag, etag);
+        assert.equal(resource.etag, tag);
         assert.equal(strongEtag(resource.etag), false);
     }
 });
@@ -465,42 +382,6 @@ test('catalogue identity lengths and format are neutral across current and histo
     assert.equal(isOfferingId('a_' + 'b'.repeat(510), 'a'), true);
     assert.equal(isOfferingId('a_' + 'b'.repeat(511), 'a'), false);
     assert.equal(isOfferingId('tasowheel_precision_gears', 'precision_works'), false);
-});
-
-test('mock registration, validation and adding an offering use the canonical routes and reject cross-owner IDs', async (t) => {
-    const jwk = { ...await exportJWK(publicKey), kid, alg: 'RS256' };
-    const config = { MDC_KEYCLOAK_AUDIENCE: audience, MDC_KEYCLOAK_ROLE_SOURCE: 'client' };
-    const previous = Object.keys(config).map((key) => [key, process.env[key]]);
-    t.after(() => previous.forEach(([key, value]) => {
-        if (value === undefined) delete process.env[key];
-        else process.env[key] = value;
-    }));
-    Object.assign(process.env, config);
-    const upstream = [];
-    t.mock.method(globalThis, 'fetch', async (url, options) => {
-        if (String(url) === issuer + '/protocol/openid-connect/certs') return Response.json({ keys: [jwk] });
-        upstream.push({ url, headers: options.headers });
-        return Response.json({ contract_version: '1.0' }, { status: String(url).endsWith('/validation') ? 200 : 201 });
-    });
-    const authorization = 'Bearer ' + await fixture();
-    const provider_id = 'new_manufacturing_provider';
-    const body = { provider_id, offerings: [{ offering_id: provider_id + '_gears' }] };
-    const post = (path, payload) => invoke({ method: 'POST', path, authorization, body: payload });
-    assert.equal((await post(['provider-publication', 'validation'], body)).statusCode, 200);
-    assert.equal((await post(['provider-publication'], body)).statusCode, 201);
-    assert.equal((await post(['provider-publication'], { ...body, provider_id: 'INVALID' })).statusCode, 400);
-    const add = ['providers', 'precipart', 'offerings'];
-    assert.equal((await post(add, { offering_id: 'precision_works_gears' })).data.error.code, 'invalid_lifecycle_identity');
-    assert.equal((await post(add, { offering_id: 'precipart_another_gear' })).statusCode, 201);
-    assert.equal((await post(add, { offering_name: 'Server-assigned ID scenario' })).statusCode, 201);
-    assert.equal(upstream.length, 4);
-    for (const { url, headers } of upstream) {
-        assert.equal(new URL(url).origin, 'https://maasai-mdc-v1.vercel.app');
-        const outgoing = new Headers(headers);
-        assert.equal(outgoing.has('authorization'), false);
-        assert.equal(outgoing.has('cookie'), false);
-        assert.equal(outgoing.has('x-vercel-protection-bypass'), false);
-    }
 });
 
 test('hosted relay pins HTTPS origin and requires an explicit signed Keycloak policy', async (t) => {

@@ -18,7 +18,7 @@ export function useDemoRegistry() {
     const [attempt, setAttempt] = useState(0);
     useEffect(() => {
         let alive = true;
-        getCatalogFilters().then(checkRegistry).then((data) => { if (alive) setRegistry(data); })
+        getCatalogFilters({ headers: { 'X-MDC-Contract-Version': '2.0' } }).then(checkRegistry).then((data) => { if (alive) setRegistry(data); })
             .catch((failure) => { if (alive) setError(failure.message || 'The catalogue filters are unavailable.'); });
         return () => { alive = false; };
     }, [attempt]);
@@ -32,14 +32,14 @@ export function DemoRegistryStatus({ error, retry }) {
         : <p role="status">Loading catalogue options…</p>;
 }
 
-export function DemoNotice() {
+export function DemoNotice({ isolated = true }) {
     return <aside className="mdc-local-notice">
-        <StatusTag value="Isolated local demonstration" status="info" />
-        <p>{restrictedNotice}</p>
+        <StatusTag value={isolated ? 'Isolated local demonstration' : 'Restricted API v2'} status="info" />
+        <p>{isolated ? restrictedNotice : 'Gear-quality requirements and declarations are temporarily unavailable. Published quality evidence is retained.'}</p>
     </aside>;
 }
 
-function Result({ result, request, registry }) {
+function Result({ result, request, registry, isolated }) {
     const [details, setDetails] = useState(null);
     const [error, setError] = useState('');
     const [busy, setBusy] = useState(false);
@@ -47,8 +47,16 @@ function Result({ result, request, registry }) {
     const compare = comparisonRows(registry, request, result);
     const partTypeLabel = registryLabel(registry, 'part_types', request.part_type);
     const familyLabel = registryLabel(registry, 'part_families', result.part_family);
+    const published = {
+        providerName: result.provider_name, offeringName: result.offering_name, offeringId: result.offering_id,
+        partTypeLabel, sections: [
+            ...(result.country ? [{ title: 'Provider and service', rows: [{ label: 'Country', value: result.country }] }] : []),
+            ...capabilitySections(registry, result, [request.part_type])
+        ]
+    };
+    const displayed = isolated ? details : published;
     const load = async () => {
-        if (details || busy) return;
+        if (!isolated || details || busy) return;
         setBusy(true);
         setError('');
         try {
@@ -77,7 +85,7 @@ function Result({ result, request, registry }) {
             const rows = compare.map(({ label, requested, provided, unit, status }) => ({
                 label: unit ? label + ' (' + unit + ')' : label, requested, provided, status
             }));
-            const pdf = await createOfferingPdf(details, rows);
+            const pdf = await createOfferingPdf(displayed, rows);
             pdf.save(offeringPdfFilename(result.offering_id));
         } catch {
             toast.current?.show({ severity: 'error', summary: 'The offering PDF could not be created.' });
@@ -101,7 +109,8 @@ function Result({ result, request, registry }) {
                     <Message severity="error" text={error} />
                     <Button type="button" label="Retry details" outlined onClick={load} />
                 </div>}
-                {details && <>
+                {displayed && <>
+                    {!isolated && <p className="mdc-local-note">Details below come from the published discovery result. Additional provider and offering records require trusted-service access.</p>}
                     <h4>Requirement Comparison</h4>
                     {compare.length ? <div className="mdc-local-table-wrap" tabIndex={0} role="region" aria-label="Requirement comparison">
                         <table className="mdc-local-table">
@@ -114,7 +123,7 @@ function Result({ result, request, registry }) {
                         </table>
                     </div> : <p>No additional requirements were specified.</p>}
                     <h4>Manufacturing Capability Overview</h4>
-                    <CapabilityOverview sections={details.sections} />
+                    <CapabilityOverview sections={displayed.sections} />
                     <div className="mdc-local-actions">
                         <Button type="button" label="Download Offering" icon="pi pi-download" onClick={download} />
                         <Button type="button" label="Contact Provider" outlined onClick={() =>
@@ -139,7 +148,7 @@ export function CapabilityOverview({ sections }) {
 
 const empty = { family: 'gear', type: 'spur_gear' };
 
-export default function LocalDemoConsumer() {
+export default function MdcV2Consumer({ isolated = false }) {
     const { registry, error, retry } = useDemoRegistry();
     const [form, setForm] = useState(empty);
     const [state, setState] = useState(null);
@@ -150,7 +159,7 @@ export default function LocalDemoConsumer() {
     const search = async (event) => {
         event.preventDefault();
         if (busy) return;
-        const request = searchBody(registry, form, demoActor, 'req-' + globalThis.crypto.randomUUID());
+        const request = searchBody(registry, form, isolated ? demoActor : undefined, 'req-' + globalThis.crypto.randomUUID());
         const errors = Object.values(request.requirements ?? {}).flatMap((fields) => requirementErrors(registry, fields));
         if (errors.length) {
             setState({ error: errors.join(' ') });
@@ -172,7 +181,7 @@ export default function LocalDemoConsumer() {
             onChange={(value) => setForm((draft) => ({ ...draft, [name]: value }))} />
     </CapabilitySection>;
     return <div className="mdc-local">
-        <DemoNotice />
+        <DemoNotice isolated={isolated} />
         <Card title="Manufacturing requirements" className="mdc-local-card">
             <form className="mdc-local-stack" onSubmit={search}>
                 <div className="mdc-local-grid">
@@ -205,7 +214,7 @@ export default function LocalDemoConsumer() {
                 + (state.results.length === 1 ? 'offering' : 'offerings') : 'No eligible offerings'}</h2>
             {!state.results.length && <p className="mdc-local-note">No published offering meets all the submitted requirements. Edit them and search again.</p>}
             {state.results.map((result) => <Result key={state.request.request_id + result.offering_id}
-                {...{ result, request: state.request, registry }} />)}
+                {...{ result, request: state.request, registry, isolated }} />)}
         </section>}
     </div>;
 }

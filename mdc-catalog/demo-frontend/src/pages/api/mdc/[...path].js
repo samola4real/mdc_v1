@@ -1,9 +1,12 @@
+import { createHash } from 'node:crypto';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { getDefaultRuntimeConfig } from '../../../config/runtimeConfig.js';
 import { normalizeDemoRoles } from '../../../components/mdc/demoAuth.js';
 import { isProviderId, isOfferingId } from '../../../services/mdc/identity.js';
 
 import { localDemoEnabled, relayLocalDemo } from '../../../services/mdc/localDemoServer.js';
+import { localDemoUi } from '../../../services/mdc/localDemoMode.js';
+import { operationalDenial, requestVersion } from '../../../services/mdc/standardMdcPolicy.js';
 
 const mdcOrigin = 'https://maasai-mdc-v1.vercel.app';
 const { realmUrl: issuer, clientId } = getDefaultRuntimeConfig().keycloak;
@@ -75,7 +78,7 @@ const confirmKeycloakSession = async (token, subject) => {
     }
 };
 
-export const verifyAccessRoles = async (token, audience, roleSource, keys = issuerKeys) => {
+export const verifyAccessIdentity = async (token, audience, roleSource, keys = issuerKeys) => {
     const { payload } = await jwtVerify(token, keys, {
         algorithms: ['RS256'],
         issuer,
@@ -83,7 +86,7 @@ export const verifyAccessRoles = async (token, audience, roleSource, keys = issu
         requiredClaims: ['exp', 'sub', 'azp', 'typ']
     });
     if (payload.azp !== clientId || payload.typ !== 'Bearer' || typeof payload.sub !== 'string' || !payload.sub) {
-        return [];
+        return null;
     }
     // The loopback-only session mode uses the pinned issuer to confirm the existing client session.
     if (!audience && !(await confirmKeycloakSession(token, payload.sub))) {
@@ -96,11 +99,16 @@ export const verifyAccessRoles = async (token, audience, roleSource, keys = issu
     const sources = roleSource ? [claims[roleSource]] : [claims.realm, claims.client];
     const signedRoles = sources.flatMap((roles) => Array.isArray(roles) ? roles : [])
         .filter((role) => typeof role === 'string');
-    return normalizeDemoRoles(signedRoles).filter((role) => demoRoles.includes(role));
+    return { subject: payload.sub, roles: normalizeDemoRoles(signedRoles).filter((role) => demoRoles.includes(role)) };
 };
 
-const fail = (res, status, code, message) => res.status(status).json({
-    contract_version: '1.0',
+export const verifyAccessRoles = async (...args) => (await verifyAccessIdentity(...args))?.roles ?? [];
+
+const consumerIdentity = (subject) => 'maasai-' + createHash('sha256')
+    .update(issuer).update('\0').update(subject).digest('hex');
+
+const fail = (res, status, code, message, version = '1.0') => res.status(status).json({
+    contract_version: version,
     error: { code, message }
 });
 
@@ -121,7 +129,7 @@ const hostedRequest = (req) => {
 
 export default async function mdcRelay(req, res) {
     res.setHeader('Cache-Control', 'no-store');
-    if (localDemoEnabled()) {
+    if (localDemoUi && localDemoEnabled()) {
         const endpoint = resolveEndpoint(req.query.path, req.method);
         if (!endpoint || !endpoint.methods.includes(req.method)) {
             return res.status(404).json({ contract_version: '2.0', error: { code: 'mdc_route_not_found', message: 'This MDC route is unavailable.' } });
@@ -139,61 +147,60 @@ export default async function mdcRelay(req, res) {
         return fail(res, 405, 'method_not_allowed', 'This method is unavailable for this MDC route.');
     }
 
+    res.setHeader('Vary', 'Authorization, X-MDC-Contract-Version');
+    const version = requestVersion(req.headers['x-mdc-contract-version'], req.method === 'POST' ? req.body : undefined);
+    if (!version || (endpoint.path === 'health' && version !== '1.0')) {
+        return fail(res, 400, 'unsupported_contract_version', 'Specify a supported API version and keep the header and body versions consistent.');
+    }
+
     const auth = req.headers.authorization;
     const match = typeof auth === 'string' && auth.length <= 16384
         && /^Bearer ([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.exec(auth);
-    if (!match) return fail(res, 401, 'keycloak_token_required', 'Sign in with MaaSAI Keycloak to continue.');
+    if (!match) return fail(res, 401, 'keycloak_token_required', 'Sign in with MaaSAI Keycloak to continue.', version);
 
     const audience = process.env.MDC_KEYCLOAK_AUDIENCE?.trim();
     const roleSource = process.env.MDC_KEYCLOAK_ROLE_SOURCE?.trim();
     if ((hosted && !audience) || ((hosted || audience || roleSource) && !['client', 'realm'].includes(roleSource))) {
-        return fail(res, 503, 'identity_configuration_required', 'MDC identity policy requires an approved audience and signed role source for hosted access.');
+        return fail(res, 503, 'identity_configuration_required', 'MDC identity policy requires an approved audience and signed role source for hosted access.', version);
     }
-    let roles;
+    let identity;
     try {
-        roles = await verifyAccessRoles(match[1], audience, roleSource);
+        identity = await verifyAccessIdentity(match[1], audience, roleSource);
     } catch (error) {
         if (['ERR_JWKS_TIMEOUT', 'ERR_JWKS_INVALID', 'ERR_KEYCLOAK_USERINFO'].includes(error?.code) || error instanceof TypeError) {
-            return fail(res, 503, 'keycloak_unavailable', 'The MDC server could not verify the Keycloak session.');
+            return fail(res, 503, 'keycloak_unavailable', 'The MDC server could not verify the Keycloak session.', version);
         }
-        return fail(res, 401, 'invalid_keycloak_token', 'Sign in again with MaaSAI Keycloak.');
+        return fail(res, 401, 'invalid_keycloak_token', 'Sign in again with MaaSAI Keycloak.', version);
     }
-    if (!endpoint.roles.some((role) => roles.includes(role))) {
-        return fail(res, 403, 'mdc_role_forbidden', 'Your verified Keycloak role cannot use this MDC operation.');
-    }
-    if (endpoint.write && !hasValidWriteIdentity(endpoint, req.body)) {
-        return fail(res, 400, 'invalid_lifecycle_identity', 'Use a valid provider ID and an offering ID that begins with its owning provider ID.');
+    if (!identity || !endpoint.roles.some((role) => identity.roles.includes(role))) {
+        return fail(res, 403, 'mdc_role_forbidden', 'Your verified Keycloak role cannot use this MDC operation.', version);
     }
 
-    const conditional = req.headers['if-match'];
-    const alternate = req.headers['x-mdc-if-match'];
-    if ((conditional && alternate && conditional !== alternate)
-        || [conditional, alternate].some((value) => value && typeof value !== 'string')) {
-        return fail(res, 400, 'invalid_concurrency_precondition', 'Provide one current strong ETag.');
+    const denial = operationalDenial(endpoint, identity.roles);
+    if (denial) return fail(res, denial.status, denial.code, denial.message, version);
+
+    const sendsBody = req.method === 'POST';
+    if (sendsBody && (!req.body || typeof req.body !== 'object' || Array.isArray(req.body))) {
+        return fail(res, 400, 'invalid_request_body', 'Send a JSON object.', version);
     }
-    const etag = conditional || alternate;
     const headers = { Accept: 'application/json' };
-    if (req.method === 'GET' && ['provider', 'offering'].includes(endpoint.resource)) {
-        // Request an uncompressed lifecycle representation so its ETag stays strong.
-        headers['Accept-Encoding'] = 'identity';
+    if (version === '2.0' || req.headers['x-mdc-contract-version'] !== undefined) {
+        headers['X-MDC-Contract-Version'] = version;
     }
-    if (etag && ['PATCH', 'DELETE'].includes(req.method)) headers['X-MDC-If-Match'] = etag;
-    const sendsBody = ['POST', 'PATCH'].includes(req.method);
-    if (sendsBody) {
-        if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
-            return fail(res, 400, 'invalid_request_body', 'Send a JSON object.');
-        }
-        headers['Content-Type'] = 'application/json';
-    }
+    if (sendsBody) headers['Content-Type'] = 'application/json';
+    // An MDC read never delegates a browser credential or a caller's actor claim.
+    const body = sendsBody ? { ...req.body, consumer_id: consumerIdentity(identity.subject) } : undefined;
     try {
         const upstream = await fetch(mdcOrigin + '/api/' + endpoint.path, {
-            method: req.method, headers, redirect: 'error', signal: AbortSignal.timeout(12000),
-            body: sendsBody ? JSON.stringify(req.body) : undefined
+            method: req.method, headers, redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(12000),
+            body: sendsBody ? JSON.stringify(body) : undefined
         });
         const data = await upstream.json().catch(() => null);
-        if (data?.contract_version !== '1.0') {
+        const neutralVersionError = upstream.status === 400 && data?.contract_version === undefined
+            && data?.error?.code === 'unsupported_contract_version';
+        if (data?.contract_version !== version && !neutralVersionError) {
             return fail(res, upstream.ok ? 502 : upstream.status, 'mdc_response_unavailable',
-                'MDC did not return a valid response. Check the resource before retrying a write.');
+                'The catalogue did not return the requested version.', version);
         }
         const responseTag = upstream.headers.get('etag');
         if (responseTag) res.setHeader('ETag', responseTag);
@@ -201,6 +208,6 @@ export default async function mdcRelay(req, res) {
         res.setHeader('Content-Type', 'application/json');
         return res.end(JSON.stringify(data));
     } catch {
-        return fail(res, 502, 'mdc_connection_failed', 'MDC did not respond. Check the resource before retrying a write.');
+        return fail(res, 502, 'mdc_connection_failed', 'The catalogue API did not respond.', version);
     }
 }
