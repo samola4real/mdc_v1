@@ -1,6 +1,8 @@
 # Task 20G.3A-R1 — Protected frontend project preparation checkpoint
 
-**10 December 2026 · Empty protected project verified. Candidate upload awaits IAM confirmation.**
+**10 December 2026 · Empty protected project verified.**
+
+**Hosted execution paused by the owner pending IAM confirmation.** The empty protected project is retained for Task 20G.3A. [Owner decision and roadmap](20G_MDC_Standalone_Frontend_and_Backend_Readiness_Record.md)
 
 The owner accepted the usage evidence at `d705ed8c98cd9731543794c176fac171453c0134` and confirmed that this seven-day, owner-only review is for non-commercial research, technical verification and demonstration. This is the owner's confirmation under the existing Hobby plan. [Accepted preflight](20G3A_MDC_Protected_Hosted_Frontend_Preflight_Report.md) · [Vercel Hobby terms](https://vercel.com/legal/terms#4-hobby-plan)
 
