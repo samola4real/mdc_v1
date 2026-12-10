@@ -209,7 +209,7 @@ async function readOffering(target, parent) {
 const providerStatusLabel = (status) => states.find(({ value }) => value === status)?.label ?? 'Unknown';
 const statusTag = (isActive) => isActive ? 'success' : 'warning';
 
-function OfferingList({ list, registry, admin, disabled, onSelect, onDelete }) {
+export function OfferingList({ list, registry, admin, disabled, onSelect, onDelete, readOnly = false }) {
     if (!list.length) return <p className="mdc-local-note">This provider has no published offerings.</p>;
     return <div className="mdc-local-table-wrap" tabIndex={0} role="region" aria-label="Manufacturing offerings">
         <table className="mdc-local-table">
@@ -223,9 +223,9 @@ function OfferingList({ list, registry, admin, disabled, onSelect, onDelete }) {
                 <td><StatusTag value={item.is_active === true ? 'Active' : item.is_active === false ? 'Inactive' : 'Unknown'}
                     status={statusTag(item.is_active === true)} /></td>
                 <td><div className="mdc-local-actions">
-                    <Button type="button" outlined label="View & edit" aria-label={'View and edit ' + item.offering_name}
+                    <Button type="button" outlined label={readOnly ? 'View offering' : 'View & edit'} aria-label={(readOnly ? 'View ' : 'View and edit ') + item.offering_name}
                         disabled={disabled} onClick={() => onSelect(item.offering_id)} />
-                    {admin && <Button type="button" outlined icon="pi pi-trash" severity="danger"
+                    {admin && !readOnly && <Button type="button" outlined icon="pi pi-trash" severity="danger"
                         aria-label={'Delete ' + item.offering_name} disabled={disabled} onClick={() => onDelete(item.offering_id)} />}
                 </div></td>
             </tr>)}</tbody>
