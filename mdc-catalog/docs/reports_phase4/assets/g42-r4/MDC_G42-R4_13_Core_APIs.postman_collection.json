@@ -1,0 +1,746 @@
+{
+  "info": {
+    "name": "MDC G4.2-R4 ? 13 core API operations",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Send requests in the documented order. Writes are manual and limited to the exact approved synthetic deployment."
+  },
+  "item": [
+    {
+      "name": "Reads and validation",
+      "item": [
+        {
+          "name": "Health ? v1",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "1.0"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Restricted filters",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/catalog/filters",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Search restricted v2",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/service-discovery/search",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contract_version\": \"2.0\",\n  \"request_id\": \"g42r4-spur-module\",\n  \"consumer_id\": \"example_consumer\",\n  \"service_category\": \"precision_gears\",\n  \"part_family\": \"gear\",\n  \"part_type\": \"spur_gear\",\n  \"requirements\": {\n    \"part_family_specifications\": {\n      \"module\": {\n        \"exact\": 4\n      }\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Validate proposed publication",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/provider-publication/validation",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{stagingServiceBearer}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contract_version\": \"2.0\",\n  \"provider_id\": \"g42r2_example\",\n  \"provider_name\": \"G4.2-R2 Synthetic Spur Gear Provider\",\n  \"country\": \"Finland\",\n  \"certifications\": [\n    {\n      \"code\": \"ISO9001_2015\"\n    },\n    {\n      \"code\": \"ISO14001_2015\"\n    }\n  ],\n  \"custom_provider_fields\": {\n    \"description\": \"Fictional provider for API design illustration.\",\n    \"additional_certifications\": [\n      \"ISO 45001:2018\"\n    ]\n  },\n  \"offerings\": [\n    {\n      \"offering_id\": \"g42r2_example_manufacturing\",\n      \"offering_name\": \"Spur gear manufacturing\",\n      \"service_category\": \"precision_gears\",\n      \"part_family\": \"gear\",\n      \"supported_part_types\": [\n        {\n          \"part_type\": \"spur_gear\"\n        }\n      ],\n      \"family_capabilities\": {\n        \"module\": {\n          \"min\": 1,\n          \"max\": 8\n        },\n        \"diametral_pitch\": {\n          \"min\": 3.175,\n          \"max\": 25.4\n        },\n        \"number_of_teeth\": {\n          \"min\": 12,\n          \"max\": 150\n        },\n        \"outside_diameter_mm\": {\n          \"min\": 20,\n          \"max\": 400\n        },\n        \"tolerance_mm\": {\n          \"min\": 0.01,\n          \"max\": 0.05\n        }\n      },\n      \"part_type_capabilities\": {\n        \"spur_gear\": {\n          \"face_width_mm\": {\n            \"min\": 5,\n            \"max\": 120\n          }\n        }\n      },\n      \"generic_capabilities\": {\n        \"materials\": [\n          {\n            \"material\": \"steel\",\n            \"available_grades\": [\n              \"42CrMo4\",\n              \"C45\"\n            ]\n          }\n        ],\n        \"processes\": [\n          {\n            \"process\": \"turning\",\n            \"delivery_mode\": \"in_house\"\n          },\n          {\n            \"process\": \"hobbing\",\n            \"delivery_mode\": \"in_house\"\n          },\n          {\n            \"process\": \"gear_grinding\",\n            \"delivery_mode\": \"in_house\"\n          }\n        ],\n        \"batch_size\": {\n          \"min\": 10,\n          \"max\": 2000\n        },\n        \"lead_time_weeks\": {\n          \"min\": 2,\n          \"max\": 6\n        },\n        \"certifications\": [\n          {\n            \"code\": \"full_traceability\"\n          }\n        ],\n        \"surface_finish_ra_um\": {\n          \"min\": 0.4,\n          \"max\": 1.6\n        },\n        \"weight_kg\": {\n          \"min\": 0.1,\n          \"max\": 150\n        }\n      },\n      \"custom_offering_fields\": {\n        \"production_mode\": \"Batch manufacturing\",\n        \"industries_served\": [\n          \"Industrial machinery\"\n        ],\n        \"other_service_information\": \"Manufacturing feasibility subject to drawing review.\"\n      },\n      \"custom_capability_fields\": {\n        \"notes\": \"Illustrative example only.\",\n        \"tolerance\": \"Subject to drawing review.\",\n        \"surface_finish\": \"Additional finishing by agreement.\",\n        \"additional_materials\": [\n          {\n            \"name\": \"Bronze\",\n            \"available_grades\": [\n              \"CuSn12\"\n            ]\n          }\n        ],\n        \"additional_processes\": [\n          \"Polishing\"\n        ],\n        \"hardness\": {\n          \"value\": \"58-62\",\n          \"unit\": \"HRC\",\n          \"notes\": \"If applicable after heat treatment.\"\n        }\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Provider",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/providers/g42r2_example",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{stagingServiceBearer}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Offering list",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/providers/g42r2_example/offerings",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{stagingServiceBearer}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Offering",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/offerings/g42r2_example_manufacturing",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{stagingServiceBearer}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Six lifecycle operations ? isolated synthetic only",
+      "item": [
+        {
+          "name": "01_register",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/provider-publication",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{stagingServiceBearer}}"
+              },
+              {
+                "key": "X-MDC-Actor-Id",
+                "value": "{{verifiedSandboxActorId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contract_version\": \"2.0\",\n  \"provider_id\": \"g42r2_example\",\n  \"provider_name\": \"G4.2-R2 Synthetic Spur Gear Provider\",\n  \"country\": \"Finland\",\n  \"certifications\": [\n    {\n      \"code\": \"ISO9001_2015\"\n    },\n    {\n      \"code\": \"ISO14001_2015\"\n    }\n  ],\n  \"custom_provider_fields\": {\n    \"description\": \"Fictional provider for API design illustration.\",\n    \"additional_certifications\": [\n      \"ISO 45001:2018\"\n    ]\n  },\n  \"offerings\": [\n    {\n      \"offering_id\": \"g42r2_example_manufacturing\",\n      \"offering_name\": \"Spur gear manufacturing\",\n      \"service_category\": \"precision_gears\",\n      \"part_family\": \"gear\",\n      \"supported_part_types\": [\n        {\n          \"part_type\": \"spur_gear\"\n        }\n      ],\n      \"family_capabilities\": {\n        \"module\": {\n          \"min\": 1,\n          \"max\": 8\n        },\n        \"diametral_pitch\": {\n          \"min\": 3.175,\n          \"max\": 25.4\n        },\n        \"number_of_teeth\": {\n          \"min\": 12,\n          \"max\": 150\n        },\n        \"outside_diameter_mm\": {\n          \"min\": 20,\n          \"max\": 400\n        },\n        \"tolerance_mm\": {\n          \"min\": 0.01,\n          \"max\": 0.05\n        }\n      },\n      \"part_type_capabilities\": {\n        \"spur_gear\": {\n          \"face_width_mm\": {\n            \"min\": 5,\n            \"max\": 120\n          }\n        }\n      },\n      \"generic_capabilities\": {\n        \"materials\": [\n          {\n            \"material\": \"steel\",\n            \"available_grades\": [\n              \"42CrMo4\",\n              \"C45\"\n            ]\n          }\n        ],\n        \"processes\": [\n          {\n            \"process\": \"turning\",\n            \"delivery_mode\": \"in_house\"\n          },\n          {\n            \"process\": \"hobbing\",\n            \"delivery_mode\": \"in_house\"\n          },\n          {\n            \"process\": \"gear_grinding\",\n            \"delivery_mode\": \"in_house\"\n          }\n        ],\n        \"batch_size\": {\n          \"min\": 10,\n          \"max\": 2000\n        },\n        \"lead_time_weeks\": {\n          \"min\": 2,\n          \"max\": 6\n        },\n        \"certifications\": [\n          {\n            \"code\": \"full_traceability\"\n          }\n        ],\n        \"surface_finish_ra_um\": {\n          \"min\": 0.4,\n          \"max\": 1.6\n        },\n        \"weight_kg\": {\n          \"min\": 0.1,\n          \"max\": 150\n        }\n      },\n      \"custom_offering_fields\": {\n        \"production_mode\": \"Batch manufacturing\",\n        \"industries_served\": [\n          \"Industrial machinery\"\n        ],\n        \"other_service_information\": \"Manufacturing feasibility subject to drawing review.\"\n      },\n      \"custom_capability_fields\": {\n        \"notes\": \"Illustrative example only.\",\n        \"tolerance\": \"Subject to drawing review.\",\n        \"surface_finish\": \"Additional finishing by agreement.\",\n        \"additional_materials\": [\n          {\n            \"name\": \"Bronze\",\n            \"available_grades\": [\n              \"CuSn12\"\n            ]\n          }\n        ],\n        \"additional_processes\": [\n          \"Polishing\"\n        ],\n        \"hardness\": {\n          \"value\": \"58-62\",\n          \"unit\": \"HRC\",\n          \"notes\": \"If applicable after heat treatment.\"\n        }\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Illustrative completed receipt",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{baseUrl}}/api/provider-publication",
+                "header": [
+                  {
+                    "key": "X-MDC-Contract-Version",
+                    "value": "2.0"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{stagingServiceBearer}}"
+                  },
+                  {
+                    "key": "X-MDC-Actor-Id",
+                    "value": "{{verifiedSandboxActorId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"contract_version\": \"2.0\",\n  \"provider_id\": \"g42r2_example\",\n  \"provider_name\": \"G4.2-R2 Synthetic Spur Gear Provider\",\n  \"country\": \"Finland\",\n  \"certifications\": [\n    {\n      \"code\": \"ISO9001_2015\"\n    },\n    {\n      \"code\": \"ISO14001_2015\"\n    }\n  ],\n  \"custom_provider_fields\": {\n    \"description\": \"Fictional provider for API design illustration.\",\n    \"additional_certifications\": [\n      \"ISO 45001:2018\"\n    ]\n  },\n  \"offerings\": [\n    {\n      \"offering_id\": \"g42r2_example_manufacturing\",\n      \"offering_name\": \"Spur gear manufacturing\",\n      \"service_category\": \"precision_gears\",\n      \"part_family\": \"gear\",\n      \"supported_part_types\": [\n        {\n          \"part_type\": \"spur_gear\"\n        }\n      ],\n      \"family_capabilities\": {\n        \"module\": {\n          \"min\": 1,\n          \"max\": 8\n        },\n        \"diametral_pitch\": {\n          \"min\": 3.175,\n          \"max\": 25.4\n        },\n        \"number_of_teeth\": {\n          \"min\": 12,\n          \"max\": 150\n        },\n        \"outside_diameter_mm\": {\n          \"min\": 20,\n          \"max\": 400\n        },\n        \"tolerance_mm\": {\n          \"min\": 0.01,\n          \"max\": 0.05\n        }\n      },\n      \"part_type_capabilities\": {\n        \"spur_gear\": {\n          \"face_width_mm\": {\n            \"min\": 5,\n            \"max\": 120\n          }\n        }\n      },\n      \"generic_capabilities\": {\n        \"materials\": [\n          {\n            \"material\": \"steel\",\n            \"available_grades\": [\n              \"42CrMo4\",\n              \"C45\"\n            ]\n          }\n        ],\n        \"processes\": [\n          {\n            \"process\": \"turning\",\n            \"delivery_mode\": \"in_house\"\n          },\n          {\n            \"process\": \"hobbing\",\n            \"delivery_mode\": \"in_house\"\n          },\n          {\n            \"process\": \"gear_grinding\",\n            \"delivery_mode\": \"in_house\"\n          }\n        ],\n        \"batch_size\": {\n          \"min\": 10,\n          \"max\": 2000\n        },\n        \"lead_time_weeks\": {\n          \"min\": 2,\n          \"max\": 6\n        },\n        \"certifications\": [\n          {\n            \"code\": \"full_traceability\"\n          }\n        ],\n        \"surface_finish_ra_um\": {\n          \"min\": 0.4,\n          \"max\": 1.6\n        },\n        \"weight_kg\": {\n          \"min\": 0.1,\n          \"max\": 150\n        }\n      },\n      \"custom_offering_fields\": {\n        \"production_mode\": \"Batch manufacturing\",\n        \"industries_served\": [\n          \"Industrial machinery\"\n        ],\n        \"other_service_information\": \"Manufacturing feasibility subject to drawing review.\"\n      },\n      \"custom_capability_fields\": {\n        \"notes\": \"Illustrative example only.\",\n        \"tolerance\": \"Subject to drawing review.\",\n        \"surface_finish\": \"Additional finishing by agreement.\",\n        \"additional_materials\": [\n          {\n            \"name\": \"Bronze\",\n            \"available_grades\": [\n              \"CuSn12\"\n            ]\n          }\n        ],\n        \"additional_processes\": [\n          \"Polishing\"\n        ],\n        \"hardness\": {\n          \"value\": \"58-62\",\n          \"unit\": \"HRC\",\n          \"notes\": \"If applicable after heat treatment.\"\n        }\n      }\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "header": [
+                {
+                  "key": "ETag",
+                  "value": "\"{{newResourceEtagValue}}\""
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-store"
+                }
+              ],
+              "body": "{\n  \"contract_version\": \"2.0\",\n  \"status\": \"completed\",\n  \"message\": \"Provider and offerings successfully published.\",\n  \"provider_id\": \"g42r2_example\",\n  \"offering_ids\": [\n    \"g42r2_example_manufacturing\"\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const base = pm.variables.replaceIn('{{baseUrl}}');",
+                  "const approved = pm.environment.get('approvedWriteBaseUrl');",
+                  "const isolated = /^https:\\/\\/maasai-mdc-g42r4-api-[a-z0-9]+-mdc19\\.vercel\\.app$/;",
+                  "if (pm.environment.get('mdcAccessProfile') !== 'synthetic' || !base || base !== approved || !isolated.test(base)) {",
+                  "    pm.execution.skipRequest();",
+                  "    throw new Error('Use only the exact, approved immutable synthetic host.');",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02_patch_provider",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/providers/g42r2_example",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{stagingServiceBearer}}"
+              },
+              {
+                "key": "X-MDC-Actor-Id",
+                "value": "{{verifiedSandboxActorId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-MDC-If-Match",
+                "value": "{{currentResourceEtagValue}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"provider_name\": \"Example Precision Engineering Oy\",\n  \"custom_provider_fields\": {\n    \"description\": \"Updated description.\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Illustrative completed receipt",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": "{{baseUrl}}/api/providers/g42r2_example",
+                "header": [
+                  {
+                    "key": "X-MDC-Contract-Version",
+                    "value": "2.0"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{stagingServiceBearer}}"
+                  },
+                  {
+                    "key": "X-MDC-Actor-Id",
+                    "value": "{{verifiedSandboxActorId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-MDC-If-Match",
+                    "value": "{{currentResourceEtagValue}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"provider_name\": \"Example Precision Engineering Oy\",\n  \"custom_provider_fields\": {\n    \"description\": \"Updated description.\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "header": [
+                {
+                  "key": "ETag",
+                  "value": "\"{{newResourceEtagValue}}\""
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-store"
+                }
+              ],
+              "body": "{\n  \"contract_version\": \"2.0\",\n  \"status\": \"completed\",\n  \"message\": \"Provider information successfully updated.\",\n  \"provider_id\": \"g42r2_example\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const base = pm.variables.replaceIn('{{baseUrl}}');",
+                  "const approved = pm.environment.get('approvedWriteBaseUrl');",
+                  "const isolated = /^https:\\/\\/maasai-mdc-g42r4-api-[a-z0-9]+-mdc19\\.vercel\\.app$/;",
+                  "if (pm.environment.get('mdcAccessProfile') !== 'synthetic' || !base || base !== approved || !isolated.test(base)) {",
+                  "    pm.execution.skipRequest();",
+                  "    throw new Error('Use only the exact, approved immutable synthetic host.');",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03_add_offering",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/providers/g42r2_example/offerings",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{stagingServiceBearer}}"
+              },
+              {
+                "key": "X-MDC-Actor-Id",
+                "value": "{{verifiedSandboxActorId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contract_version\": \"2.0\",\n  \"offering_id\": \"g42r2_example_splined_shafts\",\n  \"offering_name\": \"Splined shaft manufacturing\",\n  \"service_category\": \"precision_shafts\",\n  \"part_family\": \"shaft\",\n  \"supported_part_types\": [\n    {\n      \"part_type\": \"splined_shaft\"\n    }\n  ],\n  \"family_capabilities\": {\n    \"length_mm\": {\n      \"min\": 50,\n      \"max\": 1000\n    },\n    \"outer_diameter_mm\": {\n      \"min\": 10,\n      \"max\": 250\n    },\n    \"tolerance_mm\": {\n      \"min\": 0.01,\n      \"max\": 0.05\n    }\n  },\n  \"part_type_capabilities\": {\n    \"splined_shaft\": {\n      \"spline_module\": {\n        \"min\": 0.5,\n        \"max\": 8\n      },\n      \"spline_length_mm\": {\n        \"min\": 20,\n        \"max\": 300\n      }\n    }\n  },\n  \"generic_capabilities\": {\n    \"materials\": [\n      {\n        \"material\": \"steel\",\n        \"available_grades\": [\n          \"42CrMo4\",\n          \"C45\"\n        ]\n      }\n    ],\n    \"processes\": [\n      {\n        \"process\": \"turning\",\n        \"delivery_mode\": \"in_house\"\n      },\n      {\n        \"process\": \"grinding\",\n        \"delivery_mode\": \"in_house\"\n      }\n    ],\n    \"batch_size\": {\n      \"min\": 10,\n      \"max\": 2000\n    },\n    \"lead_time_weeks\": {\n      \"min\": 2,\n      \"max\": 6\n    },\n    \"certifications\": [\n      {\n        \"code\": \"full_traceability\"\n      }\n    ],\n    \"surface_finish_ra_um\": {\n      \"min\": 0.4,\n      \"max\": 1.6\n    },\n    \"weight_kg\": {\n      \"min\": 0.1,\n      \"max\": 150\n    }\n  },\n  \"custom_offering_fields\": {\n    \"production_mode\": \"Batch manufacturing\",\n    \"industries_served\": [\n      \"Industrial machinery\"\n    ],\n    \"other_service_information\": \"Manufacturing feasibility subject to drawing review.\"\n  },\n  \"custom_capability_fields\": {\n    \"notes\": \"Illustrative example only.\",\n    \"tolerance\": \"Subject to drawing review.\",\n    \"surface_finish\": \"Additional finishing by agreement.\",\n    \"additional_materials\": [\n      {\n        \"name\": \"Bronze\",\n        \"available_grades\": [\n          \"CuSn12\"\n        ]\n      }\n    ],\n    \"additional_processes\": [\n      \"Polishing\"\n    ],\n    \"hardness\": {\n      \"value\": \"58-62\",\n      \"unit\": \"HRC\",\n      \"notes\": \"If applicable after heat treatment.\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Illustrative completed receipt",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{baseUrl}}/api/providers/g42r2_example/offerings",
+                "header": [
+                  {
+                    "key": "X-MDC-Contract-Version",
+                    "value": "2.0"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{stagingServiceBearer}}"
+                  },
+                  {
+                    "key": "X-MDC-Actor-Id",
+                    "value": "{{verifiedSandboxActorId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"contract_version\": \"2.0\",\n  \"offering_id\": \"g42r2_example_splined_shafts\",\n  \"offering_name\": \"Splined shaft manufacturing\",\n  \"service_category\": \"precision_shafts\",\n  \"part_family\": \"shaft\",\n  \"supported_part_types\": [\n    {\n      \"part_type\": \"splined_shaft\"\n    }\n  ],\n  \"family_capabilities\": {\n    \"length_mm\": {\n      \"min\": 50,\n      \"max\": 1000\n    },\n    \"outer_diameter_mm\": {\n      \"min\": 10,\n      \"max\": 250\n    },\n    \"tolerance_mm\": {\n      \"min\": 0.01,\n      \"max\": 0.05\n    }\n  },\n  \"part_type_capabilities\": {\n    \"splined_shaft\": {\n      \"spline_module\": {\n        \"min\": 0.5,\n        \"max\": 8\n      },\n      \"spline_length_mm\": {\n        \"min\": 20,\n        \"max\": 300\n      }\n    }\n  },\n  \"generic_capabilities\": {\n    \"materials\": [\n      {\n        \"material\": \"steel\",\n        \"available_grades\": [\n          \"42CrMo4\",\n          \"C45\"\n        ]\n      }\n    ],\n    \"processes\": [\n      {\n        \"process\": \"turning\",\n        \"delivery_mode\": \"in_house\"\n      },\n      {\n        \"process\": \"grinding\",\n        \"delivery_mode\": \"in_house\"\n      }\n    ],\n    \"batch_size\": {\n      \"min\": 10,\n      \"max\": 2000\n    },\n    \"lead_time_weeks\": {\n      \"min\": 2,\n      \"max\": 6\n    },\n    \"certifications\": [\n      {\n        \"code\": \"full_traceability\"\n      }\n    ],\n    \"surface_finish_ra_um\": {\n      \"min\": 0.4,\n      \"max\": 1.6\n    },\n    \"weight_kg\": {\n      \"min\": 0.1,\n      \"max\": 150\n    }\n  },\n  \"custom_offering_fields\": {\n    \"production_mode\": \"Batch manufacturing\",\n    \"industries_served\": [\n      \"Industrial machinery\"\n    ],\n    \"other_service_information\": \"Manufacturing feasibility subject to drawing review.\"\n  },\n  \"custom_capability_fields\": {\n    \"notes\": \"Illustrative example only.\",\n    \"tolerance\": \"Subject to drawing review.\",\n    \"surface_finish\": \"Additional finishing by agreement.\",\n    \"additional_materials\": [\n      {\n        \"name\": \"Bronze\",\n        \"available_grades\": [\n          \"CuSn12\"\n        ]\n      }\n    ],\n    \"additional_processes\": [\n      \"Polishing\"\n    ],\n    \"hardness\": {\n      \"value\": \"58-62\",\n      \"unit\": \"HRC\",\n      \"notes\": \"If applicable after heat treatment.\"\n    }\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "header": [
+                {
+                  "key": "ETag",
+                  "value": "\"{{newResourceEtagValue}}\""
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-store"
+                }
+              ],
+              "body": "{\n  \"contract_version\": \"2.0\",\n  \"status\": \"completed\",\n  \"message\": \"Offering successfully published.\",\n  \"provider_id\": \"g42r2_example\",\n  \"offering_id\": \"g42r2_example_splined_shafts\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const base = pm.variables.replaceIn('{{baseUrl}}');",
+                  "const approved = pm.environment.get('approvedWriteBaseUrl');",
+                  "const isolated = /^https:\\/\\/maasai-mdc-g42r4-api-[a-z0-9]+-mdc19\\.vercel\\.app$/;",
+                  "if (pm.environment.get('mdcAccessProfile') !== 'synthetic' || !base || base !== approved || !isolated.test(base)) {",
+                  "    pm.execution.skipRequest();",
+                  "    throw new Error('Use only the exact, approved immutable synthetic host.');",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04_patch_offering",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/offerings/g42r2_example_manufacturing",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{stagingServiceBearer}}"
+              },
+              {
+                "key": "X-MDC-Actor-Id",
+                "value": "{{verifiedSandboxActorId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-MDC-If-Match",
+                "value": "{{currentResourceEtagValue}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"offering_name\": \"G4.2-R4 updated spur gear\",\n  \"family_capabilities\": {\n    \"module\": {\n      \"min\": 5,\n      \"max\": 8\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Illustrative completed receipt",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": "{{baseUrl}}/api/offerings/g42r2_example_manufacturing",
+                "header": [
+                  {
+                    "key": "X-MDC-Contract-Version",
+                    "value": "2.0"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{stagingServiceBearer}}"
+                  },
+                  {
+                    "key": "X-MDC-Actor-Id",
+                    "value": "{{verifiedSandboxActorId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-MDC-If-Match",
+                    "value": "{{currentResourceEtagValue}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"offering_name\": \"G4.2-R4 updated spur gear\",\n  \"family_capabilities\": {\n    \"module\": {\n      \"min\": 5,\n      \"max\": 8\n    }\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "header": [
+                {
+                  "key": "ETag",
+                  "value": "\"{{newResourceEtagValue}}\""
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-store"
+                }
+              ],
+              "body": "{\n  \"contract_version\": \"2.0\",\n  \"status\": \"completed\",\n  \"message\": \"Offering successfully updated.\",\n  \"provider_id\": \"g42r2_example\",\n  \"offering_id\": \"g42r2_example_manufacturing\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const base = pm.variables.replaceIn('{{baseUrl}}');",
+                  "const approved = pm.environment.get('approvedWriteBaseUrl');",
+                  "const isolated = /^https:\\/\\/maasai-mdc-g42r4-api-[a-z0-9]+-mdc19\\.vercel\\.app$/;",
+                  "if (pm.environment.get('mdcAccessProfile') !== 'synthetic' || !base || base !== approved || !isolated.test(base)) {",
+                  "    pm.execution.skipRequest();",
+                  "    throw new Error('Use only the exact, approved immutable synthetic host.');",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05_delete_offering",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/offerings/g42r2_example_manufacturing",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{stagingServiceBearer}}"
+              },
+              {
+                "key": "X-MDC-Actor-Id",
+                "value": "{{verifiedSandboxActorId}}"
+              },
+              {
+                "key": "X-MDC-If-Match",
+                "value": "{{currentResourceEtagValue}}"
+              }
+            ]
+          },
+          "response": [
+            {
+              "name": "Illustrative completed receipt",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/api/offerings/g42r2_example_manufacturing",
+                "header": [
+                  {
+                    "key": "X-MDC-Contract-Version",
+                    "value": "2.0"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{stagingServiceBearer}}"
+                  },
+                  {
+                    "key": "X-MDC-Actor-Id",
+                    "value": "{{verifiedSandboxActorId}}"
+                  },
+                  {
+                    "key": "X-MDC-If-Match",
+                    "value": "{{currentResourceEtagValue}}"
+                  }
+                ]
+              },
+              "code": 200,
+              "header": [
+                {
+                  "key": "Cache-Control",
+                  "value": "no-store"
+                }
+              ],
+              "body": "{\n  \"contract_version\": \"2.0\",\n  \"status\": \"completed\",\n  \"message\": \"Offering successfully deleted.\",\n  \"provider_id\": \"g42r2_example\",\n  \"offering_id\": \"g42r2_example_manufacturing\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const base = pm.variables.replaceIn('{{baseUrl}}');",
+                  "const approved = pm.environment.get('approvedWriteBaseUrl');",
+                  "const isolated = /^https:\\/\\/maasai-mdc-g42r4-api-[a-z0-9]+-mdc19\\.vercel\\.app$/;",
+                  "if (pm.environment.get('mdcAccessProfile') !== 'synthetic' || !base || base !== approved || !isolated.test(base)) {",
+                  "    pm.execution.skipRequest();",
+                  "    throw new Error('Use only the exact, approved immutable synthetic host.');",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06_delete_provider",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/providers/g42r2_example",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{stagingServiceBearer}}"
+              },
+              {
+                "key": "X-MDC-Actor-Id",
+                "value": "{{verifiedSandboxActorId}}"
+              },
+              {
+                "key": "X-MDC-If-Match",
+                "value": "{{currentResourceEtagValue}}"
+              }
+            ]
+          },
+          "response": [
+            {
+              "name": "Illustrative completed receipt",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/api/providers/g42r2_example",
+                "header": [
+                  {
+                    "key": "X-MDC-Contract-Version",
+                    "value": "2.0"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{stagingServiceBearer}}"
+                  },
+                  {
+                    "key": "X-MDC-Actor-Id",
+                    "value": "{{verifiedSandboxActorId}}"
+                  },
+                  {
+                    "key": "X-MDC-If-Match",
+                    "value": "{{currentResourceEtagValue}}"
+                  }
+                ]
+              },
+              "code": 200,
+              "header": [
+                {
+                  "key": "Cache-Control",
+                  "value": "no-store"
+                }
+              ],
+              "body": "{\n  \"contract_version\": \"2.0\",\n  \"status\": \"completed\",\n  \"message\": \"Provider and associated offerings successfully deleted.\",\n  \"provider_id\": \"g42r2_example\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const base = pm.variables.replaceIn('{{baseUrl}}');",
+                  "const approved = pm.environment.get('approvedWriteBaseUrl');",
+                  "const isolated = /^https:\\/\\/maasai-mdc-g42r4-api-[a-z0-9]+-mdc19\\.vercel\\.app$/;",
+                  "if (pm.environment.get('mdcAccessProfile') !== 'synthetic' || !base || base !== approved || !isolated.test(base)) {",
+                  "    pm.execution.skipRequest();",
+                  "    throw new Error('Use only the exact, approved immutable synthetic host.');",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const target = pm.variables.replaceIn('{{baseUrl}}');",
+          "const publicRead = 'https://maasai-mdc-v1.vercel.app';",
+          "const sandbox = /^https:\\/\\/maasai-mdc-g42r4-api-[a-z0-9]+-mdc19\\.vercel\\.app$/;",
+          "const profile = pm.environment.get('mdcAccessProfile');",
+          "const approved = pm.environment.get('approvedProtectedBaseUrl');",
+          "const writer = 'https://maasai-mdc-g42-writer.vercel.app';",
+          "const authorized = (profile === 'current_reads' && target === publicRead)",
+          "    || (profile === 'synthetic' && sandbox.test(target) && target === approved)",
+          "    || (profile === 'future_marketplace' && target === writer && target === approved);",
+          "if (!authorized) { pm.execution.skipRequest(); throw new Error('Unapproved MDC origin.'); }",
+          "const bypass = pm.environment.get('syntheticVercelBypass');",
+          "if (profile === 'synthetic' && bypass) {",
+          "    pm.request.headers.upsert({key:'x-vercel-protection-bypass', value:pm.variables.replaceIn(bypass)});",
+          "}",
+          "const workload = pm.environment.get('marketplaceWorkloadOidc');",
+          "if (profile === 'future_marketplace' && workload) {",
+          "    pm.request.headers.upsert({key:'x-vercel-trusted-oidc-idp-token', value:pm.variables.replaceIn(workload)});",
+          "}"
+        ]
+      }
+    }
+  ]
+}
