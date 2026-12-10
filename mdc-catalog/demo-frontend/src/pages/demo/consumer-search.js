@@ -10,7 +10,7 @@ const ConsumerSearch = () => {
     const role = useSelectedDemoRole();
     const searchScope = JSON.stringify([authenticated, role, keycloak?.subject, keycloak?.sessionId]);
     return (
-        <div className="mdc-consumer">
+        <div className={localDemo ? 'mdc-consumer mdc-consumer--local' : 'mdc-consumer'}>
             <header className="mdc-consumer-header">
                 <h1>Manufacturing Service Discovery</h1>
                 <p>
