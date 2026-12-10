@@ -2,7 +2,7 @@
   "info": {
     "name": "MDC G4.2-R4 operational test ? activation pending",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Token-free and restricted to the approved disposable operational fixture. Requires explicit activation, an allowed network and confirmed provider ID."
+    "description": "Token-free integration tests scoped to a designated disposable provider. Set its exact ID in the environment. The server controls when writes are available."
   },
   "item": [
     {
@@ -566,9 +566,9 @@
         "exec": [
           "const target = pm.variables.replaceIn('{{baseUrl}}');",
           "const provider = pm.variables.replaceIn('{{pilotProviderId}}');",
-          "if (target !== 'https://maasai-mdc-v1.vercel.app' || !/^mdc_g42r4_[a-f0-9]{24}$/.test(provider) || pm.environment.get('authorizedPilotWindow') !== 'true') {",
+          "if (target !== 'https://maasai-mdc-v1.vercel.app' || !/^mdc_g42r4_[a-f0-9]{24}$/.test(provider)) {",
           "    pm.execution.skipRequest();",
-          "    throw new Error('Use only the authorized operational pilot origin, fixture and window.');",
+          "    throw new Error('Use only the stable pilot API origin and a designated disposable provider ID.');",
           "}"
         ]
       }

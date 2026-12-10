@@ -65,7 +65,7 @@ def _trusted_read_or_response(request):
 
 
 def _outside_pilot_scope(context, provider_id):
-    return context.pilot_provider_id is not None and provider_id != context.pilot_provider_id
+    return bool(context.pilot_provider_ids and provider_id not in context.pilot_provider_ids)
 
 
 @vary_on_headers(CONTRACT_HEADER)

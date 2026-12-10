@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import timedelta
 from hmac import compare_digest
 import re
 
@@ -28,7 +27,7 @@ _PILOT_PROVIDER_PATTERN = re.compile(r"mdc_g42r4_[a-f0-9]{24}")
 @dataclass(frozen=True)
 class LifecycleSecurityContext:
     actor_id: str | None
-    pilot_provider_id: str | None = None
+    pilot_provider_ids: frozenset[str] = frozenset()
 
 
 def _error(code: str, message: str, http_status: int, *, authenticate: bool = False):
@@ -64,10 +63,13 @@ def authenticate_lifecycle_request(request, *, write: bool = False):
     boundary. A future Marketplace OAuth/JWT/API-gateway identity can replace
     this helper without changing provider persistence or publication semantics.
     """
-    pilot_provider = settings.MDC_TOKEN_FREE_PILOT_PROVIDER_ID
+    pilot_provider_ids = frozenset(settings.MDC_TOKEN_FREE_PILOT_PROVIDER_IDS)
+    if settings.MDC_TOKEN_FREE_PILOT_PROVIDER_ID:
+        pilot_provider_ids |= {settings.MDC_TOKEN_FREE_PILOT_PROVIDER_ID}
     pilot_expiry = settings.MDC_TOKEN_FREE_PILOT_EXPIRES_AT
-    if pilot_provider or pilot_expiry:
-        return _pilot_context(pilot_provider, pilot_expiry)
+    owner_closeout = settings.MDC_TOKEN_FREE_PILOT_UNTIL_OWNER_CLOSEOUT
+    if pilot_provider_ids or pilot_expiry or owner_closeout:
+        return _pilot_context(pilot_provider_ids, pilot_expiry, owner_closeout)
 
     actor_id, actor_error = _validated_actor_id(request)
     if actor_error is not None:
@@ -114,24 +116,27 @@ def authenticate_lifecycle_request(request, *, write: bool = False):
     return LifecycleSecurityContext(actor_id=actor_id), None
 
 
-def _pilot_context(provider_id, expiry):
-    """Limit the separately edge-protected test artifact to one disposable aggregate."""
+def _pilot_context(provider_ids, expiry, owner_closeout):
+    """Scope public integration access to explicitly designated disposable aggregates."""
     try:
-        deadline = parse_datetime(expiry)
+        deadline = parse_datetime(expiry) if expiry else None
     except ValueError:
         deadline = None
+    active = (
+        not expiry if owner_closeout
+        else deadline is not None and timezone.is_aware(deadline) and timezone.now() < deadline
+    )
     if (
         settings.MDC_API_V2_ENABLED
         and settings.MDC_API_V2_RESTRICT_GEAR_QUALITY
         and settings.MDC_PROVIDER_LIFECYCLE_AUTH_REQUIRED
         and settings.MDC_PROVIDER_LIFECYCLE_ACTOR_REQUIRED
         and settings.MDC_PROVIDER_CONCURRENCY_REQUIRED
-        and _PILOT_PROVIDER_PATTERN.fullmatch(provider_id)
-        and deadline is not None
-        and timezone.is_aware(deadline)
-        and timedelta(0) < deadline - timezone.now() <= timedelta(hours=1)
+        and provider_ids
+        and all(_PILOT_PROVIDER_PATTERN.fullmatch(provider_id) for provider_id in provider_ids)
+        and active
     ):
-        return LifecycleSecurityContext(actor_id=PILOT_ACTOR, pilot_provider_id=provider_id), None
+        return LifecycleSecurityContext(actor_id=PILOT_ACTOR, pilot_provider_ids=provider_ids), None
     return None, _error(
         "mdc_pilot_unavailable", "The operational test window is unavailable.",
         status.HTTP_403_FORBIDDEN,

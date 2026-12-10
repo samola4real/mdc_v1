@@ -214,14 +214,16 @@ def _write_response(result, http_status):
 
 
 def _v2_lifecycle_write(request, operation, handler, *args, status_code, security, **kwargs):
-    if security.pilot_provider_id:
-        pilot_id = security.pilot_provider_id
+    pilot_provider_ids = security.pilot_provider_ids
+    if pilot_provider_ids:
         if operation in ("offering_update", "offering_delete"):
-            kwargs["required_provider_id"] = pilot_id
+            kwargs["allowed_provider_ids"] = pilot_provider_ids
         else:
             provider_id = args[0]["provider_id"] if operation == "register" else args[0]
-            if provider_id != pilot_id:
-                return public_failure(403, "mdc_pilot_scope_forbidden", "Only the assigned test provider can be modified.")
+            if provider_id not in pilot_provider_ids:
+                return public_failure(
+                    403, "mdc_pilot_scope_forbidden", "Only designated test providers can be modified.",
+                )
     config_error = sync_configuration_error()
     if config_error is not None:
         return config_error

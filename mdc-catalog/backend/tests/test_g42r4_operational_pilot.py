@@ -13,6 +13,7 @@ from tests.test_g42r1_restricted_lifecycle import _register_payload
 
 
 PILOT = "mdc_g42r4_" + "1" * 24
+SECOND = "mdc_g42r4_" + "2" * 24
 OTHER = "g42r4_retained_fixture"
 V2 = {"HTTP_X_MDC_CONTRACT_VERSION": "2.0"}
 TOKEN = "fixture-only-trusted-service"
@@ -56,14 +57,47 @@ class OperationalPilotTests(TransactionTestCase):
 
     def test_missing_expired_and_malformed_settings_fail_closed(self):
         self.assert_status(self.publish(PILOT), 401)
-        for expiry in ("", "invalid", "2026-03-01T10:00:00", (timezone.now() - timedelta(seconds=1)).isoformat(),
-                       (timezone.now() + timedelta(hours=2)).isoformat()):
+        for expiry in ("", "invalid", "2026-03-01T10:00:00", (timezone.now() - timedelta(seconds=1)).isoformat()):
             with self.subTest(expiry=expiry), self.pilot(expiry):
                 self.assert_status(self.publish(PILOT), 403)
         with override_settings(MDC_TOKEN_FREE_PILOT_PROVIDER_ID="unapproved",
                                MDC_TOKEN_FREE_PILOT_EXPIRES_AT=self.deadline):
             self.assert_status(self.publish(PILOT), 403)
         self.assertFalse(Provider.objects.exists())
+
+    def test_owner_closeout_allows_repeatable_cycles_only_for_designated_ids(self):
+        with override_settings(
+            MDC_TOKEN_FREE_PILOT_PROVIDER_IDS=[PILOT, SECOND],
+            MDC_TOKEN_FREE_PILOT_UNTIL_OWNER_CLOSEOUT=True,
+        ), patch("apps.api.views.post_views.sync_configuration_error", return_value=None), patch(
+            "apps.api.lifecycle_v2_response.process_publication_sync", side_effect=self.settle
+        ):
+            self.assert_status(self.publish(OTHER), 403)
+            with override_settings(MDC_TOKEN_FREE_PILOT_EXPIRES_AT=self.deadline):
+                self.assert_status(self.publish(PILOT), 403)
+            with override_settings(MDC_TOKEN_FREE_PILOT_PROVIDER_IDS=[PILOT, OTHER]):
+                self.assert_status(self.publish(PILOT), 403)
+            second = self.publish(SECOND)
+            self.assert_status(second, 201)
+            path = f"/api/providers/{PILOT}"
+            for _ in range(2):
+                registration = self.publish(PILOT)
+                self.assert_status(registration, 201)
+                self.assert_status(self.publish(PILOT), 409)
+                self.assert_status(self.api.delete(path, **V2, HTTP_X_MDC_IF_MATCH=registration["ETag"]), 200)
+                self.assert_status(self.api.get(path, **V2), 404)
+            self.assert_status(self.api.get(f"/api/providers/{SECOND}", **V2), 200)
+            with override_settings(MDC_PROVIDER_PUBLICATION_ENABLED=False):
+                self.assert_status(self.publish(PILOT), 403)
+        self.assert_status(self.api.get(f"/api/providers/{SECOND}", **V2), 401)
+
+    def test_separately_agreed_end_date_can_be_beyond_cutover(self):
+        end = (timezone.now() + timedelta(days=7)).isoformat()
+        with self.pilot(end):
+            response = self.api.post("/api/provider-publication/validation", _register_payload(PILOT),
+                                     format="json", **V2)
+            self.assert_status(response, 200)
+            self.assertFalse(Provider.objects.exists())
 
     def test_six_lifecycle_operations_are_bounded_by_the_existing_controls(self):
         with patch("apps.api.views.post_views.sync_configuration_error", return_value=None), patch(

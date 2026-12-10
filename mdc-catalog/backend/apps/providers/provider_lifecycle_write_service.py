@@ -296,12 +296,12 @@ def _replace_provider_certifications(provider, declarations):
         provider.certifications.filter(pk__in=remove).delete()
 
 
-def _lock_offering_parent_first(offering_id, required_provider_id=None):
+def _lock_offering_parent_first(offering_id, allowed_provider_ids=None):
     """Match provider deletion's lock order before checking the offering ETag."""
     try:
         owner_id = Offering.objects.values_list("provider_id", flat=True).get(offering_id=offering_id)
         provider = Provider.objects.select_for_update().get(pk=owner_id)
-        if required_provider_id is not None and provider.provider_id != required_provider_id:
+        if allowed_provider_ids is not None and provider.provider_id not in allowed_provider_ids:
             raise LifecycleNotFound("offering")
         offering = Offering.objects.select_for_update().get(
             provider_id=owner_id, offering_id=offering_id,
@@ -621,11 +621,11 @@ def update_offering(
     actor_id=None,
     expected_etag=None,
     contract_version="1.0",
-    required_provider_id=None,
+    allowed_provider_ids=None,
 ):
     try:
         with transaction.atomic():
-            provider, offering = _lock_offering_parent_first(offering_id, required_provider_id)
+            provider, offering = _lock_offering_parent_first(offering_id, allowed_provider_ids)
             _assert_expected_etag("offering", offering, expected_etag, contract_version)
 
             if contract_version == "2.0":
@@ -734,12 +734,12 @@ def delete_provider(provider_id, *, actor_id=None, expected_etag=None, contract_
 
 
 def delete_offering(
-    offering_id, *, actor_id=None, expected_etag=None, contract_version="1.0", required_provider_id=None,
+    offering_id, *, actor_id=None, expected_etag=None, contract_version="1.0", allowed_provider_ids=None,
 ):
     """Delete one offering and advance its parent aggregate revision."""
     try:
         with transaction.atomic():
-            provider, offering = _lock_offering_parent_first(offering_id, required_provider_id)
+            provider, offering = _lock_offering_parent_first(offering_id, allowed_provider_ids)
             _assert_expected_etag("offering", offering, expected_etag, contract_version)
             provider_id = provider.provider_id
 
