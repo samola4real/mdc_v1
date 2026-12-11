@@ -1,0 +1,1301 @@
+{
+  "info": {
+    "name": "MDC R7B - Published Catalogue and Dynamic Pilot",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Use Non-mutating APIs to send health, filters, discovery, the three published catalogue GETs or validation independently. Tasowheel is the default. For Demo Provider use publishedProviderId demo_provider and publishedOfferingId demo_provider_gears. In validation, edit provider and offering identifiers directly in the JSON body.\n\nFor individual mutations or the automated run, use 13-API acceptance workflow. Select the supplied environment and choose a unique fictional pilotProviderId. For PATCH or DELETE, get the exact resource in that folder first. Public GETs never overwrite workflow ETags. The Postman Console explains any request blocked by a guard.\n\nBoth folders use No Auth against the stable API. If a publication returns publication_pending, keep the receipt and contact the MDC operator before retrying the mutation.",
+    "_postman_id": "cc851ad0-5bd6-4cc0-abbd-1c154003a6ec"
+  },
+  "item": [
+    {
+      "name": "Non-mutating APIs (run independently)",
+      "description": "Seven independent requests. No pilot variables or lifecycle ETags are read or set. Use publishedProviderId for provider detail and the offering list, and publishedOfferingId for exact offering detail. Enter validation identifiers directly in its JSON body.",
+      "item": [
+        {
+          "name": "Health (v1)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "1.0"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.expect(pm.response.code).to.equal(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Restricted filters",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/catalog/filters",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.expect(pm.response.code).to.equal(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search restricted v2",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/service-discovery/search",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contract_version\": \"2.0\",\n  \"request_id\": \"g42r4-spur-module\",\n  \"consumer_id\": \"example_consumer\",\n  \"service_category\": \"precision_gears\",\n  \"part_family\": \"gear\",\n  \"part_type\": \"spur_gear\",\n  \"requirements\": {\n    \"part_family_specifications\": {\n      \"module\": {\n        \"exact\": 4\n      }\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.expect(pm.response.code).to.equal(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Published provider detail",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/providers/{{publishedProviderId}}",
+            "description": "Read an active published provider, for example tasowheel or demo_provider.",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json();",
+                  "  pm.test('Contract v2.0', function () { pm.expect(data.contract_version).to.equal('2.0'); });",
+                  "  pm.test('Requested published record', function () {",
+                  "    pm.expect(data.provider_id).to.equal(pm.variables.get('publishedProviderId'));",
+                  "  });",
+                  "  pm.test('Strong ETag', function () {",
+                  "    const etag = pm.response.headers.get('ETag');",
+                  "    pm.expect(typeof etag === 'string' && /^\"[^\",\\r\\n]+\"$/.test(etag)).to.equal(true);",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Published provider offerings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/providers/{{publishedProviderId}}/offerings",
+            "description": "List active published offerings for the selected provider.",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json();",
+                  "  pm.test('Contract v2.0', function () { pm.expect(data.contract_version).to.equal('2.0'); });",
+                  "  pm.test('Requested published record', function () {",
+                  "    pm.expect(data.provider_id).to.equal(pm.variables.get('publishedProviderId'));",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Published offering detail",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/offerings/{{publishedOfferingId}}",
+            "description": "Read a published offering by exact ID, for example tasowheel_precision_gears or demo_provider_gears.",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json();",
+                  "  pm.test('Contract v2.0', function () { pm.expect(data.contract_version).to.equal('2.0'); });",
+                  "  pm.test('Requested published record', function () {",
+                  "    pm.expect(data.offering_id).to.equal(pm.variables.get('publishedOfferingId'));",
+                  "  });",
+                  "  pm.test('Strong ETag', function () {",
+                  "    const etag = pm.response.headers.get('ETag');",
+                  "    pm.expect(typeof etag === 'string' && /^\"[^\",\\r\\n]+\"$/.test(etag)).to.equal(true);",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Validate proposed publication",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/provider-publication/validation",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contract_version\": \"2.0\",\n  \"provider_id\": \"mdc_validation_example\",\n  \"provider_name\": \"G4.2-R2 Synthetic Spur Gear Provider\",\n  \"country\": \"Finland\",\n  \"certifications\": [\n    {\n      \"code\": \"ISO9001_2015\"\n    },\n    {\n      \"code\": \"ISO14001_2015\"\n    }\n  ],\n  \"custom_provider_fields\": {\n    \"description\": \"Fictional provider for API design illustration.\",\n    \"additional_certifications\": [\n      \"ISO 45001:2018\"\n    ]\n  },\n  \"offerings\": [\n    {\n      \"offering_id\": \"mdc_validation_example_spur_gear\",\n      \"offering_name\": \"Spur gear manufacturing\",\n      \"service_category\": \"precision_gears\",\n      \"part_family\": \"gear\",\n      \"supported_part_types\": [\n        {\n          \"part_type\": \"spur_gear\"\n        }\n      ],\n      \"family_capabilities\": {\n        \"module\": {\n          \"min\": 1,\n          \"max\": 8\n        },\n        \"diametral_pitch\": {\n          \"min\": 3.175,\n          \"max\": 25.4\n        },\n        \"number_of_teeth\": {\n          \"min\": 12,\n          \"max\": 150\n        },\n        \"outside_diameter_mm\": {\n          \"min\": 20,\n          \"max\": 400\n        },\n        \"tolerance_mm\": {\n          \"min\": 0.01,\n          \"max\": 0.05\n        }\n      },\n      \"part_type_capabilities\": {\n        \"spur_gear\": {\n          \"face_width_mm\": {\n            \"min\": 5,\n            \"max\": 120\n          }\n        }\n      },\n      \"generic_capabilities\": {\n        \"materials\": [\n          {\n            \"material\": \"steel\",\n            \"available_grades\": [\n              \"42CrMo4\",\n              \"C45\"\n            ]\n          }\n        ],\n        \"processes\": [\n          {\n            \"process\": \"turning\",\n            \"delivery_mode\": \"in_house\"\n          },\n          {\n            \"process\": \"hobbing\",\n            \"delivery_mode\": \"in_house\"\n          },\n          {\n            \"process\": \"gear_grinding\",\n            \"delivery_mode\": \"in_house\"\n          }\n        ],\n        \"batch_size\": {\n          \"min\": 10,\n          \"max\": 2000\n        },\n        \"lead_time_weeks\": {\n          \"min\": 2,\n          \"max\": 6\n        },\n        \"certifications\": [\n          {\n            \"code\": \"full_traceability\"\n          }\n        ],\n        \"surface_finish_ra_um\": {\n          \"min\": 0.4,\n          \"max\": 1.6\n        },\n        \"weight_kg\": {\n          \"min\": 0.1,\n          \"max\": 150\n        }\n      },\n      \"custom_offering_fields\": {\n        \"production_mode\": \"Batch manufacturing\",\n        \"industries_served\": [\n          \"Industrial machinery\"\n        ],\n        \"other_service_information\": \"Manufacturing feasibility subject to drawing review.\"\n      },\n      \"custom_capability_fields\": {\n        \"notes\": \"Illustrative example only.\",\n        \"tolerance\": \"Subject to drawing review.\",\n        \"surface_finish\": \"Additional finishing by agreement.\",\n        \"additional_materials\": [\n          {\n            \"name\": \"Bronze\",\n            \"available_grades\": [\n              \"CuSn12\"\n            ]\n          }\n        ],\n        \"additional_processes\": [\n          \"Polishing\"\n        ],\n        \"hardness\": {\n          \"value\": \"58-62\",\n          \"unit\": \"HRC\",\n          \"notes\": \"If applicable after heat treatment.\"\n        }\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Enter the provider ID and each optional offering ID directly in the JSON body. When you supply an offering ID, prefix it with the provider ID followed by an underscore. This operation validates the declaration without publishing it or reserving IDs."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json();",
+                  "  pm.test('Valid publication declaration', function () { pm.expect(data.valid).to.equal(true); });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "13-API acceptance workflow (fictional records only)",
+      "item": [
+        {
+          "name": "Health (v1)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "1.0"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "",
+                  "if (pm.response.code >= 400) {",
+                  "    console.error('[MDC] Workflow stopped after HTTP ' + pm.response.code + '. Inspect the response before continuing.');",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Restricted filters",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/catalog/filters",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "",
+                  "if (pm.response.code >= 400) {",
+                  "    console.error('[MDC] Workflow stopped after HTTP ' + pm.response.code + '. Inspect the response before continuing.');",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Validate proposed publication",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/provider-publication/validation",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contract_version\": \"2.0\",\n  \"provider_id\": \"mdc_validation_example\",\n  \"provider_name\": \"G4.2-R2 Synthetic Spur Gear Provider\",\n  \"country\": \"Finland\",\n  \"certifications\": [\n    {\n      \"code\": \"ISO9001_2015\"\n    },\n    {\n      \"code\": \"ISO14001_2015\"\n    }\n  ],\n  \"custom_provider_fields\": {\n    \"description\": \"Fictional provider for API design illustration.\",\n    \"additional_certifications\": [\n      \"ISO 45001:2018\"\n    ]\n  },\n  \"offerings\": [\n    {\n      \"offering_id\": \"mdc_validation_example_spur_gear\",\n      \"offering_name\": \"Spur gear manufacturing\",\n      \"service_category\": \"precision_gears\",\n      \"part_family\": \"gear\",\n      \"supported_part_types\": [\n        {\n          \"part_type\": \"spur_gear\"\n        }\n      ],\n      \"family_capabilities\": {\n        \"module\": {\n          \"min\": 1,\n          \"max\": 8\n        },\n        \"diametral_pitch\": {\n          \"min\": 3.175,\n          \"max\": 25.4\n        },\n        \"number_of_teeth\": {\n          \"min\": 12,\n          \"max\": 150\n        },\n        \"outside_diameter_mm\": {\n          \"min\": 20,\n          \"max\": 400\n        },\n        \"tolerance_mm\": {\n          \"min\": 0.01,\n          \"max\": 0.05\n        }\n      },\n      \"part_type_capabilities\": {\n        \"spur_gear\": {\n          \"face_width_mm\": {\n            \"min\": 5,\n            \"max\": 120\n          }\n        }\n      },\n      \"generic_capabilities\": {\n        \"materials\": [\n          {\n            \"material\": \"steel\",\n            \"available_grades\": [\n              \"42CrMo4\",\n              \"C45\"\n            ]\n          }\n        ],\n        \"processes\": [\n          {\n            \"process\": \"turning\",\n            \"delivery_mode\": \"in_house\"\n          },\n          {\n            \"process\": \"hobbing\",\n            \"delivery_mode\": \"in_house\"\n          },\n          {\n            \"process\": \"gear_grinding\",\n            \"delivery_mode\": \"in_house\"\n          }\n        ],\n        \"batch_size\": {\n          \"min\": 10,\n          \"max\": 2000\n        },\n        \"lead_time_weeks\": {\n          \"min\": 2,\n          \"max\": 6\n        },\n        \"certifications\": [\n          {\n            \"code\": \"full_traceability\"\n          }\n        ],\n        \"surface_finish_ra_um\": {\n          \"min\": 0.4,\n          \"max\": 1.6\n        },\n        \"weight_kg\": {\n          \"min\": 0.1,\n          \"max\": 150\n        }\n      },\n      \"custom_offering_fields\": {\n        \"production_mode\": \"Batch manufacturing\",\n        \"industries_served\": [\n          \"Industrial machinery\"\n        ],\n        \"other_service_information\": \"Manufacturing feasibility subject to drawing review.\"\n      },\n      \"custom_capability_fields\": {\n        \"notes\": \"Illustrative example only.\",\n        \"tolerance\": \"Subject to drawing review.\",\n        \"surface_finish\": \"Additional finishing by agreement.\",\n        \"additional_materials\": [\n          {\n            \"name\": \"Bronze\",\n            \"available_grades\": [\n              \"CuSn12\"\n            ]\n          }\n        ],\n        \"additional_processes\": [\n          \"Polishing\"\n        ],\n        \"hardness\": {\n          \"value\": \"58-62\",\n          \"unit\": \"HRC\",\n          \"notes\": \"If applicable after heat treatment.\"\n        }\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Enter the provider ID and each optional offering ID directly in the JSON body. When you supply an offering ID, prefix it with the provider ID followed by an underscore. This operation validates the declaration without publishing it or reserving IDs."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json();",
+                  "  pm.test('Valid publication declaration', function () { pm.expect(data.valid).to.equal(true); });",
+                  "}",
+                  "",
+                  "if (pm.response.code >= 400) {",
+                  "    console.error('[MDC] Workflow stopped after HTTP ' + pm.response.code + '. Inspect the response before continuing.');",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "01_register",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/provider-publication",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contract_version\": \"2.0\",\n  \"provider_id\": \"{{pilotProviderId}}\",\n  \"provider_name\": \"G4.2-R2 Synthetic Spur Gear Provider\",\n  \"country\": \"Finland\",\n  \"certifications\": [\n    {\n      \"code\": \"ISO9001_2015\"\n    },\n    {\n      \"code\": \"ISO14001_2015\"\n    }\n  ],\n  \"custom_provider_fields\": {\n    \"description\": \"Fictional provider for API design illustration.\",\n    \"additional_certifications\": [\n      \"ISO 45001:2018\"\n    ]\n  },\n  \"offerings\": [\n    {\n      \"offering_id\": \"{{spurOfferingId}}\",\n      \"offering_name\": \"Spur gear manufacturing\",\n      \"service_category\": \"precision_gears\",\n      \"part_family\": \"gear\",\n      \"supported_part_types\": [\n        {\n          \"part_type\": \"spur_gear\"\n        }\n      ],\n      \"family_capabilities\": {\n        \"module\": {\n          \"min\": 1,\n          \"max\": 8\n        },\n        \"diametral_pitch\": {\n          \"min\": 3.175,\n          \"max\": 25.4\n        },\n        \"number_of_teeth\": {\n          \"min\": 12,\n          \"max\": 150\n        },\n        \"outside_diameter_mm\": {\n          \"min\": 20,\n          \"max\": 400\n        },\n        \"tolerance_mm\": {\n          \"min\": 0.01,\n          \"max\": 0.05\n        }\n      },\n      \"part_type_capabilities\": {\n        \"spur_gear\": {\n          \"face_width_mm\": {\n            \"min\": 5,\n            \"max\": 120\n          }\n        }\n      },\n      \"generic_capabilities\": {\n        \"materials\": [\n          {\n            \"material\": \"steel\",\n            \"available_grades\": [\n              \"42CrMo4\",\n              \"C45\"\n            ]\n          }\n        ],\n        \"processes\": [\n          {\n            \"process\": \"turning\",\n            \"delivery_mode\": \"in_house\"\n          },\n          {\n            \"process\": \"hobbing\",\n            \"delivery_mode\": \"in_house\"\n          },\n          {\n            \"process\": \"gear_grinding\",\n            \"delivery_mode\": \"in_house\"\n          }\n        ],\n        \"batch_size\": {\n          \"min\": 10,\n          \"max\": 2000\n        },\n        \"lead_time_weeks\": {\n          \"min\": 2,\n          \"max\": 6\n        },\n        \"certifications\": [\n          {\n            \"code\": \"full_traceability\"\n          }\n        ],\n        \"surface_finish_ra_um\": {\n          \"min\": 0.4,\n          \"max\": 1.6\n        },\n        \"weight_kg\": {\n          \"min\": 0.1,\n          \"max\": 150\n        }\n      },\n      \"custom_offering_fields\": {\n        \"production_mode\": \"Batch manufacturing\",\n        \"industries_served\": [\n          \"Industrial machinery\"\n        ],\n        \"other_service_information\": \"Manufacturing feasibility subject to drawing review.\"\n      },\n      \"custom_capability_fields\": {\n        \"notes\": \"Illustrative example only.\",\n        \"tolerance\": \"Subject to drawing review.\",\n        \"surface_finish\": \"Additional finishing by agreement.\",\n        \"additional_materials\": [\n          {\n            \"name\": \"Bronze\",\n            \"available_grades\": [\n              \"CuSn12\"\n            ]\n          }\n        ],\n        \"additional_processes\": [\n          \"Polishing\"\n        ],\n        \"hardness\": {\n          \"value\": \"58-62\",\n          \"unit\": \"HRC\",\n          \"notes\": \"If applicable after heat treatment.\"\n        }\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Illustrative completed receipt",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{baseUrl}}/api/provider-publication",
+                "header": [
+                  {
+                    "key": "X-MDC-Contract-Version",
+                    "value": "2.0"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"contract_version\": \"2.0\",\n  \"provider_id\": \"{{pilotProviderId}}\",\n  \"provider_name\": \"G4.2-R2 Synthetic Spur Gear Provider\",\n  \"country\": \"Finland\",\n  \"certifications\": [\n    {\n      \"code\": \"ISO9001_2015\"\n    },\n    {\n      \"code\": \"ISO14001_2015\"\n    }\n  ],\n  \"custom_provider_fields\": {\n    \"description\": \"Fictional provider for API design illustration.\",\n    \"additional_certifications\": [\n      \"ISO 45001:2018\"\n    ]\n  },\n  \"offerings\": [\n    {\n      \"offering_id\": \"{{pilotProviderId}}_manufacturing\",\n      \"offering_name\": \"Spur gear manufacturing\",\n      \"service_category\": \"precision_gears\",\n      \"part_family\": \"gear\",\n      \"supported_part_types\": [\n        {\n          \"part_type\": \"spur_gear\"\n        }\n      ],\n      \"family_capabilities\": {\n        \"module\": {\n          \"min\": 1,\n          \"max\": 8\n        },\n        \"diametral_pitch\": {\n          \"min\": 3.175,\n          \"max\": 25.4\n        },\n        \"number_of_teeth\": {\n          \"min\": 12,\n          \"max\": 150\n        },\n        \"outside_diameter_mm\": {\n          \"min\": 20,\n          \"max\": 400\n        },\n        \"tolerance_mm\": {\n          \"min\": 0.01,\n          \"max\": 0.05\n        }\n      },\n      \"part_type_capabilities\": {\n        \"spur_gear\": {\n          \"face_width_mm\": {\n            \"min\": 5,\n            \"max\": 120\n          }\n        }\n      },\n      \"generic_capabilities\": {\n        \"materials\": [\n          {\n            \"material\": \"steel\",\n            \"available_grades\": [\n              \"42CrMo4\",\n              \"C45\"\n            ]\n          }\n        ],\n        \"processes\": [\n          {\n            \"process\": \"turning\",\n            \"delivery_mode\": \"in_house\"\n          },\n          {\n            \"process\": \"hobbing\",\n            \"delivery_mode\": \"in_house\"\n          },\n          {\n            \"process\": \"gear_grinding\",\n            \"delivery_mode\": \"in_house\"\n          }\n        ],\n        \"batch_size\": {\n          \"min\": 10,\n          \"max\": 2000\n        },\n        \"lead_time_weeks\": {\n          \"min\": 2,\n          \"max\": 6\n        },\n        \"certifications\": [\n          {\n            \"code\": \"full_traceability\"\n          }\n        ],\n        \"surface_finish_ra_um\": {\n          \"min\": 0.4,\n          \"max\": 1.6\n        },\n        \"weight_kg\": {\n          \"min\": 0.1,\n          \"max\": 150\n        }\n      },\n      \"custom_offering_fields\": {\n        \"production_mode\": \"Batch manufacturing\",\n        \"industries_served\": [\n          \"Industrial machinery\"\n        ],\n        \"other_service_information\": \"Manufacturing feasibility subject to drawing review.\"\n      },\n      \"custom_capability_fields\": {\n        \"notes\": \"Illustrative example only.\",\n        \"tolerance\": \"Subject to drawing review.\",\n        \"surface_finish\": \"Additional finishing by agreement.\",\n        \"additional_materials\": [\n          {\n            \"name\": \"Bronze\",\n            \"available_grades\": [\n              \"CuSn12\"\n            ]\n          }\n        ],\n        \"additional_processes\": [\n          \"Polishing\"\n        ],\n        \"hardness\": {\n          \"value\": \"58-62\",\n          \"unit\": \"HRC\",\n          \"notes\": \"If applicable after heat treatment.\"\n        }\n      }\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "code": 201,
+              "header": [
+                {
+                  "key": "ETag",
+                  "value": "\"{{newResourceEtagValue}}\""
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-store"
+                }
+              ],
+              "body": "{\n  \"contract_version\": \"2.0\",\n  \"status\": \"completed\",\n  \"message\": \"Provider and offerings successfully published.\",\n  \"provider_id\": \"{{pilotProviderId}}\",\n  \"offering_ids\": [\n    \"{{pilotProviderId}}_manufacturing\"\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function capture(key) {",
+                  "  const etag = pm.response.headers.get('ETag');",
+                  "  const strong = typeof etag === 'string' && /^\"[^\",\\r\\n]+\"$/.test(etag);",
+                  "  pm.test('Current resource has a strong ETag', function () { pm.expect(strong).to.equal(true); });",
+                  "  if (strong) pm.environment.set(key, etag);",
+                  "  else pm.environment.unset(key);",
+                  "}",
+                  "if ([200, 201].includes(pm.response.code)) capture('providerEtag');",
+                  "if ([200, 201].includes(pm.response.code)) pm.environment.unset('spurOfferingEtag');",
+                  "pm.test('HTTP 201', function () { pm.expect(pm.response.code).to.equal(201); });",
+                  "",
+                  "if (pm.response.code >= 400) {",
+                  "    console.error('[MDC] Workflow stopped after HTTP ' + pm.response.code + '. Inspect the response before continuing.');",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search restricted v2",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/service-discovery/search",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contract_version\": \"2.0\",\n  \"request_id\": \"g42r4-spur-module\",\n  \"consumer_id\": \"example_consumer\",\n  \"service_category\": \"precision_gears\",\n  \"part_family\": \"gear\",\n  \"part_type\": \"spur_gear\",\n  \"requirements\": {\n    \"part_family_specifications\": {\n      \"module\": {\n        \"exact\": 4\n      }\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "",
+                  "if (pm.response.code >= 400) {",
+                  "    console.error('[MDC] Workflow stopped after HTTP ' + pm.response.code + '. Inspect the response before continuing.');",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02_patch_provider",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/providers/{{pilotProviderId}}",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-MDC-If-Match",
+                "value": "{{providerEtag}}"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"provider_name\": \"Example Precision Engineering Oy\",\n  \"custom_provider_fields\": {\n    \"description\": \"Updated description.\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Select the fictional pilot provider before sending. Run Pilot provider GET after the latest resource change so this request sends its current strong ETag."
+          },
+          "response": [
+            {
+              "name": "Illustrative completed receipt",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": "{{baseUrl}}/api/providers/{{pilotProviderId}}",
+                "header": [
+                  {
+                    "key": "X-MDC-Contract-Version",
+                    "value": "2.0"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-MDC-If-Match",
+                    "value": "{{currentResourceEtagValue}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"provider_name\": \"Example Precision Engineering Oy\",\n  \"custom_provider_fields\": {\n    \"description\": \"Updated description.\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "code": 200,
+              "header": [
+                {
+                  "key": "ETag",
+                  "value": "\"{{newResourceEtagValue}}\""
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-store"
+                }
+              ],
+              "body": "{\n  \"contract_version\": \"2.0\",\n  \"status\": \"completed\",\n  \"message\": \"Provider information successfully updated.\",\n  \"provider_id\": \"{{pilotProviderId}}\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const value = pm.environment.get('providerEtag');",
+                  "if (typeof value !== 'string' || !/^\"[^\",\\r\\n]+\"$/.test(value)) {",
+                  "  console.error('[MDC] Request not sent: retrieve this exact resource before PATCH or DELETE to capture its strong ETag.');",
+                  "  pm.execution.skipRequest();",
+                  "  throw new Error('Retrieve this exact resource before PATCH or DELETE.');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function capture(key) {",
+                  "  const etag = pm.response.headers.get('ETag');",
+                  "  const strong = typeof etag === 'string' && /^\"[^\",\\r\\n]+\"$/.test(etag);",
+                  "  pm.test('Current resource has a strong ETag', function () { pm.expect(strong).to.equal(true); });",
+                  "  if (strong) pm.environment.set(key, etag);",
+                  "  else pm.environment.unset(key);",
+                  "}",
+                  "if ([200, 201].includes(pm.response.code)) capture('providerEtag');",
+                  "if (pm.response.code === 412 || pm.response.code === 428) pm.environment.unset('providerEtag');",
+                  "pm.test('HTTP 200', function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "",
+                  "if (pm.response.code >= 400) {",
+                  "    console.error('[MDC] Workflow stopped after HTTP ' + pm.response.code + '. Inspect the response before continuing.');",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03_add_offering",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/providers/{{pilotProviderId}}/offerings",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contract_version\": \"2.0\",\n  \"offering_id\": \"{{shaftOfferingId}}\",\n  \"offering_name\": \"Splined shaft manufacturing\",\n  \"service_category\": \"precision_shafts\",\n  \"part_family\": \"shaft\",\n  \"supported_part_types\": [\n    {\n      \"part_type\": \"splined_shaft\"\n    }\n  ],\n  \"family_capabilities\": {\n    \"length_mm\": {\n      \"min\": 50,\n      \"max\": 1000\n    },\n    \"outer_diameter_mm\": {\n      \"min\": 10,\n      \"max\": 250\n    },\n    \"tolerance_mm\": {\n      \"min\": 0.01,\n      \"max\": 0.05\n    }\n  },\n  \"part_type_capabilities\": {\n    \"splined_shaft\": {\n      \"spline_module\": {\n        \"min\": 0.5,\n        \"max\": 8\n      },\n      \"spline_length_mm\": {\n        \"min\": 20,\n        \"max\": 300\n      }\n    }\n  },\n  \"generic_capabilities\": {\n    \"materials\": [\n      {\n        \"material\": \"steel\",\n        \"available_grades\": [\n          \"42CrMo4\",\n          \"C45\"\n        ]\n      }\n    ],\n    \"processes\": [\n      {\n        \"process\": \"turning\",\n        \"delivery_mode\": \"in_house\"\n      },\n      {\n        \"process\": \"grinding\",\n        \"delivery_mode\": \"in_house\"\n      }\n    ],\n    \"batch_size\": {\n      \"min\": 10,\n      \"max\": 2000\n    },\n    \"lead_time_weeks\": {\n      \"min\": 2,\n      \"max\": 6\n    },\n    \"certifications\": [\n      {\n        \"code\": \"full_traceability\"\n      }\n    ],\n    \"surface_finish_ra_um\": {\n      \"min\": 0.4,\n      \"max\": 1.6\n    },\n    \"weight_kg\": {\n      \"min\": 0.1,\n      \"max\": 150\n    }\n  },\n  \"custom_offering_fields\": {\n    \"production_mode\": \"Batch manufacturing\",\n    \"industries_served\": [\n      \"Industrial machinery\"\n    ],\n    \"other_service_information\": \"Manufacturing feasibility subject to drawing review.\"\n  },\n  \"custom_capability_fields\": {\n    \"notes\": \"Illustrative example only.\",\n    \"tolerance\": \"Subject to drawing review.\",\n    \"surface_finish\": \"Additional finishing by agreement.\",\n    \"additional_materials\": [\n      {\n        \"name\": \"Bronze\",\n        \"available_grades\": [\n          \"CuSn12\"\n        ]\n      }\n    ],\n    \"additional_processes\": [\n      \"Polishing\"\n    ],\n    \"hardness\": {\n      \"value\": \"58-62\",\n      \"unit\": \"HRC\",\n      \"notes\": \"If applicable after heat treatment.\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Illustrative completed receipt",
+              "originalRequest": {
+                "method": "POST",
+                "url": "{{baseUrl}}/api/providers/{{pilotProviderId}}/offerings",
+                "header": [
+                  {
+                    "key": "X-MDC-Contract-Version",
+                    "value": "2.0"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"contract_version\": \"2.0\",\n  \"offering_id\": \"{{pilotProviderId}}_splined_shafts\",\n  \"offering_name\": \"Splined shaft manufacturing\",\n  \"service_category\": \"precision_shafts\",\n  \"part_family\": \"shaft\",\n  \"supported_part_types\": [\n    {\n      \"part_type\": \"splined_shaft\"\n    }\n  ],\n  \"family_capabilities\": {\n    \"length_mm\": {\n      \"min\": 50,\n      \"max\": 1000\n    },\n    \"outer_diameter_mm\": {\n      \"min\": 10,\n      \"max\": 250\n    },\n    \"tolerance_mm\": {\n      \"min\": 0.01,\n      \"max\": 0.05\n    }\n  },\n  \"part_type_capabilities\": {\n    \"splined_shaft\": {\n      \"spline_module\": {\n        \"min\": 0.5,\n        \"max\": 8\n      },\n      \"spline_length_mm\": {\n        \"min\": 20,\n        \"max\": 300\n      }\n    }\n  },\n  \"generic_capabilities\": {\n    \"materials\": [\n      {\n        \"material\": \"steel\",\n        \"available_grades\": [\n          \"42CrMo4\",\n          \"C45\"\n        ]\n      }\n    ],\n    \"processes\": [\n      {\n        \"process\": \"turning\",\n        \"delivery_mode\": \"in_house\"\n      },\n      {\n        \"process\": \"grinding\",\n        \"delivery_mode\": \"in_house\"\n      }\n    ],\n    \"batch_size\": {\n      \"min\": 10,\n      \"max\": 2000\n    },\n    \"lead_time_weeks\": {\n      \"min\": 2,\n      \"max\": 6\n    },\n    \"certifications\": [\n      {\n        \"code\": \"full_traceability\"\n      }\n    ],\n    \"surface_finish_ra_um\": {\n      \"min\": 0.4,\n      \"max\": 1.6\n    },\n    \"weight_kg\": {\n      \"min\": 0.1,\n      \"max\": 150\n    }\n  },\n  \"custom_offering_fields\": {\n    \"production_mode\": \"Batch manufacturing\",\n    \"industries_served\": [\n      \"Industrial machinery\"\n    ],\n    \"other_service_information\": \"Manufacturing feasibility subject to drawing review.\"\n  },\n  \"custom_capability_fields\": {\n    \"notes\": \"Illustrative example only.\",\n    \"tolerance\": \"Subject to drawing review.\",\n    \"surface_finish\": \"Additional finishing by agreement.\",\n    \"additional_materials\": [\n      {\n        \"name\": \"Bronze\",\n        \"available_grades\": [\n          \"CuSn12\"\n        ]\n      }\n    ],\n    \"additional_processes\": [\n      \"Polishing\"\n    ],\n    \"hardness\": {\n      \"value\": \"58-62\",\n      \"unit\": \"HRC\",\n      \"notes\": \"If applicable after heat treatment.\"\n    }\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "code": 201,
+              "header": [
+                {
+                  "key": "ETag",
+                  "value": "\"{{newResourceEtagValue}}\""
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-store"
+                }
+              ],
+              "body": "{\n  \"contract_version\": \"2.0\",\n  \"status\": \"completed\",\n  \"message\": \"Offering successfully published.\",\n  \"provider_id\": \"{{pilotProviderId}}\",\n  \"offering_id\": \"{{pilotProviderId}}_splined_shafts\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if ([200, 201].includes(pm.response.code)) pm.environment.unset('providerEtag');",
+                  "pm.test('HTTP 201', function () { pm.expect(pm.response.code).to.equal(201); });",
+                  "",
+                  "if (pm.response.code >= 400) {",
+                  "    console.error('[MDC] Workflow stopped after HTTP ' + pm.response.code + '. Inspect the response before continuing.');",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pilot offering list",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/providers/{{pilotProviderId}}/offerings",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "",
+                  "if (pm.response.code >= 400) {",
+                  "    console.error('[MDC] Workflow stopped after HTTP ' + pm.response.code + '. Inspect the response before continuing.');",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pilot offering GET",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/offerings/{{spurOfferingId}}",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function capture(key) {",
+                  "  const etag = pm.response.headers.get('ETag');",
+                  "  const strong = typeof etag === 'string' && /^\"[^\",\\r\\n]+\"$/.test(etag);",
+                  "  pm.test('Current resource has a strong ETag', function () { pm.expect(strong).to.equal(true); });",
+                  "  if (strong) pm.environment.set(key, etag);",
+                  "  else pm.environment.unset(key);",
+                  "}",
+                  "if (pm.response.code === 200) capture('spurOfferingEtag');",
+                  "if (pm.response.code === 404) pm.environment.unset('spurOfferingEtag');",
+                  "pm.test('HTTP 200', function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "",
+                  "if (pm.response.code >= 400) {",
+                  "    console.error('[MDC] Workflow stopped after HTTP ' + pm.response.code + '. Inspect the response before continuing.');",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04_patch_offering",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/offerings/{{spurOfferingId}}",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-MDC-If-Match",
+                "value": "{{spurOfferingEtag}}"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"offering_name\": \"G4.2-R4 updated spur gear\",\n  \"family_capabilities\": {\n    \"module\": {\n      \"min\": 5,\n      \"max\": 8\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Select the fictional pilot provider before sending. Run Pilot offering GET after the latest resource change so this request sends its current strong ETag."
+          },
+          "response": [
+            {
+              "name": "Illustrative completed receipt",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": "{{baseUrl}}/api/offerings/{{pilotProviderId}}_manufacturing",
+                "header": [
+                  {
+                    "key": "X-MDC-Contract-Version",
+                    "value": "2.0"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-MDC-If-Match",
+                    "value": "{{currentResourceEtagValue}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"offering_name\": \"G4.2-R4 updated spur gear\",\n  \"family_capabilities\": {\n    \"module\": {\n      \"min\": 5,\n      \"max\": 8\n    }\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "code": 200,
+              "header": [
+                {
+                  "key": "ETag",
+                  "value": "\"{{newResourceEtagValue}}\""
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-store"
+                }
+              ],
+              "body": "{\n  \"contract_version\": \"2.0\",\n  \"status\": \"completed\",\n  \"message\": \"Offering successfully updated.\",\n  \"provider_id\": \"{{pilotProviderId}}\",\n  \"offering_id\": \"{{pilotProviderId}}_manufacturing\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const value = pm.environment.get('spurOfferingEtag');",
+                  "if (typeof value !== 'string' || !/^\"[^\",\\r\\n]+\"$/.test(value)) {",
+                  "  console.error('[MDC] Request not sent: retrieve this exact resource before PATCH or DELETE to capture its strong ETag.');",
+                  "  pm.execution.skipRequest();",
+                  "  throw new Error('Retrieve this exact resource before PATCH or DELETE.');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function capture(key) {",
+                  "  const etag = pm.response.headers.get('ETag');",
+                  "  const strong = typeof etag === 'string' && /^\"[^\",\\r\\n]+\"$/.test(etag);",
+                  "  pm.test('Current resource has a strong ETag', function () { pm.expect(strong).to.equal(true); });",
+                  "  if (strong) pm.environment.set(key, etag);",
+                  "  else pm.environment.unset(key);",
+                  "}",
+                  "if (pm.response.code === 200) capture('spurOfferingEtag');",
+                  "if ([200, 201].includes(pm.response.code)) pm.environment.unset('providerEtag');",
+                  "if (pm.response.code === 412 || pm.response.code === 428) pm.environment.unset('spurOfferingEtag');",
+                  "pm.test('HTTP 200', function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "",
+                  "if (pm.response.code >= 400) {",
+                  "    console.error('[MDC] Workflow stopped after HTTP ' + pm.response.code + '. Inspect the response before continuing.');",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05_delete_offering",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/offerings/{{spurOfferingId}}",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "X-MDC-If-Match",
+                "value": "{{spurOfferingEtag}}"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Select the fictional pilot provider before sending. Run Pilot offering GET after the latest resource change so this request sends its current strong ETag."
+          },
+          "response": [
+            {
+              "name": "Illustrative completed receipt",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/api/offerings/{{pilotProviderId}}_manufacturing",
+                "header": [
+                  {
+                    "key": "X-MDC-Contract-Version",
+                    "value": "2.0"
+                  },
+                  {
+                    "key": "X-MDC-If-Match",
+                    "value": "{{currentResourceEtagValue}}"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "code": 200,
+              "header": [
+                {
+                  "key": "Cache-Control",
+                  "value": "no-store"
+                }
+              ],
+              "body": "{\n  \"contract_version\": \"2.0\",\n  \"status\": \"completed\",\n  \"message\": \"Offering successfully deleted.\",\n  \"provider_id\": \"{{pilotProviderId}}\",\n  \"offering_id\": \"{{pilotProviderId}}_manufacturing\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const value = pm.environment.get('spurOfferingEtag');",
+                  "if (typeof value !== 'string' || !/^\"[^\",\\r\\n]+\"$/.test(value)) {",
+                  "  console.error('[MDC] Request not sent: retrieve this exact resource before PATCH or DELETE to capture its strong ETag.');",
+                  "  pm.execution.skipRequest();",
+                  "  throw new Error('Retrieve this exact resource before PATCH or DELETE.');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if ([200, 201].includes(pm.response.code)) pm.environment.unset('providerEtag');",
+                  "if ([200, 201].includes(pm.response.code)) pm.environment.unset('spurOfferingEtag');",
+                  "if (pm.response.code === 412 || pm.response.code === 428) pm.environment.unset('spurOfferingEtag');",
+                  "pm.test('HTTP 200', function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "",
+                  "if (pm.response.code >= 400) {",
+                  "    console.error('[MDC] Workflow stopped after HTTP ' + pm.response.code + '. Inspect the response before continuing.');",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pilot provider GET",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/providers/{{pilotProviderId}}",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function capture(key) {",
+                  "  const etag = pm.response.headers.get('ETag');",
+                  "  const strong = typeof etag === 'string' && /^\"[^\",\\r\\n]+\"$/.test(etag);",
+                  "  pm.test('Current resource has a strong ETag', function () { pm.expect(strong).to.equal(true); });",
+                  "  if (strong) pm.environment.set(key, etag);",
+                  "  else pm.environment.unset(key);",
+                  "}",
+                  "if ([200, 201].includes(pm.response.code)) capture('providerEtag');",
+                  "if (pm.response.code === 404) pm.environment.unset('providerEtag');",
+                  "pm.test('HTTP 200', function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "",
+                  "if (pm.response.code >= 400) {",
+                  "    console.error('[MDC] Workflow stopped after HTTP ' + pm.response.code + '. Inspect the response before continuing.');",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06_delete_provider",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/providers/{{pilotProviderId}}",
+            "header": [
+              {
+                "key": "X-MDC-Contract-Version",
+                "value": "2.0"
+              },
+              {
+                "key": "X-MDC-If-Match",
+                "value": "{{providerEtag}}"
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "identity"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Select the fictional pilot provider before sending. Run Pilot provider GET after the latest resource change so this request sends its current strong ETag."
+          },
+          "response": [
+            {
+              "name": "Illustrative completed receipt",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/api/providers/{{pilotProviderId}}",
+                "header": [
+                  {
+                    "key": "X-MDC-Contract-Version",
+                    "value": "2.0"
+                  },
+                  {
+                    "key": "X-MDC-If-Match",
+                    "value": "{{currentResourceEtagValue}}"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "code": 200,
+              "header": [
+                {
+                  "key": "Cache-Control",
+                  "value": "no-store"
+                }
+              ],
+              "body": "{\n  \"contract_version\": \"2.0\",\n  \"status\": \"completed\",\n  \"message\": \"Provider and associated offerings successfully deleted.\",\n  \"provider_id\": \"{{pilotProviderId}}\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const value = pm.environment.get('providerEtag');",
+                  "if (typeof value !== 'string' || !/^\"[^\",\\r\\n]+\"$/.test(value)) {",
+                  "  console.error('[MDC] Request not sent: retrieve this exact resource before PATCH or DELETE to capture its strong ETag.');",
+                  "  pm.execution.skipRequest();",
+                  "  throw new Error('Retrieve this exact resource before PATCH or DELETE.');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if ([200, 201].includes(pm.response.code)) pm.environment.unset('providerEtag');",
+                  "if ([200, 201].includes(pm.response.code)) pm.environment.unset('spurOfferingEtag');",
+                  "if (pm.response.code === 412 || pm.response.code === 428) pm.environment.unset('providerEtag');",
+                  "pm.test('HTTP 200', function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "",
+                  "if (pm.response.code >= 400) {",
+                  "    console.error('[MDC] Workflow stopped after HTTP ' + pm.response.code + '. Inspect the response before continuing.');",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "description": "Run this folder in order with a unique, fictional pilotProviderId. For individual mutations, use the same pilot ID and fetch the exact resource in this folder to capture a strong ETag before PATCH or DELETE. A skipped request explains the guard failure in the Postman Console.",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expectedBase = 'https://maasai-mdc-v1.vercel.app';",
+              "function abort(message) {",
+              "  console.error('[MDC] Request not sent: ' + message);",
+              "  pm.execution.skipRequest();",
+              "  throw new Error(message);",
+              "}",
+              "const requestPath = pm.request.url.toString().split(/[?#]/, 1)[0].replace(/^.*?(?=\\/api\\/)/, '');",
+              "const independent = new Set([",
+              "  'GET /api/health', 'GET /api/catalog/filters',",
+              "  'POST /api/service-discovery/search', 'POST /api/provider-publication/validation'",
+              "]);",
+              "if (!independent.has(pm.request.method + ' ' + requestPath)) {",
+              "  if (pm.variables.get('baseUrl') !== expectedBase) abort('Select the supplied R7 environment.');",
+              "  if (pm.environment.get('r7DynamicActivated') !== 'true') abort('Wait for MDC to confirm R7 activation.');",
+              "  const id = pm.environment.get('pilotProviderId');",
+              "  const snakeCase = /^[a-z0-9]+(?:_[a-z0-9]+)*$/;",
+              "  if (typeof id !== 'string' || id.length > 255 || !snakeCase.test(id)) abort('Choose a lowercase snake_case provider ID.');",
+              "  const spurId = pm.environment.get('spurOfferingId') || id + '_manufacturing';",
+              "  const shaftId = pm.environment.get('shaftOfferingId') || id + '_splined_shafts';",
+              "  for (const offering of [spurId, shaftId]) {",
+              "    if (offering.length > 512 || !snakeCase.test(offering) || !offering.startsWith(id + '_')) {",
+              "      abort('Offering IDs must be lowercase snake_case and start with the provider ID followed by an underscore.');",
+              "    }",
+              "  }",
+              "  if (spurId === shaftId) abort('Choose distinct offering IDs.');",
+              "  if (pm.environment.get('etagProviderId') !== id) {",
+              "    pm.environment.unset('providerEtag');",
+              "    pm.environment.unset('spurOfferingEtag');",
+              "    pm.environment.set('etagProviderId', id);",
+              "  }",
+              "  if (pm.environment.get('etagSpurOfferingId') !== spurId) {",
+              "    pm.environment.unset('spurOfferingEtag');",
+              "    pm.environment.set('etagSpurOfferingId', spurId);",
+              "  }",
+              "  pm.variables.set('spurOfferingId', spurId);",
+              "  pm.variables.set('shaftOfferingId', shaftId);",
+              "}"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "noauth"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://maasai-mdc-v1.vercel.app",
+      "type": "string"
+    },
+    {
+      "key": "publishedProviderId",
+      "value": "tasowheel",
+      "type": "string"
+    },
+    {
+      "key": "publishedOfferingId",
+      "value": "tasowheel_precision_gears",
+      "type": "string"
+    }
+  ]
+}
