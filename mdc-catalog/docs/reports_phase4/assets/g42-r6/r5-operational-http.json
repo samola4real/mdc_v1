@@ -1,0 +1,219 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "test": "health",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "restricted filters",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "strict v1 baseline",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "strict restricted v2 baseline",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "dry-run validation",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "register",
+      "http": 201,
+      "expected": 201,
+      "passed": true
+    },
+    {
+      "test": "discovery immediately after registration",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "forbid write outside designated provider IDs",
+      "http": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "test": "forbid write to unrelated offering",
+      "http": 404,
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "test": "retrieve provider",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "list offerings",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "retrieve offering",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "patch provider",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "discovery immediately after provider update",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "stale provider ETag rejected",
+      "http": 412,
+      "expected": 412,
+      "passed": true
+    },
+    {
+      "test": "add offering",
+      "http": 201,
+      "expected": 201,
+      "passed": true
+    },
+    {
+      "test": "discovery immediately after offering creation",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "patch offering",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "old specification excluded immediately after update",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "new specification discovered immediately after update",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "delete offering",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "offering absent immediately after deletion",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "companion offering survives deletion",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "fetch fresh provider ETag",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "delete provider",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "provider offering absent immediately after deletion",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "repeat registration mdc_g42r4_6e13098f2c2c7db9f6c07507",
+      "http": 201,
+      "expected": 201,
+      "passed": true
+    },
+    {
+      "test": "repeat registration visible",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "repeat deletion mdc_g42r4_6e13098f2c2c7db9f6c07507",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "repeat deletion removed",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "repeat registration mdc_g42r4_f089316f9de8d63148d96d3c",
+      "http": 201,
+      "expected": 201,
+      "passed": true
+    },
+    {
+      "test": "repeat registration visible",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "repeat deletion mdc_g42r4_f089316f9de8d63148d96d3c",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "test": "repeat deletion removed",
+      "http": 200,
+      "expected": 200,
+      "passed": true
+    }
+  ],
+  "coreOperations": 13,
+  "beforeRevision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+  "afterRevision": "056ad81cfcdc23821742f55b1b9b9362f9830825619367459dde99c94bf39d99",
+  "aliases": {
+    "primary": "dpl_CnQWaPMUK7XFnMsMKJ3656Hx2YV4",
+    "secondary": "dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn"
+  },
+  "retainedFingerprintsUnchanged": true,
+  "graphExceptRevisionUnchanged": true,
+  "operationalCloseoutExpiry": false
+}

@@ -1,0 +1,31 @@
+{
+  "id": "92312ced-754e-4f60-bad6-a0dedd0d0809",
+  "name": "MDC Marketplace Pilot - designated provider 2",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "https://maasai-mdc-v1.vercel.app",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "pilotProviderId",
+      "value": "mdc_g42r4_6e13098f2c2c7db9f6c07507",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "providerEtag",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "spurOfferingEtag",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}

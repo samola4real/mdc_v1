@@ -1,0 +1,1170 @@
+{
+  "contract_version": "2.0",
+  "registry_version": "2.0-gear-quality-restricted",
+  "service_categories": [
+    {
+      "value": "precision_gears",
+      "label": "Precision gears",
+      "part_family": "gear"
+    },
+    {
+      "value": "precision_shafts",
+      "label": "Precision shafts",
+      "part_family": "shaft"
+    },
+    {
+      "value": "precision_metal_parts",
+      "label": "Precision metal parts",
+      "part_family": "metal_part"
+    }
+  ],
+  "part_families": [
+    {
+      "value": "gear",
+      "service_category": "precision_gears",
+      "label": "Gear"
+    },
+    {
+      "value": "shaft",
+      "service_category": "precision_shafts",
+      "label": "Shaft"
+    },
+    {
+      "value": "metal_part",
+      "service_category": "precision_metal_parts",
+      "label": "Metal parts"
+    }
+  ],
+  "part_types": [
+    {
+      "value": "spur_gear",
+      "label": "Spur gear",
+      "part_family": "gear"
+    },
+    {
+      "value": "helical_gear",
+      "label": "Helical gear",
+      "part_family": "gear"
+    },
+    {
+      "value": "bevel_gear",
+      "label": "Bevel gear",
+      "part_family": "gear"
+    },
+    {
+      "value": "worm_gear",
+      "label": "Worm gear",
+      "part_family": "gear"
+    },
+    {
+      "value": "crown_gear",
+      "label": "Crown gear",
+      "part_family": "gear"
+    },
+    {
+      "value": "plain_shaft",
+      "label": "Plain shaft",
+      "part_family": "shaft"
+    },
+    {
+      "value": "stepped_shaft",
+      "label": "Stepped shaft",
+      "part_family": "shaft"
+    },
+    {
+      "value": "splined_shaft",
+      "label": "Splined shaft",
+      "part_family": "shaft"
+    },
+    {
+      "value": "worm_shaft",
+      "label": "Worm shaft",
+      "part_family": "shaft"
+    },
+    {
+      "value": "hollow_shaft",
+      "label": "Hollow shaft",
+      "part_family": "shaft"
+    },
+    {
+      "value": "block",
+      "label": "Block",
+      "part_family": "metal_part"
+    },
+    {
+      "value": "plate",
+      "label": "Plate",
+      "part_family": "metal_part"
+    },
+    {
+      "value": "bracket",
+      "label": "Bracket",
+      "part_family": "metal_part"
+    },
+    {
+      "value": "bushing",
+      "label": "Bushing",
+      "part_family": "metal_part"
+    },
+    {
+      "value": "roller",
+      "label": "Roller",
+      "part_family": "metal_part"
+    },
+    {
+      "value": "collar",
+      "label": "Collar",
+      "part_family": "metal_part"
+    }
+  ],
+  "materials": [
+    {
+      "value": "steel",
+      "label": "Steel"
+    },
+    {
+      "value": "alloyed_carburizing_steel",
+      "label": "Alloyed carburizing steel"
+    },
+    {
+      "value": "stainless_steel",
+      "label": "Stainless steel"
+    },
+    {
+      "value": "aluminum",
+      "label": "Aluminum"
+    },
+    {
+      "value": "titanium",
+      "label": "Titanium"
+    },
+    {
+      "value": "nickel_alloy",
+      "label": "Nickel alloy"
+    }
+  ],
+  "processes": [
+    {
+      "value": "machining",
+      "label": "Machining"
+    },
+    {
+      "value": "turning",
+      "label": "Turning"
+    },
+    {
+      "value": "milling",
+      "label": "Milling"
+    },
+    {
+      "value": "hobbing",
+      "label": "Hobbing"
+    },
+    {
+      "value": "gear_shaping",
+      "label": "Gear shaping"
+    },
+    {
+      "value": "deburring",
+      "label": "Deburring"
+    },
+    {
+      "value": "hard_turning",
+      "label": "Hard turning"
+    },
+    {
+      "value": "grinding",
+      "label": "Grinding"
+    },
+    {
+      "value": "tooth_grinding",
+      "label": "Tooth grinding"
+    },
+    {
+      "value": "gear_grinding",
+      "label": "Gear grinding / tooth grinding"
+    },
+    {
+      "value": "gear_cutting",
+      "label": "Gear cutting"
+    },
+    {
+      "value": "surface_grinding",
+      "label": "Surface grinding"
+    },
+    {
+      "value": "heat_treatment",
+      "label": "Heat treatment"
+    },
+    {
+      "value": "turn_mill",
+      "label": "Turn-mill"
+    },
+    {
+      "value": "inspection",
+      "label": "Inspection / quality checking"
+    }
+  ],
+  "certifications": [
+    {
+      "value": "ISO9001_2015",
+      "label": "ISO 9001:2015"
+    },
+    {
+      "value": "ISO14001_2015",
+      "label": "ISO 14001:2015"
+    },
+    {
+      "value": "ISO_TS_16949_partial",
+      "label": "Partial ISO/TS 16949 implementation"
+    },
+    {
+      "value": "APQP",
+      "label": "Advanced Product Quality Planning"
+    },
+    {
+      "value": "aerospace_traceability",
+      "label": "Aerospace traceability"
+    },
+    {
+      "value": "full_traceability",
+      "label": "Full traceability"
+    },
+    {
+      "value": "ISO13485_2016",
+      "label": "ISO 13485:2016"
+    },
+    {
+      "value": "AS9100_D",
+      "label": "AS9100 Rev D / EN 9100:2018"
+    }
+  ],
+  "process_delivery_modes": [
+    {
+      "value": "in_house",
+      "label": "In-house"
+    },
+    {
+      "value": "subcontracted",
+      "label": "Subcontracted"
+    },
+    {
+      "value": "unspecified",
+      "label": "Not specified"
+    }
+  ],
+  "gear_quality_standards": [],
+  "material_grade_suggestions": [
+    {
+      "value": "18CrNiMo7-6",
+      "label": "18CrNiMo7-6"
+    },
+    {
+      "value": "16MnCr5",
+      "label": "16MnCr5"
+    },
+    {
+      "value": "20MnCr5",
+      "label": "20MnCr5"
+    }
+  ],
+  "family_profiles": {
+    "gear": {
+      "fields": [
+        "module",
+        "diametral_pitch",
+        "number_of_teeth",
+        "outside_diameter_mm",
+        "tolerance_mm"
+      ]
+    },
+    "shaft": {
+      "fields": [
+        "length_mm",
+        "outer_diameter_mm",
+        "tolerance_mm"
+      ]
+    },
+    "metal_part": {
+      "fields": []
+    }
+  },
+  "part_type_profiles": {
+    "spur_gear": {
+      "part_family": "gear",
+      "fields": [
+        "face_width_mm"
+      ]
+    },
+    "helical_gear": {
+      "part_family": "gear",
+      "fields": [
+        "face_width_mm",
+        "helix_angle_deg"
+      ]
+    },
+    "bevel_gear": {
+      "part_family": "gear",
+      "fields": [
+        "face_width_mm",
+        "shaft_angle_deg"
+      ]
+    },
+    "worm_gear": {
+      "part_family": "gear",
+      "fields": [
+        "center_distance_mm",
+        "shaft_angle_deg"
+      ]
+    },
+    "crown_gear": {
+      "part_family": "gear",
+      "fields": [
+        "face_width_mm",
+        "inner_diameter_mm"
+      ]
+    },
+    "plain_shaft": {
+      "part_family": "shaft",
+      "fields": []
+    },
+    "stepped_shaft": {
+      "part_family": "shaft",
+      "fields": [
+        "number_of_steps"
+      ]
+    },
+    "splined_shaft": {
+      "part_family": "shaft",
+      "fields": [
+        "spline_module",
+        "spline_length_mm"
+      ]
+    },
+    "worm_shaft": {
+      "part_family": "shaft",
+      "fields": [
+        "worm_module",
+        "number_of_starts"
+      ]
+    },
+    "hollow_shaft": {
+      "part_family": "shaft",
+      "fields": [
+        "inner_diameter_mm",
+        "wall_thickness_mm"
+      ]
+    },
+    "block": {
+      "part_family": "metal_part",
+      "fields": [
+        "bounding_box_mm",
+        "number_of_holes",
+        "tolerance_mm"
+      ]
+    },
+    "plate": {
+      "part_family": "metal_part",
+      "fields": [
+        "bounding_box_mm",
+        "number_of_holes",
+        "tolerance_mm"
+      ]
+    },
+    "bracket": {
+      "part_family": "metal_part",
+      "fields": [
+        "bounding_box_mm",
+        "vertical_flange_length_mm",
+        "horizontal_flange_length_mm",
+        "number_of_holes",
+        "tolerance_mm"
+      ]
+    },
+    "bushing": {
+      "part_family": "metal_part",
+      "fields": [
+        "inner_diameter_mm",
+        "outer_diameter_mm",
+        "overall_length_mm",
+        "flange_diameter_mm",
+        "tolerance_mm"
+      ]
+    },
+    "roller": {
+      "part_family": "metal_part",
+      "fields": [
+        "inner_diameter_mm",
+        "outer_diameter_mm",
+        "overall_length_mm",
+        "tolerance_mm"
+      ]
+    },
+    "collar": {
+      "part_family": "metal_part",
+      "fields": [
+        "inner_diameter_mm",
+        "outer_diameter_mm",
+        "overall_length_mm",
+        "tolerance_mm"
+      ]
+    }
+  },
+  "field_definitions": {
+    "module": {
+      "label": "Module",
+      "unit": "mm",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "diametral_pitch": {
+      "label": "Diametral pitch",
+      "unit": "teeth/inch",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "number_of_teeth": {
+      "label": "Number of teeth",
+      "unit": "count",
+      "data_type": "integer",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "outside_diameter_mm": {
+      "label": "Outside diameter",
+      "unit": "mm",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "tolerance_mm": {
+      "label": "Tolerance",
+      "unit": "mm",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "upper_limit",
+        "allowed_keys": [
+          "max"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "length_mm": {
+      "label": "Length",
+      "unit": "mm",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "outer_diameter_mm": {
+      "label": "Outer diameter",
+      "unit": "mm",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "face_width_mm": {
+      "label": "Face width",
+      "unit": "mm",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "helix_angle_deg": {
+      "label": "Helix angle",
+      "unit": "deg",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "shaft_angle_deg": {
+      "label": "Shaft angle",
+      "unit": "deg",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "center_distance_mm": {
+      "label": "Center distance",
+      "unit": "mm",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "inner_diameter_mm": {
+      "label": "Inner diameter",
+      "unit": "mm",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "number_of_steps": {
+      "label": "Number of steps",
+      "unit": "count",
+      "data_type": "integer",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "spline_module": {
+      "label": "Spline module",
+      "unit": "mm",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "spline_length_mm": {
+      "label": "Spline length",
+      "unit": "mm",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "worm_module": {
+      "label": "Worm module",
+      "unit": "mm",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "number_of_starts": {
+      "label": "Number of starts",
+      "unit": "count",
+      "data_type": "integer",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "wall_thickness_mm": {
+      "label": "Wall thickness",
+      "unit": "mm",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "bounding_box_mm": {
+      "label": "Bounding box",
+      "unit": "mm",
+      "data_type": "object",
+      "provider": {
+        "input_shape": "composite_dimensions",
+        "allowed_keys": [
+          "length_mm",
+          "width_mm",
+          "height_mm"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "composite_dimensions",
+        "allowed_keys": [
+          "length_mm",
+          "width_mm",
+          "height_mm"
+        ],
+        "required": false
+      },
+      "components": [
+        "length_mm",
+        "width_mm",
+        "height_mm"
+      ]
+    },
+    "number_of_holes": {
+      "label": "Number of holes",
+      "unit": "count",
+      "data_type": "integer",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value": 0
+    },
+    "vertical_flange_length_mm": {
+      "label": "Vertical flange length",
+      "unit": "mm",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "horizontal_flange_length_mm": {
+      "label": "Horizontal flange length",
+      "unit": "mm",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "overall_length_mm": {
+      "label": "Overall length",
+      "unit": "mm",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "flange_diameter_mm": {
+      "label": "Flange diameter",
+      "unit": "mm",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "width_mm": {
+      "label": "Width",
+      "unit": "mm",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "height_mm": {
+      "label": "Height",
+      "unit": "mm",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "range_or_exact",
+        "allowed_keys": [
+          "min",
+          "max",
+          "exact"
+        ],
+        "required": false
+      },
+      "minimum_value_exclusive": 0
+    },
+    "materials": {
+      "label": "Materials",
+      "unit": "",
+      "data_type": "array",
+      "provider": {
+        "input_shape": "material_objects",
+        "allowed_keys": [
+          "material",
+          "available_grades"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "acceptable_codes",
+        "allowed_keys": [],
+        "required": false
+      }
+    },
+    "processes": {
+      "label": "Processes",
+      "unit": "",
+      "data_type": "array",
+      "provider": {
+        "input_shape": "process_objects",
+        "allowed_keys": [
+          "process",
+          "delivery_mode"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "required_codes",
+        "allowed_keys": [],
+        "required": false
+      }
+    },
+    "batch_size": {
+      "label": "Batch size",
+      "unit": "pieces",
+      "data_type": "integer",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "scalar",
+        "allowed_keys": [],
+        "required": false
+      }
+    },
+    "lead_time_weeks": {
+      "label": "Lead time weeks",
+      "unit": "weeks",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      }
+    },
+    "certifications": {
+      "label": "Certifications",
+      "unit": "",
+      "data_type": "array",
+      "provider": {
+        "input_shape": "certification_objects",
+        "allowed_keys": [
+          "code"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "required_codes",
+        "allowed_keys": [],
+        "required": false
+      }
+    },
+    "surface_finish_ra_um": {
+      "label": "Surface finish ra um",
+      "unit": "µm",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "upper_limit",
+        "allowed_keys": [
+          "max"
+        ],
+        "required": false
+      }
+    },
+    "weight_kg": {
+      "label": "Weight kg",
+      "unit": "kg/component",
+      "data_type": "number",
+      "provider": {
+        "input_shape": "range",
+        "allowed_keys": [
+          "min",
+          "max"
+        ],
+        "required": false
+      },
+      "consumer": {
+        "input_shape": "scalar",
+        "allowed_keys": [],
+        "required": false
+      }
+    },
+    "delivery": {
+      "label": "Delivery",
+      "unit": "weeks",
+      "data_type": "object",
+      "consumer": {
+        "input_shape": "upper_limit",
+        "allowed_keys": [
+          "max_weeks"
+        ],
+        "required": false
+      }
+    }
+  },
+  "generic_profiles": {
+    "provider": [
+      "materials",
+      "processes",
+      "batch_size",
+      "lead_time_weeks",
+      "certifications",
+      "surface_finish_ra_um",
+      "weight_kg"
+    ],
+    "consumer": [
+      "materials",
+      "processes",
+      "batch_size",
+      "delivery",
+      "certifications",
+      "surface_finish_ra_um",
+      "weight_kg"
+    ]
+  }
+}

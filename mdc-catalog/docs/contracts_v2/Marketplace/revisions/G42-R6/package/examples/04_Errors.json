@@ -1,0 +1,184 @@
+{
+  "01_register_pending_503": {
+    "contract_version": "2.0",
+    "status": "publication_pending",
+    "provider_id": "mdc_g42r4_6e13098f2c2c7db9f6c07507",
+    "error": {
+      "code": "catalogue_publication_incomplete",
+      "message": "Provider information has been saved, but catalogue publication is not yet complete."
+    },
+    "offering_ids": [
+      "mdc_g42r4_6e13098f2c2c7db9f6c07507_manufacturing"
+    ]
+  },
+  "02_patch_provider_pending_503": {
+    "contract_version": "2.0",
+    "status": "publication_pending",
+    "provider_id": "mdc_g42r4_6e13098f2c2c7db9f6c07507",
+    "error": {
+      "code": "catalogue_publication_incomplete",
+      "message": "The lifecycle change was saved, but catalogue publication is not yet complete."
+    }
+  },
+  "03_add_offering_pending_503": {
+    "contract_version": "2.0",
+    "status": "publication_pending",
+    "provider_id": "mdc_g42r4_6e13098f2c2c7db9f6c07507",
+    "error": {
+      "code": "catalogue_publication_incomplete",
+      "message": "The lifecycle change was saved, but catalogue publication is not yet complete."
+    },
+    "offering_id": "mdc_g42r4_6e13098f2c2c7db9f6c07507_splined_shafts"
+  },
+  "04_patch_offering_pending_503": {
+    "contract_version": "2.0",
+    "status": "publication_pending",
+    "provider_id": "mdc_g42r4_6e13098f2c2c7db9f6c07507",
+    "error": {
+      "code": "catalogue_publication_incomplete",
+      "message": "The lifecycle change was saved, but catalogue publication is not yet complete."
+    },
+    "offering_id": "mdc_g42r4_6e13098f2c2c7db9f6c07507_manufacturing"
+  },
+  "05_delete_offering_pending_503": {
+    "contract_version": "2.0",
+    "status": "publication_pending",
+    "provider_id": "mdc_g42r4_6e13098f2c2c7db9f6c07507",
+    "error": {
+      "code": "catalogue_publication_incomplete",
+      "message": "The lifecycle change was saved, but catalogue publication is not yet complete."
+    },
+    "offering_id": "mdc_g42r4_6e13098f2c2c7db9f6c07507_manufacturing"
+  },
+  "06_delete_provider_pending_503": {
+    "contract_version": "2.0",
+    "status": "publication_pending",
+    "provider_id": "mdc_g42r4_6e13098f2c2c7db9f6c07507",
+    "error": {
+      "code": "catalogue_publication_incomplete",
+      "message": "The lifecycle change was saved, but catalogue publication is not yet complete."
+    }
+  },
+  "administrator_403": {
+    "contract_version": "2.0",
+    "status": "failed",
+    "error": {
+      "code": "restricted_lifecycle_admin_required",
+      "message": "This operation requires an authorized lifecycle administrator."
+    }
+  },
+  "disabled_403": {
+    "contract_version": "2.0",
+    "status": "failed",
+    "error": {
+      "code": "provider_publication_disabled",
+      "message": "Provider lifecycle writes are disabled for this environment."
+    }
+  },
+  "protected_evidence_403": {
+    "contract_version": "2.0",
+    "status": "failed",
+    "error": {
+      "code": "restricted_gear_quality_evidence",
+      "message": "This operation would affect protected gear-quality evidence."
+    }
+  },
+  "quality_400": {
+    "contract_version": "2.0",
+    "status": "failed",
+    "error": {
+      "code": "invalid_provider_publication",
+      "message": "The provider lifecycle payload is invalid."
+    },
+    "errors": [
+      {
+        "field": "family_capabilities.gear_quality",
+        "message": "Gear quality is unavailable in this deployment."
+      }
+    ]
+  },
+  "quality_removal_request": {
+    "family_capabilities": {
+      "gear_quality": null
+    }
+  },
+  "unavailable_503": {
+    "contract_version": "2.0",
+    "status": "failed",
+    "error": {
+      "code": "catalogue_publication_unavailable",
+      "message": "Authoritative catalogue publication is unavailable for this request."
+    }
+  },
+  "discovery_quality_400": {
+    "contract_version": "2.0",
+    "request_id": "request_spur_gear",
+    "error": {
+      "code": "invalid_service_discovery_request",
+      "message": "Invalid service discovery request."
+    },
+    "errors": [
+      {
+        "field": "requirements.part_family_specifications.gear_quality",
+        "message": "Gear quality is unavailable in this deployment."
+      }
+    ]
+  },
+  "validation_quality_400": {
+    "contract_version": "2.0",
+    "valid": false,
+    "message": "Provider publication payload is invalid.",
+    "errors": [
+      {
+        "field": "offerings[0].family_capabilities.gear_quality",
+        "message": "Gear quality is unavailable in this deployment."
+      }
+    ]
+  },
+  "lifecycle_412": {
+    "contract_version": "2.0",
+    "status": "failed",
+    "error": {
+      "code": "offering_precondition_failed",
+      "message": "This offering has changed since it was retrieved. Reload before updating."
+    }
+  },
+  "registration_409": {
+    "contract_version": "2.0",
+    "status": "failed",
+    "error": {
+      "code": "provider_already_exists",
+      "message": "A provider with this ID already exists."
+    }
+  },
+  "search_503": {
+    "contract_version": "2.0",
+    "request_id": "request_spur_gear",
+    "error": {
+      "code": "service_discovery_search_unavailable",
+      "message": "Service discovery is temporarily unavailable."
+    }
+  },
+  "search_400": {
+    "contract_version": "2.0",
+    "request_id": "request_spur_gear",
+    "error": {
+      "code": "invalid_service_discovery_request",
+      "message": "Invalid service discovery request."
+    },
+    "errors": [
+      {
+        "field": "requirements.part_family_specifications.module.exact",
+        "message": "Module must be a positive number."
+      }
+    ]
+  },
+  "pilot_out_of_scope_403": {
+    "contract_version": "2.0",
+    "status": "failed",
+    "error": {
+      "code": "mdc_pilot_scope_forbidden",
+      "message": "Only designated test providers can be modified."
+    }
+  }
+}

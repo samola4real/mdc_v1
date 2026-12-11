@@ -1,0 +1,10 @@
+{
+  "readOnlyOperation": "POST /api/provider-publication/validation",
+  "http": 200,
+  "valid": true,
+  "partFamilies": [
+    "gear",
+    "shaft"
+  ],
+  "registered": false
+}

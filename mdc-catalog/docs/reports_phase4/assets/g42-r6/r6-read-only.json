@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-10",
+  "priorR5Revision": "056ad81cfcdc23821742f55b1b9b9362f9830825619367459dde99c94bf39d99",
+  "revision": "e8c2fc04efc0983b392206be8f86a872471bc0e6856b8089380faa6b35d3800a",
+  "projection": "2.0",
+  "rdfTriples": 1216,
+  "rdfIsomorphicToAcceptedBaselineExcludingRevision": true,
+  "retainedCatalogueCounts": {
+    "providers_provider": 5,
+    "providers_offering": 8,
+    "providers_providercertification": 9
+  },
+  "retainedCatalogueFingerprintsUnchanged": true,
+  "retainedPublicationAndOutboxFingerprintsUnchanged": true,
+  "pilotProvidersRemaining": 0,
+  "pilot1BothOfferingsAbsentInPostgreSQL": true,
+  "pilotPublicationCountsByStatus": [
+    [
+      "synced",
+      16
+    ]
+  ],
+  "pilotSucceededEvents": 24,
+  "unsettledPilotPublications": 0,
+  "unsettledEvents": 0,
+  "activeLeases": 0,
+  "allLegacyAndCurrentPublicationsInNonterminalStates": 0,
+  "unchangedHistoricalNonterminalStateCounts": [],
+  "historicalNonterminalStateCountsByContract": [],
+  "deletedEntitiesHttp": {
+    "provider1": 404,
+    "spurOffering": 404,
+    "shaftOffering": 404
+  },
+  "module4": {
+    "http": 200,
+    "configuration": "restricted v2",
+    "offeringIds": [
+      "demo_provider_gears",
+      "tasowheel_precision_gears"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+﻿{
+    "aliasesAndEmergencyRule":  {
+                                    "primary":  "dpl_CnQWaPMUK7XFnMsMKJ3656Hx2YV4",
+                                    "secondary":  "dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn",
+                                    "firewallEnabled":  true,
+                                    "rule":  {
+                                                 "id":  "rule_mdc_g4_2_r5_emergency_publication_stop_wS3UtG",
+                                                 "action":  "deny",
+                                                 "active":  false
+                                             },
+                                    "ipRules":  0
+                                },
+    "pushSafety":  {
+                       "githubPushPermission":  true,
+                       "githubRegisteredWorkflows":  0,
+                       "githubRepositoryHooks":  0,
+                       "vercelTeamProjects":  4,
+                       "vercelProjectsLinkedToExactRepo":  0
+                   },
+    "localPackageChecks":  {
+                               "routeAndMethodAgreement":  13,
+                               "verifiedSchemaComponents":  146,
+                               "validatedJsonExamples":  28,
+                               "postmanScriptCases":  14
+                           }
+}
