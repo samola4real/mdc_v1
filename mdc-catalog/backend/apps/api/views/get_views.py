@@ -81,12 +81,15 @@ def provider_detail(request, provider_id):
     if error_response is not None:
         return error_response
 
-    provider = get_provider_lifecycle(provider_id, contract_version=version, pilot_scope=security.pilot_scope)
+    published_only = version == V2 and security.pilot_scope is not None
+    provider = get_provider_lifecycle(
+        provider_id, contract_version=version, pilot_scope=security.pilot_scope, published_only=published_only
+    )
     if provider is None:
         return _not_found("provider", version)
     etag = provider.pop("_etag", None)
     if version == V2:
-        return _v2_read(provider_read(provider), etag=etag)
+        return _v2_read(provider_read(provider, published_only=published_only), etag=etag)
     return attach_etag(
         Response({"contract_version": PUBLIC_CONTRACT_VERSION, **provider}),
         etag,
@@ -107,13 +110,14 @@ def provider_offerings(request, provider_id):
     if error_response is not None:
         return error_response
 
+    published_only = version == V2 and security.pilot_scope is not None
     offerings = list_provider_lifecycle_offerings(
-        provider_id, contract_version=version, pilot_scope=security.pilot_scope
+        provider_id, contract_version=version, pilot_scope=security.pilot_scope, published_only=published_only
     )
     if offerings is None:
         return _not_found("provider", version)
     if version == V2:
-        items = [offering_read(item) for item in offerings]
+        items = [offering_read(item, published_only=published_only) for item in offerings]
         if gear_quality_restricted():
             for item in items:
                 restrict_offering(item)
@@ -144,12 +148,15 @@ def offering_detail(request, offering_id):
     if error_response is not None:
         return error_response
 
-    offering = get_offering_lifecycle(offering_id, contract_version=version, pilot_scope=security.pilot_scope)
+    published_only = version == V2 and security.pilot_scope is not None
+    offering = get_offering_lifecycle(
+        offering_id, contract_version=version, pilot_scope=security.pilot_scope, published_only=published_only
+    )
     if offering is None:
         return _not_found("offering", version)
     etag = offering.pop("_etag", None)
     if version == V2:
-        data = {"provider_id": offering["provider_id"], **offering_read(offering)}
+        data = {"provider_id": offering["provider_id"], **offering_read(offering, published_only=published_only)}
         if gear_quality_restricted():
             restrict_offering(data)
         return _v2_read(data, etag=etag)

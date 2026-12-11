@@ -376,7 +376,36 @@ def _custom_read(obj, path):
     return safe
 
 
-def provider_read(record):
+# Legacy imports may contain arbitrary custom metadata. Public pilot reads use
+# only the published business and manufacturing fields documented for v2.
+_PUBLISHED_CUSTOM_FIELDS = {
+    "custom_provider_fields": (
+        {"description", "additional_certifications"}, declarations._custom_provider,
+    ),
+    "custom_offering_fields": (
+        declarations._CUSTOM_OFFERING_FIELDS, declarations._custom_offering,
+    ),
+    "custom_capability_fields": (
+        {"notes", "tolerance", "surface_finish", "additional_processes", "additional_materials", "hardness"},
+        declarations._custom_capability,
+    ),
+}
+
+
+def _published_custom_read(obj, path):
+    fields, validate = _PUBLISHED_CUSTOM_FIELDS[path]
+    result = {}
+    for key, value in _custom_read(obj, path).items():
+        if key in fields:
+            try:
+                validate({key: value}, path)
+            except _ERROR:
+                continue
+            result[key] = value
+    return result
+
+
+def provider_read(record, *, published_only=False):
     result = {
         key: record[key]
         for key in ("provider_id", "provider_name", "country", "status")
@@ -387,7 +416,8 @@ def provider_read(record):
         for row in record["certifications"]
         if (value := _declaration_read("certifications", row)) is not None
     ]
-    result["custom_provider_fields"] = _custom_read(
+    custom_read = _published_custom_read if published_only else _custom_read
+    result["custom_provider_fields"] = custom_read(
         record["custom_provider_fields"], "custom_provider_fields"
     )
     return result
@@ -455,7 +485,7 @@ def _reconcile_metal(stored, scoped, legacy_values):
             scoped.pop(field, None)
 
 
-def offering_read(record, *, requested_type=None):
+def offering_read(record, *, requested_type=None, published_only=False):
     result = offering_summary(record)
     profiles = _PROFILE["part_type_profiles"]
     family = record["part_family"]
@@ -518,8 +548,9 @@ def offering_read(record, *, requested_type=None):
         ]
     if public_generic:
         result["generic_capabilities"] = public_generic
+    custom_read = _published_custom_read if published_only else _custom_read
     for key in ("custom_offering_fields", "custom_capability_fields"):
-        custom = _custom_read(record[key], key)
+        custom = custom_read(record[key], key)
         if custom:
             result[key] = custom
     return result

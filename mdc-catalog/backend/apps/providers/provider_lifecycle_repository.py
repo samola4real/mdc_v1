@@ -53,11 +53,21 @@ def _offering_payload(offering, *, include_etag=False, contract_version="1.0"):
     return payload
 
 
-def get_provider_lifecycle(provider_id, *, contract_version="1.0", pilot_scope=None):
-    """Return all lifecycle states, including draft providers and inactive offerings."""
+def _providers_for_read(provider_id, published_only, pilot_scope):
     queryset = Provider.objects.filter(provider_id=provider_id)
-    if pilot_scope is not None:
-        queryset = pilot_scope.narrow(queryset)
+    if published_only:
+        return queryset.filter(status=Provider.Status.ACTIVE)
+    return pilot_scope.narrow(queryset) if pilot_scope is not None else queryset
+
+
+def _offerings_for_read(published_only):
+    queryset = Offering.objects.order_by("sequence_index", "offering_id")
+    return queryset.filter(is_active=True) if published_only else queryset
+
+
+def get_provider_lifecycle(provider_id, *, contract_version="1.0", pilot_scope=None, published_only=False):
+    """Return provider details in the applicable lifecycle or published catalogue scope."""
+    queryset = _providers_for_read(provider_id, published_only, pilot_scope)
     provider = (
         queryset.prefetch_related(
             Prefetch(
@@ -67,7 +77,7 @@ def get_provider_lifecycle(provider_id, *, contract_version="1.0", pilot_scope=N
             ),
             Prefetch(
                 "offerings",
-                queryset=Offering.objects.order_by("sequence_index", "offering_id"),
+                queryset=_offerings_for_read(published_only),
                 to_attr="lifecycle_offerings",
             ),
         )
@@ -95,25 +105,20 @@ def get_provider_lifecycle(provider_id, *, contract_version="1.0", pilot_scope=N
     }
 
 
-def list_provider_lifecycle_offerings(provider_id, *, contract_version="1.0", pilot_scope=None):
-    """Return None for an unknown provider and an ordered list for a known provider."""
-    queryset = Provider.objects.filter(provider_id=provider_id)
-    if pilot_scope is not None:
-        queryset = pilot_scope.narrow(queryset)
-    provider = queryset.only("id").first()
+def list_provider_lifecycle_offerings(provider_id, *, contract_version="1.0", pilot_scope=None, published_only=False):
+    """Return None for an inaccessible provider and an ordered list otherwise."""
+    provider = _providers_for_read(provider_id, published_only, pilot_scope).only("id").first()
     if provider is None:
         return None
-    offerings = (
-        Offering.objects.filter(provider=provider)
-        .select_related("provider")
-        .order_by("sequence_index", "offering_id")
-    )
+    offerings = _offerings_for_read(published_only).filter(provider=provider).select_related("provider")
     return [_offering_payload(offering, contract_version=contract_version) for offering in offerings]
 
 
-def get_offering_lifecycle(offering_id, *, contract_version="1.0", pilot_scope=None):
-    queryset = Offering.objects.filter(offering_id=offering_id)
-    if pilot_scope is not None:
+def get_offering_lifecycle(offering_id, *, contract_version="1.0", pilot_scope=None, published_only=False):
+    queryset = _offerings_for_read(published_only).filter(offering_id=offering_id)
+    if published_only:
+        queryset = queryset.filter(provider__status=Provider.Status.ACTIVE)
+    elif pilot_scope is not None:
         queryset = pilot_scope.narrow(queryset, through_provider=True)
     offering = queryset.select_related("provider").first()
     return (

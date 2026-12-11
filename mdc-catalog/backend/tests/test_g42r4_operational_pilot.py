@@ -133,7 +133,7 @@ class OperationalPilotTests(TransactionTestCase):
                 protected_provider = f"/api/providers/{OTHER}"
                 protected_offering = f"/api/offerings/{other_offer.offering_id}"
                 for path in (protected_provider, protected_provider + "/offerings", protected_offering):
-                    self.assert_status(self.api.get(path, **V2), 404)
+                    self.assert_status(self.api.get(path, **V2), 200)
                 for path in (protected_provider, protected_offering):
                     for verb in (self.api.patch, self.api.delete):
                         response = verb(path, {"offering_name": "Rejected"}, format="json", **V2,
@@ -198,15 +198,18 @@ class OperationalPilotTests(TransactionTestCase):
                 self.assertTrue(Provider.objects.get(provider_id=first).is_dynamic_pilot_record)
                 self.assertTrue(Provider.objects.get(provider_id=second).is_dynamic_pilot_record)
                 self.assert_status(self.publish(first), 409)
-                self.assert_status(self.api.get(f"/api/providers/{retained_id}", **V2), 404)
-                self.assert_status(self.api.get(f"/api/providers/{retained_id}/offerings", **V2), 404)
-                self.assert_status(self.api.get(f"/api/offerings/{retained_offering.offering_id}", **V2), 404)
+                retained_details = self.api.get(f"/api/providers/{retained_id}", **V2)
+                retained_offer = self.api.get(f"/api/offerings/{retained_offering.offering_id}", **V2)
+                self.assert_status(retained_details, 200)
+                self.assert_status(self.api.get(f"/api/providers/{retained_id}/offerings", **V2), 200)
+                self.assert_status(retained_offer, 200)
+                self.assertEqual(retained_offer.json()["provider_id"], retained_id)
                 for verb in (self.api.patch, self.api.delete):
                     self.assert_status(verb(f"/api/providers/{retained_id}", {"provider_name": "Denied"},
-                                            format="json", **V2, HTTP_X_MDC_IF_MATCH=retained["ETag"]), 403)
+                                            format="json", **V2, HTTP_X_MDC_IF_MATCH=retained_details["ETag"]), 403)
                     self.assert_status(verb(f"/api/offerings/{retained_offering.offering_id}",
                                             {"offering_name": "Denied"}, format="json", **V2,
-                                            HTTP_X_MDC_IF_MATCH=first_result["ETag"]), 404)
+                                            HTTP_X_MDC_IF_MATCH=retained_offer["ETag"]), 404)
                 new_offering = _register_payload(first)["offerings"][0]
                 retained_post = {**new_offering, "offering_id": retained_id + "_new"}
                 self.assert_status(self.api.post(f"/api/providers/{retained_id}/offerings", retained_post,
@@ -228,7 +231,85 @@ class OperationalPilotTests(TransactionTestCase):
                 self.assertEqual(Provider.objects.filter(pk=retained_provider.pk).values().get(), snapshot)
                 self.assertEqual(list(retained_provider.publications.values()), history)
             with self.pilot():
-                self.assert_status(self.api.get(f"/api/providers/{second}", **V2), 404)
+                self.assert_status(self.api.get(f"/api/providers/{second}", **V2), 200)
+                self.assert_status(self.api.get(f"/api/providers/{second}"), 404)
+
+    def test_published_v2_reads_hide_non_public_states_and_imported_private_fields(self):
+        def read_offering(provider, suffix, *, active=True, **fields):
+            return Offering.objects.create(
+                provider=provider, offering_id=f"{provider.provider_id}_{suffix}",
+                offering_name=suffix, service_category="precision_gears",
+                part_family="gear", is_active=active, **fields,
+            )
+
+        provider = Provider.objects.create(
+            provider_id="published_supplier", provider_name="Published supplier", country="Finland",
+            status=Provider.Status.ACTIVE,
+            custom_provider_fields={
+                "description": "Manufacturing services",
+                "private_contact": "private fixture",
+                "additional_certifications": [{"internal_note": "private fixture"}],
+            },
+            publication_metadata={"trace": "private fixture"},
+        )
+        offering = read_offering(
+            provider, "gear",
+            custom_offering_fields={"production_mode": "Batch", "account_notes": "private fixture"},
+            custom_capability_fields={
+                "notes": "Public manufacturing note",
+                "employee_directory": {"name": "private fixture"},
+                "hardness": {"value": "58 HRC", "credential": "private fixture"},
+            },
+        )
+        inactive = read_offering(provider, "inactive", active=False)
+        empty = Provider.objects.create(
+            provider_id="published_empty", provider_name="Published empty", country="Finland",
+            status=Provider.Status.ACTIVE,
+        )
+        read_offering(empty, "inactive", active=False)
+        with override_settings(
+            MDC_TOKEN_FREE_PILOT_DYNAMIC_REGISTRATION=True, MDC_TOKEN_FREE_PILOT_UNTIL_OWNER_CLOSEOUT=True,
+        ):
+            detail = self.api.get(f"/api/providers/{provider.provider_id}", **V2)
+            listing = self.api.get(f"/api/providers/{provider.provider_id}/offerings", **V2)
+            offer = self.api.get(f"/api/offerings/{offering.offering_id}", **V2)
+            for response in (detail, listing, offer):
+                self.assert_status(response, 200)
+                self.assertEqual(response["Cache-Control"], "private, no-store")
+                self.assertIn("X-MDC-Contract-Version", response["Vary"])
+                self.assertNotContains(response, "private fixture")
+                self.assertNotContains(response, "is_dynamic_pilot_record")
+            for response in (detail, offer):
+                self.assertRegex(response["ETag"], r'^"[^"]+"$')
+            for response in (detail, listing):
+                self.assertEqual([row["offering_id"] for row in response.json()["offerings"]], [offering.offering_id])
+            self.assertEqual(detail.json()["custom_provider_fields"], {"description": "Manufacturing services"})
+            self.assertNotIn("publication_metadata", detail.json())
+            self.assertEqual(offer.json()["custom_offering_fields"], {"production_mode": "Batch"})
+            self.assertEqual(offer.json()["custom_capability_fields"], {"notes": "Public manufacturing note"})
+            self.assertEqual(listing.json()["offerings"][0]["custom_capability_fields"], offer.json()["custom_capability_fields"])
+            self.assert_status(self.api.get(f"/api/offerings/{inactive.offering_id}", **V2), 404)
+            empty_list = self.api.get(f"/api/providers/{empty.provider_id}/offerings", **V2)
+            self.assert_status(empty_list, 200)
+            self.assertEqual(empty_list.json()["offerings"], [])
+            for state in (Provider.Status.DRAFT, Provider.Status.SUSPENDED, Provider.Status.ARCHIVED):
+                hidden = Provider.objects.create(
+                    provider_id=f"hidden_{state}", provider_name="Private fixture", country="Finland",
+                    status=state, is_dynamic_pilot_record=True,
+                )
+                hidden_offer = read_offering(hidden, "gear")
+                for path in (
+                    f"/api/providers/{hidden.provider_id}",
+                    f"/api/providers/{hidden.provider_id}/offerings",
+                    f"/api/offerings/{hidden_offer.offering_id}",
+                ):
+                    self.assert_status(self.api.get(path, **V2), 404)
+        self.assert_status(self.api.get(f"/api/providers/{provider.provider_id}", **V2), 401)
+        trusted = self.api.get(
+            f"/api/providers/{provider.provider_id}", **V2, HTTP_AUTHORIZATION="Bearer " + TOKEN,
+        )
+        self.assert_status(trusted, 200)
+        self.assertEqual(len(trusted.json()["offerings"]), 2)
 
     def test_dynamic_mode_requires_all_existing_pilot_controls(self):
         with override_settings(MDC_TOKEN_FREE_PILOT_DYNAMIC_REGISTRATION=True):
