@@ -1,0 +1,30 @@
+{
+  "source": "90da88cf148207d6953fa01ef1a5dc2fd3077ab3",
+  "httpChecks": 63,
+  "coreOperations": 13,
+  "providers": [
+    "marketplace_metal_lab_b1aa4b659a19",
+    "supplier_research_group_8e4af5975eae"
+  ],
+  "configuredIds": false,
+  "privateNetwork": true,
+  "writerMarkerUpdate": false,
+  "databaseDefaultFalse": true,
+  "settledPublications": 12,
+  "succeededSyncEvents": 16,
+  "verifiedPostMutationRevisions": 12,
+  "baselineRevision": "a606405870e5b87462342925f52a4b739befbe56e84cf17bd7fcc906a7de74d1",
+  "finalRevision": "30d86ec9363746b984ff387c07fa823cef6e30e8e62812c19471d0e750be1199",
+  "retainedFingerprintsUnchanged": true,
+  "dynamicProvidersRemaining": 0,
+  "focusedSuite": {
+    "passed": 6
+  },
+  "backendSuite": {
+    "passed": 628,
+    "skipped": 70
+  },
+  "postmanLocalCases": 10,
+  "zipEntries": 18,
+  "operationalChanges": false
+}

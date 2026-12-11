@@ -1,0 +1,61 @@
+{
+  "id": "ced8a716-67e7-5fe8-a6f5-c0999a395a74",
+  "name": "MDC Marketplace R7 - dynamic provider candidate",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "https://maasai-mdc-v1.vercel.app",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "r7DynamicActivated",
+      "value": "false",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "pilotProviderId",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "spurOfferingId",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "shaftOfferingId",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "providerEtag",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "spurOfferingEtag",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "etagProviderId",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "etagSpurOfferingId",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}
