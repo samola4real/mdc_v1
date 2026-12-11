@@ -1,6 +1,6 @@
 # G4.2-R7B published catalogue read correction
 
-**Protected candidate READY. Operational cutover awaits artifact-specific security acceptance and recovery and staging sign-off.**
+**R7B is active and operational verification passed. Independent Postman acceptance is pending.**
 
 Source commit `2bf88cfa0e251ba893dd49e5bfaed489f13e2d4a` on `phase4/g42-r7-dynamic-pilot`.
 
@@ -51,3 +51,21 @@ Project OIDC and automatic system-environment exposure are disabled. The project
 The available evidence cannot establish whether a usable token was issued, whether managed build processes or Docker could access it or encrypted runtime secret material, whether a platform token header could reach the runtime, or whether external trust would accept a token. The matching package fingerprints establish dependency fidelity. No technical credential-exclusion claim follows from them. The previous R7A risk acceptance is artifact-specific.
 
 Before promotion, obtain named protected-host results, confirmation of independent recovery of the new archive, and either deployment-specific Vercel attestation or explicit owner acceptance for `dpl_AR9C9vNv2NQe23DR77F6XmRhC3Sj` and `bld_q79dyclio`. No aliases moved and no operational mutations were attempted in this staging phase. The operational token-free checks await cutover. G5 remains pending R7B operational acceptance.
+
+## Operational activation and acceptance
+
+The owner confirmed successful protected browser verification, independent download and decryption of the fresh OneDrive backup, and accepted the unresolved credential risk for this exact deployment and build. The separate browser JSON was referenced by the owner and was absent from the local evidence available for this report. The cutover independently exercised the six key published GETs on the operational alias with writes blocked. The risk decision applies only to `dpl_AR9C9vNv2NQe23DR77F6XmRhC3Sj` and `bld_q79dyclio`. The available credential metadata still does not establish effective credential exclusion.
+
+At 15:22:44 UTC on 11 December 2026 the primary alias moved to the existing READY R7B artifact without a rebuild. The first frozen read check failed immediately after the switch. The emergency write block remained active, and no lifecycle mutation had started. A read-only retry returned HTTP 200 for all six Tasowheel and Demo Provider catalogue reads. The supervisor verified the unchanged backup fingerprints and repeated the six reads under the block before opening writes in the same cutover window. The cause of the initial transient response was not established.
+
+| Acceptance check | Actual result |
+| --- | --- |
+| Stable public API and protected secondary | Primary served R7B and the secondary still served protected G4.1 `dpl_DGxnreXZ4oahBABmw7sDdMXTbPdn`. |
+| Anonymous core APIs | 68 HTTP checks passed across all 13 operations without API credentials or Vercel bypass headers. |
+| Published catalogue GETs | Provider detail and offering list returned 200 for all six active providers. Individual detail returned 200 for all nine active offerings. These include Tasowheel, Demo Provider and the pre-existing dynamic pilot provider. |
+| Retained data protection | A provider PATCH and DELETE were denied with 403, and an individual retained offering PATCH and DELETE were denied with 404. Operational probes supplied an unrelated strong ETag to guard against accidental changes. Current retained ETags were covered by the accepted isolated tests. |
+| Dynamic lifecycle and cleanup | Two generated fictional providers completed registration, reads, changes, offering addition and deletion, and provider deletion. One generated ID was registered and deleted again. No generated provider or offering remained. |
+| Discovery and synchronization | Discovery reflected each successful publication and deletion immediately. PostgreSQL and Fuseki converged on revision `e94e0db9b7073341b37c92e2cd65239b7103a131271a90770de6549fd3000265` with a singleton 2.0 projection marker, 1,392 triples, zero unsettled events and zero active leases. |
+| Protected records and evidence | Counts remained six providers, nine offerings and eleven certifications. Data and unrelated publication fingerprints matched, including the existing dynamic pilot provider. The graph matched apart from the revision marker. Fourteen acceptance publications and twenty settled outbox events were retained as audit evidence. |
+
+Closeout finished at 15:26:42 UTC. The emergency write block is on standby and both generated deployment hostnames retain their separate write holds. The public pilot stays available until owner-directed closeout, with no expiry, IP restrictions or geography rules. The standalone frontend and Keycloak integration were preserved, and localhost:3000 returned HTTP 200. The existing No Auth Postman collection and stable-URL environment remain compatible. For published catalogue reads, select `X-MDC-Contract-Version: 2.0` and send only the relevant GETs against retained IDs. Run the lifecycle workflow against a unique fictional ID. G5 consolidation awaits independent Postman acceptance.
