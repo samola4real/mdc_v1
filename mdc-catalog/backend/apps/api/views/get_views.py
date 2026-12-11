@@ -64,10 +64,6 @@ def _trusted_read_or_response(request):
     return context, guarded_error(request, error_response) if error_response is not None else None
 
 
-def _outside_pilot_scope(context, provider_id):
-    return bool(context.pilot_provider_ids and provider_id not in context.pilot_provider_ids)
-
-
 @vary_on_headers(CONTRACT_HEADER)
 @api_view(["GET", "PATCH", "DELETE"])
 def provider_detail(request, provider_id):
@@ -85,9 +81,7 @@ def provider_detail(request, provider_id):
     if error_response is not None:
         return error_response
 
-    if _outside_pilot_scope(security, provider_id):
-        return _not_found("provider", version)
-    provider = get_provider_lifecycle(provider_id, contract_version=version) if version == V2 else get_provider_lifecycle(provider_id)
+    provider = get_provider_lifecycle(provider_id, contract_version=version, pilot_scope=security.pilot_scope)
     if provider is None:
         return _not_found("provider", version)
     etag = provider.pop("_etag", None)
@@ -113,9 +107,9 @@ def provider_offerings(request, provider_id):
     if error_response is not None:
         return error_response
 
-    if _outside_pilot_scope(security, provider_id):
-        return _not_found("provider", version)
-    offerings = list_provider_lifecycle_offerings(provider_id, contract_version=version)
+    offerings = list_provider_lifecycle_offerings(
+        provider_id, contract_version=version, pilot_scope=security.pilot_scope
+    )
     if offerings is None:
         return _not_found("provider", version)
     if version == V2:
@@ -150,8 +144,8 @@ def offering_detail(request, offering_id):
     if error_response is not None:
         return error_response
 
-    offering = get_offering_lifecycle(offering_id, contract_version=version) if version == V2 else get_offering_lifecycle(offering_id)
-    if offering is None or _outside_pilot_scope(security, offering["provider_id"]):
+    offering = get_offering_lifecycle(offering_id, contract_version=version, pilot_scope=security.pilot_scope)
+    if offering is None:
         return _not_found("offering", version)
     etag = offering.pop("_etag", None)
     if version == V2:

@@ -168,3 +168,72 @@ class OperationalPilotTests(TransactionTestCase):
             other_offer.refresh_from_db()
             self.assertEqual((other.provider_name, other_offer.offering_name), retained)
             self.assertFalse(Provider.objects.filter(provider_id=PILOT).exists())
+
+    def test_dynamic_registration_uses_server_owned_disposable_scope(self):
+        retained_id = "supplier_retained"
+        first, second = "marketplace_gear_team", "marketplace_shaft_team"
+        with patch("apps.api.views.post_views.sync_configuration_error", return_value=None), patch(
+            "apps.api.lifecycle_v2_response.process_publication_sync", side_effect=self.settle
+        ):
+            retained = self.publish(retained_id, HTTP_AUTHORIZATION="Bearer " + TOKEN,
+                                    HTTP_X_MDC_ACTOR_ID=PILOT_ACTOR)
+            self.assert_status(retained, 201)
+            retained_provider = Provider.objects.get(provider_id=retained_id)
+            self.assertFalse(retained_provider.is_dynamic_pilot_record)
+            retained_offering = retained_provider.offerings.get()
+            retained_offering.offering_id = first + "_wrong_parent"
+            retained_offering.save(update_fields=["offering_id"])
+            snapshot = Provider.objects.filter(pk=retained_provider.pk).values().get()
+            history = list(retained_provider.publications.values())
+            with override_settings(MDC_TOKEN_FREE_PILOT_DYNAMIC_REGISTRATION=True,
+                                   MDC_TOKEN_FREE_PILOT_UNTIL_OWNER_CLOSEOUT=True):
+                self.assert_status(self.publish(retained_id), 409)
+                self.assert_status(self.publish("Invalid Provider"), 400)
+                spoofed = {**_register_payload("marker_probe"), "is_dynamic_pilot_record": True}
+                self.assert_status(self.api.post("/api/provider-publication", spoofed, format="json", **V2), 400)
+                self.assertFalse(Provider.objects.filter(provider_id="marker_probe").exists())
+                first_result = self.publish(first, HTTP_X_MDC_ACTOR_ID="forged-actor")
+                self.assert_status(first_result, 201)
+                self.assert_status(self.publish(second), 201)
+                self.assertTrue(Provider.objects.get(provider_id=first).is_dynamic_pilot_record)
+                self.assertTrue(Provider.objects.get(provider_id=second).is_dynamic_pilot_record)
+                self.assert_status(self.publish(first), 409)
+                self.assert_status(self.api.get(f"/api/providers/{retained_id}", **V2), 404)
+                self.assert_status(self.api.get(f"/api/providers/{retained_id}/offerings", **V2), 404)
+                self.assert_status(self.api.get(f"/api/offerings/{retained_offering.offering_id}", **V2), 404)
+                for verb in (self.api.patch, self.api.delete):
+                    self.assert_status(verb(f"/api/providers/{retained_id}", {"provider_name": "Denied"},
+                                            format="json", **V2, HTTP_X_MDC_IF_MATCH=retained["ETag"]), 403)
+                    self.assert_status(verb(f"/api/offerings/{retained_offering.offering_id}",
+                                            {"offering_name": "Denied"}, format="json", **V2,
+                                            HTTP_X_MDC_IF_MATCH=first_result["ETag"]), 404)
+                new_offering = _register_payload(first)["offerings"][0]
+                retained_post = {**new_offering, "offering_id": retained_id + "_new"}
+                self.assert_status(self.api.post(f"/api/providers/{retained_id}/offerings", retained_post,
+                                                 format="json", **V2), 403)
+                self.assert_status(self.api.post(f"/api/providers/{first}/offerings", new_offering,
+                                                 format="json", **V2), 409)
+                wrong_prefix = {**new_offering, "offering_id": second + "_different"}
+                self.assert_status(self.api.post(f"/api/providers/{first}/offerings", wrong_prefix,
+                                                 format="json", **V2), 400)
+                path = f"/api/providers/{first}"
+                changed = self.api.patch(path, {"provider_name": "Dynamic vendor"}, format="json", **V2,
+                                         HTTP_X_MDC_IF_MATCH=first_result["ETag"])
+                self.assert_status(changed, 200)
+                self.assert_status(self.api.patch(path, {"provider_name": "Stale"}, format="json", **V2,
+                                                  HTTP_X_MDC_IF_MATCH=first_result["ETag"]), 412)
+                self.assert_status(self.api.delete(path, **V2, HTTP_X_MDC_IF_MATCH=changed["ETag"]), 200)
+                self.assert_status(self.api.get(path, **V2), 404)
+                self.assert_status(self.publish(first), 201)
+                self.assertEqual(Provider.objects.filter(pk=retained_provider.pk).values().get(), snapshot)
+                self.assertEqual(list(retained_provider.publications.values()), history)
+            with self.pilot():
+                self.assert_status(self.api.get(f"/api/providers/{second}", **V2), 404)
+
+    def test_dynamic_mode_requires_all_existing_pilot_controls(self):
+        with override_settings(MDC_TOKEN_FREE_PILOT_DYNAMIC_REGISTRATION=True):
+            self.assert_status(self.publish("dynamic_test_vendor"), 403)
+            with override_settings(MDC_TOKEN_FREE_PILOT_UNTIL_OWNER_CLOSEOUT=True,
+                                   MDC_PROVIDER_CONCURRENCY_REQUIRED=False):
+                self.assert_status(self.publish("dynamic_test_vendor"), 403)
+            self.assertFalse(Provider.objects.exists())

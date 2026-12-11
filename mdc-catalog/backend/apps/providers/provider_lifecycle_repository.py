@@ -53,11 +53,13 @@ def _offering_payload(offering, *, include_etag=False, contract_version="1.0"):
     return payload
 
 
-def get_provider_lifecycle(provider_id, *, contract_version="1.0"):
+def get_provider_lifecycle(provider_id, *, contract_version="1.0", pilot_scope=None):
     """Return all lifecycle states, including draft providers and inactive offerings."""
+    queryset = Provider.objects.filter(provider_id=provider_id)
+    if pilot_scope is not None:
+        queryset = pilot_scope.narrow(queryset)
     provider = (
-        Provider.objects.filter(provider_id=provider_id)
-        .prefetch_related(
+        queryset.prefetch_related(
             Prefetch(
                 "certifications",
                 queryset=ProviderCertification.objects.order_by("sequence_index", "code"),
@@ -93,9 +95,12 @@ def get_provider_lifecycle(provider_id, *, contract_version="1.0"):
     }
 
 
-def list_provider_lifecycle_offerings(provider_id, *, contract_version="1.0"):
+def list_provider_lifecycle_offerings(provider_id, *, contract_version="1.0", pilot_scope=None):
     """Return None for an unknown provider and an ordered list for a known provider."""
-    provider = Provider.objects.filter(provider_id=provider_id).only("id").first()
+    queryset = Provider.objects.filter(provider_id=provider_id)
+    if pilot_scope is not None:
+        queryset = pilot_scope.narrow(queryset)
+    provider = queryset.only("id").first()
     if provider is None:
         return None
     offerings = (
@@ -106,12 +111,11 @@ def list_provider_lifecycle_offerings(provider_id, *, contract_version="1.0"):
     return [_offering_payload(offering, contract_version=contract_version) for offering in offerings]
 
 
-def get_offering_lifecycle(offering_id, *, contract_version="1.0"):
-    offering = (
-        Offering.objects.filter(offering_id=offering_id)
-        .select_related("provider")
-        .first()
-    )
+def get_offering_lifecycle(offering_id, *, contract_version="1.0", pilot_scope=None):
+    queryset = Offering.objects.filter(offering_id=offering_id)
+    if pilot_scope is not None:
+        queryset = pilot_scope.narrow(queryset, through_provider=True)
+    offering = queryset.select_related("provider").first()
     return (
         _offering_payload(offering, include_etag=True, contract_version=contract_version)
         if offering is not None

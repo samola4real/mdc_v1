@@ -16,6 +16,7 @@ class Provider(models.Model):
     country = models.CharField(max_length=100)
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.DRAFT)
     custom_provider_fields = models.JSONField(default=dict, blank=True)
+    is_dynamic_pilot_record = models.BooleanField(default=False, db_default=False, editable=False)
     publication_metadata = models.JSONField(default=dict, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

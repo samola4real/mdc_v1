@@ -12,6 +12,7 @@ from apps.api.service_discovery_publication_serializers import (
     validate_lifecycle_offering,
 )
 from apps.providers.lifecycle_revision import build_entity_etag
+from apps.providers.pilot_scope import PilotProviderOutsideScope
 from apps.providers.models import (
     CatalogueSyncEvent,
     Offering,
@@ -296,12 +297,12 @@ def _replace_provider_certifications(provider, declarations):
         provider.certifications.filter(pk__in=remove).delete()
 
 
-def _lock_offering_parent_first(offering_id, allowed_provider_ids=None):
+def _lock_offering_parent_first(offering_id, pilot_scope=None):
     """Match provider deletion's lock order before checking the offering ETag."""
     try:
         owner_id = Offering.objects.values_list("provider_id", flat=True).get(offering_id=offering_id)
         provider = Provider.objects.select_for_update().get(pk=owner_id)
-        if allowed_provider_ids is not None and provider.provider_id not in allowed_provider_ids:
+        if pilot_scope is not None and not pilot_scope.includes(provider):
             raise LifecycleNotFound("offering")
         offering = Offering.objects.select_for_update().get(
             provider_id=owner_id, offering_id=offering_id,
@@ -426,7 +427,9 @@ def _deletion_result(
     return result
 
 
-def register_provider(validated_data, submitted_payload, *, actor_id=None, contract_version="1.0"):
+def register_provider(
+    validated_data, submitted_payload, *, actor_id=None, contract_version="1.0", dynamic_pilot_record=False,
+):
     provider_id = validated_data["provider_id"]
     if Provider.objects.filter(provider_id=provider_id).exists():
         raise LifecycleConflict("provider_already_exists")
@@ -441,6 +444,7 @@ def register_provider(validated_data, submitted_payload, *, actor_id=None, contr
         with transaction.atomic():
             provider = Provider.objects.create(
                 provider_id=provider_id,
+                is_dynamic_pilot_record=dynamic_pilot_record,
                 provider_name=validated_data["provider_name"],
                 country=validated_data["country"],
                 status=Provider.Status.ACTIVE,
@@ -498,6 +502,7 @@ def update_provider(
     actor_id=None,
     expected_etag=None,
     contract_version="1.0",
+    pilot_scope=None,
 ):
     try:
         with transaction.atomic():
@@ -506,6 +511,8 @@ def update_provider(
             except Provider.DoesNotExist as exc:
                 raise LifecycleNotFound("provider") from exc
 
+            if pilot_scope is not None and not pilot_scope.includes(provider):
+                raise PilotProviderOutsideScope
             _assert_expected_etag("provider", provider, expected_etag, contract_version)
             if contract_version == "2.0":
                 changes = provider_patch_data(changes, provider)
@@ -566,6 +573,7 @@ def add_provider_offering(
     *,
     actor_id=None,
     contract_version="1.0",
+    pilot_scope=None,
 ):
     offering_id = offering_data.get("offering_id")
     try:
@@ -574,6 +582,8 @@ def add_provider_offering(
                 provider = Provider.objects.select_for_update().get(provider_id=provider_id)
             except Provider.DoesNotExist as exc:
                 raise LifecycleNotFound("provider") from exc
+            if pilot_scope is not None and not pilot_scope.includes(provider):
+                raise PilotProviderOutsideScope
             offering_id = _resolve_new_offering_id(provider_id, offering_data)
             maximum = provider.offerings.aggregate(value=Max("sequence_index"))["value"]
             offering = _create_offering(
@@ -621,11 +631,11 @@ def update_offering(
     actor_id=None,
     expected_etag=None,
     contract_version="1.0",
-    allowed_provider_ids=None,
+    pilot_scope=None,
 ):
     try:
         with transaction.atomic():
-            provider, offering = _lock_offering_parent_first(offering_id, allowed_provider_ids)
+            provider, offering = _lock_offering_parent_first(offering_id, pilot_scope)
             _assert_expected_etag("offering", offering, expected_etag, contract_version)
 
             if contract_version == "2.0":
@@ -673,7 +683,9 @@ def update_offering(
         raise LifecycleWriteError from exc
 
 
-def delete_provider(provider_id, *, actor_id=None, expected_etag=None, contract_version="1.0"):
+def delete_provider(
+    provider_id, *, actor_id=None, expected_etag=None, contract_version="1.0", pilot_scope=None,
+):
     """Delete a provider aggregate after durable tombstones are committed."""
     try:
         with transaction.atomic():
@@ -684,6 +696,8 @@ def delete_provider(provider_id, *, actor_id=None, expected_etag=None, contract_
             except Provider.DoesNotExist as exc:
                 raise LifecycleNotFound("provider") from exc
 
+            if pilot_scope is not None and not pilot_scope.includes(provider):
+                raise PilotProviderOutsideScope
             _assert_expected_etag("provider", provider, expected_etag, contract_version)
             offering_ids = list(
                 provider.offerings.select_for_update()
@@ -734,12 +748,12 @@ def delete_provider(provider_id, *, actor_id=None, expected_etag=None, contract_
 
 
 def delete_offering(
-    offering_id, *, actor_id=None, expected_etag=None, contract_version="1.0", allowed_provider_ids=None,
+    offering_id, *, actor_id=None, expected_etag=None, contract_version="1.0", pilot_scope=None,
 ):
     """Delete one offering and advance its parent aggregate revision."""
     try:
         with transaction.atomic():
-            provider, offering = _lock_offering_parent_first(offering_id, allowed_provider_ids)
+            provider, offering = _lock_offering_parent_first(offering_id, pilot_scope)
             _assert_expected_etag("offering", offering, expected_etag, contract_version)
             provider_id = provider.provider_id
 

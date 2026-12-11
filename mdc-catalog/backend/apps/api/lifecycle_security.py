@@ -13,6 +13,7 @@ from rest_framework import status
 from rest_framework.response import Response
 
 from apps.api.public_contract import build_public_error
+from apps.providers.pilot_scope import PilotProviderScope
 
 
 ACTOR_HEADER = "X-MDC-Actor-Id"
@@ -27,7 +28,7 @@ _PILOT_PROVIDER_PATTERN = re.compile(r"mdc_g42r4_[a-f0-9]{24}")
 @dataclass(frozen=True)
 class LifecycleSecurityContext:
     actor_id: str | None
-    pilot_provider_ids: frozenset[str] = frozenset()
+    pilot_scope: PilotProviderScope | None = None
 
 
 def _error(code: str, message: str, http_status: int, *, authenticate: bool = False):
@@ -68,8 +69,9 @@ def authenticate_lifecycle_request(request, *, write: bool = False):
         pilot_provider_ids |= {settings.MDC_TOKEN_FREE_PILOT_PROVIDER_ID}
     pilot_expiry = settings.MDC_TOKEN_FREE_PILOT_EXPIRES_AT
     owner_closeout = settings.MDC_TOKEN_FREE_PILOT_UNTIL_OWNER_CLOSEOUT
-    if pilot_provider_ids or pilot_expiry or owner_closeout:
-        return _pilot_context(pilot_provider_ids, pilot_expiry, owner_closeout)
+    dynamic_registration = settings.MDC_TOKEN_FREE_PILOT_DYNAMIC_REGISTRATION
+    if pilot_provider_ids or pilot_expiry or owner_closeout or dynamic_registration:
+        return _pilot_context(pilot_provider_ids, pilot_expiry, owner_closeout, dynamic_registration)
 
     actor_id, actor_error = _validated_actor_id(request)
     if actor_error is not None:
@@ -116,8 +118,8 @@ def authenticate_lifecycle_request(request, *, write: bool = False):
     return LifecycleSecurityContext(actor_id=actor_id), None
 
 
-def _pilot_context(provider_ids, expiry, owner_closeout):
-    """Scope public integration access to explicitly designated disposable aggregates."""
+def _pilot_context(provider_ids, expiry, owner_closeout, dynamic_registration):
+    """Bound token-free access to configured or dynamically registered test records."""
     try:
         deadline = parse_datetime(expiry) if expiry else None
     except ValueError:
@@ -132,11 +134,14 @@ def _pilot_context(provider_ids, expiry, owner_closeout):
         and settings.MDC_PROVIDER_LIFECYCLE_AUTH_REQUIRED
         and settings.MDC_PROVIDER_LIFECYCLE_ACTOR_REQUIRED
         and settings.MDC_PROVIDER_CONCURRENCY_REQUIRED
-        and provider_ids
+        and (provider_ids or dynamic_registration)
         and all(_PILOT_PROVIDER_PATTERN.fullmatch(provider_id) for provider_id in provider_ids)
         and active
     ):
-        return LifecycleSecurityContext(actor_id=PILOT_ACTOR, pilot_provider_ids=provider_ids), None
+        return LifecycleSecurityContext(
+            actor_id=PILOT_ACTOR,
+            pilot_scope=PilotProviderScope(provider_ids, dynamic_registration),
+        ), None
     return None, _error(
         "mdc_pilot_unavailable", "The operational test window is unavailable.",
         status.HTTP_403_FORBIDDEN,

@@ -57,6 +57,7 @@ from apps.providers.catalogue_sync_service import (
     process_publication_sync,
 )
 from apps.providers.models import ProviderPublication
+from apps.providers.pilot_scope import PilotProviderOutsideScope
 from apps.providers.restricted_lifecycle_policy import RestrictedEvidenceConflict
 from apps.providers.service_discovery_publication import (
     normalize_service_discovery_publication,
@@ -213,17 +214,25 @@ def _write_response(result, http_status):
     return attach_etag(Response(result, status=http_status), etag)
 
 
+def _pilot_scope_forbidden():
+    return public_failure(403, "mdc_pilot_scope_forbidden", "Only designated test providers can be modified.")
+
+
 def _v2_lifecycle_write(request, operation, handler, *args, status_code, security, **kwargs):
-    pilot_provider_ids = security.pilot_provider_ids
-    if pilot_provider_ids:
-        if operation in ("offering_update", "offering_delete"):
-            kwargs["allowed_provider_ids"] = pilot_provider_ids
+    scope = security.pilot_scope
+    if scope is not None:
+        if operation == "register":
+            if not scope.dynamic_registration and args[0]["provider_id"] not in scope.provider_ids:
+                return _pilot_scope_forbidden()
+            kwargs["dynamic_pilot_record"] = scope.dynamic_registration
         else:
-            provider_id = args[0]["provider_id"] if operation == "register" else args[0]
-            if provider_id not in pilot_provider_ids:
-                return public_failure(
-                    403, "mdc_pilot_scope_forbidden", "Only designated test providers can be modified.",
-                )
+            if (
+                operation not in ("offering_update", "offering_delete")
+                and not scope.dynamic_registration
+                and args[0] not in scope.provider_ids
+            ):
+                return _pilot_scope_forbidden()
+            kwargs["pilot_scope"] = scope
     config_error = sync_configuration_error()
     if config_error is not None:
         return config_error
@@ -231,6 +240,8 @@ def _v2_lifecycle_write(request, operation, handler, *args, status_code, securit
         result = handler(*args, contract_version=V2, **kwargs)
     except PublicationValidationError as exc:
         return _v2_lifecycle_invalid(exc)
+    except PilotProviderOutsideScope:
+        return _pilot_scope_forbidden()
     except RestrictedEvidenceConflict:
         return public_failure(
             403, "restricted_gear_quality_evidence",
