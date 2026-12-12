@@ -1,0 +1,653 @@
+{
+  "artifact": {
+    "deployment": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw",
+    "name": "maasai-mdc-v1",
+    "url": "maasai-mdc-v1-fuotkwh0v-mdc19.vercel.app",
+    "project": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+    "source": "d288f70330d25473f9648b61f62d2cbe182eb81b",
+    "target": "production",
+    "state": "READY",
+    "substate": "STAGED",
+    "runtime": "container",
+    "aliases": [],
+    "anonHealth": "302",
+    "builds": [
+      {
+        "id": "bld_80t447bf8",
+        "outputs": [
+          {
+            "path": "container",
+            "runtime": "container",
+            "digest": null,
+            "size": null
+          }
+        ]
+      }
+    ],
+    "output": [
+      {
+        "path": "container",
+        "digest": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j/3e744b494d741505f0e6af2c529d12fd877669b84527939e099e5de62f410162",
+        "size": 74484550,
+        "runtime": "container"
+      }
+    ],
+    "oci": "vcr.vercel.com/mdc19/maasai-mdc-v1/dockerfile@sha256:beb52714d2b229272c28a59bbd3a030e5c907b4ed0e1eda96eec7a18e9660667"
+  },
+  "project": {
+    "projectFramework": "python",
+    "oidcEnabled": false,
+    "systemExposure": false,
+    "automationGrants": 0,
+    "protection": "all_except_custom_domains",
+    "candidateOidcClaimNames": [
+      "sub",
+      "iss",
+      "scope",
+      "aud",
+      "owner",
+      "owner_id",
+      "project",
+      "project_id",
+      "deployment_id",
+      "environment",
+      "plan"
+    ],
+    "runtimeNames": [
+      "DATABASE_URL",
+      "DJANGO_ALLOWED_HOSTS",
+      "DJANGO_SECRET_KEY",
+      "DJANGO_SETTINGS_MODULE",
+      "FUSEKI_SYNC_TIMEOUT_SECONDS",
+      "FUSEKI_TIMEOUT_SECONDS",
+      "MDC_API_V2_ENABLED",
+      "MDC_AUTHORITATIVE_PREVIEW_PROOF",
+      "MDC_CATALOG_AUTO_SYNC_ENABLED",
+      "MDC_CATALOG_SYNC_ENABLED",
+      "MDC_DEMO_API_ENABLED",
+      "MDC_OFFLINE_BOOTSTRAP_IMPORT_ENABLED",
+      "MDC_PROVIDER_CONCURRENCY_REQUIRED",
+      "MDC_PROVIDER_LIFECYCLE_ACTOR_REQUIRED",
+      "MDC_PROVIDER_LIFECYCLE_AUTH_REQUIRED",
+      "MDC_PROVIDER_LIFECYCLE_SERVICE_TOKEN",
+      "MDC_PROVIDER_PUBLICATION_ENABLED",
+      "MDC_PROVIDER_VALIDATION_ENABLED",
+      "PORT",
+      "SERVICE_DISCOVERY_FUSEKI_GRAPH_STORE_ENDPOINT",
+      "SERVICE_DISCOVERY_FUSEKI_QUERY_ENDPOINT",
+      "VERCEL_CACHE_HANDLER_MEMORY_CACHE",
+      "VERCEL_CONNECT_GUARD",
+      "VERCEL_ENABLE_PQC_TLS",
+      "VERCEL_FLUID",
+      "VERCEL_VDC_REMOTE_CACHE_ENABLED"
+    ],
+    "buildNames": [
+      "DATABASE_URL",
+      "DJANGO_ALLOWED_HOSTS",
+      "DJANGO_SECRET_KEY",
+      "DJANGO_SETTINGS_MODULE",
+      "FUSEKI_SYNC_TIMEOUT_SECONDS",
+      "FUSEKI_TIMEOUT_SECONDS",
+      "MDC_API_V2_ENABLED",
+      "MDC_AUTHORITATIVE_PREVIEW_PROOF",
+      "MDC_CATALOG_AUTO_SYNC_ENABLED",
+      "MDC_CATALOG_SYNC_ENABLED",
+      "MDC_DEMO_API_ENABLED",
+      "MDC_OFFLINE_BOOTSTRAP_IMPORT_ENABLED",
+      "MDC_PROVIDER_CONCURRENCY_REQUIRED",
+      "MDC_PROVIDER_LIFECYCLE_ACTOR_REQUIRED",
+      "MDC_PROVIDER_LIFECYCLE_AUTH_REQUIRED",
+      "MDC_PROVIDER_LIFECYCLE_SERVICE_TOKEN",
+      "MDC_PROVIDER_PUBLICATION_ENABLED",
+      "MDC_PROVIDER_VALIDATION_ENABLED",
+      "PORT",
+      "SERVICE_DISCOVERY_FUSEKI_GRAPH_STORE_ENDPOINT",
+      "SERVICE_DISCOVERY_FUSEKI_QUERY_ENDPOINT",
+      "VERCEL_OIDC_TOKEN"
+    ],
+    "aliases": [],
+    "output": [
+      {
+        "path": "container",
+        "digest": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j/3e744b494d741505f0e6af2c529d12fd877669b84527939e099e5de62f410162",
+        "size": 74484550,
+        "runtime": "container"
+      }
+    ]
+  },
+  "packageInputs": [
+    {
+      "name": "Dockerfile.vercel",
+      "bytes": 461,
+      "sha256": "e89b5cdd0a3f1b3a19c7845b4368b83018b433b3ddd93140c24512a7e657e791",
+      "uid": "fcb96b6801ac60946de96050fa35a3d18d7a4f79"
+    },
+    {
+      "name": "g1-container-entry.py",
+      "bytes": 2413,
+      "sha256": "6458d6502c2d9df7d7f4d813d4f246cddc27fa5b967f50a871a591ff471cd01c",
+      "uid": "164385be844b34ee7a490091843bae6ad5e6f19c"
+    },
+    {
+      "name": "g1-dependencies.tar.gz",
+      "bytes": 30455126,
+      "sha256": "809779a7e26ef0e3d3a671626c3e8b38eae7ab021ce41311b493fbc93e232439",
+      "uid": "932ce72a3c743b3f8c3c341df0912dab9fb1b4a7"
+    },
+    {
+      "name": "g1-input-manifest.json",
+      "bytes": 3258,
+      "sha256": "8625dc319e844db743b87b530657b2c5f8b6d2c650626f8a24bbb2b389b4772f",
+      "uid": "74077816da80c35d97e715d253405f025b88d85e"
+    }
+  ],
+  "retirement": [
+    {
+      "revocationSucceededOrdinal": 1
+    },
+    {
+      "revocationSucceededOrdinal": 2
+    },
+    {
+      "at": "2026-12-08T18:32:57.7828954+00:00",
+      "project": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+      "revoked": 2,
+      "automationGrants": 0,
+      "oidcEnabled": false,
+      "systemExposure": false,
+      "protectionUnchanged": true,
+      "framework": "python",
+      "aliases": [
+        {
+          "host": "maasai-mdc-v1.vercel.app",
+          "deploymentId": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh"
+        },
+        {
+          "host": "maasai-mdc-v1-mdc19.vercel.app",
+          "deploymentId": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh"
+        }
+      ]
+    },
+    {
+      "healthHost": "maasai-mdc-v1.vercel.app",
+      "status": 200,
+      "request": "arn1::iad1::kfv9g-1796754778550-7fc4fd6c6ae8"
+    },
+    {
+      "healthHost": "maasai-mdc-v1-mdc19.vercel.app",
+      "status": 302,
+      "request": "arn1::pmssq-1796754780637-a87bd9a5eb42"
+    },
+    {
+      "healthHost": "maasai-mdc-v1-4vu4und67-mdc19.vercel.app",
+      "status": 302,
+      "request": "arn1::z9bm2-1796754780730-8a77845c5e13"
+    },
+    {
+      "discovery": 200,
+      "contract": "1.0",
+      "offeringIds": [
+        "demo_provider_gears",
+        "precision_works_gears",
+        "tasowheel_precision_gears"
+      ],
+      "noFallback": true,
+      "request": "arn1::iad1::pqhn2-1796754780827-3e593b2ce7ba"
+    }
+  ],
+  "role": {
+    "role": "mdc_g3_runtime",
+    "database": "mdc_validation",
+    "readOnly": true,
+    "clientTls": true,
+    "channelBinding": "required",
+    "memberships": 0,
+    "publicWritableRelations": 0,
+    "catalogueGrants": {
+      "providers_provider": {
+        "select": true,
+        "tableWrites": false,
+        "columnWrites": false
+      },
+      "providers_offering": {
+        "select": true,
+        "tableWrites": false,
+        "columnWrites": false
+      },
+      "providers_providercertification": {
+        "select": true,
+        "tableWrites": false,
+        "columnWrites": false
+      },
+      "providers_cataloguesyncevent": {
+        "select": true,
+        "tableWrites": false,
+        "columnWrites": false
+      },
+      "providers_providerpublication": {
+        "select": false,
+        "tableWrites": false,
+        "columnWrites": false
+      },
+      "providers_cataloguesynclease": {
+        "select": false,
+        "tableWrites": false,
+        "columnWrites": false
+      }
+    }
+  },
+  "hostedPgConnection": {
+    "role": "mdc_g3_runtime",
+    "application": "mdc-g3-runtime",
+    "database": "mdc_validation",
+    "connectionMatches": 1,
+    "at": "2026-12-08T18:40:54.135207+00:00"
+  },
+  "buildAttestation": {
+    "source_commit": "d288f70330d25473f9648b61f62d2cbe182eb81b",
+    "python": "3.12.14",
+    "machine": "x86_64",
+    "python_executable_sha256": "0e6475dfda68a9b2d93501449fc47593ca169010e8f4881577b97463fd0c1263",
+    "dependency_tree_sha256": "d6bbe67f83cd123c660218c9c8ea40f57fbf8dd9c0a5d56859ecae81de60e81e",
+    "distribution_count": 49,
+    "distributions": [
+      [
+        "asgiref",
+        "3.11.1"
+      ],
+      [
+        "attrs",
+        "26.1.0"
+      ],
+      [
+        "black",
+        "26.3.1"
+      ],
+      [
+        "certifi",
+        "2026.4.22"
+      ],
+      [
+        "charset-normalizer",
+        "3.4.7"
+      ],
+      [
+        "click",
+        "8.3.3"
+      ],
+      [
+        "colorama",
+        "0.4.6"
+      ],
+      [
+        "dj-database-url",
+        "3.1.2"
+      ],
+      [
+        "django",
+        "5.2.13"
+      ],
+      [
+        "django-cors-headers",
+        "4.9.0"
+      ],
+      [
+        "djangorestframework",
+        "3.17.1"
+      ],
+      [
+        "drf-spectacular",
+        "0.29.0"
+      ],
+      [
+        "html5rdf",
+        "1.2.1"
+      ],
+      [
+        "idna",
+        "3.13"
+      ],
+      [
+        "importlib-metadata",
+        "9.0.0"
+      ],
+      [
+        "inflection",
+        "0.5.1"
+      ],
+      [
+        "iniconfig",
+        "2.3.0"
+      ],
+      [
+        "jsonschema",
+        "4.26.0"
+      ],
+      [
+        "jsonschema-specifications",
+        "2025.9.1"
+      ],
+      [
+        "mypy-extensions",
+        "1.1.0"
+      ],
+      [
+        "owlrl",
+        "7.1.4"
+      ],
+      [
+        "packaging",
+        "26.2"
+      ],
+      [
+        "pathspec",
+        "1.1.1"
+      ],
+      [
+        "platformdirs",
+        "4.9.6"
+      ],
+      [
+        "pluggy",
+        "1.6.0"
+      ],
+      [
+        "prettytable",
+        "3.17.0"
+      ],
+      [
+        "psycopg",
+        "3.3.6"
+      ],
+      [
+        "psycopg-binary",
+        "3.3.6"
+      ],
+      [
+        "pygments",
+        "2.20.0"
+      ],
+      [
+        "pyparsing",
+        "3.3.2"
+      ],
+      [
+        "pyshacl",
+        "0.31.0"
+      ],
+      [
+        "pytest",
+        "9.0.3"
+      ],
+      [
+        "pytest-django",
+        "4.12.0"
+      ],
+      [
+        "python-dotenv",
+        "1.2.2"
+      ],
+      [
+        "pytokens",
+        "0.4.1"
+      ],
+      [
+        "pyyaml",
+        "6.0.3"
+      ],
+      [
+        "rdflib",
+        "7.6.0"
+      ],
+      [
+        "referencing",
+        "0.37.0"
+      ],
+      [
+        "requests",
+        "2.33.1"
+      ],
+      [
+        "rpds-py",
+        "0.30.0"
+      ],
+      [
+        "ruff",
+        "0.15.12"
+      ],
+      [
+        "sparqlwrapper",
+        "2.0.0"
+      ],
+      [
+        "sqlparse",
+        "0.5.5"
+      ],
+      [
+        "typing-extensions",
+        "4.15.0"
+      ],
+      [
+        "tzdata",
+        "2026.2"
+      ],
+      [
+        "uritemplate",
+        "4.2.0"
+      ],
+      [
+        "urllib3",
+        "2.6.3"
+      ],
+      [
+        "wcwidth",
+        "0.6.0"
+      ],
+      [
+        "zipp",
+        "3.23.1"
+      ]
+    ]
+  },
+  "runtimeAttestation": {
+    "matchingRecords": 3,
+    "timestamps": [
+      "2026-12-08T18:38:58.317Z",
+      "2026-12-08T18:38:30.773Z",
+      "2026-12-08T18:38:30.686Z"
+    ]
+  },
+  "sameFullDistributionsAsG1": true,
+  "headerChecks": {
+    "identityEncoding": {
+      "status": 200,
+      "etag": "\"c5cd80f2015938c4ed0b4088a718a51d393d9c41b2174bd1f7292e508014602f\"",
+      "encoding": null
+    },
+    "cors": {
+      "status": 200,
+      "allowOrigin": null,
+      "allowCredentials": null,
+      "vary": "Accept, X-MDC-Contract-Version, Cookie, origin"
+    },
+    "corsOriginOverride": true,
+    "corsWire": [
+      {
+        "status": 200,
+        "allowOrigin": null,
+        "allowCredentials": null,
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin"
+      }
+    ]
+  },
+  "before": {
+    "provider": "tasowheel",
+    "persistedV2": 0,
+    "snapshot": {
+      "database": "mdc_validation",
+      "tables": {
+        "providers_provider": {
+          "count": 5,
+          "sha256": "69cb9bbf3a242f9c23e6d4dc4702c3820083d1b39c5ed6390d43900a935238ce"
+        },
+        "providers_offering": {
+          "count": 8,
+          "sha256": "38b2a1ff2b965f739cdaaa1d3e995e6304ae1ea6da741285c7cbe06adb3da41f"
+        },
+        "providers_providercertification": {
+          "count": 9,
+          "sha256": "2ecd1e4892c062c611d58d18ab957a7fae5f5eddc120a5ac354599df8ffdc624"
+        },
+        "providers_providerpublication": {
+          "count": 70,
+          "sha256": "dd6536ccae7c6bf29c29f130e2b12efcfda6e77c29f44987133f884ba394fb90"
+        },
+        "providers_cataloguesyncevent": {
+          "count": 99,
+          "sha256": "02546ae09aa8bd563492c65418fbb48bf0553dbe65c7b564f60f268100366057"
+        }
+      },
+      "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+      "leaseActive": 0,
+      "unsettled": 0
+    },
+    "graph": {
+      "triples": 1216,
+      "digest": "272297b1d7b3053cfbb2b2cc3bfae042a8df9f8ff349b517f01f1f9577be7709948",
+      "revisions": [
+        "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1"
+      ],
+      "markers": [
+        "2.0"
+      ]
+    },
+    "at": "2026-12-08T18:39:53.360367+00:00"
+  },
+  "after": {
+    "persistedV2": 0,
+    "snapshot": {
+      "database": "mdc_validation",
+      "tables": {
+        "providers_provider": {
+          "count": 5,
+          "sha256": "69cb9bbf3a242f9c23e6d4dc4702c3820083d1b39c5ed6390d43900a935238ce"
+        },
+        "providers_offering": {
+          "count": 8,
+          "sha256": "38b2a1ff2b965f739cdaaa1d3e995e6304ae1ea6da741285c7cbe06adb3da41f"
+        },
+        "providers_providercertification": {
+          "count": 9,
+          "sha256": "2ecd1e4892c062c611d58d18ab957a7fae5f5eddc120a5ac354599df8ffdc624"
+        },
+        "providers_providerpublication": {
+          "count": 70,
+          "sha256": "dd6536ccae7c6bf29c29f130e2b12efcfda6e77c29f44987133f884ba394fb90"
+        },
+        "providers_cataloguesyncevent": {
+          "count": 99,
+          "sha256": "02546ae09aa8bd563492c65418fbb48bf0553dbe65c7b564f60f268100366057"
+        }
+      },
+      "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+      "leaseActive": 0,
+      "unsettled": 0
+    },
+    "graph": {
+      "triples": 1216,
+      "digest": "272297b1d7b3053cfbb2b2cc3bfae042a8df9f8ff349b517f01f1f9577be7709948",
+      "revisions": [
+        "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1"
+      ],
+      "markers": [
+        "2.0"
+      ]
+    },
+    "at": "2026-12-08T18:41:59.528000+00:00"
+  },
+  "oidsCompared": [
+    {
+      "deployment": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw",
+      "buildEnvRepresentation": "Object[]",
+      "buildOidcFieldPresent": true,
+      "runtimeOidcFieldPresent": false,
+      "hasClaimMetadata": true,
+      "claimPropertyNames": [
+        "sub",
+        "iss",
+        "scope",
+        "aud",
+        "owner",
+        "owner_id",
+        "project",
+        "project_id",
+        "deployment_id",
+        "environment",
+        "plan"
+      ],
+      "visibleBuildData": "name-only"
+    },
+    {
+      "deployment": "dpl_ERkritg8FX4MLKAhC9Mw6V6TPrVn",
+      "buildEnvRepresentation": "Object[]",
+      "buildOidcFieldPresent": true,
+      "runtimeOidcFieldPresent": false,
+      "hasClaimMetadata": true,
+      "claimPropertyNames": [
+        "sub",
+        "iss",
+        "scope",
+        "aud",
+        "owner",
+        "owner_id",
+        "project",
+        "project_id",
+        "deployment_id",
+        "environment",
+        "plan"
+      ],
+      "visibleBuildData": "name-only"
+    }
+  ],
+  "matrix": [
+    {"label":"health","time":"2026-12-08T18:40:53.295Z","requestId":"arn1::iad1::qfnpp-1796755252069-401d1d89860f","status":200},
+    {"label":"filters_default","time":"2026-12-08T18:40:53.454Z","requestId":"arn1::iad1::t6474-1796755253522-787efb1fb327","status":200,"certs":["ISO9001_2015","ISO14001_2015","ISO_TS_16949_partial","APQP","aerospace_traceability","full_traceability","ISO13485_2016","AS9100_D"]},
+    {"label":"filters_explicit_v1","time":"2026-12-08T18:40:53.611Z","requestId":"arn1::iad1::4tnmb-1796755253680-2d47a3b28366","status":200,"certs":["ISO9001_2015","ISO14001_2015","ISO_TS_16949_partial","APQP","aerospace_traceability","full_traceability","ISO13485_2016","AS9100_D"]},
+    {"label":"strict_module_4_default","time":"2026-12-08T18:40:56.772Z","requestId":"arn1::iad1::pqhn2-1796755253854-108564925155","status":200,"eligible":["demo_provider_gears","precision_works_gears","tasowheel_precision_gears"]},
+    {"label":"strict_module_4_explicit_v1","time":"2026-12-08T18:41:00.038Z","requestId":"arn1::iad1::pqhn2-1796755256999-fae5fef7a645","status":200,"eligible":["demo_provider_gears","precision_works_gears","tasowheel_precision_gears"]},
+    {"label":"provider_detail_v1","time":"2026-12-08T18:41:00.341Z","requestId":"arn1::iad1::fgfsf-1796755260267-cb21c07f5bc8","status":200,"certs":["ISO9001_2015","ISO14001_2015","ISO_TS_16949_partial","APQP"]},
+    {"label":"provider_offerings_v1","time":"2026-12-08T18:41:00.624Z","requestId":"arn1::iad1::79pfw-1796755260566-76c3bb51161a","status":200},
+    {"label":"offering_detail_v1","time":"2026-12-08T18:41:00.896Z","requestId":"arn1::iad1::79pfw-1796755260849-af4f051b53f1","status":200},
+    {"label":"trusted_validation_v1","time":"2026-12-08T18:41:01.051Z","requestId":"arn1::iad1::qfnpp-1796755261122-38d9ab446f9a","status":200,"valid":true},
+    {"label":"v2_off_filters","time":"2026-12-08T18:41:01.209Z","requestId":"arn1::iad1::dtlmq-1796755261277-6a241de80f9b","status":400,"error":"unsupported_contract_version"},
+    {"label":"v2_off_discovery","time":"2026-12-08T18:41:01.352Z","requestId":"arn1::iad1::dtlmq-1796755261433-196169fae258","status":400,"error":"unsupported_contract_version"},
+    {"label":"v2_off_validation","time":"2026-12-08T18:41:01.511Z","requestId":"arn1::iad1::dtlmq-1796755261592-eb1d66699c45","status":400,"error":"unsupported_contract_version"},
+    {"label":"v2_off_provider","time":"2026-12-08T18:41:01.665Z","requestId":"arn1::iad1::dmns6-1796755261739-41b45e4c3fcc","status":400,"error":"unsupported_contract_version"},
+    {"label":"v2_off_offering_list","time":"2026-12-08T18:41:01.808Z","requestId":"arn1::iad1::dmns6-1796755261892-ad2f824e4cb0","status":400,"error":"unsupported_contract_version"},
+    {"label":"v2_off_offering","time":"2026-12-08T18:41:01.954Z","requestId":"arn1::iad1::dmns6-1796755262033-da53a25181e1","status":400,"error":"unsupported_contract_version"},
+    {"label":"write_registration_1.0_missing_token","time":"2026-12-08T18:41:02.111Z","requestId":"arn1::iad1::xw9xb-1796755262181-6124365f4853","status":401,"error":"trusted_lifecycle_auth_required"},
+    {"label":"write_registration_1.0_trusted","time":"2026-12-08T18:41:02.260Z","requestId":"arn1::iad1::xw9xb-1796755262337-44e851d4a558","status":403,"error":"provider_publication_disabled"},
+    {"label":"write_registration_2.0_missing_token","time":"2026-12-08T18:41:02.404Z","requestId":"arn1::iad1::dtlmq-1796755262484-6ae2a5e39ec4","status":401,"error":"trusted_lifecycle_auth_required"},
+    {"label":"write_registration_2.0_trusted","time":"2026-12-08T18:41:02.546Z","requestId":"arn1::iad1::dtlmq-1796755262629-badcb4edb20e","status":403,"error":"provider_publication_disabled"},
+    {"label":"write_add_offering_1.0_missing_token","time":"2026-12-08T18:41:02.710Z","requestId":"arn1::iad1::kj9rj-1796755262771-a4f792e4251f","status":401,"error":"trusted_lifecycle_auth_required"},
+    {"label":"write_add_offering_1.0_trusted","time":"2026-12-08T18:41:02.919Z","requestId":"arn1::iad1::mp9cl-1796755262936-850a478be22a","status":403,"error":"provider_publication_disabled"},
+    {"label":"write_add_offering_2.0_missing_token","time":"2026-12-08T18:41:03.063Z","requestId":"arn1::iad1::mp9cl-1796755263143-9547edc9137c","status":401,"error":"trusted_lifecycle_auth_required"},
+    {"label":"write_add_offering_2.0_trusted","time":"2026-12-08T18:41:03.212Z","requestId":"arn1::iad1::pvczl-1796755263288-69b263f931e9","status":403,"error":"provider_publication_disabled"},
+    {"label":"write_provider_patch_1.0_missing_token","time":"2026-12-08T18:41:03.363Z","requestId":"arn1::iad1::4tnmb-1796755263437-2f03fc85bd98","status":401,"error":"trusted_lifecycle_auth_required"},
+    {"label":"write_provider_patch_1.0_trusted","time":"2026-12-08T18:41:03.545Z","requestId":"arn1::iad1::pvczl-1796755263589-c80df791aa12","status":403,"error":"provider_publication_disabled"},
+    {"label":"write_provider_patch_2.0_missing_token","time":"2026-12-08T18:41:03.729Z","requestId":"arn1::iad1::kj9rj-1796755263771-e6fd6c7625e6","status":401,"error":"trusted_lifecycle_auth_required"},
+    {"label":"write_provider_patch_2.0_trusted","time":"2026-12-08T18:41:03.950Z","requestId":"arn1::iad1::79pfw-1796755263955-54fd4420e163","status":403,"error":"provider_publication_disabled"},
+    {"label":"write_offering_patch_1.0_missing_token","time":"2026-12-08T18:41:04.125Z","requestId":"arn1::iad1::kj9rj-1796755264176-da4588938e63","status":401,"error":"trusted_lifecycle_auth_required"},
+    {"label":"write_offering_patch_1.0_trusted","time":"2026-12-08T18:41:04.351Z","requestId":"arn1::iad1::79pfw-1796755264351-7f309018a044","status":403,"error":"provider_publication_disabled"},
+    {"label":"write_offering_patch_2.0_missing_token","time":"2026-12-08T18:41:04.544Z","requestId":"arn1::iad1::v8l7z-1796755264583-a43908a7c66c","status":401,"error":"trusted_lifecycle_auth_required"},
+    {"label":"write_offering_patch_2.0_trusted","time":"2026-12-08T18:41:04.695Z","requestId":"arn1::iad1::v8l7z-1796755264777-cf6757cd48b5","status":403,"error":"provider_publication_disabled"},
+    {"label":"write_offering_delete_1.0_missing_token","time":"2026-12-08T18:41:04.841Z","requestId":"arn1::iad1::v8l7z-1796755264920-f25fa35107a4","status":401,"error":"trusted_lifecycle_auth_required"},
+    {"label":"write_offering_delete_1.0_trusted","time":"2026-12-08T18:41:04.992Z","requestId":"arn1::iad1::v8l7z-1796755265072-2555c55da4db","status":403,"error":"provider_publication_disabled"},
+    {"label":"write_offering_delete_2.0_missing_token","time":"2026-12-08T18:41:05.142Z","requestId":"arn1::iad1::4gvdj-1796755265217-9f3f6ffffd27","status":401,"error":"trusted_lifecycle_auth_required"},
+    {"label":"write_offering_delete_2.0_trusted","time":"2026-12-08T18:41:05.290Z","requestId":"arn1::iad1::4gvdj-1796755265366-24818acf8f9b","status":403,"error":"provider_publication_disabled"},
+    {"label":"write_provider_delete_1.0_missing_token","time":"2026-12-08T18:41:05.455Z","requestId":"arn1::iad1::pqhn2-1796755265527-4f4ecda4482e","status":401,"error":"trusted_lifecycle_auth_required"},
+    {"label":"write_provider_delete_1.0_trusted","time":"2026-12-08T18:41:05.605Z","requestId":"arn1::iad1::dtlmq-1796755265682-92e1710450e8","status":403,"error":"provider_publication_disabled"},
+    {"label":"write_provider_delete_2.0_missing_token","time":"2026-12-08T18:41:05.748Z","requestId":"arn1::iad1::79pfw-1796755265830-b207e11f520c","status":401,"error":"trusted_lifecycle_auth_required"},
+    {"label":"write_provider_delete_2.0_trusted","time":"2026-12-08T18:41:05.899Z","requestId":"arn1::iad1::4tnmb-1796755265972-23f6e825e859","status":403,"error":"provider_publication_disabled"}
+  ]
+}

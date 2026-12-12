@@ -1,0 +1,22 @@
+{
+  "providers": 2,
+  "offerings": 2,
+  "rdf_triples": 372,
+  "revision": "a606405870e5b87462342925f52a4b739befbe56e84cf17bd7fcc906a7de74d1",
+  "queries": {
+    "revision_v1": {
+      "sha256": "2bfc2861b6631875244e9e20dc8231eb241325bf756839c3eedd8d9e34b40dce",
+      "rows": 1
+    },
+    "spur_gear_candidate_v1": {
+      "sha256": "ab99a584d672cdd31b80e62d5aa6eac771841448bea34b0e1209d51c3ea92208",
+      "rows": 1
+    },
+    "spur_gear_evidence_v1": {
+      "sha256": "94f44149bc3d60373298fed424b323881d2d3a7a9eddeec7cd3170e1846426ba",
+      "rows": 21
+    }
+  },
+  "eligible_offering": "example_spur_gear_manufacturing",
+  "scope": "Offline candidate-only check. No real PostgreSQL, Fuseki or hosted endpoint was contacted."
+}

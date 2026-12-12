@@ -1,0 +1,731 @@
+{
+  "window": {
+    "run": "g33-20261209T104323",
+    "start": "2026-12-09T10:43:23.2899599+02:00",
+    "deadline": "2026-12-09T11:43:23.2899599+02:00",
+    "cutoff": "2026-12-09T11:28:23.2899599+02:00",
+    "deadlineEpoch": 1796809403,
+    "promotionCutoffEpoch": 1796808503
+  },
+  "approvedPacket": "902cfd6edf1c8f64603ef73f36c95383004feb98",
+  "candidate": {
+    "id": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw",
+    "build": "bld_80t447bf8",
+    "sourceCommit": "d288f70330d25473f9648b61f62d2cbe182eb81b"
+  },
+  "incidentLead": "Afolaranmi Samuel Olaiya",
+  "operator": "Codex",
+  "project": "mdc19/maasai-mdc-v1",
+  "preControlPlane": {
+    "rollbackCandidates": [
+      {
+        "id": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw",
+        "state": "READY",
+        "substate": "STAGED",
+        "aliases": null,
+        "target": "production"
+      },
+      {
+        "id": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh",
+        "state": "READY",
+        "substate": "PROMOTED",
+        "aliases": null,
+        "target": "production"
+      }
+    ],
+    "current": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh",
+    "protection": "all_except_custom_domains",
+    "oidc": false,
+    "systemEnvs": false,
+    "aliases": [
+      {
+        "deployment": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh",
+        "alias": "maasai-mdc-v1.vercel.app",
+        "project": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j"
+      },
+      {
+        "deployment": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh",
+        "alias": "maasai-mdc-v1-mdc19.vercel.app",
+        "project": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j"
+      }
+    ],
+    "productionDeployment": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw",
+    "project": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+    "candidateState": "READY",
+    "candidateSubstate": "STAGED",
+    "target": "production",
+    "assignedAliases": [],
+    "buildTime": 1796755080667,
+    "projectKeys": [
+      "lastRollbackTarget",
+      "productionDeploymentsFastLane"
+    ]
+  },
+  "freeze": {
+    "quickTunnels": {
+      "processIds": [
+        17556,
+        39660,
+        36628
+      ],
+      "suspendedThreads": 55,
+      "tcpEstablished": 0,
+      "udpEndpoints": 0,
+      "tunnelConfigurationChanged": false
+    },
+    "cloudflare": {
+      "id": "2b0f8f3ebd764822999f8c82a71b881b",
+      "rule": {
+        "action": "block",
+        "description": "MDC G3.3 temporary operational write freeze",
+        "enabled": true,
+        "expression": "(http.host eq \"fuseki.maasai-mdc.com\" and starts_with(http.request.uri.path, \"/mdc_validation/data\") and not http.request.method in {\"GET\" \"HEAD\" \"OPTIONS\"})",
+        "id": "d696e89806fc484da84f027dfbd2eec6",
+        "last_updated": "2026-12-09T08:44:32.947935Z",
+        "ref": "mdc_g33_temporary_graph_write_freeze",
+        "version": "1"
+      },
+      "phase": "http_request_firewall_custom"
+    },
+    "cloudflareBlockingEvent": {
+      "action": "block",
+      "datetime": "2026-12-09T08:46:15Z",
+      "rayName": "a672bd00cce45894",
+      "ruleId": "d696e89806fc484da84f027dfbd2eec6",
+      "source": "firewallCustom"
+    },
+    "vercel": {
+      "action": {
+        "mitigate": {
+          "action": "deny"
+        }
+      },
+      "active": true,
+      "conditionGroup": [
+        {
+          "conditions": [
+            {
+              "op": "ninc",
+              "type": "method",
+              "value": [
+                "GET",
+                "HEAD",
+                "OPTIONS",
+                "POST"
+              ]
+            }
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "op": "eq",
+              "type": "method",
+              "value": "POST"
+            },
+            {
+              "op": "neq",
+              "type": "path",
+              "value": "/api/service-discovery/search"
+            }
+          ]
+        }
+      ],
+      "id": "rule_mdc_g3_3_temporary_operational_write_freeze_O2rFXk",
+      "name": "MDC G3.3 temporary operational write freeze",
+      "valid": true,
+      "validationErrors": null
+    },
+    "publicVercelProbe": {
+      "label": "public-write-denied",
+      "status": "HTTP/1.1 403 Forbidden",
+      "edge": [
+        "X-Vercel-Id: arn1::hlx69-1796805925440-c56f9a107bc1",
+        "X-Vercel-Mitigated: deny"
+      ]
+    },
+    "edgeProbes": [
+      {
+        "label": "cloudflare-write-denied",
+        "status": "HTTP/1.1 403 Forbidden",
+        "edge": "CF-RAY: a672bd00cce45894-HEL"
+      },
+      {
+        "label": "cloudflare-read-auth",
+        "status": "HTTP/1.1 401 Unauthorized",
+        "edge": "CF-RAY: a672bd023a378dce-HEL"
+      },
+      {
+        "label": "anonymous-secondary",
+        "status": "HTTP/1.1 302 Found",
+        "edge": "X-Vercel-Id: arn1::fxd95-1796805975585-c8948a08ce3b"
+      },
+      {
+        "label": "anonymous-stage-b",
+        "status": "HTTP/1.1 302 Found",
+        "edge": "X-Vercel-Id: arn1::khcmp-1796805975735-e0ab48aa334b"
+      },
+      {
+        "label": "anonymous-candidate",
+        "status": "HTTP/1.1 302 Found",
+        "edge": "X-Vercel-Id: arn1::rccck-1796805975895-d519518f8a2e"
+      }
+    ],
+    "interimGuard": {
+      "pid": 844,
+      "tables": 5,
+      "waiting": 0,
+      "heartbeat": 1796806180.2391977
+    }
+  },
+  "before": {
+    "postgresql": {
+      "database": "mdc_validation",
+      "tables": {
+        "providers_provider": {
+          "count": 5,
+          "sha256": "69cb9bbf3a242f9c23e6d4dc4702c3820083d1b39c5ed6390d43900a935238ce"
+        },
+        "providers_offering": {
+          "count": 8,
+          "sha256": "38b2a1ff2b965f739cdaaa1d3e995e6304ae1ea6da741285c7cbe06adb3da41f"
+        },
+        "providers_providercertification": {
+          "count": 9,
+          "sha256": "2ecd1e4892c062c611d58d18ab957a7fae5f5eddc120a5ac354599df8ffdc624"
+        },
+        "providers_providerpublication": {
+          "count": 70,
+          "sha256": "dd6536ccae7c6bf29c29f130e2b12efcfda6e77c29f44987133f884ba394fb90"
+        },
+        "providers_cataloguesyncevent": {
+          "count": 99,
+          "sha256": "02546ae09aa8bd563492c65418fbb48bf0553dbe65c7b564f60f268100366057"
+        }
+      },
+      "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+      "leaseActive": 0,
+      "unsettled": 0,
+      "persistedV2": 0,
+      "activeDirectWriters": 0,
+      "guardTables": 5,
+      "queuedWriteLocks": 0
+    },
+    "graphAndStageB": [
+      {
+        "python": "3.12.14",
+        "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+        "expectedTriples": 1216,
+        "expectedGraphDigest": "272297b1d7b3053cfbb2b2cc3bfae042a8df9f8ff349b517f01f1f9577be7709948",
+        "offlineModule4Ids": [
+          "demo_provider_gears",
+          "tasowheel_precision_gears"
+        ],
+        "authoritativeMarkerVerified": true,
+        "defaultGraphIsomorphic": true,
+        "offlineOptionBParity": true
+      },
+      {
+        "health": 200,
+        "filters": 200,
+        "certificationCodes": [
+          "APQP",
+          "AS9100_D",
+          "ISO13485_2016",
+          "ISO14001_2015",
+          "ISO9001_2015",
+          "ISO_TS_16949_partial",
+          "aerospace_traceability",
+          "full_traceability"
+        ],
+        "search": 200,
+        "version": "1.0",
+        "ids": [
+          "demo_provider_gears",
+          "precision_works_gears",
+          "tasowheel_precision_gears"
+        ],
+        "matchOutcomes": [
+          "full_match",
+          "full_match",
+          "full_match"
+        ],
+        "requestId": "g2-handoff-g33-20261209T104323",
+        "vercelRequestId": "arn1::iad1::lkhnv-1796805992433-c8335a048af6",
+        "dataUnchanged": true,
+        "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+        "triples": 1216,
+        "marker": "2.0",
+        "graphDigest": "272297b1d7b3053cfbb2b2cc3bfae042a8df9f8ff349b517f01f1f9577be7709948",
+        "localPublicIsomorphic": true
+      }
+    ],
+    "namedCandidate": {
+      "rows": [
+        {
+          "label": "health",
+          "status": 200,
+          "error": null,
+          "contract": "1.0",
+          "probe": "ok",
+          "requestId": "arn1::iad1::cfgkw-1796805971208-c38c58f2a3e4",
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate"
+        },
+        {
+          "label": "filters",
+          "status": 200,
+          "error": null,
+          "contract": "1.0",
+          "probe": null,
+          "requestId": "arn1::iad1::h88tb-1796805975791-28f39bec79a8",
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "codes": [
+            "ISO9001_2015",
+            "ISO14001_2015",
+            "ISO_TS_16949_partial",
+            "APQP",
+            "aerospace_traceability",
+            "full_traceability",
+            "ISO13485_2016",
+            "AS9100_D"
+          ]
+        },
+        {
+          "label": "module4",
+          "status": 200,
+          "error": null,
+          "contract": "1.0",
+          "probe": null,
+          "requestId": "arn1::iad1::w7kzj-1796805976181-a8f699efb7c6",
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "ids": [
+            "demo_provider_gears",
+            "precision_works_gears",
+            "tasowheel_precision_gears"
+          ],
+          "outcomes": [
+            "full_match",
+            "full_match",
+            "full_match"
+          ],
+          "noFallback": true
+        },
+        {
+          "label": "v2-off",
+          "status": 400,
+          "error": "unsupported_contract_version",
+          "contract": null,
+          "probe": null,
+          "requestId": "arn1::iad1::w7kzj-1796805978389-90861bf3ceb5",
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate"
+        },
+        {
+          "label": "trusted-offering",
+          "status": 200,
+          "error": null,
+          "contract": "1.0",
+          "probe": null,
+          "requestId": "arn1::iad1::rnsbk-1796805978545-72572e761f2b",
+          "etag": "\"c5cd80f2015938c4ed0b4088a718a51d393d9c41b2174bd1f7292e508014602f\"",
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate"
+        }
+      ],
+      "origin": "https://maasai-mdc-v1-fuotkwh0v-mdc19.vercel.app"
+    }
+  },
+  "promotion": {
+    "requestedAt": "2026-12-09T10:48:08.5954532+02:00",
+    "invocations": 1,
+    "command": "vercel promote dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw --scope mdc19",
+    "cliExitCode": 0
+  },
+  "after": {
+    "controlPlane": {
+      "deployment": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw",
+      "project": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j",
+      "source": "cli",
+      "target": "production",
+      "state": "READY",
+      "substate": "PROMOTED",
+      "buildTime": 1796755080667,
+      "readyAt": 1796755107926,
+      "current": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw",
+      "protection": "all_except_custom_domains",
+      "oidcEnabled": false,
+      "systemEnvs": false,
+      "aliases": [
+        {
+          "deployment": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw",
+          "alias": "maasai-mdc-v1.vercel.app",
+          "project": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j"
+        },
+        {
+          "deployment": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw",
+          "alias": "maasai-mdc-v1-mdc19.vercel.app",
+          "project": "prj_DekMQdOYuuH0A5yNsCkFmOC4uD9j"
+        }
+      ],
+      "rollbackTarget": null,
+      "rollbackCandidates": [
+        {
+          "id": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw",
+          "substate": "PROMOTED"
+        },
+        {
+          "id": "dpl_DrMNRVnnKYEAvvSmuZ4mTHFe1kJh",
+          "substate": "PROMOTED"
+        }
+      ]
+    },
+    "postgres": {
+      "database": "mdc_validation",
+      "tables": {
+        "providers_provider": {
+          "count": 5,
+          "sha256": "69cb9bbf3a242f9c23e6d4dc4702c3820083d1b39c5ed6390d43900a935238ce"
+        },
+        "providers_offering": {
+          "count": 8,
+          "sha256": "38b2a1ff2b965f739cdaaa1d3e995e6304ae1ea6da741285c7cbe06adb3da41f"
+        },
+        "providers_providercertification": {
+          "count": 9,
+          "sha256": "2ecd1e4892c062c611d58d18ab957a7fae5f5eddc120a5ac354599df8ffdc624"
+        },
+        "providers_providerpublication": {
+          "count": 70,
+          "sha256": "dd6536ccae7c6bf29c29f130e2b12efcfda6e77c29f44987133f884ba394fb90"
+        },
+        "providers_cataloguesyncevent": {
+          "count": 99,
+          "sha256": "02546ae09aa8bd563492c65418fbb48bf0553dbe65c7b564f60f268100366057"
+        }
+      },
+      "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+      "leaseActive": 0,
+      "unsettled": 0,
+      "persistedV2": 0,
+      "activeDirectWriters": 0,
+      "guardTables": 5,
+      "queuedWriteLocks": 0
+    },
+    "protectedApi": {
+      "rows": [
+        {
+          "label": "health",
+          "status": 200,
+          "error": null,
+          "contract": "1.0",
+          "probe": "ok",
+          "requestId": "arn1::iad1::lkhnv-1796806131731-d57404aba52b",
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate"
+        },
+        {
+          "label": "filters",
+          "status": 200,
+          "error": null,
+          "contract": "1.0",
+          "probe": null,
+          "requestId": "arn1::iad1::rp2cp-1796806131877-4f89ba03aff4",
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "codes": [
+            "ISO9001_2015",
+            "ISO14001_2015",
+            "ISO_TS_16949_partial",
+            "APQP",
+            "aerospace_traceability",
+            "full_traceability",
+            "ISO13485_2016",
+            "AS9100_D"
+          ]
+        },
+        {
+          "label": "module4",
+          "status": 200,
+          "error": null,
+          "contract": "1.0",
+          "probe": null,
+          "requestId": "arn1::iad1::rp2cp-1796806132032-4f07efb911d4",
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate",
+          "ids": [
+            "demo_provider_gears",
+            "precision_works_gears",
+            "tasowheel_precision_gears"
+          ],
+          "outcomes": [
+            "full_match",
+            "full_match",
+            "full_match"
+          ],
+          "noFallback": true
+        },
+        {
+          "label": "v2-off",
+          "status": 400,
+          "error": "unsupported_contract_version",
+          "contract": null,
+          "probe": null,
+          "requestId": "arn1::iad1::5cp7x-1796806134002-2038f86c3f92",
+          "etag": null,
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate"
+        },
+        {
+          "label": "trusted-offering",
+          "status": 200,
+          "error": null,
+          "contract": "1.0",
+          "probe": null,
+          "requestId": "arn1::iad1::rp9m7-1796806134149-13667fdaee98",
+          "etag": "\"c5cd80f2015938c4ed0b4088a718a51d393d9c41b2174bd1f7292e508014602f\"",
+          "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate"
+        }
+      ],
+      "origin": "https://maasai-mdc-v1-mdc19.vercel.app",
+      "cors": {
+        "status": 200,
+        "origin": null,
+        "credentials": null,
+        "vary": "Accept, X-MDC-Contract-Version, Cookie, origin",
+        "intercepted": true
+      }
+    },
+    "publicApi": [
+      {
+        "health": 200,
+        "filters": 200,
+        "certificationCodes": [
+          "APQP",
+          "AS9100_D",
+          "ISO13485_2016",
+          "ISO14001_2015",
+          "ISO9001_2015",
+          "ISO_TS_16949_partial",
+          "aerospace_traceability",
+          "full_traceability"
+        ],
+        "search": 200,
+        "version": "1.0",
+        "ids": [
+          "demo_provider_gears",
+          "precision_works_gears",
+          "tasowheel_precision_gears"
+        ],
+        "matchOutcomes": [
+          "full_match",
+          "full_match",
+          "full_match"
+        ],
+        "requestId": "g2-post-g33-20261209T104323",
+        "vercelRequestId": "arn1::iad1::wbmlx-1796806139388-c8fe0ae944c5",
+        "dataUnchanged": true,
+        "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+        "triples": 1216,
+        "marker": "2.0",
+        "graphDigest": "272297b1d7b3053cfbb2b2cc3bfae042a8df9f8ff349b517f01f1f9577be7709948",
+        "localPublicIsomorphic": true
+      },
+      {
+        "v2Status": "400",
+        "v2Error": "unsupported_contract_version",
+        "anonymousSecondary": "302",
+        "anonymousGenerated": "302"
+      }
+    ],
+    "publicWriteProbe": [
+      "HTTP/1.1 403 Forbidden",
+      "X-Vercel-Id: arn1::rp9m7-1796806157181-da9830494063",
+      "X-Vercel-Mitigated: deny"
+    ]
+  },
+  "closeout": {
+    "ownerReopening": "explicitly approved after the maintenance deadline",
+    "observedAt": "2026-12-09T12:23:32.9182776+02:00",
+    "productionRollbackExecuted": false,
+    "maintenanceDeadlineExceededForCleanup": true,
+    "postgresql": {
+      "guardDeadlineExitConfirmed": true,
+      "releaseSentinelWritten": false,
+      "guardBackendPid": 844,
+      "guardSessions": 0,
+      "guardLocks": 0,
+      "queuedWriteLocks": 0,
+      "persistedV2": 0,
+      "snapshot": {
+        "database": "mdc_validation",
+        "tables": {
+          "providers_provider": {
+            "count": 5,
+            "sha256": "69cb9bbf3a242f9c23e6d4dc4702c3820083d1b39c5ed6390d43900a935238ce"
+          },
+          "providers_offering": {
+            "count": 8,
+            "sha256": "38b2a1ff2b965f739cdaaa1d3e995e6304ae1ea6da741285c7cbe06adb3da41f"
+          },
+          "providers_providercertification": {
+            "count": 9,
+            "sha256": "2ecd1e4892c062c611d58d18ab957a7fae5f5eddc120a5ac354599df8ffdc624"
+          },
+          "providers_providerpublication": {
+            "count": 70,
+            "sha256": "dd6536ccae7c6bf29c29f130e2b12efcfda6e77c29f44987133f884ba394fb90"
+          },
+          "providers_cataloguesyncevent": {
+            "count": 99,
+            "sha256": "02546ae09aa8bd563492c65418fbb48bf0553dbe65c7b564f60f268100366057"
+          }
+        },
+        "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+        "leaseActive": 0,
+        "unsettled": 0
+      },
+      "matchesFrozenSnapshot": true
+    },
+    "postDeadlineCatalogueAndGraph": {
+      "health": 200,
+      "filters": 200,
+      "certificationCodes": [
+        "APQP",
+        "AS9100_D",
+        "ISO13485_2016",
+        "ISO14001_2015",
+        "ISO9001_2015",
+        "ISO_TS_16949_partial",
+        "aerospace_traceability",
+        "full_traceability"
+      ],
+      "search": 200,
+      "version": "1.0",
+      "ids": [
+        "demo_provider_gears",
+        "precision_works_gears",
+        "tasowheel_precision_gears"
+      ],
+      "matchOutcomes": [
+        "full_match",
+        "full_match",
+        "full_match"
+      ],
+      "requestId": "g2-reopen-deadline-g33-20261209T104323",
+      "vercelRequestId": "arn1::iad1::6g6qg-1796811884824-2e889c720490",
+      "dataUnchanged": true,
+      "revision": "3eb9c24a2d036652f73b76a6696551b4ed765b67b72447298376a00187aa79b1",
+      "triples": 1216,
+      "marker": "2.0",
+      "graphDigest": "272297b1d7b3053cfbb2b2cc3bfae042a8df9f8ff349b517f01f1f9577be7709948",
+      "localPublicIsomorphic": true
+    },
+    "cloudflare": {
+      "removedRuleset": "2b0f8f3ebd764822999f8c82a71b881b",
+      "removedRule": "d696e89806fc484da84f027dfbd2eec6",
+      "customEntryPointAbsent": true,
+      "priorConfigurationRules": [
+        "04e6e59814f44978986054c0fd54bfa6",
+        "aa0aab5541d9493892860c07d0121237"
+      ]
+    },
+    "vercel": {
+      "removedRule": "rule_mdc_g3_3_temporary_operational_write_freeze_O2rFXk",
+      "firewallEnabled": true,
+      "customRulesAfter": 0,
+      "managedRulesPreserved": true
+    },
+    "legacyTunnels": {
+      "before": {
+        "processIds": [
+          17556,
+          39660,
+          36628
+        ],
+        "suspendedThreads": 55,
+        "tcpEstablished": 0,
+        "udpEndpoints": 0,
+        "tunnelConfigurationChanged": false
+      },
+      "resumed": {
+        "resumedThreads": 55,
+        "processIds": [
+          17556,
+          39660,
+          36628
+        ]
+      },
+      "after": {
+        "restoredAt": "2026-12-09T12:25:37.8288679+02:00",
+        "processIds": [
+          17556,
+          39660,
+          36628
+        ],
+        "allRestored": true
+      },
+      "operationalContainers": [
+        "mdc-fuseki-validation-cloudflared  Up 8 days (healthy)",
+        "mdc-fuseki-validation-route-filter  Up 8 days (healthy)",
+        "mdc-fuseki-validation 127.0.0.1:3031->3030/tcp Up 8 days"
+      ]
+    },
+    "finalAliasMappings": [
+      {
+        "alias": "maasai-mdc-v1.vercel.app",
+        "id": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw"
+      },
+      {
+        "alias": "maasai-mdc-v1-mdc19.vercel.app",
+        "id": "dpl_4JNfAfgup71yFoVjZKqsYgYLCnUw"
+      }
+    ],
+    "finalPublicApi": {
+      "publicHealth": "200",
+      "anonymousProtectedHealth": "302",
+      "anonymousGraphStore": "401",
+      "v2Status": "400",
+      "v2Error": "unsupported_contract_version",
+      "verifiedAt": "2026-12-09T12:26:05.2141231+02:00"
+    },
+    "finalProtectedApi": {
+      "rows": [
+        {
+          "label": "health",
+          "status": 200,
+          "error": null,
+          "contract": "1.0",
+          "probe": "ok",
+          "requestId": "arn1::iad1::j7chz-1796811961818-e75192ebaf1c",
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate"
+        },
+        {
+          "label": "publication-denied",
+          "status": 403,
+          "error": "provider_publication_disabled",
+          "contract": "1.0",
+          "probe": null,
+          "requestId": "arn1::iad1::bj5dp-1796811962007-b4bb508dd149",
+          "etag": null,
+          "vary": "Accept, Cookie, origin",
+          "cache": "public, max-age=0, must-revalidate"
+        }
+      ],
+      "origin": "https://maasai-mdc-v1-mdc19.vercel.app"
+    }
+  },
+  "additionalSpendUsd": 0
+}

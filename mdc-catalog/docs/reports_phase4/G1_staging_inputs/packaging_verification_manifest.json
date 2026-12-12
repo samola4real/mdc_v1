@@ -1,0 +1,713 @@
+{
+  "inputs": {
+    "source_commit": "d288f70330d25473f9648b61f62d2cbe182eb81b",
+    "source_tree": "90515e7d8beee8617a06a7286aff4c30e8a1ae9f",
+    "application_git_blobs": 845,
+    "python": "3.12.14",
+    "base_oci_amd64_digest": "sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b",
+    "accepted_runtime_bundle_sha256": "38c2cabd3631b28e7d3204fe40c034db57b6af8065e7e3d846be7c25389bbae4",
+    "dependency_manifest_sha256": "0627d54fd7919844e0cc09a527ab58baff721172c693db266b35d55409c6356b",
+    "dependency_files": 6245,
+    "dependency_tree_sha256": "d6bbe67f83cd123c660218c9c8ea40f57fbf8dd9c0a5d56859ecae81de60e81e",
+    "dependency_tar_sha256": "809779a7e26ef0e3d3a671626c3e8b38eae7ab021ce41311b493fbc93e232439",
+    "distributions": [
+      [
+        "asgiref",
+        "3.11.1"
+      ],
+      [
+        "attrs",
+        "26.1.0"
+      ],
+      [
+        "black",
+        "26.3.1"
+      ],
+      [
+        "certifi",
+        "2026.4.22"
+      ],
+      [
+        "charset-normalizer",
+        "3.4.7"
+      ],
+      [
+        "click",
+        "8.3.3"
+      ],
+      [
+        "colorama",
+        "0.4.6"
+      ],
+      [
+        "dj-database-url",
+        "3.1.2"
+      ],
+      [
+        "django",
+        "5.2.13"
+      ],
+      [
+        "django-cors-headers",
+        "4.9.0"
+      ],
+      [
+        "djangorestframework",
+        "3.17.1"
+      ],
+      [
+        "drf-spectacular",
+        "0.29.0"
+      ],
+      [
+        "html5rdf",
+        "1.2.1"
+      ],
+      [
+        "idna",
+        "3.13"
+      ],
+      [
+        "importlib-metadata",
+        "9.0.0"
+      ],
+      [
+        "inflection",
+        "0.5.1"
+      ],
+      [
+        "iniconfig",
+        "2.3.0"
+      ],
+      [
+        "jsonschema",
+        "4.26.0"
+      ],
+      [
+        "jsonschema-specifications",
+        "2025.9.1"
+      ],
+      [
+        "mypy-extensions",
+        "1.1.0"
+      ],
+      [
+        "owlrl",
+        "7.1.4"
+      ],
+      [
+        "packaging",
+        "26.2"
+      ],
+      [
+        "pathspec",
+        "1.1.1"
+      ],
+      [
+        "platformdirs",
+        "4.9.6"
+      ],
+      [
+        "pluggy",
+        "1.6.0"
+      ],
+      [
+        "prettytable",
+        "3.17.0"
+      ],
+      [
+        "psycopg",
+        "3.3.6"
+      ],
+      [
+        "psycopg-binary",
+        "3.3.6"
+      ],
+      [
+        "pygments",
+        "2.20.0"
+      ],
+      [
+        "pyparsing",
+        "3.3.2"
+      ],
+      [
+        "pyshacl",
+        "0.31.0"
+      ],
+      [
+        "pytest",
+        "9.0.3"
+      ],
+      [
+        "pytest-django",
+        "4.12.0"
+      ],
+      [
+        "python-dotenv",
+        "1.2.2"
+      ],
+      [
+        "pytokens",
+        "0.4.1"
+      ],
+      [
+        "pyyaml",
+        "6.0.3"
+      ],
+      [
+        "rdflib",
+        "7.6.0"
+      ],
+      [
+        "referencing",
+        "0.37.0"
+      ],
+      [
+        "requests",
+        "2.33.1"
+      ],
+      [
+        "rpds-py",
+        "0.30.0"
+      ],
+      [
+        "ruff",
+        "0.15.12"
+      ],
+      [
+        "sparqlwrapper",
+        "2.0.0"
+      ],
+      [
+        "sqlparse",
+        "0.5.5"
+      ],
+      [
+        "typing-extensions",
+        "4.15.0"
+      ],
+      [
+        "tzdata",
+        "2026.2"
+      ],
+      [
+        "uritemplate",
+        "4.2.0"
+      ],
+      [
+        "urllib3",
+        "2.6.3"
+      ],
+      [
+        "wcwidth",
+        "0.6.0"
+      ],
+      [
+        "zipp",
+        "3.23.1"
+      ]
+    ]
+  },
+  "packagingFiles": {
+    "Dockerfile.vercel": {
+      "bytes": 461,
+      "sha256": "e89b5cdd0a3f1b3a19c7845b4368b83018b433b3ddd93140c24512a7e657e791"
+    },
+    "g1-container-entry.py": {
+      "bytes": 2413,
+      "sha256": "6458d6502c2d9df7d7f4d813d4f246cddc27fa5b967f50a871a591ff471cd01c"
+    },
+    "g1-dependencies.tar.gz": {
+      "bytes": 30455126,
+      "sha256": "809779a7e26ef0e3d3a671626c3e8b38eae7ab021ce41311b493fbc93e232439"
+    },
+    "g1-input-manifest.json": {
+      "bytes": 3258,
+      "sha256": "8625dc319e844db743b87b530657b2c5f8b6d2c650626f8a24bbb2b389b4772f"
+    }
+  },
+  "qualification": {
+    "managedPythonExactPatchPin": "No documented patch-level pin for native Vercel Python Functions; use Vercel OCI Container Runtime on Hobby.",
+    "dependencyDeviation": null,
+    "frameworkSelection": "Deployment-root Dockerfile.vercel selects Container Runtime; no project settings change.",
+    "intake": "Retained installed bytes are copied from the checksum-verified accepted runtime bundle. No registry resolution or package installation runs in the image build.",
+    "localImage": "sha256:f6f1e878c64875d57f5538b821a0ddf780d13be873e74e4c77b030b680cda37b",
+    "localImageBytes": 81484641,
+    "localBuild": {
+      "source_commit": "d288f70330d25473f9648b61f62d2cbe182eb81b",
+      "python": "3.12.14",
+      "machine": "x86_64",
+      "python_executable_sha256": "0e6475dfda68a9b2d93501449fc47593ca169010e8f4881577b97463fd0c1263",
+      "dependency_tree_sha256": "d6bbe67f83cd123c660218c9c8ea40f57fbf8dd9c0a5d56859ecae81de60e81e",
+      "distribution_count": 49,
+      "distributions": [
+        [
+          "asgiref",
+          "3.11.1"
+        ],
+        [
+          "attrs",
+          "26.1.0"
+        ],
+        [
+          "black",
+          "26.3.1"
+        ],
+        [
+          "certifi",
+          "2026.4.22"
+        ],
+        [
+          "charset-normalizer",
+          "3.4.7"
+        ],
+        [
+          "click",
+          "8.3.3"
+        ],
+        [
+          "colorama",
+          "0.4.6"
+        ],
+        [
+          "dj-database-url",
+          "3.1.2"
+        ],
+        [
+          "django",
+          "5.2.13"
+        ],
+        [
+          "django-cors-headers",
+          "4.9.0"
+        ],
+        [
+          "djangorestframework",
+          "3.17.1"
+        ],
+        [
+          "drf-spectacular",
+          "0.29.0"
+        ],
+        [
+          "html5rdf",
+          "1.2.1"
+        ],
+        [
+          "idna",
+          "3.13"
+        ],
+        [
+          "importlib-metadata",
+          "9.0.0"
+        ],
+        [
+          "inflection",
+          "0.5.1"
+        ],
+        [
+          "iniconfig",
+          "2.3.0"
+        ],
+        [
+          "jsonschema",
+          "4.26.0"
+        ],
+        [
+          "jsonschema-specifications",
+          "2025.9.1"
+        ],
+        [
+          "mypy-extensions",
+          "1.1.0"
+        ],
+        [
+          "owlrl",
+          "7.1.4"
+        ],
+        [
+          "packaging",
+          "26.2"
+        ],
+        [
+          "pathspec",
+          "1.1.1"
+        ],
+        [
+          "platformdirs",
+          "4.9.6"
+        ],
+        [
+          "pluggy",
+          "1.6.0"
+        ],
+        [
+          "prettytable",
+          "3.17.0"
+        ],
+        [
+          "psycopg",
+          "3.3.6"
+        ],
+        [
+          "psycopg-binary",
+          "3.3.6"
+        ],
+        [
+          "pygments",
+          "2.20.0"
+        ],
+        [
+          "pyparsing",
+          "3.3.2"
+        ],
+        [
+          "pyshacl",
+          "0.31.0"
+        ],
+        [
+          "pytest",
+          "9.0.3"
+        ],
+        [
+          "pytest-django",
+          "4.12.0"
+        ],
+        [
+          "python-dotenv",
+          "1.2.2"
+        ],
+        [
+          "pytokens",
+          "0.4.1"
+        ],
+        [
+          "pyyaml",
+          "6.0.3"
+        ],
+        [
+          "rdflib",
+          "7.6.0"
+        ],
+        [
+          "referencing",
+          "0.37.0"
+        ],
+        [
+          "requests",
+          "2.33.1"
+        ],
+        [
+          "rpds-py",
+          "0.30.0"
+        ],
+        [
+          "ruff",
+          "0.15.12"
+        ],
+        [
+          "sparqlwrapper",
+          "2.0.0"
+        ],
+        [
+          "sqlparse",
+          "0.5.5"
+        ],
+        [
+          "typing-extensions",
+          "4.15.0"
+        ],
+        [
+          "tzdata",
+          "2026.2"
+        ],
+        [
+          "uritemplate",
+          "4.2.0"
+        ],
+        [
+          "urllib3",
+          "2.6.3"
+        ],
+        [
+          "wcwidth",
+          "0.6.0"
+        ],
+        [
+          "zipp",
+          "3.23.1"
+        ]
+      ]
+    },
+    "localRuntime": {
+      "source_commit": "d288f70330d25473f9648b61f62d2cbe182eb81b",
+      "python": "3.12.14",
+      "machine": "x86_64",
+      "python_executable_sha256": "0e6475dfda68a9b2d93501449fc47593ca169010e8f4881577b97463fd0c1263",
+      "dependency_tree_sha256": "d6bbe67f83cd123c660218c9c8ea40f57fbf8dd9c0a5d56859ecae81de60e81e",
+      "distribution_count": 49,
+      "distributions": [
+        [
+          "asgiref",
+          "3.11.1"
+        ],
+        [
+          "attrs",
+          "26.1.0"
+        ],
+        [
+          "black",
+          "26.3.1"
+        ],
+        [
+          "certifi",
+          "2026.4.22"
+        ],
+        [
+          "charset-normalizer",
+          "3.4.7"
+        ],
+        [
+          "click",
+          "8.3.3"
+        ],
+        [
+          "colorama",
+          "0.4.6"
+        ],
+        [
+          "dj-database-url",
+          "3.1.2"
+        ],
+        [
+          "django",
+          "5.2.13"
+        ],
+        [
+          "django-cors-headers",
+          "4.9.0"
+        ],
+        [
+          "djangorestframework",
+          "3.17.1"
+        ],
+        [
+          "drf-spectacular",
+          "0.29.0"
+        ],
+        [
+          "html5rdf",
+          "1.2.1"
+        ],
+        [
+          "idna",
+          "3.13"
+        ],
+        [
+          "importlib-metadata",
+          "9.0.0"
+        ],
+        [
+          "inflection",
+          "0.5.1"
+        ],
+        [
+          "iniconfig",
+          "2.3.0"
+        ],
+        [
+          "jsonschema",
+          "4.26.0"
+        ],
+        [
+          "jsonschema-specifications",
+          "2025.9.1"
+        ],
+        [
+          "mypy-extensions",
+          "1.1.0"
+        ],
+        [
+          "owlrl",
+          "7.1.4"
+        ],
+        [
+          "packaging",
+          "26.2"
+        ],
+        [
+          "pathspec",
+          "1.1.1"
+        ],
+        [
+          "platformdirs",
+          "4.9.6"
+        ],
+        [
+          "pluggy",
+          "1.6.0"
+        ],
+        [
+          "prettytable",
+          "3.17.0"
+        ],
+        [
+          "psycopg",
+          "3.3.6"
+        ],
+        [
+          "psycopg-binary",
+          "3.3.6"
+        ],
+        [
+          "pygments",
+          "2.20.0"
+        ],
+        [
+          "pyparsing",
+          "3.3.2"
+        ],
+        [
+          "pyshacl",
+          "0.31.0"
+        ],
+        [
+          "pytest",
+          "9.0.3"
+        ],
+        [
+          "pytest-django",
+          "4.12.0"
+        ],
+        [
+          "python-dotenv",
+          "1.2.2"
+        ],
+        [
+          "pytokens",
+          "0.4.1"
+        ],
+        [
+          "pyyaml",
+          "6.0.3"
+        ],
+        [
+          "rdflib",
+          "7.6.0"
+        ],
+        [
+          "referencing",
+          "0.37.0"
+        ],
+        [
+          "requests",
+          "2.33.1"
+        ],
+        [
+          "rpds-py",
+          "0.30.0"
+        ],
+        [
+          "ruff",
+          "0.15.12"
+        ],
+        [
+          "sparqlwrapper",
+          "2.0.0"
+        ],
+        [
+          "sqlparse",
+          "0.5.5"
+        ],
+        [
+          "typing-extensions",
+          "4.15.0"
+        ],
+        [
+          "tzdata",
+          "2026.2"
+        ],
+        [
+          "uritemplate",
+          "4.2.0"
+        ],
+        [
+          "urllib3",
+          "2.6.3"
+        ],
+        [
+          "wcwidth",
+          "0.6.0"
+        ],
+        [
+          "zipp",
+          "3.23.1"
+        ]
+      ]
+    },
+    "localSmoke": {
+      "health": 200,
+      "filters": 200,
+      "certification_codes": 8,
+      "v2_disabled": 400,
+      "publication_disabled": 403,
+      "psycopg": "3.3.6"
+    },
+    "deploymentScope": "One additional protected Production-classified build on G1 only with --skip-domain; old G1 aliases stay on the original artifact."
+  },
+  "hosted": {
+    "deploymentId": "dpl_H9CHTXs4L9L3DPujYBXe5CnnDEuD",
+    "projectId": "prj_t0UPDVlIhLZsway2UQaHoZ6lD0W7",
+    "classification": "production",
+    "state": "ERROR",
+    "effectiveFramework": "python",
+    "error": "PYTHON_ENTRYPOINT_NOT_FOUND",
+    "buildId": "bld_4hg7glvch",
+    "outputs": 0,
+    "packagingFileSourceDigests": [
+      {
+        "path": "/src/Dockerfile.vercel",
+        "uid": "fcb96b6801ac60946de96050fa35a3d18d7a4f79"
+      },
+      {
+        "path": "/src/g1-container-entry.py",
+        "uid": "164385be844b34ee7a490091843bae6ad5e6f19c"
+      },
+      {
+        "path": "/src/g1-dependencies.tar.gz",
+        "uid": "932ce72a3c743b3f8c3c341df0912dab9fb1b4a7"
+      },
+      {
+        "path": "/src/g1-input-manifest.json",
+        "uid": "74077816da80c35d97e715d253405f025b88d85e"
+      }
+    ],
+    "allFourPackagingDigestsMatched": true,
+    "existingProtectedArtifact": {
+      "id": "dpl_E8DQyPXKZ4sWz9ZFE81PK1ji4S4C",
+      "url": "maasai-mdc-g1-staging-kz8m96ca9-mdc19.vercel.app",
+      "target": "production",
+      "state": "READY",
+      "project": "prj_t0UPDVlIhLZsway2UQaHoZ6lD0W7",
+      "aliases": [
+        "maasai-mdc-g1-staging.vercel.app",
+        "maasai-mdc-g1-staging-mdc19.vercel.app"
+      ]
+    },
+    "verifiedAliasBindings": [
+      {
+        "alias": "maasai-mdc-g1-staging.vercel.app",
+        "projectId": "prj_t0UPDVlIhLZsway2UQaHoZ6lD0W7",
+        "deploymentId": "dpl_E8DQyPXKZ4sWz9ZFE81PK1ji4S4C"
+      },
+      {
+        "alias": "maasai-mdc-g1-staging-mdc19.vercel.app",
+        "projectId": "prj_t0UPDVlIhLZsway2UQaHoZ6lD0W7",
+        "deploymentId": "dpl_E8DQyPXKZ4sWz9ZFE81PK1ji4S4C"
+      }
+    ],
+    "runtimeAttestation": null,
+    "focusedHostedChecks": "Not run because the packaging deployment produced no runnable output."
+  }
+}
