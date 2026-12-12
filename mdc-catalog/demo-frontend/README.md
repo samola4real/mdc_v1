@@ -1,41 +1,29 @@
-# MDC Demo Frontend
+# Standalone MDC frontend
 
-The Next.js application uses MaaSAI Keycloak for the Provider, Consumer and Admin areas. The same-origin relay connects all MDC operations to the accepted Stage B Production API.
+This Next.js 15.5.29 application provides Consumer, Provider and Admin interfaces through MaaSAI Keycloak. The Marketplace integrates through the [published MDC APIs](../docs/handover/README.md#documentation-index). For a clean workstation, use Node 22.x and the committed npm lockfile.
 
-## Local demonstration
+## Start the standard local interface
 
-Use Node.js 20.18 or later with the existing npm lockfile. If dependencies are already installed, start with the second command.
+Use a clean shell without inherited MDC or Vercel variables. Confirm the port is free on the new workstation. From this directory, run:
 
-```bash
+~~~text
 npm ci
 npm run dev -- --hostname 127.0.0.1 --port 3000
-```
+~~~
 
-Open [the demo](http://localhost:3000/demo) with an approved test account. The MAASAI realm's `myClient` must allow that localhost redirect and web origin.
+Open [localhost:3000](http://localhost:3000), use **Sign in**, then open the MDC dashboard. Use an account with the appropriate signed roles and a callback and origin explicitly approved by the IAM administrator. The standard same-origin relay targets the stable MDC API. No database or Graph Store credentials belong in the frontend.
 
-The loopback session policy verifies the Keycloak signature, issuer, expiry, subject, token type and authorized client. It confirms the subject through Keycloak UserInfo and recognizes the signed demo roles. An approved `MDC_KEYCLOAK_AUDIENCE` enables audience validation and requires `MDC_KEYCLOAK_ROLE_SOURCE` set to `client` or `realm`. A role source alone limits the loopback policy to that claim.
+Consumer discovery, offering details and PDF export are the standard verification path. Provider and Admin interface roles do not independently convey tenant ownership or live writer permissions. The trusted read and dry-run validation connection requires an approved server-side credential and verified provider assignment. Keep those settings unset on ordinary review workstations. Hosted review and its Keycloak callbacks remain gated by IAM approval. [Accepted standard frontend runbook](../docs/reports_phase4/20G1_MDC_v2_Standard_Frontend_Runbook.md) · [Hosted IAM checkpoint](../docs/reports_phase4/20G3A-R1_MDC_Protected_Frontend_Project_Preparation_Checkpoint.md)
 
-The browser sends its Keycloak access token to the same-origin `/api/mdc` route. The relay verifies the method, route and Keycloak role, then forwards to `https://maasai-mdc-v1.vercel.app`. Only the required content and conditional headers go upstream. Provider IDs use lowercase letters and digits separated by single underscores, up to 255 characters. Explicit offering IDs use the same format, up to 512 characters, and start with the owning provider ID followed by an underscore. Conditional changes carry the current strong ETag.
+The isolated Task 20F enrollment-code demonstration is a separate synthetic environment. Follow its [runbook](../docs/reports_phase4/20F_MDC_v2_Local_Demonstration_Runbook.md) on a dedicated checkout and network. Keep the two frontend modes and their runtime settings separate.
 
-This temporary demonstration grants role-wide catalogue access. Authorized Provider and Admin users can manage any registered provider and its offerings. Only Admin can delete providers. Consumer access stays read-only. The frontend applies no per-user tenant ownership policy.
+## Verify the checkout
 
-Consumer discovery sends strict searches for technical and certification criteria. Selecting material or process preferences explicitly opts into lenient searches while keeping technical and certification criteria mandatory. [Discovery contract](../docs/Partner_API/MaaSAI_MDC_API_Documentation.md#6-service-discovery-search)
+From PowerShell in this directory:
 
-## Verification
+~~~powershell
+$tests = @(Get-ChildItem -LiteralPath 'tests' -Filter '*.test.mjs' -File | ForEach-Object { $_.FullName })
+node --test @tests
+~~~
 
-```bash
-node --experimental-default-type=module --test tests/*.test.mjs
-npm run lint
-npm run build
-```
-
-For a read-only demonstration, use Provider validation and management, Consumer searches and PDF export, and Admin availability and provider lookups.
-
-## Repository and release boundary
-
-GitHub is the controlled development source after the sanitized snapshot import.
-GitLab remains the historical and official release repository.
-
-- [Sanitized snapshot provenance](../docs/Demo_Frontend/00_frontend_sanitized_snapshot_import_provenance.md)
-- [GitHub-to-GitLab release mapping](../docs/Demo_Frontend/01_frontend_github_to_gitlab_release_mapping.md)
-- [Comprehensive MDC implementation report and user manual](../docs/MDC_Comprehensive_Implementation_Report_and_User_Manual.md)
+Use the [reproduction and recovery guide](../docs/handover/reproduce-and-recover.md) for isolated build and service checks, or the [technical handover](../docs/handover/technical-handover.md) for the live pilot and authorization boundary.
