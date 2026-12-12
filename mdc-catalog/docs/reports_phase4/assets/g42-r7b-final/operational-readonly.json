@@ -1,0 +1,65 @@
+{
+  "checkedUtc": "2026-12-12T17:43:39.735756+00:00",
+  "database": "mdc_validation",
+  "revision": "a22d41cf8ae540025eebd62bf4d36b51af0e51bc1c94e6dbb3eac701b7f93693",
+  "previousR7BRevision": "e94e0db9b7073341b37c92e2cd65239b7103a131271a90770de6549fd3000265",
+  "stableAcrossChecks": true,
+  "unsettled": 0,
+  "activeLeases": 0,
+  "counts": {
+    "providers_provider": 8,
+    "providers_offering": 11,
+    "providers_providercertification": 15,
+    "providers_providerpublication": 127,
+    "providers_cataloguesyncevent": 183
+  },
+  "testProvider": "test_provider05",
+  "testProviderRows": 0,
+  "testOfferingRows": 0,
+  "existingDynamicProviders": 3,
+  "testPublicationHistory": [
+    [
+      "create",
+      "synced",
+      1
+    ],
+    [
+      "delete",
+      "synced",
+      1
+    ],
+    [
+      "update",
+      "synced",
+      1
+    ]
+  ],
+  "retainedBaseline": {
+    "providers_provider": {
+      "count": 5,
+      "match": true
+    },
+    "providers_offering": {
+      "count": 8,
+      "match": true
+    },
+    "providers_providercertification": {
+      "count": 9,
+      "match": true
+    }
+  },
+  "allCanonicalRowsMatchR7BBackup": false,
+  "fusekiRevisionMatches": true,
+  "projectionMarker20": true,
+  "triples": 1744,
+  "testOfferingAndProviderAbsentFromGraph": true,
+  "graphMatchesR7BBackupApartFromRevision": false,
+  "httpStatuses": {
+    "/api/health": 200,
+    "/api/providers/test_provider05": 404,
+    "/api/providers/test_provider05/offerings": 404,
+    "/api/offerings/test_provider05_splined_shaft": 404,
+    "/api/providers/tasowheel": 200,
+    "/api/providers/tasowheel/offerings": 200
+  }
+}
